@@ -259,7 +259,7 @@ samp {
   --muted: #a4a1ab;
   --line: #25232a;
   --line-strong: #76727d;
-  --accent: #ce1e49;
+  --accent: #24c8ae;
   --focus: #f6f5f8;
   --edge: inset 0 0 0 1px rgb(255 255 255 / 4%);
   color: var(--ink-2);
@@ -277,8 +277,8 @@ samp {
   --muted: #64616c;
   --line: #e3e2e7;
   --line-strong: #84818c;
-  --accent: #c81942;
-  --accent-strong: #a51236;
+  --accent: #087f70;
+  --accent-strong: #066b5f;
   --focus: #18161d;
   --edge: 0 0 0 1px rgb(24 22 29 / 5%);
   color: var(--ink-2);
