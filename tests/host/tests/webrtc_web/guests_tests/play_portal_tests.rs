@@ -262,7 +262,7 @@ fn a_pairing_notice_shows_the_address_apart_from_a_name_that_could_hide_or_fake_
         butterpollo_stream::state::pairing_notice("Living room TV 2024", lan),
         (
             "Pairing request from 192.168.4.20".into(),
-            "Living room TV 2024 wants to pair. Enter the PIN it shows in the Rubylight console."
+            "Living room TV 2024 wants to pair. Enter the PIN it shows in the MintRemote console."
                 .into()
         )
     );
@@ -293,7 +293,7 @@ fn a_pairing_notice_shows_the_address_apart_from_a_name_that_could_hide_or_fake_
             butterpollo_stream::state::pairing_notice("Phone", address.parse().unwrap());
         assert_eq!(
             text,
-            "Phone wants to pair from the internet. Enter its PIN in the Rubylight console only if you expect it.",
+            "Phone wants to pair from the internet. Enter its PIN in the MintRemote console only if you expect it.",
             "{address}"
         );
     }

@@ -480,7 +480,7 @@ fn a_link_above_the_data_root_is_refused() {
     let f = crate::state::test_support::Fixture::new();
     let h = &f.host;
     let elsewhere = h.directory.join("elsewhere");
-    std::fs::create_dir_all(elsewhere.join("Butterpollo/nvidia/4.5.0-0123456789abcdef")).unwrap();
+    std::fs::create_dir_all(elsewhere.join("MintRemote/nvidia/4.5.0-0123456789abcdef")).unwrap();
     let linked = h.directory.join("linked");
     junction(&linked, &elsewhere);
     let data_root = linked.join("MintRemote");

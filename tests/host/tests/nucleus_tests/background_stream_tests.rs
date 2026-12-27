@@ -1,4 +1,4 @@
-//! Private background stream sessions, Rubylight's own handler setup, DirectInput hooks, and Steam link tests.
+//! Private background stream sessions, MintRemote's own handler setup, DirectInput hooks, and Steam link tests.
 use super::setup_helper::{admit, app, background, client, refuse, setup};
 use butterpollo_config::config::Config;
 use butterpollo_session::nucleus::coop::Kind;
@@ -132,7 +132,7 @@ fn a_background_stream_nucleus_cannot_run_is_refused_with_the_reason() {
     let refused = background(&registry, &shared, "a", &owner, &config).unwrap_err();
     assert!(
         refused.message.ends_with(
-            "is on a network share: Rubylight starts only a game on this PC's own drives"
+            "is on a network share: MintRemote starts only a game on this PC's own drives"
         ),
         "{refused}"
     );
@@ -263,7 +263,7 @@ fn a_direct_input_games_handler_takes_its_raw_input() {
 #[test]
 fn ours_runs_in_the_folder_the_user_chose() {
     // Every folder the host runs is the pinned release's, whose game list
-    // Rubylight knows: the one chosen as well as an earlier install.
+    // MintRemote knows: the one chosen as well as an earlier install.
     let (registry, pc, mut apps) = setup();
     let owner = client("A", false);
     let config = Config::parse("nucleus_path = D:\\Nucleus\n").unwrap();

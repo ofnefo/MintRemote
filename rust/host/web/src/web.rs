@@ -338,7 +338,7 @@ async fn guard(State(h): State<Shared>, request: Request, next: Next) -> Respons
     // polls (`X-MintRemote-Poll`, and the power page's own status) without
     // anyone there. Only a GET can be a poll.
     let polled = method == Method::GET
-        && (path == "/api/power" || request.headers().contains_key("x-rubylight-poll"));
+        && (path == "/api/power" || request.headers().contains_key("x-mintremote-poll"));
     if path.starts_with("/api/") && !public && !fresh_password && !api_token && !polled {
         butterpollo_stream::wake::note_console_activity(&h);
     }

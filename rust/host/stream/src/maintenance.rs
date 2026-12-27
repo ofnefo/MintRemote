@@ -479,11 +479,11 @@ mod tests {
     #[test]
     fn release_metadata_keeps_notes_and_verified_installer_fields() {
         let release = json!({
-            "tag_name":"2.2.6", "name":"Release", "html_url":"https://github.com/RamazanKara/Rubylight/releases/tag/2.2.6",
+            "tag_name":"2.2.6", "name":"Release", "html_url":"https://github.com/OFNEFO/MintRemote/releases/tag/2.2.6",
             "prerelease":false, "draft":false, "published_at":"2026-10-11T00:00:00Z", "body":"Release notes",
             "author":{"login":"unused"}, "url":"unused", "assets":[{
                 "name":"rubylight-setup-2.2.6.exe",
-                "browser_download_url":"https://github.com/RamazanKara/Rubylight/releases/download/2.2.6/rubylight-setup-2.2.6.exe",
+                "browser_download_url":"https://github.com/OFNEFO/MintRemote/releases/download/2.2.6/rubylight-setup-2.2.6.exe",
                 "size":32, "digest":format!("sha256:{}", "ab".repeat(32)), "uploader":{"login":"unused"}, "download_count":42
             }]
         });

@@ -425,7 +425,7 @@ fn the_copys_handlers_are_the_hosts() {
     std::fs::write(theirs.join("readme.txt"), b"kept").unwrap();
     // An earlier launch's game's handler of ours: gone on this one.
     std::fs::write(theirs.join("MintRemote-other.js"), &theirs_too).unwrap();
-    let mirrored = mirror_handlers(host.path(), copy.path(), "rubylight-GAME.js", None).unwrap();
+    let mirrored = mirror_handlers(host.path(), copy.path(), "MintRemote-GAME.js", None).unwrap();
     assert_eq!(mirrored, 3);
     let mut names: Vec<_> = std::fs::read_dir(&theirs)
         .unwrap()

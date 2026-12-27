@@ -5,7 +5,7 @@ use std::{
     path::{Path, PathBuf},
 };
 
-/// MintRemote's machine-wide folder, `%ProgramData%\Butterpollo`: the
+/// MintRemote's machine-wide folder, `%ProgramData%\MintRemote`: the
 /// installed service's profile and what every profile on this PC shares.
 /// Falls back to `C:\ProgramData` when the variable is unset, as it is for
 /// some service accounts.

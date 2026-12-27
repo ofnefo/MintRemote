@@ -396,7 +396,7 @@ fn a_background_stream_without_its_window_ends_when_its_return_times_out() {
         end_without_window(&registry, seat, instance.as_ref(), Duration::from_secs(90)).unwrap();
     assert_eq!(
         text,
-        "The Portal 2 background stream ended: the game stopped: Player 1's game window did not come back within 90 s, so Rubylight closed the game; start the stream again"
+        "The Portal 2 background stream ended: the game stopped: Player 1's game window did not come back within 90 s, so MintRemote closed the game; start the stream again"
     );
     assert!(pc.last().stopped());
     assert!(instance.end().is_some());

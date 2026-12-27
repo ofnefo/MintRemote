@@ -122,8 +122,8 @@ fn kept(name: &str) -> bool {
     let name = name.to_ascii_lowercase();
     matches!(
         name.as_str(),
-        "rubylight-settings.json" | "settings.ini" | "settings.ini.rubylight"
-    ) || (name.starts_with("rubylight-layers-") && name.ends_with(".json"))
+        "mintremote-settings.json" | "settings.ini" | "settings.ini.rubylight"
+    ) || (name.starts_with("mintremote-layers-") && name.ends_with(".json"))
 }
 
 /// Each file a restore reads or writes in `folder` ([`kept`]), checked as

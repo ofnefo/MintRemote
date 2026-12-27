@@ -1,5 +1,5 @@
 ; Copyright (c) 2026 Chase Payne (MIT)
-; Adapted from Nonary/libvirtualgamepad for Rubylight.
+; Adapted from Nonary/libvirtualgamepad for MintRemote.
 
 [Version]
 Signature   = "$WINDOWS NT$"
@@ -11,39 +11,39 @@ DriverVer   = 01/01/2026,1.0.0.0
 PnpLockdown = 1
 
 [Manufacturer]
-%ManufacturerName% = Rubylight,NT$ARCH$.10.0...19041,NT$ARCH$.10.0...22000
+%ManufacturerName% = MintRemote,NT$ARCH$.10.0...19041,NT$ARCH$.10.0...22000
 
 ; Windows 10 (19041+): predates inbox WUDFRD filter sections, so adds WUDFRd upper filter directly.
-[Rubylight.NT$ARCH$.10.0...19041]
-%DeviceDesc% = RubylightVhfGamepad_Install_Win10, Root\RubylightVirtualGamepad
-%XInputDeviceDesc% = RubylightXInputPad_Install, Rubylight\XInputPad
+[MintRemote.NT$ARCH$.10.0...19041]
+%DeviceDesc% = MintRemoteVhfGamepad_Install_Win10, Root\MintRemoteVirtualGamepad
+%XInputDeviceDesc% = MintRemoteXInputPad_Install, MintRemote\XInputPad
 
 ; Windows 11 (22000+): includes WUDFRD_UpperFilter alongside hidvhf.inf.
-[Rubylight.NT$ARCH$.10.0...22000]
-%DeviceDesc% = RubylightVhfGamepad_Install_Win11, Root\RubylightVirtualGamepad
-%XInputDeviceDesc% = RubylightXInputPad_Install, Rubylight\XInputPad
+[MintRemote.NT$ARCH$.10.0...22000]
+%DeviceDesc% = MintRemoteVhfGamepad_Install_Win11, Root\MintRemoteVirtualGamepad
+%XInputDeviceDesc% = MintRemoteXInputPad_Install, MintRemote\XInputPad
 
 ; ================= Windows 10 19041 through Windows 10 ========================
 
-[RubylightVhfGamepad_Install_Win10.NT]
+[MintRemoteVhfGamepad_Install_Win10.NT]
 Include   = hidvhf.inf
 Needs     = vhfservice.NT
 CopyFiles = UMDriverCopy
 
-[RubylightVhfGamepad_Install_Win10.NT.HW]
+[MintRemoteVhfGamepad_Install_Win10.NT.HW]
 Include = hidvhf.inf
 Needs   = vhfservice.NT.HW
-AddReg  = RubylightVhfGamepad_Install.AddReg
+AddReg  = MintRemoteVhfGamepad_Install.AddReg
 
-[RubylightVhfGamepad_Install_Win10.NT.Services]
+[MintRemoteVhfGamepad_Install_Win10.NT.Services]
 Include    = hidvhf.inf
 Needs      = vhfservice.NT.Services
 AddService = WUDFRd,0x000001f8,WUDFRD_ServiceInstall
 
-[RubylightVhfGamepad_Install_Win10.NT.Filters]
+[MintRemoteVhfGamepad_Install_Win10.NT.Filters]
 AddFilter = WUDFRd,,WUDFRd_UpperFilterPosition
 
-[RubylightVhfGamepad_Install_Win10.NT.Wdf]
+[MintRemoteVhfGamepad_Install_Win10.NT.Wdf]
 UmdfService                = rubylight_vgamepad,rubylight_vgamepad_Install
 UmdfServiceOrder           = rubylight_vgamepad
 UmdfImpersonationLevel     = Impersonation
@@ -66,25 +66,25 @@ ServiceBinary = %12%\WUDFRd.sys
 
 ; ================================ Windows 11 ==================================
 
-[RubylightVhfGamepad_Install_Win11.NT]
+[MintRemoteVhfGamepad_Install_Win11.NT]
 Include   = WUDFRD.inf,hidvhf.inf
 Needs     = WUDFRD_UpperFilter.NT,vhfservice.NT
 CopyFiles = UMDriverCopy
 
-[RubylightVhfGamepad_Install_Win11.NT.HW]
+[MintRemoteVhfGamepad_Install_Win11.NT.HW]
 Include = WUDFRD.inf,hidvhf.inf
 Needs   = WUDFRD_UpperFilter.NT.HW,vhfservice.NT.HW
-AddReg  = RubylightVhfGamepad_Install.AddReg
+AddReg  = MintRemoteVhfGamepad_Install.AddReg
 
-[RubylightVhfGamepad_Install_Win11.NT.Services]
+[MintRemoteVhfGamepad_Install_Win11.NT.Services]
 Include = WUDFRD.inf,hidvhf.inf
 Needs   = WUDFRD_UpperFilter.NT.Services,vhfservice.NT.Services
 
-[RubylightVhfGamepad_Install_Win11.NT.Filters]
+[MintRemoteVhfGamepad_Install_Win11.NT.Filters]
 Include = WUDFRD.inf
 Needs   = WUDFRD_UpperFilter.NT.Filters
 
-[RubylightVhfGamepad_Install_Win11.NT.Wdf]
+[MintRemoteVhfGamepad_Install_Win11.NT.Wdf]
 UmdfService                = rubylight_vgamepad,rubylight_vgamepad_Install
 UmdfServiceOrder           = rubylight_vgamepad
 UmdfImpersonationLevel     = Impersonation
@@ -101,16 +101,16 @@ UmdfFsContextUsePolicy     = CannotUseFsContexts
 ; VHF, HID or Windows' own Xbox drivers. Never put xinputhid into UpperFilters here: it brings
 ; back the rule that only the window in front gets input.
 
-[RubylightXInputPad_Install.NT]
+[MintRemoteXInputPad_Install.NT]
 CopyFiles = UMDriverCopy
 
-[RubylightXInputPad_Install.NT.HW]
-AddReg = RubylightXInputPad_Install.AddReg
+[MintRemoteXInputPad_Install.NT.HW]
+AddReg = MintRemoteXInputPad_Install.AddReg
 
-[RubylightXInputPad_Install.NT.Services]
+[MintRemoteXInputPad_Install.NT.Services]
 AddService = WUDFRd,0x000001fa,WUDFRD_ServiceInstall
 
-[RubylightXInputPad_Install.NT.Wdf]
+[MintRemoteXInputPad_Install.NT.Wdf]
 UmdfService            = rubylight_vgamepad,rubylight_vgamepad_Install
 UmdfServiceOrder       = rubylight_vgamepad
 ; The driver only looks at a caller's identity. Both devices share the service, so the level is
@@ -121,15 +121,15 @@ UmdfImpersonationLevel = Impersonation
 UmdfHostProcessSharing = ProcessSharingDisabled
 UmdfFsContextUsePolicy = CannotUseFsContexts
 
-[RubylightXInputPad_Install.AddReg]
+[MintRemoteXInputPad_Install.AddReg]
 ; Programs of signed-in users may read the pad, as with a real one. The driver itself decides
 ; who may feed it, and refuses other sessions when the pad belongs to one.
 HKR,,Security,,"D:P(A;;GA;;;SY)(A;;GA;;;BA)(A;;GRGW;;;IU)(A;;GA;;;UD)"
 
 ; ================================ Shared ======================================
 
-[RubylightVhfGamepad_Install.AddReg]
-; SYSTEM (the Rubylight service), administrators and the driver's own host process (UD) may open the
+[MintRemoteVhfGamepad_Install.AddReg]
+; SYSTEM (the MintRemote service), administrators and the driver's own host process (UD) may open the
 ; device. Setup puts the same list on an installed device (rust/setup/src/install/gamepad_access.rs).
 HKR,,Security,,"D:P(A;;GA;;;SY)(A;;GA;;;BA)(A;;GA;;;UD)"
 
@@ -151,9 +151,9 @@ DefaultDestDir = 13
 rubylight_vgamepad.dll = 1,,
 
 [Strings]
-ProviderName      = "Rubylight"
-ManufacturerName  = "Rubylight"
-DeviceDesc        = "Rubylight Virtual Gamepad"
-XInputDeviceDesc  = "Rubylight Xbox 360 Controller (XInput)"
-DiskName          = "Rubylight Virtual Gamepad Driver Installation Disk"
+ProviderName      = "MintRemote"
+ManufacturerName  = "MintRemote"
+DeviceDesc        = "MintRemote Virtual Gamepad"
+XInputDeviceDesc  = "MintRemote Xbox 360 Controller (XInput)"
+DiskName          = "MintRemote Virtual Gamepad Driver Installation Disk"
 WudfRdDisplayName = "Windows Driver Foundation - User-mode Driver Framework Reflector"

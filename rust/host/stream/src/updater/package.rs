@@ -327,7 +327,7 @@ mod tests {
         let asset = |format: Format| {
             let name = format.asset("9.1.0");
             json!({"name": name, "size": 32, "digest": format!("sha256:{}", "ab".repeat(32)),
-                "browser_download_url": format!("https://github.com/RamazanKara/Rubylight/releases/download/v9.1.0/{name}")})
+                "browser_download_url": format!("https://github.com/OFNEFO/MintRemote/releases/download/v9.1.0/{name}")})
         };
         let release = json!({"tag_name": "v9.1.0", "assets": formats.map(asset)});
         for (format, extension) in formats.into_iter().zip([".deb", ".rpm", ".pkg.tar.zst"]) {

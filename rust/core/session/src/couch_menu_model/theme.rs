@@ -28,9 +28,9 @@ pub const MUTED: Rgb = hex(0xa4a1ab);
 /// An off switch's outline, a slider's rail, the scroll bar and locked controls (`--line-strong`).
 pub const OUTLINE: Rgb = hex(0x76727d);
 /// What is switched on, and a slider's filled part (`--accent`).
-pub const ACCENT: Rgb = hex(0xce1e49);
+pub const ACCENT: Rgb = hex(0x24c8ae);
 /// The knob on `ACCENT` (`--accent-ink`).
-pub const ACCENT_INK: Rgb = hex(0xffffff);
+pub const ACCENT_INK: Rgb = hex(0x05231e);
 /// Rows that end something, and a failure's mark (`--danger`).
 pub const DANGER: Rgb = hex(0xfb8763);
 /// A failure's banner (`--danger-soft`).
@@ -42,7 +42,7 @@ pub const WARN_SOFT: Rgb = hex(0x31250e);
 /// A plain message's banner and the row under the mouse (`--sunken`).
 pub const QUIET: Rgb = hex(0x1d1b21);
 /// The gem (`--brand`).
-pub const BRAND: Rgb = hex(0xc41242);
+pub const BRAND: Rgb = hex(0x087f70);
 /// The gem's light facets (`--brand-ink`).
 pub const GLINT: Rgb = hex(0xffffff);
 /// The gem's dark facets (`--mask-solid`).

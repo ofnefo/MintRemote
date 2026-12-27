@@ -285,7 +285,7 @@ mod tests {
 
     #[test]
     fn firewall_rule_matcher_handles_env_vars_block_all_and_port_restrictions() {
-        let prog = r"c:\program files\butterpollo\butterpollo.exe";
+        let prog = r"c:\program files\mintremote\butterpollo.exe";
         assert!(rule_applies(
             Some(r"%ProgramFiles%\MintRemote\butterpollo.exe"),
             Some("*"),

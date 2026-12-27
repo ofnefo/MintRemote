@@ -360,7 +360,7 @@ async fn a_refusal_names_the_permission_as_the_console_does() {
         reply.assert_error(403, "permission_required");
         assert_eq!(
             reply.json()["error"]["message"],
-            format!("Turn on {switch} for this device in the Rubylight console."),
+            format!("Turn on {switch} for this device in the MintRemote console."),
             "{method} {path}"
         );
     }

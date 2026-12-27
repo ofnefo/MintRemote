@@ -93,7 +93,7 @@ fn a_hardware_case_puts_back_only_its_games_compatibility_settings() {
     assert!(layer_changes(&before, &before, r"D:\G\Game.exe", content, "game.exe").is_empty());
     // A session from the user's own copy sets its instances below that
     // copy's content folder; the host's still count.
-    let user = r"C:\ProgramData\Butterpollo\nucleus-user\S-1-5-21-7\2.4.2\content";
+    let user = r"C:\ProgramData\MintRemote\nucleus-user\S-1-5-21-7\2.4.2\content";
     let both = [PathBuf::from(r"C:\Nucleus\content"), PathBuf::from(user)];
     let after = BTreeMap::from([
         (format!(r"{user}\G\Instance0\Game.exe"), text(9)),
@@ -125,31 +125,31 @@ fn a_hardware_case_puts_the_game_list_and_our_handlers_back_exactly() {
     std::fs::create_dir_all(&handlers).unwrap();
     let ours = |name: &str| {
         format!(
-            "{}\nGame.GUID='Rubylight-{name}'\n",
+            "{}\nGame.GUID='MintRemote-{name}'\n",
             butterpollo_session::nucleus::generic::MARKER
         )
     };
     let (earlier, hub, list) = (
-        handlers.join("Rubylight-earlier.js"),
+        handlers.join("MintRemote-earlier.js"),
         handlers.join("Hub.js"),
         root.join("userprofile.json"),
     );
     std::fs::write(&earlier, ours("earlier")).unwrap();
     std::fs::write(&hub, "Game.GUID='Hub'\n").unwrap();
-    std::fs::write(&list, r#"{"Games":[{"GameGuid":"Rubylight-earlier"}]}"#).unwrap();
+    std::fs::write(&list, r#"{"Games":[{"GameGuid":"MintRemote-earlier"}]}"#).unwrap();
     let kept = KeptFiles::take(&[&handlers], &list).unwrap();
     // The case's sweep takes the earlier one and its entry, and writes
     // its own; the user's hub handler changes meanwhile.
     std::fs::remove_file(&earlier).unwrap();
-    std::fs::write(handlers.join("Rubylight-case.js"), ours("case")).unwrap();
-    std::fs::write(&list, r#"{"Games":[{"GameGuid":"Rubylight-case"}]}"#).unwrap();
+    std::fs::write(handlers.join("MintRemote-case.js"), ours("case")).unwrap();
+    std::fs::write(&list, r#"{"Games":[{"GameGuid":"MintRemote-case"}]}"#).unwrap();
     std::fs::write(&hub, "Game.GUID='Hub'\n// edited\n").unwrap();
     assert!(kept.put_back().is_empty());
     assert_eq!(std::fs::read_to_string(&earlier).unwrap(), ours("earlier"));
-    assert!(!handlers.join("Rubylight-case.js").exists());
+    assert!(!handlers.join("MintRemote-case.js").exists());
     assert_eq!(
         std::fs::read_to_string(&list).unwrap(),
-        r#"{"Games":[{"GameGuid":"Rubylight-earlier"}]}"#
+        r#"{"Games":[{"GameGuid":"MintRemote-earlier"}]}"#
     );
     assert_eq!(
         std::fs::read_to_string(&hub).unwrap(),
@@ -171,19 +171,19 @@ fn a_hardware_case_puts_the_users_copy_handlers_back_too() {
     std::fs::create_dir_all(&host).unwrap();
     let list = root.join("userprofile.json");
     let ours = format!(
-        "{}\nGame.GUID='Rubylight-case'\n",
+        "{}\nGame.GUID='MintRemote-case'\n",
         butterpollo_session::nucleus::generic::MARKER
     );
-    std::fs::write(host.join("Rubylight-earlier.js"), &ours).unwrap();
+    std::fs::write(host.join("MintRemote-earlier.js"), &ours).unwrap();
     // The user's copy is not there yet: the session makes it.
     let kept = KeptFiles::take(&[&host, &copy], &list).unwrap();
     std::fs::create_dir_all(&copy).unwrap();
-    std::fs::write(copy.join("Rubylight-earlier.js"), &ours).unwrap();
-    std::fs::write(copy.join("Rubylight-case.js"), &ours).unwrap();
+    std::fs::write(copy.join("MintRemote-earlier.js"), &ours).unwrap();
+    std::fs::write(copy.join("MintRemote-case.js"), &ours).unwrap();
     std::fs::write(copy.join("Hub.js"), "Game.GUID='Hub'\n").unwrap();
-    std::fs::remove_file(host.join("Rubylight-earlier.js")).unwrap();
+    std::fs::remove_file(host.join("MintRemote-earlier.js")).unwrap();
     assert!(kept.put_back().is_empty());
-    assert!(host.join("Rubylight-earlier.js").is_file());
+    assert!(host.join("MintRemote-earlier.js").is_file());
     assert_eq!(
         KeptFiles::own_handlers(&copy).unwrap(),
         Vec::<PathBuf>::new()
@@ -201,7 +201,7 @@ fn a_hardware_case_puts_nothing_back_through_a_link() {
     std::fs::create_dir_all(&handlers).unwrap();
     std::fs::create_dir_all(&elsewhere).unwrap();
     let ours = format!(
-        "{}\nGame.GUID='Rubylight-case'\n",
+        "{}\nGame.GUID='MintRemote-case'\n",
         butterpollo_session::nucleus::generic::MARKER
     );
     let list = copy.join("content").join("userprofile.json");
@@ -209,7 +209,7 @@ fn a_hardware_case_puts_nothing_back_through_a_link() {
     // The user makes their handlers folder and their content folder links
     // to files of the host's.
     std::fs::remove_dir(&handlers).unwrap();
-    std::fs::write(elsewhere.join("Rubylight-host.js"), &ours).unwrap();
+    std::fs::write(elsewhere.join("MintRemote-host.js"), &ours).unwrap();
     std::fs::write(elsewhere.join("userprofile.json"), "host's").unwrap();
     let status = std::process::Command::new("cmd")
         .args(["/C", "mklink", "/J"])
@@ -233,7 +233,7 @@ fn a_hardware_case_puts_nothing_back_through_a_link() {
         failures.iter().all(|f| f.contains("is a link")),
         "{failures:?}"
     );
-    assert!(elsewhere.join("Rubylight-host.js").is_file());
+    assert!(elsewhere.join("MintRemote-host.js").is_file());
     assert_eq!(
         std::fs::read_to_string(elsewhere.join("userprofile.json")).unwrap(),
         "host's"
@@ -254,11 +254,11 @@ fn a_hardware_case_reads_the_run_it_expects() {
 
 #[test]
 fn a_hardware_case_tells_the_users_copy_from_the_hosts() {
-    let folder = Path::new(r"C:\ProgramData\Butterpollo\nucleus\2.4.2");
-    let copy = Path::new(r"C:\ProgramData\Butterpollo\nucleus-user\S-1-5-21-7\2.4.2\");
+    let folder = Path::new(r"C:\ProgramData\MintRemote\nucleus\2.4.2");
+    let copy = Path::new(r"C:\ProgramData\MintRemote\nucleus-user\S-1-5-21-7\2.4.2\");
     let run = |image: &str| ran_from(image, folder, copy);
     assert_eq!(
-        run(r"C:\ProgramData\Butterpollo\nucleus-user\S-1-5-21-7\2.4.2\NucleusCoop.exe").unwrap(),
+        run(r"C:\ProgramData\MintRemote\nucleus-user\S-1-5-21-7\2.4.2\NucleusCoop.exe").unwrap(),
         Run::User
     );
     assert_eq!(
@@ -267,14 +267,14 @@ fn a_hardware_case_tells_the_users_copy_from_the_hosts() {
         Run::User
     );
     assert_eq!(
-        run(r"C:\ProgramData\Butterpollo\nucleus\2.4.2\NucleusCoop.exe").unwrap(),
+        run(r"C:\ProgramData\MintRemote\nucleus\2.4.2\NucleusCoop.exe").unwrap(),
         Run::Elevated
     );
     // Another user's copy, a folder below the copy, another program.
     for image in [
-        r"C:\ProgramData\Butterpollo\nucleus-user\S-1-5-21-8\2.4.2\NucleusCoop.exe",
-        r"C:\ProgramData\Butterpollo\nucleus-user\S-1-5-21-7\2.4.2\content\NucleusCoop.exe",
-        r"C:\ProgramData\Butterpollo\nucleus-user\S-1-5-21-7\2.4.2\Game.exe",
+        r"C:\ProgramData\MintRemote\nucleus-user\S-1-5-21-8\2.4.2\NucleusCoop.exe",
+        r"C:\ProgramData\MintRemote\nucleus-user\S-1-5-21-7\2.4.2\content\NucleusCoop.exe",
+        r"C:\ProgramData\MintRemote\nucleus-user\S-1-5-21-7\2.4.2\Game.exe",
     ] {
         assert!(run(image).is_err(), "{image}");
     }
@@ -339,7 +339,7 @@ fn the_click_is_timed_from_nucleus_start() {
             5,
             "WARN The co-op helper shows \"Warning: x\" on the PC's screen",
         ),
-        line(9, "INFO co-op profile Rubylight clicked"),
+        line(9, "INFO co-op profile MintRemote clicked"),
     ];
     assert_eq!(click_delay(&lines).unwrap(), Duration::from_secs(8));
     assert!(click_delay(&lines[..3]).is_err());
@@ -364,7 +364,7 @@ fn kept_settings_go_back_and_take_the_sessions_journal_along() {
     let dir = std::env::temp_dir().join(format!("nucleus-kept-{}", uuid::Uuid::new_v4()));
     std::fs::create_dir_all(&dir).unwrap();
     let path = dir.join("Settings.ini");
-    let journal = dir.join("Rubylight-settings.json");
+    let journal = dir.join("MintRemote-settings.json");
     std::fs::write(&path, "seeded").unwrap();
     std::fs::write(&journal, "[]").unwrap();
     drop(KeptSettings {

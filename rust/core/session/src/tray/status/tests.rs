@@ -24,7 +24,7 @@ fn the_status_colours_are_the_console_tokens() {
     assert_eq!(Status::Streaming.color(), token(&css, "--media-ok"));
     assert_eq!(Status::Attention.color(), token(&css, "--media-warn"));
     assert_eq!(Status::Error.color(), token(&css, "--media-danger"));
-    assert_eq!(BRAND, [0xc4, 0x12, 0x42]);
+    assert_eq!(BRAND, [0x08, 0x7f, 0x70]);
     assert_eq!(RING_DARK, token(&css, "--media-bg"));
 }
 

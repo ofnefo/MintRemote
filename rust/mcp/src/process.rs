@@ -1910,7 +1910,7 @@ mod tests {
 
         #[cfg(unix)]
         {
-            let real_installed = dir.path().join("ProgramData/Butterpollo/config");
+            let real_installed = dir.path().join("ProgramData/MintRemote/config");
             std::fs::create_dir_all(&real_installed).unwrap();
             let link_path = dir.path().join("innocent-looking-profile");
             std::os::unix::fs::symlink(&real_installed, &link_path).unwrap();
@@ -1926,7 +1926,7 @@ mod tests {
             .unwrap();
             assert!(
                 RunManifest::load(&symlink_prof_path).is_err(),
-                "symlink pointing into ProgramData/Butterpollo/config must fail"
+                "symlink pointing into ProgramData/MintRemote/config must fail"
             );
         }
 

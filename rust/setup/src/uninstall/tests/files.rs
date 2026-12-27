@@ -379,7 +379,7 @@ fn pending_rename_pruning_drops_stale_install_deletions_and_keeps_unrelated_and_
             r"\??\C:\Program Files\MintRemote\next.exe",
         ),
         (r"\??\C:\Other\c.dll", ""),
-        (r"\\?\C:\program files\rubylight\butterpollo.dll", ""),
+        (r"\\?\C:\program files\mintremote\butterpollo.dll", ""),
     ]);
     let pruned = system::prune_pending_rename_words(&initial, install).unwrap();
     let expected = encode(&[
@@ -441,9 +441,9 @@ fn only_a_settings_folders_own_untrusted_copies_are_swept_with_it() {
     let temp = tempfile::tempdir().unwrap();
     let root = temp.path().join("MintRemote");
     write(&root.join("config\\sunshine.conf"), "ours");
-    let aside = temp.path().join("Butterpollo.untrusted-1700000000");
+    let aside = temp.path().join("MintRemote.untrusted-1700000000");
     write(&aside.join("config\\sunshine.conf"), "moved aside");
-    let other = temp.path().join("Butterpollo2.untrusted-1700000000");
+    let other = temp.path().join("MintRemote2.untrusted-1700000000");
     write(&other.join("keep.txt"), "not ours");
     assert_eq!(untrusted_siblings(&root), vec![aside.clone()]);
 }

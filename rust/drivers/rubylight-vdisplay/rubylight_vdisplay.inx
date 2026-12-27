@@ -1,5 +1,5 @@
 ;/*++
-; rubylight_vdisplay.inx - Rubylight Virtual Display, UMDF2 IddCx driver INF template.
+; rubylight_vdisplay.inx - MintRemote Virtual Display, UMDF2 IddCx driver INF template.
 ; build-package.ps1 stamps it (stampinf) into rubylight_vdisplay.inf.
 ;
 ; Based on punktfunk's pf_vdisplay.inx by Enrico Buehler (unom), MIT OR Apache-2.0, itself
@@ -8,8 +8,8 @@
 ; so this INF carries no GUID of its own.
 ;
 ; Identity, distinct from libvirtualdisplay and punktfunk so all three can coexist:
-;   hardware ID  Root\RubylightVDisplay
-;   UMDF service RubylightVDisplay
+;   hardware ID  Root\MintRemoteVDisplay
+;   UMDF service MintRemoteVDisplay
 ;   binary       rubylight_vdisplay.dll
 ;--*/
 [Version]
@@ -26,7 +26,7 @@ DriverVer=
 %ManufacturerName%=Standard,NT$ARCH$
 
 [Standard.NT$ARCH$]
-%DeviceName%=RubylightVDisplay_Install, Root\RubylightVDisplay
+%DeviceName%=MintRemoteVDisplay_Install, Root\MintRemoteVDisplay
 
 [SourceDisksFiles]
 rubylight_vdisplay.dll=1
@@ -34,31 +34,31 @@ rubylight_vdisplay.dll=1
 [SourceDisksNames]
 1=%DiskName%
 
-[RubylightVDisplay_Install.NT]
+[MintRemoteVDisplay_Install.NT]
 CopyFiles=UMDriverCopy
 
-[RubylightVDisplay_Install.NT.hw]
-AddReg=RubylightVDisplay_HardwareDeviceSettings
+[MintRemoteVDisplay_Install.NT.hw]
+AddReg=MintRemoteVDisplay_HardwareDeviceSettings
 
-[RubylightVDisplay_HardwareDeviceSettings]
+[MintRemoteVDisplay_HardwareDeviceSettings]
 HKR, , "UpperFilters", %REG_MULTI_SZ%, "IndirectKmd"
-; Only SYSTEM (the Rubylight service) and administrators may open the control device: it
+; Only SYSTEM (the MintRemote service) and administrators may open the control device: it
 ; creates and removes displays and receives frame-ring handles.
 HKR, , "Security", , "D:P(A;;GA;;;SY)(A;;GA;;;BA)"
 
-[RubylightVDisplay_Install.NT.Services]
+[MintRemoteVDisplay_Install.NT.Services]
 AddService=WUDFRd,0x000001fa,WUDFRD_ServiceInstall
 
-[RubylightVDisplay_Install.NT.Wdf]
-UmdfService=RubylightVDisplay, RubylightVDisplay_Install
-UmdfServiceOrder=RubylightVDisplay
+[MintRemoteVDisplay_Install.NT.Wdf]
+UmdfService=MintRemoteVDisplay, MintRemoteVDisplay_Install
+UmdfServiceOrder=MintRemoteVDisplay
 UmdfKernelModeClientPolicy=AllowKernelModeClients
 ; A dedicated WUDFHost: the host duplicates the ring's handles into exactly this process,
 ; whose pid the ADD reply reports.
 UmdfHostProcessSharing=ProcessSharingDisabled
 UmdfFileObjectPolicy=AllowNullAndUnknownFileObjects
 
-[RubylightVDisplay_Install]
+[MintRemoteVDisplay_Install]
 UmdfLibraryVersion=$UMDFVERSION$
 ServiceBinary=%12%\UMDF\rubylight_vdisplay.dll
 ; "IddCx0102" is the extension's registered identity string, kept by every IddCx release.
@@ -79,9 +79,9 @@ UMDriverCopy=12,UMDF
 rubylight_vdisplay.dll
 
 [Strings]
-ManufacturerName="Rubylight"
-DiskName="Rubylight Virtual Display Installation Disk"
+ManufacturerName="MintRemote"
+DiskName="MintRemote Virtual Display Installation Disk"
 WudfRdDisplayName="Windows Driver Foundation - User-mode Driver Framework Reflector"
-DeviceName="Rubylight Virtual Display"
+DeviceName="MintRemote Virtual Display"
 
 REG_MULTI_SZ=0x00010000

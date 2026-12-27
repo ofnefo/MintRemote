@@ -923,7 +923,7 @@ fn fresh_installs_move_an_untrusted_profile_aside_unchanged() -> Result<()> {
     assert!(
         aside
             .file_name()
-            .is_some_and(|n| n.to_string_lossy().starts_with("Butterpollo.untrusted-")),
+            .is_some_and(|n| n.to_string_lossy().starts_with("MintRemote.untrusted-")),
         "{}",
         aside.display()
     );

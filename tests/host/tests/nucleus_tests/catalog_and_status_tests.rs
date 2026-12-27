@@ -151,12 +151,12 @@ fn the_console_shows_why_a_background_stream_would_be_refused() {
     );
     assert!(
         shown[1].ends_with(
-            "is on a network share: Rubylight starts only a game on this PC's own drives"
+            "is on a network share: MintRemote starts only a game on this PC's own drives"
         )
     );
     assert_eq!(
         shown[2],
-        "Shooter.exe uses Easy Anti-Cheat, and Rubylight never hooks a game with anti-cheat"
+        "Shooter.exe uses Easy Anti-Cheat, and MintRemote never hooks a game with anti-cheat"
     );
     assert!(
         shown[3].starts_with("The co-op helper starts games by their .exe"),
@@ -344,7 +344,7 @@ fn the_console_asks_again_when_it_could_not_tell() {
     };
     assert_eq!(
         reason,
-        "Rubylight could not tell whether Ice.exe needs administrator rights: nobody is signed in"
+        "MintRemote could not tell whether Ice.exe needs administrator rights: nobody is signed in"
     );
     *pc.need_error.lock().unwrap() = None;
     assert!(matches!(status(), GameStatus::Own { run: Run::User, .. }));
@@ -370,7 +370,7 @@ fn the_console_asks_again_when_it_could_not_tell() {
 #[test]
 fn a_chosen_folder_is_checked_before_it_is_kept_and_an_old_install_still_counts() {
     let (registry, pc, _apps) = setup();
-    // An earlier Rubylight's install, with nothing chosen.
+    // An earlier MintRemote's install, with nothing chosen.
     assert_eq!(
         registry.check_folder("").unwrap(),
         Install::Installed(PathBuf::from(r"C:\Nucleus"))
@@ -390,7 +390,7 @@ fn a_chosen_folder_is_checked_before_it_is_kept_and_an_old_install_still_counts(
         ),
         (
             Problem::Untrusted,
-            r"Rubylight doesn't run the co-op helper from D:\Mine",
+            r"MintRemote doesn't run the co-op helper from D:\Mine",
         ),
     ] {
         refuse(&pc, r"D:\Chosen", problem, message);

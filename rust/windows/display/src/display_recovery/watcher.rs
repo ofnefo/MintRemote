@@ -398,7 +398,7 @@ mod tests {
             r"C:\ProgramData\MintRemote\config\display-recovery.json",
         ));
         let (global_lower, local_lower) = journal_lock_names(Path::new(
-            r"c:\programdata\butterpollo\config\display-recovery.json",
+            r"c:\programdata\mintremote\config\display-recovery.json",
         ));
         assert!(global_lock.starts_with("Global\\Butterpollo.DisplayJournal."));
         assert!(local_lock.starts_with("Local\\Butterpollo.DisplayJournal."));

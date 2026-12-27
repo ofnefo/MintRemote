@@ -81,7 +81,7 @@ mod tests {
         assert_eq!(from_record(Some("")), DEFAULT);
         assert_eq!(from_record(Some("SunshineService")), DEFAULT);
         assert_eq!(from_record(Some("MintRemoteService")), SIDE_BY_SIDE);
-        assert_eq!(from_record(Some(" rubylightservice ")), SIDE_BY_SIDE);
+        assert_eq!(from_record(Some(" mintremoteservice ")), SIDE_BY_SIDE);
     }
     #[test]
     fn the_record_or_rubylights_own_service_names_the_service() {

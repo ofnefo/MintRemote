@@ -5,7 +5,7 @@
 use super::{Action, Icon, QuitGame};
 
 /// `--brand`, the ruby of the MintRemote mark.
-pub const BRAND: [u8; 3] = [0xc4, 0x12, 0x42];
+pub const BRAND: [u8; 3] = [0x08, 0x7f, 0x70];
 /// `--media-ok`.
 pub const MEDIA_OK: [u8; 3] = [0x52, 0xdb, 0x9c];
 /// `--media-warn`.

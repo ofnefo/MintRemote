@@ -4,10 +4,9 @@ use anyhow::{Context, Result, bail};
 use serde_json::Value;
 use std::time::Duration;
 
-/// The repository was RamazanKara/Butterpollo until the product became
-/// MintRemote. Before the rename only the old name answers; after it, the old
-/// name redirects to an API address `client` refuses, so the new one is first.
-pub(crate) const REPOSITORIES: [&str; 2] = ["RamazanKara/Rubylight", "RamazanKara/Butterpollo"];
+/// MintRemote updates only from its own fork's releases. Upstream Rubylight
+/// releases must never be installed over this product.
+pub(crate) const REPOSITORIES: [&str; 1] = ["OFNEFO/MintRemote"];
 /// Installer names, current first. Releases also carry the old name so that
 /// hosts from before the rename find them.
 const INSTALLERS: &[&str] = &["rubylight-setup", "butterpollo-setup"];

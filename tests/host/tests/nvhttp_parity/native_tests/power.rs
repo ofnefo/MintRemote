@@ -581,6 +581,6 @@ async fn update_reads_for_any_paired_device_and_installs_only_with_host_control_
     reply.assert_error(409, "update_unavailable");
     assert_eq!(
         reply.json()["error"]["message"],
-        "Install Rubylight as a Windows service to use in-app updates."
+        "Install MintRemote as a Windows service to use in-app updates."
     );
 }

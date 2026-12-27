@@ -4,15 +4,15 @@ use super::super::*;
 use super::{Fixture, launch};
 
 fn release() -> Value {
-    let (repository, name) = ("Butterpollo", "butterpollo-setup-2.0.0-rc.7.exe");
-    json!({"tag_name":"2.0.0-rc.7","assets":[{"name":name,"browser_download_url":format!("https://github.com/RamazanKara/{repository}/releases/download/2.0.0-rc.7/{name}"),"size":32,"digest":format!("sha256:{}", "ab".repeat(32))}]})
+    let name = "butterpollo-setup-2.0.0-rc.7.exe";
+    json!({"tag_name":"2.0.0-rc.7","assets":[{"name":name,"browser_download_url":format!("https://github.com/OFNEFO/MintRemote/releases/download/2.0.0-rc.7/{name}"),"size":32,"digest":format!("sha256:{}", "ab".repeat(32))}]})
 }
 #[test]
 fn the_installer_under_the_old_nvidia_name_is_never_taken() {
     // Former releases carried the signed installer under the old NVIDIA build's name too;
     // this host takes only its own names.
     let url = |name: &str| {
-        format!("https://github.com/RamazanKara/Rubylight/releases/download/2.0.0-rc.7/{name}")
+        format!("https://github.com/OFNEFO/MintRemote/releases/download/2.0.0-rc.7/{name}")
     };
     let mut release = release();
     release["assets"] = json!([]);
@@ -392,15 +392,12 @@ fn only_exact_release_assets_with_digests_can_be_installed() {
 }
 #[test]
 fn installers_from_before_and_after_the_rename_are_accepted() {
-    for (repository, name) in [
-        ("MintRemote", "rubylight-setup-2.0.0-rc.7.exe"),
-        ("MintRemote", "butterpollo-setup-2.0.0-rc.7.exe"),
-        ("Butterpollo", "rubylight-setup-2.0.0-rc.7.exe"),
-        ("Butterpollo", "butterpollo-setup-2.0.0-rc.7.exe"),
+    for name in [
+        "rubylight-setup-2.0.0-rc.7.exe",
+        "butterpollo-setup-2.0.0-rc.7.exe",
     ] {
-        let url = format!(
-            "https://github.com/RamazanKara/{repository}/releases/download/2.0.0-rc.7/{name}"
-        );
+        let url =
+            format!("https://github.com/OFNEFO/MintRemote/releases/download/2.0.0-rc.7/{name}");
         let mut release = release();
         release["assets"][0]["name"] = json!(name);
         release["assets"][0]["browser_download_url"] = json!(url);
@@ -411,7 +408,7 @@ fn installers_from_before_and_after_the_rename_are_accepted() {
     let mut current = both["assets"][0].clone();
     current["name"] = json!("rubylight-setup-2.0.0-rc.7.exe");
     current["browser_download_url"] = json!(
-        "https://github.com/RamazanKara/Rubylight/releases/download/2.0.0-rc.7/rubylight-setup-2.0.0-rc.7.exe"
+        "https://github.com/OFNEFO/MintRemote/releases/download/2.0.0-rc.7/rubylight-setup-2.0.0-rc.7.exe"
     );
     both["assets"].as_array_mut().unwrap().push(current);
     assert!(
@@ -513,7 +510,7 @@ fn a_paused_download_resumes_only_the_same_installer_and_only_from_a_matching_ra
     for (key, value) in [
         (
             "url",
-            json!("https://github.com/RamazanKara/Rubylight/releases/download/x/other.exe"),
+            json!("https://github.com/OFNEFO/MintRemote/releases/download/x/other.exe"),
         ),
         ("size", json!(candidate.size + 1)),
         ("digest", json!("00".repeat(32))),

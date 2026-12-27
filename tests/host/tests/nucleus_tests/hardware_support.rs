@@ -97,7 +97,7 @@ pub(crate) fn layer_changes(
 }
 
 /// Files a hardware case may change, as they were before it: a game
-/// list, and each handler of Rubylight's (its marker) by name, in each
+/// list, and each handler of MintRemote's (its marker) by name, in each
 /// handlers folder. Nothing is put back through a link: the user may
 /// change their own copy (whose files the case takes and puts back as
 /// them).
@@ -209,7 +209,7 @@ impl KeptFiles {
 }
 
 /// What a hardware case leaves: the session, the game list and
-/// Rubylight's handlers ([`KeptFiles`]), and the game's compatibility
+/// MintRemote's handlers ([`KeptFiles`]), and the game's compatibility
 /// settings at its exact paths, put back as they were once, also when
 /// the case fails.
 pub(crate) struct CaseCleanup {
@@ -432,7 +432,7 @@ pub(crate) fn settings_are(text: &[u8], values: &[(&str, &str, &str)]) -> Result
 }
 
 /// How long after "Nucleus Co-op started" the session logged
-/// "profile Rubylight clicked", from the log lines and when each came.
+/// "profile MintRemote clicked", from the log lines and when each came.
 pub(crate) fn click_delay(lines: &[(Instant, String)]) -> Result<Duration> {
     let started = lines
         .iter()
@@ -441,9 +441,9 @@ pub(crate) fn click_delay(lines: &[(Instant, String)]) -> Result<Duration> {
         .context("no \"the co-op helper started\" in the log")?;
     let clicked = lines
         .iter()
-        .find(|(at, line)| *at >= started && line.contains("profile Rubylight clicked"))
+        .find(|(at, line)| *at >= started && line.contains("profile MintRemote clicked"))
         .map(|(at, _)| *at)
-        .context("no \"profile Rubylight clicked\" after \"the co-op helper started\"")?;
+        .context("no \"profile MintRemote clicked\" after \"the co-op helper started\"")?;
     Ok(clicked - started)
 }
 

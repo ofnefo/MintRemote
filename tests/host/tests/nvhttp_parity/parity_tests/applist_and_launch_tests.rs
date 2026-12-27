@@ -11,7 +11,7 @@ async fn applist_permissions_placeholder_and_hdr_xml_match_moonlight() {
     assert_eq!(field(app, "IsHdrSupported"), "0");
     assert_eq!(
         field(app, "AppTitle"),
-        "Turn on \"List apps\" for this device in the Rubylight console"
+        "Turn on \"List apps\" for this device in the MintRemote console"
     );
     assert_eq!(denied.children.len(), 1);
     f.host.paired.write().unwrap().clients[0].perm = 1 << 24;
@@ -329,7 +329,7 @@ async fn an_unavailable_encoder_does_not_queue_a_launch_or_start_an_app() {
     assert_eq!(root.attributes["status_code"], "503");
     let message = &root.attributes["status_message"];
     assert!(message.contains("No video encoder is ready"), "{message}");
-    // The step comes first, then what Rubylight needs.
+    // The step comes first, then what MintRemote needs.
     for text in [
         "Sign in at the PC",
         "update the graphics driver",

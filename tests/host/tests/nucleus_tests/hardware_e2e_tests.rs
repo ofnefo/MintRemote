@@ -20,7 +20,7 @@ use std::{
 /// this PC, through the host's own admission (tools/hw/catalog.yaml,
 /// nucleus-generic-background): the app's .exe `RUBYLIGHT_NUCLEUS_GAME`
 /// or the Steam link of `RUBYLIGHT_NUCLEUS_STEAM_APP` goes through the
-/// path, launcher, anti-cheat, argument and Unreal checks, Rubylight's
+/// path, launcher, anti-cheat, argument and Unreal checks, MintRemote's
 /// handler and list entry are written, and Nucleus Co-op starts the game.
 /// Asserted: the handler file and the entry; a process of the handler's
 /// .exe started by the session; the session running with its window;
@@ -28,7 +28,7 @@ use std::{
 /// player's A press and release at the session's XInput index (where
 /// Nucleus' input hooks read the pad; whether the game reacts is not
 /// observable here); and the game's compatibility settings as before once
-/// it stops. Nucleus Co-op's game list, Rubylight's handlers (an earlier one
+/// it stops. Nucleus Co-op's game list, MintRemote's handlers (an earlier one
 /// the session's sweep took included) and the settings at the game's
 /// paths are then exactly as before, also on a failure. Run as SYSTEM,
 /// like the service, with Nucleus Co-op
@@ -42,7 +42,7 @@ use std::{
 /// host's. `RUBYLIGHT_NUCLEUS_RUN` (user or elevated) asserts which
 /// (nucleus-generic-background-user). Run as the user, NucleusCoop.exe
 /// and the game must hold tokens that are not elevated, at medium
-/// integrity, and Rubylight's handlers and the game list in the copy are
+/// integrity, and MintRemote's handlers and the game list in the copy are
 /// as before too; the copy's files are read and put back as the user.
 ///
 /// With `RUBYLIGHT_NUCLEUS_COLD=1` (nucleus-generic-background-cold), the
@@ -109,7 +109,7 @@ fn a_background_stream_without_a_hub_handler_on_this_pc() -> Result<()> {
         for (path, journal, token) in [
             (
                 &settings,
-                Some(folder.join("Rubylight-settings.json")),
+                Some(folder.join("MintRemote-settings.json")),
                 None,
             ),
             (&copy_settings, None, Some(user.try_clone()?)),
@@ -228,7 +228,7 @@ fn a_background_stream_without_a_hub_handler_on_this_pc() -> Result<()> {
         .find(|h| h.guid == guid)
         .with_context(|| format!("no handler {guid} in the co-op helper's handlers"))?
         .clone();
-    ensure!(handler.own, "{} is not Rubylight's handler", handler.file);
+    ensure!(handler.own, "{} is not MintRemote's handler", handler.file);
     let entry = catalog
         .games
         .iter()
@@ -438,11 +438,11 @@ fn a_background_stream_without_a_hub_handler_on_this_pc() -> Result<()> {
     // No journal of Settings.ini in either: the copy's is never one.
     let journal_in = |folder: &Path| {
         let reader = (folder == copy).then_some(&user);
-        user_copy::as_user(reader, || folder.join("Rubylight-settings.json").exists())
+        user_copy::as_user(reader, || folder.join("MintRemote-settings.json").exists())
     };
     ensure!(
         !journal_in(&copy)? && (run == Run::User || !journal_in(&folder)?),
-        "the session left Rubylight-settings.json behind"
+        "the session left MintRemote-settings.json behind"
     );
     if cold {
         match run {
@@ -451,7 +451,7 @@ fn a_background_stream_without_a_hub_handler_on_this_pc() -> Result<()> {
                 settings_are(&settings_of(&settings)?, &COLD)?;
                 println!("Settings.ini has the user's values back");
             }
-            // Rubylight's own copy keeps them; the host's was never touched.
+            // MintRemote's own copy keeps them; the host's was never touched.
             Run::User => {
                 settings_are(&settings_of(&copy_settings)?, &FORCED)?;
                 settings_are(&settings_of(&settings)?, &COLD)?;
@@ -485,7 +485,7 @@ fn a_background_stream_without_a_hub_handler_on_this_pc() -> Result<()> {
     let copy_after = (own_in(&copy.join("handlers"))?, list_of(&copy_list)?);
     ensure!(
         copy_after == copy_before,
-        "Rubylight's handlers or the game list in the user's copy are not as before: {:?}, were {:?}",
+        "MintRemote's handlers or the game list in the user's copy are not as before: {:?}, were {:?}",
         copy_after.0,
         copy_before.0
     );

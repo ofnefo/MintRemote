@@ -74,18 +74,18 @@ async fn a_delivery_is_signed_so_the_receiver_can_verify_it() {
         webhook::SIGNATURE_PREFIX,
         webhook::sign("receiver secret", &request.body)
     );
-    assert_eq!(request.headers["x-rubylight-signature"], expected);
+    assert_eq!(request.headers["x-mintremote-signature"], expected);
     assert_eq!(request.headers["content-type"], "application/json");
-    assert_eq!(request.headers["x-rubylight-event"], "app.started");
+    assert_eq!(request.headers["x-mintremote-event"], "app.started");
     let body: Value = serde_json::from_slice(&request.body).unwrap();
     assert_eq!(body["event"], "app.started");
     assert_eq!(
         body["delivery"],
-        request.headers["x-rubylight-delivery"].as_str()
+        request.headers["x-mintremote-delivery"].as_str()
     );
     assert_eq!(
         body["time_unix_ms"].to_string(),
-        request.headers["x-rubylight-timestamp"]
+        request.headers["x-mintremote-timestamp"]
     );
     let age = now_ms().abs_diff(body["time_unix_ms"].as_u64().unwrap());
     assert!(age < webhook::REPLAY_WINDOW_MS, "{age}");
@@ -121,23 +121,23 @@ async fn a_server_error_is_retried_with_the_same_delivery() {
     for request in [&first, &second] {
         let body: Value = serde_json::from_slice(&request.body).unwrap();
         assert_eq!(
-            request.headers["x-rubylight-signature"],
+            request.headers["x-mintremote-signature"],
             format!("sha256={}", webhook::sign("receiver secret", &request.body))
         );
         assert_eq!(
             body["time_unix_ms"].to_string(),
-            request.headers["x-rubylight-timestamp"]
+            request.headers["x-mintremote-timestamp"]
         );
         assert_eq!(
             body["delivery"],
-            first.headers["x-rubylight-delivery"].as_str()
+            first.headers["x-mintremote-delivery"].as_str()
         );
         assert_eq!(body["data"], json!({"n": 1}));
         times.push(body["time_unix_ms"].as_u64().unwrap());
     }
     assert_eq!(
-        first.headers["x-rubylight-delivery"],
-        second.headers["x-rubylight-delivery"]
+        first.headers["x-mintremote-delivery"],
+        second.headers["x-mintremote-delivery"]
     );
     // The retry waited 10 ms.
     assert!(times[1] > times[0], "{times:?}");
@@ -403,7 +403,7 @@ async fn host_webhook_loads_signing_secret_from_profile_secrets_file() {
     f.host.webhook("app.started", json!({"app": {"id": 9}}));
     let request = received.recv().await.unwrap();
     assert_eq!(
-        request.headers["x-rubylight-signature"],
+        request.headers["x-mintremote-signature"],
         format!(
             "{}{}",
             webhook::SIGNATURE_PREFIX,

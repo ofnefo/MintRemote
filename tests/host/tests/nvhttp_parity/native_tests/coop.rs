@@ -277,7 +277,7 @@ async fn coop_join_seats_the_device_and_answers_each_refusal() {
     refused.assert_error(403, "permission_required");
     assert_eq!(
         refused.json()["error"]["message"],
-        "Turn on “Can join co-op games” for this device in the Rubylight console."
+        "Turn on “Can join co-op games” for this device in the MintRemote console."
     );
     allow_coop_join(&s, 0);
     let joined = join(&s, &s.connection, &body).await;

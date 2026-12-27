@@ -219,10 +219,10 @@ mod tests {
         assert!(!applies(&installed.join("config/port.conf"), &installed));
         assert!(!applies(&state(Path::new("portable/config")), &installed));
         // Windows takes a name in any case, and so may the settings and PROGRAMDATA.
-        let other_case = Path::new("PROGRAMDATA").join("butterpollo/config");
+        let other_case = Path::new("PROGRAMDATA").join("mintremote/config");
         assert!(applies(&state(&other_case), &installed));
         assert!(!applies(
-            &state(Path::new("ProgramData/Butterpollo2/config")),
+            &state(Path::new("ProgramData/MintRemote2/config")),
             &installed
         ));
     }
@@ -240,7 +240,7 @@ mod tests {
         // Not in the installed host's folder in the end.
         files.credentials = profile.join("../../Elsewhere/sign-in.json");
         assert_eq!(
-            files.private_in(&Path::new("programdata").join("butterpollo")),
+            files.private_in(&Path::new("programdata").join("mintremote")),
             [
                 files.paired.clone(),
                 files.aliases.clone(),

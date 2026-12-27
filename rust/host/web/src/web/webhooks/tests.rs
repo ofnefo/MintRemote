@@ -320,10 +320,10 @@ async fn send_test_reaches_the_receiver_and_shows_as_the_last_status() {
     assert_eq!(answer["result"]["ok"], true, "{answer}");
     assert_eq!(answer["result"]["event"], "webhook.test");
     let request = received.recv().await.unwrap();
-    assert_eq!(request.headers["x-rubylight-event"], "webhook.test");
+    assert_eq!(request.headers["x-mintremote-event"], "webhook.test");
     let signature = butterpollo_session::webhook::sign(secret, &request.body);
     assert_eq!(
-        request.headers["x-rubylight-signature"],
+        request.headers["x-mintremote-signature"],
         format!("sha256={signature}")
     );
     assert_eq!(list(&f).await["hooks"][0]["last"]["event"], "webhook.test");

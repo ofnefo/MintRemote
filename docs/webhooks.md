@@ -44,20 +44,20 @@ A `device` is `{"uuid": "...", "name": "..."}`.
 ```http
 POST /your/path HTTP/1.1
 Content-Type: application/json
-X-Rubylight-Event: app.started
-X-Rubylight-Delivery: 5b0c3f8e-...
-X-Rubylight-Timestamp: 1793145600000
-X-Rubylight-Signature: sha256=<hex HMAC-SHA256 of the body with the secret>
+X-MintRemote-Event: app.started
+X-MintRemote-Delivery: 5b0c3f8e-...
+X-MintRemote-Timestamp: 1793145600000
+X-MintRemote-Signature: sha256=<hex HMAC-SHA256 of the body with the secret>
 
 {"event":"app.started","delivery":"5b0c3f8e-...","time_unix_ms":1793145600000,
  "host":{"name":"GAMING-PC","unique_id":"..."},"data":{"app":{"id":1,"name":"Desktop"},"device":null}}
 ```
 
-`X-Rubylight-Timestamp` and `time_unix_ms` are the same: when this try was sent, in Unix milliseconds. Each try of a delivery is stamped and signed anew and keeps its `delivery` id.
+`X-MintRemote-Timestamp` and `time_unix_ms` are the same: when this try was sent, in Unix milliseconds. Each try of a delivery is stamped and signed anew and keeps its `delivery` id.
 
 ## Verify a delivery
 
-1. Compute HMAC-SHA256 of the raw body bytes with the secret (the text the console showed, used as UTF-8 bytes) and compare `sha256=<hex>` with `X-Rubylight-Signature` in constant time.
+1. Compute HMAC-SHA256 of the raw body bytes with the secret (the text the console showed, used as UTF-8 bytes) and compare `sha256=<hex>` with `X-MintRemote-Signature` in constant time.
 2. **Replay window:** refuse a delivery whose `time_unix_ms` is more than 5 minutes from your clock. Every try carries its own time, so a delivery that waited in the host's queue still falls inside it; the host drops one still waiting 5 minutes after its event.
 3. Remember the `delivery` ids you accepted for those 5 minutes and drop repeats: a retry after a lost answer arrives again with the same id.
 
@@ -66,7 +66,7 @@ import hashlib, hmac, json, time
 
 def verify(secret: str, headers, body: bytes) -> dict:
     expected = "sha256=" + hmac.new(secret.encode(), body, hashlib.sha256).hexdigest()
-    if not hmac.compare_digest(expected, headers["X-Rubylight-Signature"]):
+    if not hmac.compare_digest(expected, headers["X-MintRemote-Signature"]):
         raise ValueError("bad signature")
     event = json.loads(body)
     if abs(time.time() * 1000 - event["time_unix_ms"]) > 5 * 60 * 1000:

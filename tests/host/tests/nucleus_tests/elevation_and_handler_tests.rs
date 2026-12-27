@@ -11,7 +11,7 @@ use std::{path::PathBuf, sync::Arc, time::Instant};
 /// The copy the fake PC makes for the signed-in user.
 fn user_copy() -> PathBuf {
     PathBuf::from(format!(
-        r"C:\ProgramData\Butterpollo\nucleus-user\{}\0123456789abcdef",
+        r"C:\ProgramData\MintRemote\nucleus-user\{}\0123456789abcdef",
         fake::USER
     ))
 }
@@ -157,7 +157,7 @@ fn an_admin_game_or_a_hub_handler_on_an_account_without_elevation_is_refused() {
     )
     .unwrap_err();
     assert!(
-            refused.message.ends_with(", and Windows' Administrator protection keeps them from Rubylight, so the co-op helper can't run this game on this PC; games Rubylight adds itself still stream if they need no administrator rights"),
+            refused.message.ends_with(", and Windows' Administrator protection keeps them from MintRemote, so the co-op helper can't run this game on this PC; games MintRemote adds itself still stream if they need no administrator rights"),
             "{refused:?}"
         );
     *pc.account.lock().unwrap() = Account::Standard;
@@ -212,7 +212,7 @@ fn a_user_copy_that_is_not_made_refuses_the_stream() {
     let (registry, pc, _) = setup();
     registry.open("").unwrap();
     *pc.copy_error.lock().unwrap() = Some(
-        r"an administrator of this PC can delete C:\ProgramData\Butterpollo\nucleus-user".into(),
+        r"an administrator of this PC can delete C:\ProgramData\MintRemote\nucleus-user".into(),
     );
     let refused = background(
         &registry,
@@ -251,7 +251,7 @@ fn the_console_reads_whether_the_account_elevates_once_a_minute() {
     registry.account.lock().unwrap().as_mut().unwrap().0 = Instant::now() - OWN_STATUS_TTL;
     assert_eq!(registry.account(), Some(Account::Standard));
     assert_eq!(reads(), 2);
-    // One Rubylight could not tell is unknown, and asked again next time.
+    // One MintRemote could not tell is unknown, and asked again next time.
     registry.account.lock().unwrap().as_mut().unwrap().0 = Instant::now() - OWN_STATUS_TTL;
     *pc.account_error.lock().unwrap() = Some("nobody is signed in".into());
     assert_eq!(registry.account(), None);
@@ -429,7 +429,7 @@ fn ours_goes_as_soon_as_a_hub_handler_for_its_exe_is_installed() {
     assert_eq!(
         shown[0].message,
         format!(
-            "Rubylight's co-op handlers {}, {} were not fully removed: access denied",
+            "MintRemote's co-op handlers {}, {} were not fully removed: access denied",
             ours.file(),
             unused.file()
         )
@@ -552,7 +552,7 @@ fn a_background_stream_of_an_anti_cheat_game_is_refused_and_never_hooked() {
     assert_eq!(refused.status, 404);
     assert_eq!(
         refused.message,
-        "Shooter can't stream in the background: Shooter.exe uses Easy Anti-Cheat, and Rubylight never hooks a game with anti-cheat"
+        "Shooter can't stream in the background: Shooter.exe uses Easy Anti-Cheat, and MintRemote never hooks a game with anti-cheat"
     );
     assert!(pc.own.lock().unwrap().is_empty());
     assert!(pc.started.lock().unwrap().is_empty());
@@ -572,7 +572,7 @@ fn a_background_stream_of_an_anti_cheat_game_is_refused_and_never_hooked() {
     let refused = background(&registry, &link, "b", &owner, &config).unwrap_err();
     assert_eq!(
         refused.message,
-        "Portal can't stream in the background: hl2.exe uses Valve Anti-Cheat, and Rubylight never hooks a game with anti-cheat"
+        "Portal can't stream in the background: hl2.exe uses Valve Anti-Cheat, and MintRemote never hooks a game with anti-cheat"
     );
     assert!(pc.own.lock().unwrap().is_empty());
 }
@@ -589,7 +589,7 @@ fn our_handler_is_never_written_while_nucleus_runs_or_when_it_fails() {
     assert!(
             refused
                 .message
-                .starts_with("Ice can't stream in the background: Rubylight's co-op handler for Ice was not written: "),
+                .starts_with("Ice can't stream in the background: MintRemote's co-op handler for Ice was not written: "),
             "{refused}"
         );
     assert!(pc.own.lock().unwrap().is_empty());
