@@ -4,7 +4,7 @@
 //! status-first menu. Each platform handles its own icon and window events.
 use super::{Action, Icon, QuitGame};
 
-/// `--brand`, the ruby of the Rubylight mark.
+/// `--brand`, the ruby of the MintRemote mark.
 pub const BRAND: [u8; 3] = [0xc4, 0x12, 0x42];
 /// `--media-ok`.
 pub const MEDIA_OK: [u8; 3] = [0x52, 0xdb, 0x9c];
@@ -474,7 +474,7 @@ pub fn menu_with_work(
     }
     items.extend([
         Item::Separator,
-        entry(Action::Open, "Open Rubylight"),
+        entry(Action::Open, "Open MintRemote"),
         entry(Action::PairDevice, "Pair a device"),
         entry(Action::EnterPin, "Enter PIN"),
     ]);
@@ -527,8 +527,8 @@ pub fn menu_with_work(
             entry(Action::BackupSettings, "Back up settings"),
             entry(Action::RestoreSettings, "Restore settings..."),
             Item::Separator,
-            entry(Action::Restart, "Restart Rubylight"),
-            entry(Action::Quit, "Quit Rubylight"),
+            entry(Action::Restart, "Restart MintRemote"),
+            entry(Action::Quit, "Quit MintRemote"),
         ]);
     }
     items
@@ -542,7 +542,7 @@ pub fn name_update(items: &mut [Item], version: &str) {
             && *action == Action::CheckUpdates
         {
             *action = Action::ShowUpdate;
-            *label = format!("New version: Rubylight {version}...");
+            *label = format!("New version: MintRemote {version}...");
         }
     }
 }
@@ -955,7 +955,7 @@ mod work_tests {
         assert_eq!(
             entries(&work_only),
             [
-                (Action::Open, "Open Rubylight", true),
+                (Action::Open, "Open MintRemote", true),
                 (Action::PairDevice, "Pair a device", true),
                 (Action::EnterPin, "Enter PIN", true),
                 (Action::CheckUpdates, "Check for updates", true),
@@ -975,7 +975,7 @@ mod work_tests {
         assert_eq!(
             entries(&both),
             [
-                (Action::Open, "Open Rubylight", true),
+                (Action::Open, "Open MintRemote", true),
                 (Action::PairDevice, "Pair a device", true),
                 (Action::EnterPin, "Enter PIN", true),
                 (Action::CheckUpdates, "Check for updates", true),

@@ -203,7 +203,7 @@ impl Registry {
                 let mut why = String::new();
                 for own in stale {
                     if let Err(error) = pc.remove_own(&folder, copy.as_deref(), own) {
-                        tracing::error!(file = own.file, error = %format!("{error:#}"), "Co-op helper: Rubylight's replaced or unused handler was not fully removed");
+                        tracing::error!(file = own.file, error = %format!("{error:#}"), "Co-op helper: MintRemote's replaced or unused handler was not fully removed");
                         kept.push(own.file.as_str());
                         why = format!("{error:#}");
                     }
@@ -212,12 +212,12 @@ impl Registry {
                     [] => {}
                     [file] => request.warnings.set(
                         HANDLER_NOT_REMOVED,
-                        format!("Rubylight's co-op handler {file} was not fully removed: {why}"),
+                        format!("MintRemote's co-op handler {file} was not fully removed: {why}"),
                     ),
                     files => request.warnings.set(
                         HANDLER_NOT_REMOVED,
                         format!(
-                            "Rubylight's co-op handlers {} were not fully removed: {why}",
+                            "MintRemote's co-op handlers {} were not fully removed: {why}",
                             files.join(", ")
                         ),
                     ),
@@ -245,7 +245,7 @@ impl Registry {
                             })
                             .map_err(|error| {
                                 Refusal::unavailable(format!(
-                                    "Rubylight's co-op handler for {} was not written: {error:#}",
+                                    "MintRemote's co-op handler for {} was not written: {error:#}",
                                     app.name
                                 ))
                             })?,

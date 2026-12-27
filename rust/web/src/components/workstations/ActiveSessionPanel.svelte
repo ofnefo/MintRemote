@@ -246,7 +246,7 @@
 <Dialog
   open={confirmKind === 'emergency'}
   title="Emergency disconnect everyone from Work?"
-  description="Removes all devices, viewers and forwarded peripherals immediately. Running Work apps stay open and saved permissions remain on disk, but new attachments will require local approval until Rubylight restarts."
+  description="Removes all devices, viewers and forwarded peripherals immediately. Running Work apps stay open and saved permissions remain on disk, but new attachments will require local approval until MintRemote restarts."
   dismissible={!busy}
   onclose={() => { if (!busy) confirmKind = null; }}
 >

@@ -1,4 +1,4 @@
-//! Who may open the virtual gamepad device. The host behind the Rubylight
+//! Who may open the virtual gamepad device. The host behind the MintRemote
 //! service runs as SYSTEM and is the device's only user, so setup limits it to
 //! SYSTEM, administrators and the driver's own host process.
 //!
@@ -114,7 +114,7 @@ mod tests {
         // The XInput pads beside it have a list of their own.
         let list = gamepad
             .lines()
-            .skip_while(|line| *line != "[RubylightVhfGamepad_Install.AddReg]")
+            .skip_while(|line| *line != "[MintRemoteVhfGamepad_Install.AddReg]")
             .find_map(|line| line.strip_prefix("HKR,,Security,,"))
             .unwrap();
         assert_eq!(list.trim(), format!("\"{ACCESS}\""));

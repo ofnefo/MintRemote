@@ -649,7 +649,7 @@ mod tests {
         assert_eq!(p1.covers[0].mime, "image/png");
         let rev1 = p1.snapshot_revision;
 
-        // The picture Desktop starts with is Rubylight's own: a device draws that tile itself.
+        // The picture Desktop starts with is MintRemote's own: a device draws that tile itself.
         std::fs::copy(&cover_path, dir.join("desktop.png")).unwrap();
         let mut desktop = App::desktop();
         desktop

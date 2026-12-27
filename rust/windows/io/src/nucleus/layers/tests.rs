@@ -86,7 +86,7 @@ fn nucleus_runs(map: &Map, paths: &[&str]) {
 /// An instance's .exe below the content folder of the Nucleus at `folder`.
 fn instance(folder: &Path) -> String {
     folder
-        .join(r"content\Rubylight-puzzle\Instance0\Puzzle.exe")
+        .join(r"content\MintRemote-puzzle\Instance0\Puzzle.exe")
         .to_string_lossy()
         .into_owned()
 }
@@ -467,7 +467,7 @@ fn leaving_a_nucleus_puts_back_what_its_sessions_left_or_says_why_not() {
         "{error}"
     );
     assert_eq!(favourites(), b"True");
-    assert!(!folder.path().join("Rubylight-settings.json").exists());
+    assert!(!folder.path().join("MintRemote-settings.json").exists());
     assert_eq!(map.values.lock().unwrap()[GAME], text("~ HIGHDPIAWARE"));
     // Signed in at the console: theirs come back too, and nothing is left.
     leave(1).unwrap();

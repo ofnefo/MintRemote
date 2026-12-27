@@ -30,7 +30,7 @@ pub struct PopupPolicyInput {
 pub enum PopupEligibility {
     Show,
     Disabled,
-    /// Strictly respects Rubylight's WAN/remote pairing safety warning: internet requests
+    /// Strictly respects MintRemote's WAN/remote pairing safety warning: internet requests
     /// stay in the web console with the explicit internet warning.
     BlockedWan,
     /// Never steals focus from a live stream.

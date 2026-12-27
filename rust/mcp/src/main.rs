@@ -3,7 +3,7 @@
 //! Runs over `stdio` by default. Supports:
 //! - `--manifest <path>`: optional JSON run manifest scoping `dev_process`
 //!   ownership verification and endpoint discovery.
-//! - `--doctor`: probes Nightjar Desktop and Rubylight Host bridges (or strictly
+//! - `--doctor`: probes Nightjar Desktop and MintRemote Host bridges (or strictly
 //!   the `--manifest` endpoints when `--manifest` is supplied, verifying
 //!   `bridge_info` identity), prints a JSON diagnostic report, and exits `0`
 //!   when healthy or `2` otherwise.
@@ -20,7 +20,7 @@ use anyhow::{Context, Result, bail};
 use clap::{Parser, ValueEnum};
 use rmcp::ServiceExt;
 use rubylight_mcp::{
-    HttpServerConfig, IpcTargetMode, McpIpcClient, ProcessManager, RubylightMcpServer, RunManifest,
+    HttpServerConfig, IpcTargetMode, McpIpcClient, ProcessManager, MintRemoteMcpServer, RunManifest,
     TroubleshootServer, build_http_router_with_process_manager, evaluate_doctor_probes,
     generate_bearer_token, validate_loopback_addr, validate_socket_override,
 };
@@ -49,7 +49,7 @@ impl From<TargetArg> for IpcTargetMode {
 #[command(
     name = "rubylight-mcp",
     version,
-    about = "Standalone dual-mode MCP server for Rubylight Host and Nightjar Desktop"
+    about = "Standalone dual-mode MCP server for MintRemote Host and Nightjar Desktop"
 )]
 struct Cli {
     /// Enable Profile B diagnostic tools (`dev_*`). Disabled by default.
@@ -215,7 +215,7 @@ async fn main() -> Result<()> {
         return Ok(());
     }
 
-    let server = RubylightMcpServer::new_with_process_manager(ipc, cli.dev, process_manager);
+    let server = MintRemoteMcpServer::new_with_process_manager(ipc, cli.dev, process_manager);
     let service = server
         .serve(rmcp::transport::io::stdio())
         .await

@@ -221,7 +221,7 @@
     if (!dirty) return;
     const ok = await confirm({
       title: 'Reset the display arrangement?',
-      message: 'Your unsaved moves and the primary-display choice are lost. Rubylight keeps the arrangement it has now.',
+      message: 'Your unsaved moves and the primary-display choice are lost. MintRemote keeps the arrangement it has now.',
       confirm: 'Reset',
       danger: true,
     });
@@ -264,7 +264,7 @@
     {/if}
   {:else if !map.tiles.length}
     <EmptyState icon="monitor" title="No display is connected">
-      Rubylight creates a virtual display when a device starts a stream, if virtual displays are on.
+      MintRemote creates a virtual display when a device starts a stream, if virtual displays are on.
     </EmptyState>
   {:else}
     {#if error}

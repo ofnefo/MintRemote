@@ -41,7 +41,7 @@ struct MarkerText {
 
 impl MarkerText {
     fn new(role: &str, guid: windows::core::GUID) -> Self {
-        let ascii = format!("Rubylight-{role}-{guid:?}\0");
+        let ascii = format!("MintRemote-{role}-{guid:?}\0");
         let wide = ascii.encode_utf16().flat_map(u16::to_le_bytes).collect();
         Self { ascii, wide }
     }
@@ -170,7 +170,7 @@ impl DiagnosticMarker {
                 CreateWindowExW(
                     WINDOW_EX_STYLE(0),
                     w!("STATIC"),
-                    w!("Rubylight marker"),
+                    w!("MintRemote marker"),
                     WINDOW_STYLE(0),
                     0,
                     0,

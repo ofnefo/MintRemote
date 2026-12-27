@@ -396,7 +396,7 @@ pub(crate) enum OutputLayout {
     /// 10-bit 4:2:0: `DXGI_FORMAT_P010` resource written through `R16_UNORM` and
     /// `R16G16_UNORM` plane UAVs.
     P010,
-    /// 8-bit native 4:4:4 (Rubylight #150): `DXGI_FORMAT_AYUV` resource written
+    /// 8-bit native 4:4:4 (MintRemote #150): `DXGI_FORMAT_AYUV` resource written
     /// through a single `R8G8B8A8_UINT` UAV (`DXGI_FORMAT_AYUV` itself is
     /// invalid as a UAV view format and removes the D3D12 device).
     Ayuv,

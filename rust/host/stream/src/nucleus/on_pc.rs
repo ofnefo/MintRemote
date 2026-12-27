@@ -7,7 +7,7 @@ pub struct OnPc;
 impl Pc for OnPc {
     fn unavailable(&self) -> Option<String> {
         if !butterpollo_win_io::process::is_system() {
-            return Some("Co-op sessions need the host to run as the Rubylight Windows service, which starts the co-op helper as the signed-in user".into());
+            return Some("Co-op sessions need the host to run as the MintRemote Windows service, which starts the co-op helper as the signed-in user".into());
         }
         butterpollo_media_policy::os_gate::missing(
             butterpollo_win_display::display::windows_build(),
@@ -54,13 +54,13 @@ impl Pc for OnPc {
             })
             .map_err(|error| {
                 Refusal::unavailable(format!(
-                    "Rubylight could not check Steam app {appid} as the signed-in user: {error:#}"
+                    "MintRemote could not check Steam app {appid} as the signed-in user: {error:#}"
                 ))
             })?;
             let launch = launch
                 .ok_or_else(|| {
                     Refusal::unavailable(format!(
-                        "Rubylight could not check Steam app {appid} as the signed-in user"
+                        "MintRemote could not check Steam app {appid} as the signed-in user"
                     ))
                 })?
                 .map_err(Refusal::not_found)?;
@@ -100,7 +100,7 @@ impl Pc for OnPc {
         })
         .map_err(|error| {
             Refusal::unavailable(format!(
-                "Rubylight could not check {} as the signed-in user: {error:#}",
+                "MintRemote could not check {} as the signed-in user: {error:#}",
                 file_name(exe)
             ))
         })?;
@@ -110,7 +110,7 @@ impl Pc for OnPc {
         let steam = steam
             .ok_or_else(|| {
                 Refusal::unavailable(format!(
-                    "Rubylight could not check {} as the signed-in user",
+                    "MintRemote could not check {} as the signed-in user",
                     file_name(exe)
                 ))
             })?
@@ -187,13 +187,13 @@ impl Pc for OnPc {
                 if let Err(error) = files::forget_appdata_games(&appdata) {
                     tracing::warn!(
                         error = format!("{error:#}"),
-                        "Co-op helper: Rubylight's games left in the AppData list it does not read"
+                        "Co-op helper: MintRemote's games left in the AppData list it does not read"
                     );
                 }
             }
             Err(error) => tracing::warn!(
                 %error,
-                "Co-op helper: the AppData list it does not read was not checked for Rubylight's games"
+                "Co-op helper: the AppData list it does not read was not checked for MintRemote's games"
             ),
         }
         Ok(own)

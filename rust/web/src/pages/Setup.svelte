@@ -88,7 +88,7 @@
     <Button variant="primary" onclick={signIn}>Continue to sign in</Button>
   {:else}
     <header>
-      <h1>Set up Rubylight</h1>
+      <h1>Set up MintRemote</h1>
       <p>Choose a password for this PC. You can change the username too.</p>
       {#if !local}<p class="elsewhere">On another device? Open this page on the PC itself: only there can the first account be made.</p>{/if}
     </header>

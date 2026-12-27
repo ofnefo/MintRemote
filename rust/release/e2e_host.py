@@ -4,7 +4,7 @@ import xml.etree.ElementTree as ET
 import requests
 from e2e_result import active_clients, display_refresh
 
-INSTALLED_LOG = pathlib.Path(r'C:\ProgramData\Butterpollo\config\logs\butterpollo.log')
+INSTALLED_LOG = pathlib.Path(r'C:\ProgramData\MintRemote\config\logs\butterpollo.log')
 
 
 def stage_fault_host(package, binary, directory):

@@ -100,7 +100,7 @@ fn doc_discovery_request_and_reply() {
         ServerMessage::discovery("Sunshine-PC", 8000, Some("2C:F0:5D:7B:E6:D0".into()))
     );
     // macAddress is omitted when unknown.
-    let bare = ServerMessage::discovery("Rubylight", 8000, None).to_json();
+    let bare = ServerMessage::discovery("MintRemote", 8000, None).to_json();
     assert!(!bare.contains("macAddress"));
 }
 

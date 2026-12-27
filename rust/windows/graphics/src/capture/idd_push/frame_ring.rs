@@ -241,25 +241,25 @@ pub(super) fn verdict(status: (u32, u32), surface: (u32, u32, u32), started: boo
                 // As with WGC, a size or colour-space change reopens the capture, so the
                 // encoder is rebuilt for it.
                 Verdict::Fail(format!(
-                    "the Rubylight display changed to {width}x{height} format {format}"
+                    "the MintRemote display changed to {width}x{height} format {format}"
                 ))
             } else if width > 0 && height > 0 && ring::supported_format(format) {
                 Verdict::Reshape(width, height, format)
             } else {
                 Verdict::Fail(format!(
-                    "the Rubylight display composes an unsupported surface ({width}x{height} format {format})"
+                    "the MintRemote display composes an unsupported surface ({width}x{height} format {format})"
                 ))
             }
         }
         ring::STATUS_OPEN_FAILED => Verdict::Fail(format!(
-            "the Rubylight display driver could not open the shared textures ({:#010x})",
+            "the MintRemote display driver could not open the shared textures ({:#010x})",
             status.1
         )),
         ring::STATUS_WRONG_ADAPTER => Verdict::Fail(
-            "the Rubylight display renders on another GPU than the capture opened on; select that GPU or let Windows choose".into(),
+            "the MintRemote display renders on another GPU than the capture opened on; select that GPU or let Windows choose".into(),
         ),
         ring::STATUS_DEVICE_LOST => Verdict::DeviceLost,
-        other => Verdict::Fail(format!("unknown Rubylight display driver status {other}")),
+        other => Verdict::Fail(format!("unknown MintRemote display driver status {other}")),
     }
 }
 
@@ -351,7 +351,7 @@ pub(super) fn ring_pixel(format: DXGI_FORMAT) -> Result<Pixel> {
     match format {
         DXGI_FORMAT_B8G8R8A8_UNORM => Ok(Pixel::Bgra8),
         DXGI_FORMAT_R16G16B16A16_FLOAT => Ok(Pixel::RgbaF16),
-        format => bail!("unsupported Rubylight frame ring format {format:?}"),
+        format => bail!("unsupported MintRemote frame ring format {format:?}"),
     }
 }
 

@@ -1,7 +1,7 @@
-//! rubylight-vdisplay: Rubylight's UMDF IddCx virtual display driver.
+//! rubylight-vdisplay: MintRemote's UMDF IddCx virtual display driver.
 //!
 //! Based on punktfunk's pf-vdisplay by Enrico Bühler (unom), MIT OR Apache-2.0
-//! (<https://github.com/unom/punktfunk>). Rubylight keeps its IddCx skeleton, monitor and
+//! (<https://github.com/unom/punktfunk>). MintRemote keeps its IddCx skeleton, monitor and
 //! mode handling, owner-scoped control plane and watchdog, and replaces the in-driver encoder
 //! with a frame push: each composed frame is copied into a texture ring the host shares, and
 //! the host converts and encodes it (`rubylight_vdisplay_proto::ring`).

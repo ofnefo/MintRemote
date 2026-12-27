@@ -1,6 +1,6 @@
 //! Waking the console display during a cold launch (issue #117). A launch on a
 //! locked PC, or one whose display Windows switched off, gets no first frame:
-//! Windows stops composing a physical display that is off, and a Rubylight
+//! Windows stops composing a physical display that is off, and a MintRemote
 //! virtual display's IddCx path stays committed without a swap chain. The host
 //! holds a display-required power request for the whole stream, and while it
 //! waits for the first frame it wakes the display with the net-zero mouse move

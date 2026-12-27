@@ -51,7 +51,7 @@ export const settings: Setting[] = [
   {
     key: 'client_cursor',
     label: 'Client-rendered cursor',
-    description: "Let the client draw the mouse cursor locally for zero cursor lag. Works on Rubylight's virtual displays and with Desktop Duplication; otherwise the cursor stays in the video.",
+    description: "Let the client draw the mouse cursor locally for zero cursor lag. Works on MintRemote's virtual displays and with Desktop Duplication; otherwise the cursor stays in the video.",
     category: 'input',
     group: 'Mouse, pen and touch',
     control: { kind: 'toggle' },

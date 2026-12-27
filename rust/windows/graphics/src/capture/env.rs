@@ -27,8 +27,8 @@ pub(super) fn try_idd_push(
             Some(Err(error))
         }
         Err(error) => {
-            tracing::warn!(error = %format!("{error:#}"), "Rubylight display frame push unavailable; capturing with WGC");
-            warnings.set("capture_idd_push", &format!("Capturing with WGC: the Rubylight display driver's frame push is unavailable ({error:#})."));
+            tracing::warn!(error = %format!("{error:#}"), "MintRemote display frame push unavailable; capturing with WGC");
+            warnings.set("capture_idd_push", &format!("Capturing with WGC: the MintRemote display driver's frame push is unavailable ({error:#})."));
             None
         }
     }

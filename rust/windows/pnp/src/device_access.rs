@@ -29,7 +29,7 @@ use windows::{
     core::{GUID, HSTRING, PCWSTR, PWSTR},
 };
 
-/// Who may open Rubylight's virtual gamepad device: SYSTEM, which the Rubylight service runs as,
+/// Who may open MintRemote's virtual gamepad device: SYSTEM, which the MintRemote service runs as,
 /// administrators, and the account group Windows runs user-mode drivers in (`UD`). The driver
 /// package has the same list.
 pub const GAMEPAD_ACCESS: &str = "D:P(A;;GA;;;SY)(A;;GA;;;BA)(A;;GA;;;UD)";

@@ -88,10 +88,10 @@ pub(super) fn request() -> RecoveryState {
                 let restarted = outcome.attempted && outcome.result.is_ok();
                 match outcome.result {
                     Ok(()) if outcome.attempted => {
-                        tracing::info!("requested recovery of failed Rubylight display driver")
+                        tracing::info!("requested recovery of failed MintRemote display driver")
                     }
                     Err(error) => {
-                        tracing::warn!(%error, "Rubylight display driver recovery did not complete")
+                        tracing::warn!(%error, "MintRemote display driver recovery did not complete")
                     }
                     _ => {}
                 }
@@ -106,7 +106,7 @@ pub(super) fn request() -> RecoveryState {
             Err(mpsc::TryRecvError::Disconnected) => {
                 recovery.worker = None;
                 recovery.budget.attempted(now);
-                tracing::warn!("Rubylight display driver recovery worker stopped unexpectedly");
+                tracing::warn!("MintRemote display driver recovery worker stopped unexpectedly");
                 return RecoveryState::NotRestarted;
             }
         }
@@ -198,7 +198,7 @@ fn failed(set: HDEVINFO, device: &SP_DEVINFO_DATA) -> Result<bool> {
         .next()
         .unwrap_or_default();
     let (status, problem) = pnp::devnode_status(device.DevInst).map_err(|code| {
-        anyhow::anyhow!("cannot inspect Rubylight display driver state ({})", code.0)
+        anyhow::anyhow!("cannot inspect MintRemote display driver state ({})", code.0)
     })?;
     Ok(eligible(&ids, &service, status, problem))
 }
@@ -217,7 +217,7 @@ fn restart_failed_driver(attempted: &mut bool) -> Result<()> {
     match pnp::restart_verified_devnode(set.raw(), &candidates[0], failed, attempted)? {
         RestartOutcome::NotEligible | RestartOutcome::Restarted => Ok(()),
         RestartOutcome::RequiresSetupOrReboot => {
-            anyhow::bail!("Rubylight display driver requires setup or a Windows restart")
+            anyhow::bail!("MintRemote display driver requires setup or a Windows restart")
         }
         RestartOutcome::DeferredUntilReboot => {
             anyhow::bail!("Windows deferred display driver recovery until restart")
@@ -259,7 +259,7 @@ mod tests {
             // UmdfService is the user-mode driver name; SPDRP_SERVICE names its reflector.
             assert!(!eligible(
                 &own,
-                "RubylightVDisplay",
+                "MintRemoteVDisplay",
                 DN_HAS_PROBLEM,
                 problem
             ));

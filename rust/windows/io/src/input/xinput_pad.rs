@@ -1,6 +1,6 @@
 //! The Xbox 360 pad that works without focus (`gamepad = xinput_x360`, #224).
 //!
-//! Each pad is a software device of its own, which Rubylight's gamepad driver answers XInput
+//! Each pad is a software device of its own, which MintRemote's gamepad driver answers XInput
 //! for. It is there as long as this file holds its two handles: the driver hides the pad when
 //! the first closes, and Windows removes the device with the second, also when the host dies.
 
@@ -147,7 +147,7 @@ impl SoftwareDevice {
             pszzHardwareIds: PCWSTR(hardware_ids.as_ptr()),
             pContainerId: &container,
             CapabilityFlags: capabilities(private),
-            pszDeviceDescription: w!("Rubylight Xbox 360 Controller"),
+            pszDeviceDescription: w!("MintRemote Xbox 360 Controller"),
             ..Default::default()
         };
         let quiet = [no_connect_sound()];
@@ -158,7 +158,7 @@ impl SoftwareDevice {
         // reference stays, so the callback can't meet freed memory however late it comes.
         let device = unsafe {
             SwDeviceCreate(
-                w!("RubylightXInput"),
+                w!("MintRemoteXInput"),
                 w!("HTREE\\ROOT\\0"),
                 &info,
                 silent.then_some(&quiet),

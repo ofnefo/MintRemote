@@ -283,7 +283,7 @@
       for (let tries = 0; answer.checking && alive && ask === asked && open; tries++) {
         await waitReach(tries < 20 ? 1000 : 3000);
         if (!alive || ask !== asked || !open) return;
-        // Background reachability checks carry X-Rubylight-Poll so an open dialog doesn't prevent idle sleep.
+        // Background reachability checks carry X-MintRemote-Poll so an open dialog doesn't prevent idle sleep.
         answer = await marked(() => api.guests.internet());
       }
       if (!alive || ask !== asked || !open) return;
@@ -505,7 +505,7 @@
         error={addressError}
         hint={internet && reach?.address
           ? typed && address.trim() && address.trim() !== reach.address
-            ? `Your own address. Clear it and the link uses ${reach.address}, which Rubylight found.`
+            ? `Your own address. Clear it and the link uses ${reach.address}, which MintRemote found.`
             : 'Found automatically. Type your own address or DNS name to use that instead.'
           : undefined}
       >

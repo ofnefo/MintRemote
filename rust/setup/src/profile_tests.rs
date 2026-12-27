@@ -187,7 +187,7 @@ pub fn package(root: &Path, version: &str, extra: &str) -> Result<Vec<crate::pay
     for name in [
         "butterpollo.exe",
         "butterpollo-service.exe",
-        "Start Rubylight.exe",
+        "Start MintRemote.exe",
         "assets/web/index.html",
         extra,
     ] {

@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { after, before, test } from 'node:test';
 import { createTestServer } from './test-server.mjs';
 
-// Rubylight display map: display-topology.ts lays it out and provides snapping/nudge/validation math,
+// MintRemote display map: display-topology.ts lays it out and provides snapping/nudge/validation math,
 // DisplayTopologyCanvas renders both read-only and interactive drag/keyboard arrangement modes.
 globalThis.location = new URL('http://localhost/');
 globalThis.window = new EventTarget();
@@ -23,7 +23,7 @@ const display = (id, name, extra = {}) => ({
 const desk = [
   display(1, 'Studio', { primary: true, hdr_supported: true, hdr_enabled: true, x: 0, y: 0, width: 3840, height: 2160, refresh: 144, scale: 150, virtual: false }),
   display(2, 'Side', { x: -1200, y: -220, width: 1200, height: 1920, refresh: 60, scale: 100, virtual: false }),
-  display(3, 'Rubylight Virtual Display', { hdr_supported: true, x: 3840, y: 0, width: 2560, height: 1600, refresh: 120, scale: 200, virtual: true }),
+  display(3, 'MintRemote Virtual Display', { hdr_supported: true, x: 3840, y: 0, width: 2560, height: 1600, refresh: 120, scale: 200, virtual: true }),
 ];
 const near = (a, b) => Math.abs(a - b) < 0.01;
 
@@ -57,12 +57,12 @@ test('a tile carries the mode, the scale, HDR, its kind and its place from the p
   assert.equal(lib.sideOf({ x: 0, y: -1080, width: 1920, height: 1080 }, { x: 0, y: 0, width: 1920, height: 1080 }), 'Above');
   assert.equal(lib.sideOf({ x: 0, y: 1080, width: 1920, height: 1080 }, { x: 0, y: 0, width: 1920, height: 1080 }), 'Below');
   assert.equal(lib.modeText({ width: 1920, height: 1080 }), '1920 × 1080');
-  assert.equal(lib.describe(virtual), 'Rubylight Virtual Display, 2560 × 1600 at 120 Hz, 200% scale, HDR off, virtual display, right of studio');
+  assert.equal(lib.describe(virtual), 'MintRemote Virtual Display, 2560 × 1600 at 120 Hz, 200% scale, HDR off, virtual display, right of studio');
 });
 
 test('the display a stream uses is matched as the host matches it: by id or by Windows name, any case', () => {
   assert.equal(lib.topology(desk, '{2}').tiles.filter(tile => tile.target).map(tile => tile.name).join(), 'Side');
-  assert.equal(lib.topology(desk, '\\\\.\\display3').tiles.filter(tile => tile.target).map(tile => tile.name).join(), 'Rubylight Virtual Display');
+  assert.equal(lib.topology(desk, '\\\\.\\display3').tiles.filter(tile => tile.target).map(tile => tile.name).join(), 'MintRemote Virtual Display');
   assert.equal(lib.topology(desk, '').tiles.some(tile => tile.target), false);
   assert.equal(lib.topology(desk, 'Studio').tiles.some(tile => tile.target), false, 'a friendly name is not an id');
 });
@@ -189,7 +189,7 @@ test('DisplaysPanel and DeviceDisplayOverrides wire interactive arrangement and 
   // Restoring and resetting still ask first, as before.
   assert.match(panel, /title: 'Reset display settings memory\?'/);
   // Saved layout is manual-only since dd_always_restore_from_golden was retired.
-  assert.doesNotMatch(panel, /After each stream, Rubylight restores the saved layout/);
+  assert.doesNotMatch(panel, /After each stream, MintRemote restores the saved layout/);
   assert.doesNotMatch(panel, /stops restoring a layout after streams/);
   const device = source('devices/DeviceDisplayOverrides.svelte');
   assert.match(device, /<DisplayTopologyCanvas[\s\S]*target=\{draft\.output_name_override\}[\s\S]*editable=\{Boolean\(onarrange\)\}[\s\S]*onapply=\{onarrange\}/);

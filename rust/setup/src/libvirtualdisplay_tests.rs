@@ -60,7 +60,7 @@ fn installed() -> Fake {
             ),
             (
                 r"ROOT\RUBYLIGHTVDISPLAY\0000".into(),
-                vec![r"Root\RubylightVDisplay".into()],
+                vec![r"Root\MintRemoteVDisplay".into()],
             ),
             (r"PCI\VEN_1002&DEV_744C\4&1".into(), Vec::new()),
         ],
@@ -80,7 +80,7 @@ fn installed() -> Fake {
                 "64",
                 vec![
                     r"C:\Program Files\Sunshine\VkLayer_sunshine_hdr.json".into(),
-                    r"C:\Program Files\Rubylight\VkLayer_rubylight_hdr.json".into(),
+                    r"C:\Program Files\MintRemote\VkLayer_rubylight_hdr.json".into(),
                 ],
             ),
             ("32", vec!["C:/Vibepollo/vklayer_SUNSHINE_hdr.json".into()]),

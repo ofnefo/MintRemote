@@ -101,7 +101,7 @@ fn record_restart_limit(config: &std::path::Path, failures: usize, cause: &str) 
     tracing::error!(
         failures,
         cause,
-        "the service host kept failing; the service stops restarting it. Restart the Rubylight service (or Windows) to host again"
+        "the service host kept failing; the service stops restarting it. Restart the MintRemote service (or Windows) to host again"
     );
     let marker = restart_limit_marker(config);
     let body = format!("{{\"failures\":{failures},\"cause\":{cause:?},\"restarted\":false}}\n");
@@ -536,7 +536,7 @@ fn supervise() -> Result<()> {
     control.set_running()?;
     tracing::info!(
         version = crate::SERVICE_VERSION,
-        "Rubylight service started"
+        "MintRemote service started"
     );
     // An update that power loss or a crash interrupted is rolled back (or,
     // stopped before it changed a file, recorded as failed) before a host starts.

@@ -329,7 +329,7 @@ pub(super) mod tests {
     use std::io::Cursor;
 
     const PATHS: [&str; 4] = [
-        r"C:\Rubylight\butterpollo.exe",
+        r"C:\MintRemote\butterpollo.exe",
         r"C:\Windows\nvEncodeAPI64.dll",
         r"C:\Windows\nvwgf2umx.dll",
         r"C:\Windows\ntdll.dll",

@@ -234,7 +234,7 @@ impl Bridge {
                             if pending.is_some_and(|n| n != 0 && n == crate::clipboard::sequence())
                             {
                                 let marker =
-                                    RegisterClipboardFormatW(w!("Rubylight.Work.PendingFiles"));
+                                    RegisterClipboardFormatW(w!("MintRemote.Work.PendingFiles"));
                                 if marker != 0 && IsClipboardFormatAvailable(marker).is_ok() {
                                     return Ok(());
                                 }
@@ -375,7 +375,7 @@ impl Bridge {
         let (format, value) = if data.pending_files() {
             // SAFETY: a private marker until authenticated upload publication.
             (
-                unsafe { RegisterClipboardFormatW(w!("Rubylight.Work.PendingFiles")) },
+                unsafe { RegisterClipboardFormatW(w!("MintRemote.Work.PendingFiles")) },
                 Bytes(vec![1]),
             )
         } else if data.kind == Kind::Files {
@@ -413,7 +413,7 @@ impl Bridge {
             unsafe {
                 ensure!(GetClipboardOwner()? == self.owner.0);
                 IsClipboardFormatAvailable(RegisterClipboardFormatW(w!(
-                    "Rubylight.Work.PendingFiles"
+                    "MintRemote.Work.PendingFiles"
                 )))?;
             }
         }

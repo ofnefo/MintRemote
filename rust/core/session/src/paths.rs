@@ -5,7 +5,7 @@ use std::{
     path::{Path, PathBuf},
 };
 
-/// Rubylight's machine-wide folder, `%ProgramData%\Butterpollo`: the
+/// MintRemote's machine-wide folder, `%ProgramData%\Butterpollo`: the
 /// installed service's profile and what every profile on this PC shares.
 /// Falls back to `C:\ProgramData` when the variable is unset, as it is for
 /// some service accounts.
@@ -31,10 +31,10 @@ fn xdg(variable: &str, default: &str) -> Option<PathBuf> {
 #[cfg(not(target_os = "linux"))]
 pub fn data_root() -> PathBuf {
     PathBuf::from(std::env::var_os("PROGRAMDATA").unwrap_or_else(|| r"C:\ProgramData".into()))
-        .join("Butterpollo")
+        .join("MintRemote")
 }
 
-/// The installed service's profile, `%ProgramData%\Butterpollo\config`; on Linux
+/// The installed service's profile, `%ProgramData%\MintRemote\config`; on Linux
 /// `$XDG_CONFIG_HOME/rubylight`.
 pub fn installed_profile() -> PathBuf {
     #[cfg(target_os = "linux")]
@@ -88,7 +88,7 @@ mod tests {
             let package = root.path().join(name);
             let profile = package.join("config");
             std::fs::create_dir_all(&profile).unwrap();
-            for binary in ["butterpollo.exe", "Start Rubylight.exe"] {
+            for binary in ["butterpollo.exe", "Start MintRemote.exe"] {
                 assert_eq!(
                     portable_profile_at(&package.join(binary), Some(local.as_os_str())).unwrap(),
                     profile

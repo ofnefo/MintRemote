@@ -407,7 +407,7 @@ fn the_console_names_the_active_swap_chain_and_the_reason() {
     assert!(says(Choice::Off, None).contains("uses D3D11"));
     let failed = says(Choice::On, Some(Trouble::CopyTimeout));
     assert!(
-        failed.contains("until Rubylight restarts") && failed.contains("D3D11"),
+        failed.contains("until MintRemote restarts") && failed.contains("D3D11"),
         "{failed}"
     );
 }
@@ -567,5 +567,5 @@ fn an_encoder_that_stops_soon_after_the_raise_ends_it() {
     }
     let priority = CopyPriority::choose(true, true, Some(&nvidia()), &[], stopped);
     let warning = priority.warning().unwrap();
-    assert!(warning.contains("encoder") && warning.contains("until Rubylight restarts"));
+    assert!(warning.contains("encoder") && warning.contains("until MintRemote restarts"));
 }

@@ -212,7 +212,7 @@ mod tests {
 
     #[test]
     fn only_the_installed_hosts_files_are_private() {
-        let installed = Path::new("ProgramData").join("Butterpollo");
+        let installed = Path::new("ProgramData").join("MintRemote");
         let state = |folder: &Path| folder.join("sunshine_state.json");
         assert!(applies(&state(&installed.join("config")), &installed));
         assert!(applies(&installed.join("config/sunshine.conf"), &installed));
@@ -230,7 +230,7 @@ mod tests {
     /// The key, too, which is in the credentials folder unless the settings say otherwise.
     #[test]
     fn files_the_settings_name_are_private_in_the_installed_hosts_folder() {
-        let installed = Path::new("ProgramData").join("Butterpollo");
+        let installed = Path::new("ProgramData").join("MintRemote");
         let profile = installed.join("config");
         let config = butterpollo_config::config::Config::parse(
             "file_state = devices.json\npkey = ../KEYS/host.pem\ncredentials_file = elsewhere.json\n",

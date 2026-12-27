@@ -1,4 +1,4 @@
-//! Hardened local control channel between the console-session Rubylight SYSTEM
+//! Hardened local control channel between the console-session MintRemote SYSTEM
 //! host and its fixed limited workstation helpers.
 //!
 //! Server endpoints require a non-impersonating LocalSystem host running in the

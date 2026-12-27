@@ -59,7 +59,7 @@ const PARTS = new RegExp(`^(${[
   /the controller does not work until it does|the controller arrives as a Switch Pro controller instead/,
   /an? (DualSense|DualShock 4|Xbox controller)(, (which has|on which) .*)?|, (which keeps|without) its gyro/,
   /the Steam Controller|the controller with the on-screen Steam Controller controls/,
-  /neither the Rubylight VHF input driver nor .*|(it|the virtual touchpad) could not be plugged in: \{error\}/,
+  /neither the MintRemote VHF input driver nor .*|(it|the virtual touchpad) could not be plugged in: \{error\}/,
   /did not finish within 120 seconds|could not start \(\{error\}\)|ended with exit code \{code\}/,
   /Audio capture interrupted .*|Stream ended: \{error\}|DualSense USB attachment failed; .*|Controller setup has not finished: \{value\}|The encoder check failed: \{cause\}|sending silence until .*|reopening audio capture .*|Switch 2 Pro Controller unavailable .*|, or choose \{got\}| of \{value\}/,
 ].map((part) => part.source).join('|')})$`);
@@ -67,7 +67,7 @@ const SKIP = /nucleus\/fake\.rs$|workstation\/session_rate\.rs$/;
 /** Mostly names of games: only what ends as a sentence counts. */
 const NAMES = /library\/battlenet\.rs$/;
 /** Written into the co-op helper's own files or searched in its answers, or into the graphics card check's report, which is English for whoever reads it, or cut out of setup's answer. */
-const NOT_SHOWN = /^(Use XInput Index|ProtoInput failed to \w+ inject|Written by Rubylight for streaming.*|\{MARKER\} .*|You stopped it\.|It made way for a stream\..*|Rubylight was checking this PC's encoders\..*|Mandatory ASLR|The virtual gamepad driver could not be set up:|The Rubylight service tries again within a day|Player \{value\}'s game instance)$/;
+const NOT_SHOWN = /^(Use XInput Index|ProtoInput failed to \w+ inject|Written by MintRemote for streaming.*|\{MARKER\} .*|You stopped it\.|It made way for a stream\..*|MintRemote was checking this PC's encoders\..*|Mandatory ASLR|The virtual gamepad driver could not be set up:|The MintRemote service tries again within a day|Player \{value\}'s game instance)$/;
 /** Answers no page shows: to a request none of them makes, to an API token, and the refusals of a start that only Nightjar and Moonlight get. */
 const FOR_CLIENTS = new RegExp(`^(${[
   /CSRF token required|(POST|GET) required|Use GET or POST\.|Messages must be text|Unknown assistant action\./,

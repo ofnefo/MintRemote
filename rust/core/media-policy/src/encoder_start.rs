@@ -1,9 +1,9 @@
 //! What follows from a host that died while a stream's encoder started. A fault inside the
 //! graphics driver ends the whole host, and the next stream would run into it again: one PC
-//! lost its host 18 times in an evening (Rubylight #340). So each start is noted on disk before
+//! lost its host 18 times in an evening (MintRemote #340). So each start is noted on disk before
 //! the driver is asked and taken back once pictures have flowed for [`PROVEN`]. A note that is
 //! still there when the host starts is a death. What was tried then is left out on that graphics
-//! card until its driver or Rubylight changes, or the person asks for another try.
+//! card until its driver or MintRemote changes, or the person asks for another try.
 //!
 //! Only a crash dump that shows the driver's encoder at fault ([`encoder_at_fault`]) leaves
 //! anything out. An end without one (the power went, the host was ended) and a crash in any
@@ -231,7 +231,7 @@ mod tests {
         let starts = dies(&first(), &[Tried::Focus], true);
         assert!(starts.left_out(&nvidia(), Tried::Focus) && !starts.codec_failed(&nvidia()));
         assert!(!starts.left_out(&nvidia(), HEVC) && !starts.left_out(&nvidia(), AV1));
-        // It stays so at every later start of this Rubylight.
+        // It stays so at every later start of this MintRemote.
         assert!(reopened(&starts, HOST).left_out(&nvidia(), Tried::Focus));
         assert!(reopened(&starts, "8.1.1").is_empty());
     }

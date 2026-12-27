@@ -97,7 +97,7 @@ pub fn elevated() -> Result<bool> {
 /// What Windows gives the user signed in to this host's session to start a
 /// program elevated with. As the service: their elevation-linked token when
 /// it is elevated and theirs; one of another account is the separate
-/// administrator of Windows' Administrator protection, which Rubylight never
+/// administrator of Windows' Administrator protection, which MintRemote never
 /// starts a program as. Outside the service, the host's own rights.
 pub fn user_account() -> Result<Account> {
     if !is_system() {
@@ -247,7 +247,7 @@ pub(crate) fn token_elevated(token: &OwnedHandle) -> Result<bool> {
 pub struct NoShell;
 impl std::fmt::Display for NoShell {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        f.write_str("Cannot start a non-elevated program from this administrator host: the Windows desktop shell is not running. Start Rubylight without administrator rights, or use the installed Windows service")
+        f.write_str("Cannot start a non-elevated program from this administrator host: the Windows desktop shell is not running. Start MintRemote without administrator rights, or use the installed Windows service")
     }
 }
 impl std::error::Error for NoShell {}
@@ -342,7 +342,7 @@ pub(super) fn same_account(expected: &str, found: &str) -> Result<()> {
 /// An elevated start runs only as the signed-in user's own account: `user`
 /// is the SID of their token, `linked` that of the elevation-linked token
 /// Windows gives for it. Under Windows' Administrator protection that is a
-/// separate administrator account, which Rubylight never starts a program
+/// separate administrator account, which MintRemote never starts a program
 /// as.
 pub(super) fn own_linked_account(user: &str, linked: &str) -> Result<()> {
     anyhow::ensure!(

@@ -16,7 +16,7 @@
 
 <svelte:element this={nested ? 'div' : 'main'} class="auth" class:split={art}>
   {#if art}<img class="art" src={stone} alt="" draggable="false" />{/if}
-  <div class="brand"><BrandMark /><span>Rubylight</span></div>
+  <div class="brand"><BrandMark /><span>MintRemote</span></div>
   <div class="column">{@render children()}</div>
 </svelte:element>
 

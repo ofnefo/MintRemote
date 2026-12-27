@@ -1,4 +1,4 @@
-# rubylight-vdisplay: Rubylight's UMDF IddCx virtual display driver. It creates virtual
+# rubylight-vdisplay: MintRemote's UMDF IddCx virtual display driver. It creates virtual
 # monitors on the host's request and pushes every composed frame into a texture ring the host
 # shares with it (rubylight-vdisplay-proto's `ring`), so the host encodes them without WGC or
 # Desktop Duplication.

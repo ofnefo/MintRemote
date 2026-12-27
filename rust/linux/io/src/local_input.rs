@@ -1,6 +1,6 @@
 //! The PC's own mouse and keyboards, read from evdev: a monitor for takeover and idle detection
 //! and for global hotkeys. It reads `/dev/input` and needs the udev access tag or the `input`
-//! group; the devices Rubylight itself injects are left out.
+//! group; the devices MintRemote itself injects are left out.
 use crate::process::Event;
 use anyhow::{Result, bail};
 use std::{
@@ -464,7 +464,7 @@ fn hub() -> Result<Arc<Hub>> {
     let (events, refused) = scan(&mut devices);
     if devices.is_empty() && refused > 0 {
         bail!(
-            "the PC's own mouse and keyboard cannot be watched: {refused} of {events} input devices refuse this user. Install Rubylight's udev rules, or add the user to the input group"
+            "the PC's own mouse and keyboard cannot be watched: {refused} of {events} input devices refuse this user. Install MintRemote's udev rules, or add the user to the input group"
         );
     }
     let hub = Arc::new(Hub {

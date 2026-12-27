@@ -636,7 +636,7 @@ impl DeviceState {
     }
 }
 
-/// Checks if `instance_id` (e.g. `"RubylightGamepad0"`) appears as an `&<instance>` suffix
+/// Checks if `instance_id` (e.g. `"MintRemoteGamepad0"`) appears as an `&<instance>` suffix
 /// in a double-null-terminated `CM_Get_Device_ID_ListW("HID", ...)` buffer.
 pub fn matches_cm_child_instance_list(utf16_multi_sz: &[u16], target_instance_id: &str) -> bool {
     let len = utf16_multi_sz.len();

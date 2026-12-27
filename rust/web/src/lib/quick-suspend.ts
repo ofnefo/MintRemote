@@ -32,7 +32,7 @@ function sinceText(unixMs: number, now: number): string {
 /** What a suspend or resume answered, for the toast: a refusal's reason, or the new state. */
 export function outcome(quick: QuickSuspendStatus, asked: 'suspend' | 'resume'): { text: string; ok: boolean } {
   if (quick.state === 'refused' || (asked === 'suspend' && quick.state !== 'suspended')) {
-    return { text: quick.message || 'Rubylight could not pause the game.', ok: false };
+    return { text: quick.message || 'MintRemote could not pause the game.', ok: false };
   }
   const title = quick.app_title || 'the game';
   return asked === 'suspend'

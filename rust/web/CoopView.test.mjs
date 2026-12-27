@@ -25,7 +25,7 @@ const status = (overrides = {}, game = {}) => ({
   mode: { setting: 'coop_helper', mode: 'nucleus', label: 'Background streaming (Nucleus Co-op)', reason: 'Nucleus Co-op runs background streams' },
   install: {
     state: 'installed',
-    path: 'C:\\ProgramData\\Butterpollo\\nucleus\\2.4.2',
+    path: 'C:\\ProgramData\\MintRemote\\nucleus\\2.4.2',
     chosen: '',
     version: '2.4.2',
     problem: null,
@@ -45,7 +45,7 @@ const status = (overrides = {}, game = {}) => ({
 const install = (fields) => ({ ...status().install, path: null, version: null, ...fields });
 const fixtures = {
   hidden: status({}, { app: 'elsewhere' }),
-  unavailable: status({ available: false, reason: 'Nucleus Co-op sessions need the host to run as the Rubylight Windows service, which starts Nucleus Co-op as the signed-in user' }),
+  unavailable: status({ available: false, reason: 'Nucleus Co-op sessions need the host to run as the MintRemote Windows service, which starts Nucleus Co-op as the signed-in user' }),
   setup: status({ install: install({ state: 'missing' }) }, { status: 'unknown', handler: null, players: null }),
   failed: status(
     {
@@ -66,7 +66,7 @@ const fixtures = {
   launcher: status({ install: install({ state: 'missing' }) }, { name: 'Counter-Strike 2', status: 'launcher', handler: null, players: null }),
   antiCheat: status({}, {
     status: 'anti_cheat',
-    reason: 'Shooter.exe uses Easy Anti-Cheat, and Rubylight never hooks a game with anti-cheat',
+    reason: 'Shooter.exe uses Easy Anti-Cheat, and MintRemote never hooks a game with anti-cheat',
     handler: null,
     players: null,
   }),
@@ -102,7 +102,7 @@ test('not set up: a link to the release’s page and its folder to choose, nothi
   assert.equal(view.text, 'Play this game together, or play it while someone uses this PC.');
   const out = html(fixtures.setup);
   assert.match(out, /Play together/);
-  // The release page opens in a new tab; Rubylight downloads nothing itself.
+  // The release page opens in a new tab; MintRemote downloads nothing itself.
   assert.ok(out.includes(`href="${PAGE}" target="_blank" rel="noreferrer">Download the co-op helper 2.4.2`), out);
   assert.match(out, /Unpack it in a folder under C:\\Program Files, then choose that folder here\./);
   assert.match(out, /aria-label="Co-op helper folder"/);
@@ -146,7 +146,7 @@ test('a folder Nucleus Co-op can’t run from is loud, says why, and another can
   assert.match(out, /Use this folder/);
   // Each reason has its title; one the host couldn't check still shows.
   assert.equal(folderTitle('missing'), 'The co-op helper isn’t in the folder chosen');
-  assert.equal(folderTitle('untrusted'), 'Rubylight won’t run the co-op helper from the folder chosen');
+  assert.equal(folderTitle('untrusted'), 'MintRemote won’t run the co-op helper from the folder chosen');
   assert.equal(folderTitle(null), 'The co-op helper can’t run');
   const unchecked = playTogether(status({ install: install({ state: 'failed', error: null }) }), 'portal');
   assert.equal(unchecked.error, 'The co-op helper’s folder could not be checked.');
@@ -173,12 +173,12 @@ test('files Windows still marks as downloaded say to unblock the zip', () => {
 });
 
 test('a kept folder that isn’t 2.4.2 runs the earlier copy, says why, and keeps games where they were added', () => {
-  const notice = 'The NucleusCoop.exe in D:\\Old isn\'t Nucleus Co-op 2.4.2\'s: download 2.4.2 from its release page and choose its folder. Until then Rubylight runs the Nucleus Co-op 2.4.2 an earlier Rubylight installed, in C:\\Nucleus';
+  const notice = 'The NucleusCoop.exe in D:\\Old isn\'t Nucleus Co-op 2.4.2\'s: download 2.4.2 from its release page and choose its folder. Until then MintRemote runs the Nucleus Co-op 2.4.2 an earlier MintRemote installed, in C:\\Nucleus';
   const fallback = status({ install: { ...status().install, state: 'configured', path: 'C:\\Nucleus', chosen: 'D:\\Old', notice } });
   assert.equal(playTogether(fallback, 'portal').kind, 'ready');
   const out = html(fallback);
-  assert.match(out, /Rubylight runs the earlier copy/);
-  assert.match(out, /an earlier Rubylight installed, in C:\\Nucleus\./);
+  assert.match(out, /MintRemote runs the earlier copy/);
+  assert.match(out, /an earlier MintRemote installed, in C:\\Nucleus\./);
   assert.match(out, /Games added in the earlier copy stay in it; this folder starts without them\./);
   assert.match(out, /value="D:\\Old"/);
   assert.match(out, /Forget this folder/);
@@ -331,7 +331,7 @@ test('a second app of the same name is not shown as ready: the library lists onl
 
 test('a game with anti-cheat says so in the host’s words, with nothing to open or download', () => {
   const view = playTogether(fixtures.antiCheat, 'portal');
-  assert.equal(view.reason, 'Shooter.exe uses Easy Anti-Cheat, and Rubylight never hooks a game with anti-cheat.');
+  assert.equal(view.reason, 'Shooter.exe uses Easy Anti-Cheat, and MintRemote never hooks a game with anti-cheat.');
   const out = html(fixtures.antiCheat);
   assert.match(out, /No co-op or background streams for this game/);
   assert.match(out, /Easy Anti-Cheat/);
@@ -340,7 +340,7 @@ test('a game with anti-cheat says so in the host’s words, with nothing to open
   assert.match(playTogether(status({}, { status: 'anti_cheat' }), 'portal').reason, /never hooks a game with anti-cheat\.$/);
 });
 
-test('a game Rubylight never starts says why in the host’s words', () => {
+test('a game MintRemote never starts says why in the host’s words', () => {
   // A program in the Windows folder showed as streaming in the background, then was refused.
   const refused = status({}, {
     status: 'refused',
@@ -357,7 +357,7 @@ test('a game Rubylight never starts says why in the host’s words', () => {
 test('the panel says how a background stream runs: as the signed-in user, or as administrator', () => {
   const user = 'A background stream runs it without administrator rights.';
   const admin = 'A background stream runs it as administrator.';
-  // Rubylight's own handler, without a hub handler or with the game not added yet.
+  // MintRemote's own handler, without a hub handler or with the game not added yet.
   for (const fixture of [fixtures.handler, fixtures.added]) {
     const name = fixture.games[0].status;
     const runsUser = { ...fixture, games: [{ ...fixture.games[0], runs: 'user' }] };
@@ -382,14 +382,14 @@ test('a game that needs administrator rights on an account Windows doesn’t ele
   // answer it: shown as it is.
   const refused = status({}, {
     status: 'refused',
-    reason: 'The game needs administrator rights (its manifest asks for them), so Nucleus Co-op runs elevated, and Windows\' Administrator protection keeps them from Rubylight, so Nucleus Co-op can\'t run this game on this PC; games Rubylight adds itself still stream if they need no administrator rights',
+    reason: 'The game needs administrator rights (its manifest asks for them), so Nucleus Co-op runs elevated, and Windows\' Administrator protection keeps them from MintRemote, so Nucleus Co-op can\'t run this game on this PC; games MintRemote adds itself still stream if they need no administrator rights',
     handler: null,
     players: null,
     runs: null,
   });
   const view = playTogether(refused, 'portal');
   assert.equal(view.kind, 'anti_cheat');
-  assert.match(view.reason, /keeps them from Rubylight, so the co-op helper can't run this game on this PC; games Rubylight adds itself still stream if they need no administrator rights\.$/);
+  assert.match(view.reason, /keeps them from MintRemote, so the co-op helper can't run this game on this PC; games MintRemote adds itself still stream if they need no administrator rights\.$/);
   const out = html(refused);
   assert.match(out, /No co-op or background streams for this game/);
   assert.match(out, /Administrator protection/);
@@ -411,15 +411,15 @@ test('on an account Windows doesn’t elevate, a hub handler’s game says so be
   assert.match(out, /No co-op or background streams on this account/);
   assert.match(out, /sign in to Windows on this PC as an administrator\./);
   assert.doesNotMatch(out, /hub handler|Administrator protection/);
-  // An administrator under Windows' Administrator protection: signing in as one doesn't help, and Rubylight
+  // An administrator under Windows' Administrator protection: signing in as one doesn't help, and MintRemote
   // never asks for a Windows security feature to be turned off. What still runs is named.
   const shielded = status(
     { elevates: false, admin_protection: true },
-    { reason: 'Nucleus Co-op needs administrator rights for a hub handler, and Windows\' Administrator protection keeps them from Rubylight' },
+    { reason: 'Nucleus Co-op needs administrator rights for a hub handler, and Windows\' Administrator protection keeps them from MintRemote' },
   );
   assert.equal(
     playTogether(shielded, 'portal').refusal,
-    'Portal 2’s handler needs administrator rights, and Windows’ Administrator protection keeps them from Rubylight, so the co-op helper can’t run this game on this PC; games Rubylight adds itself still stream if they need no administrator rights.',
+    'Portal 2’s handler needs administrator rights, and Windows’ Administrator protection keeps them from MintRemote, so the co-op helper can’t run this game on this PC; games MintRemote adds itself still stream if they need no administrator rights.',
   );
   assert.doesNotMatch(html(shielded), /sign in|turn it off|restart/i);
   assert.doesNotMatch(out, /Start “Portal 2 \(Co-op\)” from Nightjar|A background stream runs it as administrator/);
@@ -457,7 +457,7 @@ test('on an account Windows doesn’t elevate, Open Nucleus Co-op says why befor
     const shielded = { ...refused, admin_protection: true };
     assert.equal(
       playTogether(shielded, 'portal').openRefusal,
-      'The co-op helper needs administrator rights, and Windows’ Administrator protection keeps them from Rubylight, so the co-op helper can’t open on this PC; games Rubylight adds itself still stream if they need no administrator rights.',
+      'The co-op helper needs administrator rights, and Windows’ Administrator protection keeps them from MintRemote, so the co-op helper can’t open on this PC; games MintRemote adds itself still stream if they need no administrator rights.',
       name,
     );
     assert.doesNotMatch(html(shielded), /sign in|turn it off|restart/i, name);
@@ -484,7 +484,7 @@ test('a game a launcher starts says how to make co-op possible, with nothing to 
 test('a PC that can’t run co-op says why and offers no download', () => {
   const out = html(fixtures.unavailable);
   assert.match(out, /Co-op can’t run on this PC/);
-  assert.match(out, /Rubylight Windows service/);
+  assert.match(out, /MintRemote Windows service/);
   assert.doesNotMatch(out, /Set up co-op/);
   // The host's reason is a clause; the panel ends it as a sentence, once.
   assert.match(playTogether(fixtures.unavailable, 'portal').reason, /signed-in user\.$/);

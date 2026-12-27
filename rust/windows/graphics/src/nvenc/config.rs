@@ -309,7 +309,7 @@ impl Session {
             // NVIDIA's sample sets both maximums to the encode extent
             // (`Samples/NvCodec/NvEncoder/NvEncoder.cpp`, `CreateDefaultEncoderParams`);
             // the D3D12 interface refuses H.264 with `NV_ENC_ERR_INVALID_PARAM` when they
-            // are 0 (Rubylight #190).
+            // are 0 (MintRemote #190).
             maxEncodeWidth: self.stream.width,
             maxEncodeHeight: self.stream.height,
             darWidth: self.stream.width,

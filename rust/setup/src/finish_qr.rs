@@ -1,4 +1,4 @@
-//! The finish screen after an interactive install: **Open Rubylight Console**
+//! The finish screen after an interactive install: **Open MintRemote Console**
 //! and **Done**, after waiting at most 3 s for the freshly started host.
 //!
 //! Strictly read-only and run only once the install has committed. The spec's
@@ -20,12 +20,12 @@ const POLL: Duration = Duration::from_millis(250);
 /// One look at the host's port.
 const CONNECT: Duration = Duration::from_millis(200);
 
-pub const HEADING: &str = "Rubylight is installed";
-pub const OPEN_CONSOLE: &str = "Open Rubylight Console";
+pub const HEADING: &str = "MintRemote is installed";
+pub const OPEN_CONSOLE: &str = "Open MintRemote Console";
 /// The heading when setup could not start the host: no console to open yet.
-pub const NOT_READY: &str = "Rubylight is installed but not ready";
+pub const NOT_READY: &str = "MintRemote is installed but not ready";
 const STARTING: &str =
-    "Rubylight is still starting. If the console does not load yet, try again in a minute.";
+    "MintRemote is still starting. If the console does not load yet, try again in a minute.";
 
 /// The host after an install, as the finish screen tells it.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -43,7 +43,7 @@ pub enum Host {
 pub enum Finish {
     /// Quiet, unattended or CI: nothing, and the exit path is unchanged.
     Skip,
-    /// The finish prompt with Open Rubylight Console and Done.
+    /// The finish prompt with Open MintRemote Console and Done.
     Prompt(Host),
 }
 

@@ -1,5 +1,5 @@
 //! Shared SetupAPI / CfgMgr32 helpers for bounded inspection and recovery of
-//! Rubylight's own Windows PnP devnodes (virtual display and virtual gamepad).
+//! MintRemote's own Windows PnP devnodes (virtual display and virtual gamepad).
 #![cfg(windows)]
 
 pub mod device_access;
@@ -261,9 +261,9 @@ mod tests {
 
     #[test]
     fn has_hardware_id_matches_case_insensitively() {
-        let ids = vec![r"Root\RubylightVirtualGamepad".to_owned()];
+        let ids = vec![r"Root\MintRemoteVirtualGamepad".to_owned()];
         assert!(has_hardware_id(&ids, r"ROOT\RUBYLIGHTVIRTUALGAMEPAD"));
         assert!(!has_hardware_id(&ids, r"PCI\VEN_1002"));
-        assert!(!has_hardware_id(&[], r"Root\RubylightVirtualGamepad"));
+        assert!(!has_hardware_id(&[], r"Root\MintRemoteVirtualGamepad"));
     }
 }

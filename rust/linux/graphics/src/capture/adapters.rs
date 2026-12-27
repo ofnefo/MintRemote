@@ -453,7 +453,7 @@ pub fn missing_gpu_text(adapter_name: &str, pnp_id: &str) -> String {
         adapter_name
     };
     format!(
-        "The GPU chosen under Graphics card ({named}) is not available: no such GPU has a driver loaded now. Rubylight does not switch to another GPU on its own: reconnect it, or choose another GPU or Automatic under Graphics card, then reconnect."
+        "The GPU chosen under Graphics card ({named}) is not available: no such GPU has a driver loaded now. MintRemote does not switch to another GPU on its own: reconnect it, or choose another GPU or Automatic under Graphics card, then reconnect."
     )
 }
 /// The GPU a virtual display should be drawn on; the compositor decides when it is `None`.

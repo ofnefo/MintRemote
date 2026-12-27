@@ -261,7 +261,7 @@ fn stale_nvidia_warning(entries: &[Json]) -> Option<String> {
         names.join(", ")
     };
     Some(format!(
-        "A previous Rubylight 2.6 host stopped before it restored NVIDIA driver settings it changed for a stream ({names}). Rubylight 3.0 cannot restore them. Open NVIDIA Control Panel, Manage 3D settings, and reset the Global profile and the butterpollo.exe program profile."
+        "A previous MintRemote 2.6 host stopped before it restored NVIDIA driver settings it changed for a stream ({names}). MintRemote 3.0 cannot restore them. Open NVIDIA Control Panel, Manage 3D settings, and reset the Global profile and the butterpollo.exe program profile."
     ))
 }
 /// Also used by the Rust crash watcher. Failures leave the journal intact.
@@ -467,7 +467,7 @@ fn warn_unsupported(keys: &[String]) {
     if !keys.is_empty() && !WARNED.swap(true, std::sync::atomic::Ordering::Relaxed) {
         tracing::warn!(
             keys = keys.join(", "),
-            "this RTSS does not report these frame limiter settings, so Rubylight sets them in its Global profile but cannot confirm them live; RTSS 7.3.7 or newer reports them"
+            "this RTSS does not report these frame limiter settings, so MintRemote sets them in its Global profile but cannot confirm them live; RTSS 7.3.7 or newer reports them"
         );
     }
 }
@@ -475,7 +475,7 @@ fn warn_unsupported(keys: &[String]) {
 /// report `keys` back ([`confirmed`]).
 fn unconfirmed_message(keys: &[String]) -> String {
     format!(
-        "RTSS does not report {}, so Rubylight could not confirm them; RTSS 7.3.7 or newer reports them",
+        "RTSS does not report {}, so MintRemote could not confirm them; RTSS 7.3.7 or newer reports them",
         keys.join(", ")
     )
 }

@@ -269,13 +269,13 @@ impl std::fmt::Display for Busy {
 impl std::error::Error for Busy {}
 
 /// The tray's "Back up settings": an archive without secrets in the signed-in
-/// user's Documents\Rubylight folder.
+/// user's Documents\MintRemote folder.
 pub fn export_from_tray(h: &Shared) -> Result<PathBuf> {
     let environment = butterpollo_win_io::process::user_environment()?;
     let profile = environment
         .get("USERPROFILE")
         .context("the signed-in user's profile folder is unknown")?;
-    let target_dir = Path::new(profile).join("Documents").join("Rubylight");
+    let target_dir = Path::new(profile).join("Documents").join("MintRemote");
     let path = target_dir.join(file_name(false));
     let staged_folder = ensure_backups_dir(&h.directory)?;
     let staged = staged_folder.join(format!(".tray-export-{}.tmp", uuid::Uuid::new_v4()));

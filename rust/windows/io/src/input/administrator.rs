@@ -1,5 +1,5 @@
 //! What a host without administrator rights, such as a portable one, says about the virtual input
-//! driver and the USB driver. They open for the Rubylight service and for administrators; without
+//! driver and the USB driver. They open for the MintRemote service and for administrators; without
 //! them keyboard and mouse use `SendInput`, and there are no virtual controllers.
 
 use super::{gamepad_backend::VHF_INTERFACE, gamepads::interface_present, open_interface};
@@ -10,9 +10,9 @@ use windows::{
 };
 
 /// The controller warning on a stream.
-pub(super) const CONTROLLERS: &str = "Virtual controllers need administrator rights, which this Rubylight was started without. Start Rubylight as administrator to use them. Keyboard and mouse remain available.";
+pub(super) const CONTROLLERS: &str = "Virtual controllers need administrator rights, which this MintRemote was started without. Start MintRemote as administrator to use them. Keyboard and mouse remain available.";
 /// The mouse warning on a stream whose Mouse driver mode asks for the virtual mouse.
-pub(super) const MOUSE: &str = "Mouse input uses Windows injection instead of the virtual mouse, which needs administrator rights. Start Rubylight as administrator to use it, or set Mouse driver mode to Windows injection.";
+pub(super) const MOUSE: &str = "Mouse input uses Windows injection instead of the virtual mouse, which needs administrator rights. Start MintRemote as administrator to use it, or set Mouse driver mode to Windows injection.";
 
 /// Whether one of the drivers is on this PC and this host needs administrator rights to use it.
 /// The installed host has them. Nothing stays open.
@@ -106,7 +106,7 @@ mod tests {
     #[test]
     fn each_text_says_how_to_get_the_device_back() {
         for text in [CONTROLLERS, MOUSE] {
-            assert!(text.contains("Start Rubylight as administrator"), "{text}");
+            assert!(text.contains("Start MintRemote as administrator"), "{text}");
         }
         assert!(CONTROLLERS.contains("Keyboard and mouse remain available"));
     }

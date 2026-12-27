@@ -40,7 +40,7 @@ impl Render {
             Open {
                 kind: Kind::Microphone,
                 target: Some(id),
-                name: "Rubylight Microphone",
+                name: "MintRemote Microphone",
                 rate: RATE as u32,
                 positions: &pw::positions(2),
                 latency_frames: PERIOD as u32 / 2,

@@ -1,6 +1,6 @@
 //! Read-only game controller checks for the calling Windows session.
 //! No input registration, reports, buttons or vibration, and no device is
-//! opened but Rubylight's own pads, to ask whose they are. Only a background
+//! opened but MintRemote's own pads, to ask whose they are. Only a background
 //! game's worker reads its one private pad once, to prove that the pad
 //! arrives there ([`only_pad`]).
 //! Raw handles and device paths stay private to the observing worker.

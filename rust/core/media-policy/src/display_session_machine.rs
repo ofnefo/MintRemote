@@ -139,7 +139,7 @@ pub fn joins_physical_game(
 
 /// The PC monitor a device's second screen shows when its streams show physical
 /// displays: the first of `active` (by display name, with whether it is one of
-/// Rubylight's virtual displays) that is neither the monitor the first screen shows
+/// MintRemote's virtual displays) that is neither the monitor the first screen shows
 /// (`first`) nor a virtual display. None when the PC has no other monitor: both
 /// screens then show the same one.
 pub fn pick_second_monitor<'a>(active: &[(&'a str, bool)], first: Option<&str>) -> Option<&'a str> {

@@ -7,7 +7,7 @@ use std::{collections::BTreeMap, time::Duration};
 
 // Host profile IDs; 2..=7 and 9 are the gamepad driver's profile numbers.
 pub const VHF_AUTO: u16 = 10;
-/// An Xbox 360 pad Rubylight's own driver answers XInput for (`gamepad =
+/// An Xbox 360 pad MintRemote's own driver answers XInput for (`gamepad =
 /// xinput_x360`, #224), so Windows' Xbox drivers can't limit it to the window
 /// in front. Only programs that read XInput see it, and all of them do, which
 /// is why it is chosen by name only and no other pad ever stands in.

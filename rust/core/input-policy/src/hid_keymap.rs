@@ -1,8 +1,8 @@
 //! Windows PS/2 Set 1 scancode and Virtual-Key (`VK_*`) to USB HID Keyboard
 //! (Usage Page `0x07`, `0x04..=0xE7`) and Consumer Control (Usage Page `0x0C`)
-//! mapping table for Rubylight's first-party VHF virtual keyboard.
+//! mapping table for MintRemote's first-party VHF virtual keyboard.
 
-/// A target USB HID usage on Rubylight's virtual keyboard device.
+/// A target USB HID usage on MintRemote's virtual keyboard device.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
 pub enum HidKey {
     /// USB HID Keyboard/Keypad usage (`0x04..=0xE7`).
@@ -239,7 +239,7 @@ pub const fn from_layout_independent_vk(vk: u16, extended: bool) -> Option<HidKe
 }
 
 /// Resolves a Windows keyboard event (`vk`, optional Set 1 `scancode`, and
-/// `extended` flag) to a USB HID usage on Rubylight's virtual keyboard.
+/// `extended` flag) to a USB HID usage on MintRemote's virtual keyboard.
 ///
 /// When `scancode == 0` (`KEYEVENTF_SCANCODE` unset), only layout-independent VKs map
 /// onto VHF so non-US layouts (`always_send_scancodes = false`) never get mangled through

@@ -84,7 +84,7 @@ test('carrier-grade NAT and an unreachable rendezvous are explained', () => {
   assert.match(off, /Off/);
   assert.doesNotMatch(off, /Reachable|Router type/);
   // Off, and with devices that have not learned the way, it says the next step.
-  assert.match(off, /restart Rubylight\. Then open Nightjar once at home on each device/);
+  assert.match(off, /restart MintRemote\. Then open Nightjar once at home on each device/);
   assert.doesNotMatch(html(base), /open Nightjar once at home/);
   const one = html({ ...base, rendezvous: { ...base.rendezvous, published: 1 } });
   assert.match(one, /1 of 2 can find this PC/);

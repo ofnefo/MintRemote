@@ -232,7 +232,7 @@ fn failure(case: &mut Case) {
     }
     let what = match end {
         "start_failed" => "The stream never started.",
-        "interrupted" => "Rubylight itself stopped during the stream.",
+        "interrupted" => "MintRemote itself stopped during the stream.",
         _ => "The stream ended with an error.",
     };
     let do_this: &[_] = match stream.failure_area.as_deref() {

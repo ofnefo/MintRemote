@@ -3,7 +3,7 @@
 use super::*;
 
 /// The console's Devices page offers this button where pairing is off.
-pub(super) const PAIRING_OFF: &str = "Pairing is turned off on this PC. In the Rubylight console, open Devices and choose Allow pairing.";
+pub(super) const PAIRING_OFF: &str = "Pairing is turned off on this PC. In the MintRemote console, open Devices and choose Allow pairing.";
 pub(super) const PAIRING_TIMED_OUT: &str =
     "Nobody entered the PIN on the PC within 5 minutes. Pair again.";
 pub(super) const PAIRING_CANCELLED: &str =

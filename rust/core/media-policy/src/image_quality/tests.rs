@@ -229,7 +229,7 @@ fn summary_reports_mean_p99_and_worst() {
 
 #[test]
 fn hdr_chroma_keeps_cleartype_text_neutral() {
-    // Rubylight #130: a row of Segoe UI's "ill" as Windows' ClearType draws it, black on white,
+    // MintRemote #130: a row of Segoe UI's "ill" as Windows' ClearType draws it, black on white,
     // shown on an HDR desktop with SDR content at 200 nits. Averaging the PQ codes of its
     // coloured fringes made the decoded text magenta (mean light R 155, G 121, B 141 nits for
     // the source's 126, 134, 126; ΔE ITP 24), HLG's codes too (ΔE ITP 17); averaging their

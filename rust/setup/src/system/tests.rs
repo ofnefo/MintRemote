@@ -4,8 +4,8 @@ fn elevated_arguments_read_back_as_they_were_given() {
     use windows::Win32::UI::Shell::CommandLineToArgvW;
     let given = [
         "--quiet",
-        r"D:\My Games\Rubylight\",
-        r"D:\Games\Rubylight\",
+        r"D:\My Games\MintRemote\",
+        r"D:\Games\MintRemote\",
         r#"a "b" c"#,
         r#"ends in \" "#,
         r"two\\ slashes\\",
@@ -13,10 +13,10 @@ fn elevated_arguments_read_back_as_they_were_given() {
         "tab\there",
     ];
     assert_eq!(argument("--quiet"), "--quiet");
-    assert_eq!(argument(r"D:\Games\Rubylight\"), r"D:\Games\Rubylight\");
+    assert_eq!(argument(r"D:\Games\MintRemote\"), r"D:\Games\MintRemote\");
     assert_eq!(
-        argument(r"D:\My Games\Rubylight\"),
-        r#""D:\My Games\Rubylight\\""#
+        argument(r"D:\My Games\MintRemote\"),
+        r#""D:\My Games\MintRemote\\""#
     );
     assert_eq!(argument("").len(), 2);
     let line = std::iter::once("setup.exe".to_owned())
@@ -541,8 +541,8 @@ fn ephemeral_task_root_handles_missing_install_and_parent_sibling_junctions() ->
 fn windows_consumers_receive_drive_and_unc_paths_without_verbatim_prefixes() -> Result<()> {
     for (input, expected) in [
         (
-            r"\\?\C:\Program Files\Butterpollo\butterpollo.exe",
-            r"C:\Program Files\Butterpollo\butterpollo.exe",
+            r"\\?\C:\Program Files\MintRemote\butterpollo.exe",
+            r"C:\Program Files\MintRemote\butterpollo.exe",
         ),
         (
             r"\\?\UNC\server\share\Butterpollo ü\butterpollo.exe",
@@ -586,10 +586,10 @@ fn firewall_updates_or_creates_without_deleting_existing_rules_on_failure() -> R
         let mut results = results.into_iter();
         let mut operations = Vec::new();
         let result = firewall_allow_with(
-            "Rubylight",
-            Path::new(r"\\?\C:\Program Files\Butterpollo\butterpollo.exe"),
+            "MintRemote",
+            Path::new(r"\\?\C:\Program Files\MintRemote\butterpollo.exe"),
             |args| {
-                assert!(args.contains(&r"program=C:\Program Files\Butterpollo\butterpollo.exe"));
+                assert!(args.contains(&r"program=C:\Program Files\MintRemote\butterpollo.exe"));
                 assert!(!args.contains(&"delete"));
                 operations.push(args[2].to_owned());
                 Ok(results.next().expect("unexpected firewall operation"))
@@ -670,14 +670,14 @@ fn reconfiguring_a_service_keeps_its_startup_type() -> Result<()> {
         return Ok(());
     }
     // Only ever a service this test created, under a name of its own.
-    let name = format!("RubylightSetupTest{}", std::process::id());
+    let name = format!("MintRemoteSetupTest{}", std::process::id());
     let program = std::env::current_exe()?;
     let _cleanup = Throwaway(name.clone());
-    install_service(&name, "Rubylight setup test", "Throwaway", &program)?;
+    install_service(&name, "MintRemote setup test", "Throwaway", &program)?;
     assert_eq!(start_type_of(&name)?, SERVICE_AUTO_START);
     for kept in [SERVICE_DEMAND_START, SERVICE_DISABLED] {
         set_start_type(&name, kept)?;
-        install_service(&name, "Rubylight setup test", "Throwaway", &program)?;
+        install_service(&name, "MintRemote setup test", "Throwaway", &program)?;
         assert_eq!(start_type_of(&name)?, kept);
     }
     // A disabled service is left alone instead of failing the start.
@@ -816,7 +816,7 @@ impl Drop for ScratchKey {
 fn a_restart_that_is_due_is_noted_only_until_windows_restarts() -> Result<()> {
     use windows::Win32::System::Registry::{HKEY_CURRENT_USER, KEY_READ};
     let scratch = ScratchKey(format!(
-        "Software\\RubylightTest\\Restart_{}",
+        "Software\\MintRemoteTest\\Restart_{}",
         std::process::id()
     ));
     let pending = format!("{}\\RestartPending", scratch.0);
@@ -845,7 +845,7 @@ fn a_restart_that_is_due_is_noted_only_until_windows_restarts() -> Result<()> {
 fn only_empty_registry_keys_are_deleted_and_none_above_the_top() -> Result<()> {
     use windows::Win32::System::Registry::{HKEY_CURRENT_USER, KEY_READ, KEY_WOW64_64KEY};
     let scratch = ScratchKey(format!(
-        "Software\\RubylightTest\\EmptyKeys_{}",
+        "Software\\MintRemoteTest\\EmptyKeys_{}",
         std::process::id()
     ));
     let there = |path: &str| {

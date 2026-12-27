@@ -65,7 +65,7 @@ const PLAY: &str = "btn_Play";
 /// Passes in a row that may fail (the desktop switching for a UAC prompt)
 /// before the session ends with the error.
 const FAILED_PASSES: u32 = 8;
-/// How long an instance of Rubylight's own handler's game that exited
+/// How long an instance of MintRemote's own handler's game that exited
 /// before the session runs waits for Nucleus' box saying the game refused
 /// its hooks: one Nucleus fails to inject into as it starts it is ended
 /// before the box shows (#59).
@@ -166,9 +166,9 @@ pub struct Start<'a> {
     pub user_copy: Option<&'a Path>,
     pub handler: &'a Handler,
     /// The game's .exe as Nucleus starts it: the user's added game's, or the
-    /// one Rubylight's handler is for.
+    /// one MintRemote's handler is for.
     pub exe_path: &'a str,
-    /// The Steam app the game was found from, for Rubylight's own handler
+    /// The Steam app the game was found from, for MintRemote's own handler
     /// ([`environment`]).
     pub steam_app: Option<u32>,
     /// The game as the stream names it.
@@ -195,18 +195,18 @@ pub struct Running {
     crashlog: PathBuf,
 }
 
-/// The stream's warning for a game Rubylight's handler starts without
+/// The stream's warning for a game MintRemote's handler starts without
 /// ProtoInput's hooks ([`unhooked`]).
 pub const UNHOOKED: &str = "nucleus_unhooked";
 
-/// What the player should know when Rubylight's own handler starts the game
+/// What the player should know when MintRemote's own handler starts the game
 /// without ProtoInput's hooks, because it refused every way (#59).
 fn unhooked(start: &Start) -> Result<Option<String>> {
     if !start.handler.own || files::inject_for(start.folder, start.exe_path)? != Inject::None {
         return Ok(None);
     }
     Ok(Some(format!(
-        "{} refused every way the co-op helper injects its input hooks, so it runs without them: a keyboard, mouse or pad on the PC reaches it too, and it takes the controller only while its window is in front on the PC, where Rubylight puts it as it opens unless someone uses the PC. If the game pauses when it is not in front, the picture stops too",
+        "{} refused every way the co-op helper injects its input hooks, so it runs without them: a keyboard, mouse or pad on the PC reaches it too, and it takes the controller only while its window is in front on the PC, where MintRemote puts it as it opens unless someone uses the PC. If the game pauses when it is not in front, the picture stops too",
         start.title
     )))
 }

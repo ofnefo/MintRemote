@@ -175,7 +175,7 @@ fn another_processs_power_request_shows_in_the_execution_state() -> Result<()> {
     use windows::Win32::System::Power::ES_SYSTEM_REQUIRED;
     const NAME: &str = "wake::tests::another_processs_power_request_shows_in_the_execution_state";
     if std::env::var_os(HOLD).is_some() {
-        let _request = PowerRequest::system_required("Rubylight wake test")?;
+        let _request = PowerRequest::system_required("MintRemote wake test")?;
         std::thread::sleep(Duration::from_secs(8));
         return Ok(());
     }
@@ -435,7 +435,7 @@ fn a_failing_child_that_closes_stdin_early_keeps_its_status_and_stderr() {
 fn a_streams_display_request_keeps_the_display_on_while_held() -> Result<()> {
     use windows::Win32::System::Power::{ES_DISPLAY_REQUIRED, ES_SYSTEM_REQUIRED};
     let wanted = ES_DISPLAY_REQUIRED.0 | ES_SYSTEM_REQUIRED.0;
-    let request = PowerRequest::display_required("Rubylight wake test")?;
+    let request = PowerRequest::display_required("MintRemote wake test")?;
     let held = execution_state()?;
     assert_eq!(held & wanted, wanted, "execution state {held:#x}");
     drop(request);
@@ -452,7 +452,7 @@ fn a_killed_processs_display_request_ends_with_it() -> Result<()> {
     use windows::Win32::System::Power::ES_DISPLAY_REQUIRED;
     const NAME: &str = "wake::tests::a_killed_processs_display_request_ends_with_it";
     if std::env::var_os(HOLD_DISPLAY).is_some() {
-        let _request = PowerRequest::display_required("Rubylight wake test")?;
+        let _request = PowerRequest::display_required("MintRemote wake test")?;
         std::thread::sleep(Duration::from_secs(60));
         return Ok(());
     }

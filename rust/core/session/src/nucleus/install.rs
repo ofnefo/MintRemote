@@ -1,4 +1,4 @@
-//! The Nucleus Co-op release the host runs. Rubylight neither bundles nor
+//! The Nucleus Co-op release the host runs. MintRemote neither bundles nor
 //! downloads it: the user downloads it from its release page in their
 //! browser, unpacks it and chooses its folder in the console
 //! (`nucleus_path`). Only this release's files are accepted, each by its
@@ -24,7 +24,7 @@ pub fn sha256(file: &mut impl Read, limit: u64) -> std::io::Result<String> {
     Ok(hex::encode(digest.finalize()))
 }
 
-/// Why Rubylight doesn't run Nucleus Co-op from a folder, for the console.
+/// Why MintRemote doesn't run Nucleus Co-op from a folder, for the console.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Problem {
     /// No such folder, or no NucleusCoop.exe in it.
@@ -50,7 +50,7 @@ impl Problem {
     }
 }
 
-/// A Nucleus Co-op folder Rubylight doesn't run, and why in the host's words.
+/// A Nucleus Co-op folder MintRemote doesn't run, and why in the host's words.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Unusable {
     pub problem: Problem,
@@ -63,7 +63,7 @@ impl std::fmt::Display for Unusable {
 }
 impl std::error::Error for Unusable {}
 
-/// The folder an earlier Rubylight installed the release into, below the
+/// The folder an earlier MintRemote installed the release into, below the
 /// host's data folder. Still used while nothing else is chosen; nothing new
 /// is installed there.
 pub fn folder(data: &Path) -> PathBuf {
@@ -204,7 +204,7 @@ impl Manifest {
     /// check of the folder. Only the release's own files and folders are
     /// program: anything else in the host's folder is state, never copied
     /// into a user's copy. The host's own files beside Nucleus
-    /// (`Rubylight-*`, its compatibility settings' journal) and its
+    /// (`MintRemote-*`, its compatibility settings' journal) and its
     /// temporary files ([`TEMPORARY`]), wherever they are, are state too.
     pub fn part(&self, relative: &str, folder: bool) -> Part {
         let named = |list: &[&str]| list.iter().any(|name| name.eq_ignore_ascii_case(relative));
@@ -414,7 +414,7 @@ mod tests {
         for (path, folder) in [
             ("planted.dll", false),
             ("version.dll", false),
-            (r"utils\Rubylight-tool.dll", false),
+            (r"utils\MintRemote-tool.dll", false),
             (r"utils\User\custom.exe", false),
             (r"utils\GoldbergEmu\steam_api64.dll.bak", false),
             ("planted", true),
@@ -447,7 +447,7 @@ mod tests {
                 false,
             ),
             // The host's compatibility settings' journal.
-            ("Rubylight-layers-S-1-5-21-1-2-3-1001.json", false),
+            ("MintRemote-layers-S-1-5-21-1-2-3-1001.json", false),
             ("rubylight-layers-S-1-5-21-1-2-3-1001.json.tmp", false),
             // The host's Settings.ini or game list, left half-way by a crash.
             ("Settings.rubylight.tmp", false),

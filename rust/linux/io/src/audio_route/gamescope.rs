@@ -66,7 +66,7 @@ impl Sink {
             // PipeWire's channel order here ends at 7.1; a 7.1.4 client's heights stay silent.
             _ => 8,
         };
-        let (device, node) = published_sink(&connection, &name, "Rubylight Game", layout)?;
+        let (device, node) = published_sink(&connection, &name, "MintRemote Game", layout)?;
         let sink = Self {
             name,
             connection,
@@ -132,7 +132,7 @@ impl Sink {
             Open {
                 kind: Kind::PrivateCapture,
                 target: Some(&self.serial.to_string()),
-                name: "Rubylight local game audio",
+                name: "MintRemote local game audio",
                 rate: 48_000,
                 positions: &self.positions,
                 latency_frames: 240,

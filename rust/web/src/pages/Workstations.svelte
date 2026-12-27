@@ -1066,7 +1066,7 @@
     {:else}
     {#if status.access.emergency && !stale}
       <Banner tone="warn" title={status.access.emergency === 'disconnecting' ? 'Disconnecting everyone from Work' : 'Work disconnected at this PC'}>
-        All new connections need approval at this PC until Rubylight restarts. Saved permissions still apply after restart.
+        All new connections need approval at this PC until MintRemote restarts. Saved permissions still apply after restart.
       </Banner>
     {/if}
 
@@ -1266,7 +1266,7 @@
         {#if pendingGrant.diff.approval === 'unattended'}
           <li>
             <div class="sensitive-title"><strong>Connect without local approval</strong></div>
-            <p class="sensitive-reason">{status?.access.emergency ? 'After Rubylight restarts, anyone using this device can connect to Work when it’s available, even while you’re away.' : 'When Work is available, anyone using this device can connect while you’re away from the PC.'}</p>
+            <p class="sensitive-reason">{status?.access.emergency ? 'After MintRemote restarts, anyone using this device can connect to Work when it’s available, even while you’re away.' : 'When Work is available, anyone using this device can connect while you’re away from the PC.'}</p>
           </li>
         {/if}
         {#each pendingGrant.diff.sensitiveAdded as key (key)}
@@ -1347,7 +1347,7 @@
       ? `Manual step: ${pendingRepair.label}`
       : `Apply repair: ${pendingRepair.label}?`
     : ''}
-  description={pendingRepair?.summary || 'Rubylight will only restore changes it owns and verify the result.'}
+  description={pendingRepair?.summary || 'MintRemote will only restore changes it owns and verify the result.'}
   dismissible={!repairing}
   onclose={() => {
     if (!repairing) pendingRepair = null;

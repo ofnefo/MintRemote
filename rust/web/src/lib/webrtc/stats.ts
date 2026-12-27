@@ -272,5 +272,5 @@ export function formatStreamDiagnostics(input: StreamDiagnosticsInput): string {
     parts.push(`Dropped: ${statText(stats.framesDropped)}`);
   }
 
-  return `Rubylight stream diagnostics | ${parts.join(' | ')}`;
+  return `MintRemote stream diagnostics | ${parts.join(' | ')}`;
 }

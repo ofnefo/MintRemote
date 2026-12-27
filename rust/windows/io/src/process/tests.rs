@@ -533,7 +533,7 @@ fn probe_startup_show_window_child() {
         let hwnd = CreateWindowExW(
             WINDOW_EX_STYLE(0),
             w!("STATIC"),
-            w!("RubylightStartupProbe"),
+            w!("MintRemoteStartupProbe"),
             WS_OVERLAPPEDWINDOW,
             100,
             100,

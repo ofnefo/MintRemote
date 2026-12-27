@@ -395,7 +395,7 @@ mod tests {
     #[test]
     fn journal_and_watch_names_prefer_global_namespace_with_local_fallback() {
         let (global_lock, local_lock) = journal_lock_names(Path::new(
-            r"C:\ProgramData\Butterpollo\config\display-recovery.json",
+            r"C:\ProgramData\MintRemote\config\display-recovery.json",
         ));
         let (global_lower, local_lower) = journal_lock_names(Path::new(
             r"c:\programdata\butterpollo\config\display-recovery.json",

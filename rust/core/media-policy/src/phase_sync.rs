@@ -304,7 +304,7 @@ impl PhaseSync {
 
     /// Interval from the frame captured now to the next one while locked: a whole number
     /// of client refreshes with the phase correction. `None` without a lock, so a client
-    /// that never reports (stock Moonlight, older Rubylight) keeps the host's pacing
+    /// that never reports (stock Moonlight, older MintRemote) keeps the host's pacing
     /// untouched, and `None` when the stream rate is not a whole number of client
     /// refreshes (120 fps to a 60 Hz phone, 90 fps to 120 Hz), so the rate the user chose
     /// stays. Call once per frame.

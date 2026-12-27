@@ -117,7 +117,7 @@
   // can be moved, and a game's page has Move earlier and Move later).
   const hint = $derived.by(() => {
     if (reordering) return 'Saving the library order…';
-    if (missingIds && apps.length > 1 && !selecting) return 'The order is fixed until Rubylight restarts.';
+    if (missingIds && apps.length > 1 && !selecting) return 'The order is fixed until MintRemote restarts.';
     return '';
   });
 
@@ -433,7 +433,7 @@
               </a>
             {/if}
           {:else}
-            <div class="open" title="Editable once Rubylight restarts.">
+            <div class="open" title="Editable once MintRemote restarts.">
               <span class="art"><AppCover name={app.name} style={coverStyle(app)} /></span>
               {@render title()}
             </div>

@@ -675,7 +675,7 @@ pub(super) fn run<D: Driver, P: Pads<D::Source>>(
 
 /// Says why a controller's pad did not start. A launch that waits for it passes this on.
 fn tell_start_failure<D: Driver>(shared: &Shared<D>, why: &str) {
-    shared.warnings.lock().unwrap().event("input_gamepad_injection", format!("The virtual controller did not start: {why}. Check Rubylight's gamepad driver or choose another controller type."), EVENT_PERIOD);
+    shared.warnings.lock().unwrap().event("input_gamepad_injection", format!("The virtual controller did not start: {why}. Check MintRemote's gamepad driver or choose another controller type."), EVENT_PERIOD);
 }
 
 /// Drains buffered DualSense speaker and haptics frames from `pads` into `shared`

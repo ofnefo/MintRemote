@@ -392,7 +392,7 @@ impl Session {
     }
     /// Whether `frame` should force a fresh keyframe to reset HEVC
     /// `PicOrderCntVal` before signed 16-bit rollover (`2^15`), matching AMF
-    /// (`Rubylight#213`).
+    /// (`MintRemote#213`).
     pub(super) fn needs_idr_rollover(&self, frame: u64) -> bool {
         if self.stream.codec != 1 {
             return false;

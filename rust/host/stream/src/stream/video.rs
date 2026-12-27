@@ -156,7 +156,7 @@ pub(super) const HELD_WAIT: Duration = Duration::from_millis(20);
 
 /// What a player reads when the stream ends because the graphics card hangs, in Nightjar and in
 /// the console. Moonlight says that something went wrong on the PC.
-pub(super) const CARD_HUNG_END: &str = "The PC's graphics driver stopped responding, so Rubylight ended the stream. Restart the game, or the PC if it happens again.";
+pub(super) const CARD_HUNG_END: &str = "The PC's graphics driver stopped responding, so MintRemote ended the stream. Restart the game, or the PC if it happens again.";
 
 /// Ends a stream whose graphics card has answered nothing for too long, from the stall watch's
 /// thread: the stream's own may be kept in the driver. The control stream tells the device at
@@ -1083,7 +1083,7 @@ fn stream_display_power() -> Option<butterpollo_win_io::wake::PowerRequest> {
     if !butterpollo_win_io::process::is_console_session_for_virtual_hid_quiet() {
         return None;
     }
-    butterpollo_win_io::wake::PowerRequest::display_required("Rubylight is streaming this PC")
+    butterpollo_win_io::wake::PowerRequest::display_required("MintRemote is streaming this PC")
         .inspect_err(|error| {
             tracing::warn!(error = %format!("{error:#}"), "the console display may switch off during the stream");
         })

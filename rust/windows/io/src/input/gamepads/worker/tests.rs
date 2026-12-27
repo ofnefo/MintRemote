@@ -345,7 +345,7 @@ fn disconnect_does_not_wait_for_the_gamepad_driver() {
 #[test]
 fn the_refusal_warning_identifies_the_device_to_restart() {
     let notice = Gamepads::refusal("", "retry");
-    assert!(notice.contains("Rubylight Virtual Gamepad"));
+    assert!(notice.contains("MintRemote Virtual Gamepad"));
     assert!(notice.contains("Device Manager"));
 }
 

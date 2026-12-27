@@ -14,7 +14,7 @@
 <section class="pair" aria-labelledby="pair-title">
   <div class="words">
     <h1 id="pair-title">Pair with your PC</h1>
-    <p class="where">On your PC, open Rubylight, go to <strong>Devices</strong> and enter this PIN.</p>
+    <p class="where">On your PC, open MintRemote, go to <strong>Devices</strong> and enter this PIN.</p>
     <p class="pin num" class:spent={!!error} aria-label="PIN {pin.split('').join(' ')}">
       {#each pin.split('') as digit, index (index)}<span aria-hidden="true">{digit}</span>{/each}
     </p>

@@ -718,7 +718,7 @@ impl<D: Driver> GamepadThread<D> {
             if Instant::now() >= deadline {
                 self.abandoned.store(true, Ordering::Release);
                 anyhow::bail!(
-                    "the virtual controllers did not unplug: the virtual gamepad driver isn't responding, so restart Rubylight and start again"
+                    "the virtual controllers did not unplug: the virtual gamepad driver isn't responding, so restart MintRemote and start again"
                 );
             }
             drop(slot);

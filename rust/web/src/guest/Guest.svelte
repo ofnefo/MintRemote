@@ -1,7 +1,7 @@
 <script lang="ts">
   // The guest page (docs/browser-guests.md): its own small build under /guest/, with nothing of
   // the console's. The invite token is in the link's fragment; the page joins the owner's stream
-  // with it and a name, plays picture and sound, and sends what the invite allows. Rubylight 7.0:
+  // with it and a name, plays picture and sound, and sends what the invite allows. MintRemote 7.0:
   // the page is a stage, dark in both themes, with the join card alone on it until the picture
   // fills it; the stream's bar floats over the picture and hides itself.
   import { onDestroy, onMount, tick } from 'svelte';

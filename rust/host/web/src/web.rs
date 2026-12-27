@@ -171,7 +171,7 @@ async fn guard(State(h): State<Shared>, request: Request, next: Next) -> Respons
         }
         return error(
             StatusCode::FORBIDDEN,
-            "The Rubylight console does not answer this network. Open it on the PC, where Web console access in Settings decides which networks may.",
+            "The MintRemote console does not answer this network. Open it on the PC, where Web console access in Settings decides which networks may.",
         );
     }
     let method = request.method().clone();
@@ -254,7 +254,7 @@ async fn guard(State(h): State<Shared>, request: Request, next: Next) -> Respons
     {
         return error(
             StatusCode::FORBIDDEN,
-            "The first account can only be made on the PC itself. Open the Rubylight console there.",
+            "The first account can only be made on the PC itself. Open the MintRemote console there.",
         );
     }
     if path.starts_with("/api/")
@@ -335,7 +335,7 @@ async fn guard(State(h): State<Shared>, request: Request, next: Next) -> Respons
     // A signed-in administrator using the console keeps the PC awake (sleep
     // after idle), once the request passed the origin and CSRF checks; API
     // tokens are automation, not someone at the console, and a page left open
-    // polls (`X-Rubylight-Poll`, and the power page's own status) without
+    // polls (`X-MintRemote-Poll`, and the power page's own status) without
     // anyone there. Only a GET can be a poll.
     let polled = method == Method::GET
         && (path == "/api/power" || request.headers().contains_key("x-rubylight-poll"));

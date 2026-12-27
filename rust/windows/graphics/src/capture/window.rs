@@ -31,7 +31,7 @@ pub(super) fn refuse_backend(kind: &str) -> Result<()> {
             "a game window can only be captured with Windows Graphics Capture; AMD Direct Capture captures whole displays. Select WGC or automatic capture"
         ),
         "idd-push" => bail!(
-            "a game window can only be captured with Windows Graphics Capture; the Rubylight display driver's frame push captures whole displays. Select WGC or automatic capture"
+            "a game window can only be captured with Windows Graphics Capture; the MintRemote display driver's frame push captures whole displays. Select WGC or automatic capture"
         ),
         _ => Ok(()),
     }

@@ -218,8 +218,8 @@ impl Device for PrecisionTouchpad {
     }
     fn control(&mut self, setup: &Setup, data: &[u8]) -> Option<Vec<u8>> {
         let strings = [
-            "Rubylight",
-            "Rubylight Virtual Touchpad",
+            "MintRemote",
+            "MintRemote Virtual Touchpad",
             self.serial.as_str(),
         ];
         let reply = match standard(setup, TOUCHPAD_PRODUCT, &self.descriptor, 64, &strings) {

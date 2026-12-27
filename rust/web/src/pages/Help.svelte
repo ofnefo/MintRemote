@@ -20,9 +20,9 @@
   <GraphicsCheckPanel />
   <SupportBundlePanel />
   <footer class="about-footer">
-    <span>Rubylight{#if session.metadata?.version}{' '}<span class="num">{session.metadata.version}</span>{/if} · GPL-3.0</span>
+    <span>MintRemote{#if session.metadata?.version}{' '}<span class="num">{session.metadata.version}</span>{/if} · GPL-3.0</span>
     <span class="about-links">
-      <a href="https://github.com/RamazanKara/Rubylight" target="_blank" rel="noopener noreferrer">GitHub<Icon name="external" size={14} /></a>
+      <a href="https://github.com/OFNEFO/MintRemote" target="_blank" rel="noopener noreferrer">GitHub<Icon name="external" size={14} /></a>
       <a href="https://buymeacoffee.com/RamazanKara" target="_blank" rel="noopener noreferrer">Support development<Icon name="external" size={14} /></a>
     </span>
   </footer>

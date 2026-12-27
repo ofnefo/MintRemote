@@ -1,11 +1,11 @@
 //! `rubylight-setup.exe --repair`: a one-shot repair of the installed
-//! Rubylight, made only of what setup already does elsewhere. It starts the
+//! MintRemote, made only of what setup already does elsewhere. It starts the
 //! service again when it is stopped or its host does not answer (or puts
 //! the service back when only the Apps entry and package remain), sets the
 //! virtual display and gamepad drivers up again from the installation
 //! (without the service's daily limit, but never a driver left out at
 //! install), puts back the Windows Firewall rule and the Start menu
-//! shortcut, trusts the console's certificate root and lists Rubylight in
+//! shortcut, trusts the console's certificate root and lists MintRemote in
 //! Apps again. A step that fails does not stop the next; the result lists
 //! what was done and what failed.
 use crate::{
@@ -18,7 +18,7 @@ use crate::{
 use anyhow::{Context, Result};
 use std::path::Path;
 
-/// The Rubylight service as the repair finds it.
+/// The MintRemote service as the repair finds it.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Service {
     /// It runs, and its host answers.
@@ -46,7 +46,7 @@ pub enum Step {
     /// Trust the console certificate root the host made
     /// ([`install::trust_console`]).
     TrustConsole,
-    /// List Rubylight in Apps again from its package manifest
+    /// List MintRemote in Apps again from its package manifest
     /// ([`install::register`]).
     Register,
 }
@@ -90,9 +90,9 @@ impl Outcome {
     /// The heading of the result.
     pub fn heading(&self) -> &'static str {
         if self.problems.is_empty() {
-            "Rubylight is repaired"
+            "MintRemote is repaired"
         } else {
-            "Rubylight could not be repaired completely"
+            "MintRemote could not be repaired completely"
         }
     }
     /// The result's text: what was done, then what failed.
@@ -122,7 +122,7 @@ impl Outcome {
 pub fn run_repair(quiet: bool) -> i32 {
     match ui::progress(
         crate::TITLE,
-        "Repairing Rubylight",
+        "Repairing MintRemote",
         quiet,
         move |progress| repair(&progress),
     ) {
@@ -137,15 +137,15 @@ pub fn run_repair(quiet: bool) -> i32 {
             }
             outcome.exit_code()
         }
-        Err(error) => crate::failed(quiet, "Rubylight could not be repaired", &error),
+        Err(error) => crate::failed(quiet, "MintRemote could not be repaired", &error),
     }
 }
 /// Find the installation from its service and run the [`plan`].
 fn repair(progress: &Progress) -> Result<Outcome> {
     let service = detect::service();
     // The service's name alone proves nothing (`detect::service` falls
-    // back to ApolloService): only a service running Rubylight's own
-    // program is Rubylight's to repair, and another host's service of
+    // back to ApolloService): only a service running MintRemote's own
+    // program is MintRemote's to repair, and another host's service of
     // that name is neither stopped nor pointed elsewhere.
     let program = system::service_program(service);
     let (install, reinstall_service) = match program.as_deref() {
@@ -154,7 +154,7 @@ fn repair(progress: &Progress) -> Result<Outcome> {
             false,
         ),
         Some(program) => anyhow::bail!(
-            "the {service} service runs {}, which is not Rubylight, so setup cannot repair Rubylight as that service; run the Rubylight installer",
+            "the {service} service runs {}, which is not MintRemote, so setup cannot repair MintRemote as that service; run the MintRemote installer",
             program.display()
         ),
         None => {
@@ -169,7 +169,7 @@ fn repair(progress: &Progress) -> Result<Outcome> {
                     crate::payload::manifest(folder).is_ok()
                         && folder.join("butterpollo-service.exe").is_file()
                 })
-                .context("Rubylight is not installed here; run the Rubylight installer")?;
+                .context("MintRemote is not installed here; run the MintRemote installer")?;
             (install::install_path(&folder)?, true)
         }
     };
@@ -177,22 +177,22 @@ fn repair(progress: &Progress) -> Result<Outcome> {
     // Read and run scripts as an administrator/SYSTEM below: verified and
     // locked down first, rejecting any reparse points under install\drivers.
     install::prepare_profile(&profile, true)
-        .context("checking the Rubylight settings folder before repairing")?;
+        .context("checking the MintRemote settings folder before repairing")?;
     install::prepare_install(&install)
-        .context("checking the Rubylight installation folder before repairing")?;
+        .context("checking the MintRemote installation folder before repairing")?;
     install::verify_drivers_tree(&install)
-        .context("checking the Rubylight driver scripts before repairing")?;
+        .context("checking the MintRemote driver scripts before repairing")?;
     if reinstall_service {
         system::install_service(
             service,
-            "Rubylight",
+            "MintRemote",
             "Streams games and the desktop to Moonlight and Artemis clients.",
             &install.join("butterpollo-service.exe"),
         )
-        .context("putting back the Rubylight service")?;
+        .context("putting back the MintRemote service")?;
         line(format!("repair: put back the {service} service"));
     }
-    progress.set("Checking the Rubylight service…");
+    progress.set("Checking the MintRemote service…");
     let found = if !system::service_running(service) {
         Service::Stopped
     } else if install::wait_ready(install::probe(&profile), None).is_ok() {
@@ -205,12 +205,12 @@ fn repair(progress: &Progress) -> Result<Outcome> {
     for step in plan(found) {
         let done = match step {
             Step::StartService | Step::RestartService => {
-                progress.set("Starting the Rubylight service…");
+                progress.set("Starting the MintRemote service…");
                 // Ends a stop that hangs, or the service whose host is silent.
                 system::stop_service(service)
                     .and_then(|()| start(service, &profile, &mut outcome.problems))
                     .map(|started| {
-                        started.then(|| "The Rubylight service was started again.".to_owned())
+                        started.then(|| "The MintRemote service was started again.".to_owned())
                     })
             }
             Step::Drivers => {
@@ -236,12 +236,12 @@ fn repair(progress: &Progress) -> Result<Outcome> {
                     .map(|()| Some("The console's certificate root is trusted.".to_owned()))
             }
             Step::Register => {
-                progress.set("Listing Rubylight in Apps…");
+                progress.set("Listing MintRemote in Apps…");
                 (|| -> Result<()> {
                     let entries = crate::payload::manifest(&install)?;
                     install::register(&install, &entries)
                 })()
-                .map(|()| Some("Rubylight is listed in Apps.".to_owned()))
+                .map(|()| Some("MintRemote is listed in Apps.".to_owned()))
             }
         };
         match done {
@@ -305,7 +305,7 @@ mod tests {
             done: vec!["The virtual display and gamepad drivers were set up again.".into()],
             problems: Vec::new(),
         };
-        assert_eq!(outcome.heading(), "Rubylight is repaired");
+        assert_eq!(outcome.heading(), "MintRemote is repaired");
         assert_eq!(outcome.exit_code(), 0);
         outcome.restart = true;
         assert_eq!(outcome.exit_code(), 3010);
@@ -320,7 +320,7 @@ mod tests {
         assert_eq!(outcome.exit_code(), 1);
         assert_eq!(
             outcome.heading(),
-            "Rubylight could not be repaired completely"
+            "MintRemote could not be repaired completely"
         );
         let text = outcome.text();
         assert!(text.starts_with("The virtual display"), "{text}");

@@ -336,7 +336,7 @@ fn the_profile_is_added_from_the_default_and_removed_again() {
 #[test]
 fn what_a_person_sets_in_lossless_scaling_meanwhile_stays() {
     let mut text = with_profile(SETTINGS, &generating(120.).profile, "game.exe").unwrap();
-    // They change a game of their own, and Rubylight writes another profile after that.
+    // They change a game of their own, and MintRemote writes another profile after that.
     text = text.replace("eldenring.exe", "eldenring.exe;er.exe");
     let updated = with_profile(&text, &generating(90.).profile, "game.exe").unwrap();
     assert_eq!(updated.matches(TITLE).count(), 1);

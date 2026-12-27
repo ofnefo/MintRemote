@@ -43,7 +43,7 @@
     {
       "id": "balanced",
       "label": "Balanced",
-      "description": "Default Rubylight encoder settings.",
+      "description": "Default MintRemote encoder settings.",
       "settings": {},
       "evidence": {}
     },

@@ -38,7 +38,7 @@ fn host_folder() -> tempfile::TempDir {
         (r"game profiles\Puzzle\Profile[1].json", b"{}"),
         (r"webview\cache\data_0", b"cache"),
         ("debug-log.txt", b"log"),
-        ("Rubylight-layers-S-1-5-21-1-2-3-1001.json", b"{}"),
+        ("MintRemote-layers-S-1-5-21-1-2-3-1001.json", b"{}"),
         // Settings.ini as the host wrote it, left by a crash.
         ("Settings.rubylight.tmp", HOST_SETTINGS.as_bytes()),
     ] {
@@ -105,7 +105,7 @@ fn the_copy_is_the_hosts_program_without_what_it_wrote() {
     // folders it is in are there, empty.
     for name in [
         "debug-log.txt",
-        "Rubylight-layers-S-1-5-21-1-2-3-1001.json",
+        "MintRemote-layers-S-1-5-21-1-2-3-1001.json",
         "Settings.rubylight.tmp",
     ] {
         assert!(!copy.join(name).exists(), "{name}");
@@ -148,7 +148,7 @@ fn the_copy_is_the_hosts_program_without_what_it_wrote() {
     std::fs::write(source.join("debug-log.txt"), b"more").unwrap();
     std::fs::write(source.join("crashlog.txt"), b"crash").unwrap();
     std::fs::write(source.join("Settings.ini"), b"[Dev]\r\nhost").unwrap();
-    std::fs::write(source.join(r"handlers\Rubylight-x.js"), b"//").unwrap();
+    std::fs::write(source.join(r"handlers\MintRemote-x.js"), b"//").unwrap();
     std::fs::create_dir_all(source.join(r"Temp\download")).unwrap();
     assert_eq!(
         ensure_with(data.path(), source, SID, None, &TEST).unwrap(),
@@ -272,17 +272,17 @@ fn a_copy_with_a_file_the_user_cant_change_is_set_aside_and_made_again() {
     let copy = ensure_with(data.path(), host.path(), SID, None, &TEST).unwrap();
     let folder = pinned::user_folder(data.path(), SID).unwrap();
     let key = copy.file_name().unwrap().to_str().unwrap().to_string();
-    let handler = copy.join(r"handlers\Rubylight-game-1a9b8f6f.js");
-    let profiles = copy.join(r"game profiles\Rubylight-game-1a9b8f6f");
+    let handler = copy.join(r"handlers\MintRemote-game-1a9b8f6f.js");
+    let profiles = copy.join(r"game profiles\MintRemote-game-1a9b8f6f");
     let profile = profiles.join("Profile[1].json");
     let theirs = copy.join(r"game profiles\Puzzle\Profile[1].json");
     std::fs::create_dir_all(&profiles).unwrap();
     std::fs::create_dir_all(theirs.parent().unwrap()).unwrap();
-    std::fs::write(&handler, b"// Rubylight one-player handler").unwrap();
+    std::fs::write(&handler, b"// MintRemote one-player handler").unwrap();
     std::fs::write(&profile, b"{}").unwrap();
     std::fs::write(&theirs, b"{}").unwrap();
     // A profile of a hub handler's game that its user made read-only is
-    // theirs: Rubylight never writes it.
+    // theirs: MintRemote never writes it.
     let mut permissions = std::fs::metadata(&theirs).unwrap().permissions();
     permissions.set_readonly(true);
     std::fs::set_permissions(&theirs, permissions).unwrap();
@@ -313,7 +313,7 @@ fn a_copy_with_a_file_the_user_cant_change_is_set_aside_and_made_again() {
     );
     assert_eq!(
         std::fs::read(&handler).unwrap(),
-        b"// Rubylight one-player handler"
+        b"// MintRemote one-player handler"
     );
     assert_eq!(
         ensure_with(data.path(), host.path(), SID, None, &TEST).unwrap(),
@@ -551,7 +551,7 @@ fn a_link_in_place_of_a_folder_is_refused() {
 
 #[test]
 fn only_the_hosts_and_the_users_own_folders_are_used() {
-    let path = Path::new(r"C:\ProgramData\Butterpollo\nucleus-user");
+    let path = Path::new(r"C:\ProgramData\MintRemote\nucleus-user");
     let trusted = ["S-1-5-18".to_string(), "S-1-5-32-544".to_string()];
     let none: [String; 0] = [];
     assert!(verdict(path, 0x10, "S-1-5-32-544", (&trusted, &trusted), &[]).is_ok());
@@ -574,7 +574,7 @@ fn only_the_hosts_and_the_users_own_folders_are_used() {
     );
     assert!(
         other.to_string().ends_with(
-            r"an administrator of this PC can delete C:\ProgramData\Butterpollo\nucleus-user, then start the stream again"
+            r"an administrator of this PC can delete C:\ProgramData\MintRemote\nucleus-user, then start the stream again"
         ),
         "{other}"
     );

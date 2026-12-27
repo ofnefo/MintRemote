@@ -44,7 +44,7 @@ pub(super) fn placed(folder: &Path, checks: &Checks) -> Result<(String, Volume)>
         return Err(refuse(
             Problem::Untrusted,
             format!(
-                "{shown} is a network path, and the co-op helper runs elevated, so Rubylight runs it only from a drive of this PC. {PROGRAM_FILES}"
+                "{shown} is a network path, and the co-op helper runs elevated, so MintRemote runs it only from a drive of this PC. {PROGRAM_FILES}"
             ),
         ));
     }
@@ -72,7 +72,7 @@ pub(super) fn placed(folder: &Path, checks: &Checks) -> Result<(String, Volume)>
         return Err(refuse(
             Problem::Untrusted,
             format!(
-                "{shown} is on a USB drive, and the co-op helper runs elevated, so Rubylight runs it only from a drive inside this PC. {PROGRAM_FILES}"
+                "{shown} is on a USB drive, and the co-op helper runs elevated, so MintRemote runs it only from a drive inside this PC. {PROGRAM_FILES}"
             ),
         ));
     }
@@ -98,7 +98,7 @@ pub(super) fn same_drive(
         Some(first) if first != volume => Err(refuse(
             Problem::Untrusted,
             format!(
-                "The drive {root} that holds {} isn't the one Rubylight first checked it on ({}, serial number {:08X}; now {}, {:08X}). If you replaced that drive yourself, restart the PC",
+                "The drive {root} that holds {} isn't the one MintRemote first checked it on ({}, serial number {:08X}; now {}, {:08X}). If you replaced that drive yourself, restart the PC",
                 folder.display(),
                 first.name,
                 first.serial,
@@ -240,7 +240,7 @@ pub(super) fn drive_kind(root: &str) -> u32 {
     }
 }
 
-/// Why Rubylight doesn't run Nucleus Co-op from `shown` on the drive `root`
+/// Why MintRemote doesn't run Nucleus Co-op from `shown` on the drive `root`
 /// of `kind` ([`drive_kind`]): only a fixed drive of this PC. A network
 /// drive mapped for its user is no drive of the service's.
 pub(super) fn drive_refusal(shown: &str, root: &str, kind: u32) -> Option<anyhow::Error> {
@@ -250,7 +250,7 @@ pub(super) fn drive_refusal(shown: &str, root: &str, kind: u32) -> Option<anyhow
             return Some(refuse(
                 Problem::Missing,
                 format!(
-                    "{shown} is on {root}, which is no drive of this PC to Rubylight (a network drive mapped for its user is none). {PROGRAM_FILES}"
+                    "{shown} is on {root}, which is no drive of this PC to MintRemote (a network drive mapped for its user is none). {PROGRAM_FILES}"
                 ),
             ));
         }
@@ -263,7 +263,7 @@ pub(super) fn drive_refusal(shown: &str, root: &str, kind: u32) -> Option<anyhow
     Some(refuse(
         Problem::Untrusted,
         format!(
-            "{shown} is on {what}, and the co-op helper runs elevated, so Rubylight runs it only from a fixed drive of this PC. {PROGRAM_FILES}"
+            "{shown} is on {what}, and the co-op helper runs elevated, so MintRemote runs it only from a fixed drive of this PC. {PROGRAM_FILES}"
         ),
     ))
 }
@@ -375,7 +375,7 @@ pub(super) fn as_shipped(path: &Path, file: &std::fs::File, shipped: &Shipped) -
         .with_context(|| format!("opening {}", path.display()))?;
     if stamp_of(&reader)? != seen {
         bail!(
-            "{} changed while Rubylight read it: choose the folder again",
+            "{} changed while MintRemote read it: choose the folder again",
             path.display()
         );
     }

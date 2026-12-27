@@ -114,7 +114,7 @@ impl VideoMode {
     }
 }
 
-/// What the client asked for: stereo, or 5.1/7.1 Opus multistream (a Rubylight extension). The
+/// What the client asked for: stereo, or 5.1/7.1 Opus multistream (a MintRemote extension). The
 /// offer is stereo Opus either way; for surround the client's answer must say `multiopus` with a
 /// layout of its choosing ([`AnswerInfo::audio_layout`]).
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -259,7 +259,7 @@ fn video_codec_and_format(mode: &VideoMode) -> Result<(Codec, FormatParams)> {
 /// negotiation + periodic stats for adaptive bitrate control (`bwe`), and no REMB.
 ///
 /// We intentionally leave str0m's built-in `enable_bwe` off so str0m keeps its `NullPacer` and
-/// releases packets immediately to Rubylight's own `SendQueue` pacer (avoiding double-pacing,
+/// releases packets immediately to MintRemote's own `SendQueue` pacer (avoiding double-pacing,
 /// 40 ms leaky-bucket keyframe stalls, and SSRC-0 probe padding packets on `VIDEO_PT`). str0m still
 /// records every outgoing TWCC sequence number and processes incoming RTCP TWCC reports into
 /// `PeerStats` (`egress_loss_fraction`, `rtt`) alongside `MediaEgressStats` (`nacks`, `loss`).

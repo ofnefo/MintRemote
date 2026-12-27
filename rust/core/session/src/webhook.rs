@@ -31,13 +31,13 @@ pub const EVENTS: &[&str] = &[
     "power.hibernate",
     "update.started",
 ];
-pub const HEADER_EVENT: &str = "X-Rubylight-Event";
+pub const HEADER_EVENT: &str = "X-MintRemote-Event";
 /// A UUID per delivery, the same as [`Delivery::delivery`].
-pub const HEADER_DELIVERY: &str = "X-Rubylight-Delivery";
-pub const HEADER_SIGNATURE: &str = "X-Rubylight-Signature";
+pub const HEADER_DELIVERY: &str = "X-MintRemote-Delivery";
+pub const HEADER_SIGNATURE: &str = "X-MintRemote-Signature";
 /// [`Delivery::time_unix_ms`] again, in decimal. The signature covers the
 /// body's copy, which is the one to check.
-pub const HEADER_TIMESTAMP: &str = "X-Rubylight-Timestamp";
+pub const HEADER_TIMESTAMP: &str = "X-MintRemote-Timestamp";
 /// The event of the console's "Send test", sent to one hook whatever it
 /// subscribes to. Not one of [`EVENTS`].
 pub const TEST_EVENT: &str = "webhook.test";

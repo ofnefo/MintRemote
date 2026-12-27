@@ -175,7 +175,7 @@ impl EncoderStarts {
         if self.left_out(gpu, 0, true) {
             warnings.set(
                 FOCUS_LEFT_OUT,
-                "The graphics driver crashed with Static area sharpening. It stays off until you update the graphics driver or Rubylight.",
+                "The graphics driver crashed with Static area sharpening. It stays off until you update the graphics driver or MintRemote.",
             );
         } else {
             warnings.clear(FOCUS_LEFT_OUT);
@@ -192,7 +192,7 @@ impl EncoderStarts {
             warnings.set(
                 CODEC_LEFT_OUT,
                 format!(
-                    "The graphics driver crashed with {codecs}. Streams use another codec until you update the graphics driver or Rubylight."
+                    "The graphics driver crashed with {codecs}. Streams use another codec until you update the graphics driver or MintRemote."
                 ),
             );
         }

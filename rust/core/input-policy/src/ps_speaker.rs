@@ -1,6 +1,6 @@
 //! A client's PlayStation controller speaker over Nonary's speaker PCM (0x5602), for clients
 //! that bind a controller with the 20-byte 0x55000009 packet: Nonary's Moonlight and others that
-//! speak Vibepollo's format. Rubylight's own clients use its USB controller audio (0x5533 and
+//! speak Vibepollo's format. MintRemote's own clients use its USB controller audio (0x5533 and
 //! 0x5535, [`crate::controller_audio`]) instead; a controller takes one of the two, never both.
 //!
 //! The rules follow Vibepollo's (Nonary/vibeshine pull request 337, `src/controller_speaker_pcm.h`
@@ -146,7 +146,7 @@ impl Speakers {
         self.positions[slot] = 0;
     }
 
-    /// Whether controller `id` plays speaker blocks rather than Rubylight's USB controller audio.
+    /// Whether controller `id` plays speaker blocks rather than MintRemote's USB controller audio.
     pub fn bound(&self, id: u16) -> bool {
         self.owners
             .get(usize::from(id))

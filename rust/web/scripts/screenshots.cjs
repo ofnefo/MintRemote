@@ -111,7 +111,7 @@ function usbDoctor(state) {
 const replies = {
   '/api/auth/status': {
     status: true, credentials_configured: auth !== 'setup', authenticated: !auth,
-    ...(auth === 'signed-out' ? { creds_program: 'C:\\Program Files\\Rubylight\\butterpollo.exe' } : {}),
+    ...(auth === 'signed-out' ? { creds_program: 'C:\\Program Files\\MintRemote\\butterpollo.exe' } : {}),
   },
   '/api/csrf-token': { csrf_token: 'fixture-token' },
   '/api/config': { sunshine_name: 'Gaming PC', enable_pairing: false, ...JSON.parse(process.env.SHOT_CONFIG || '{}') },
@@ -144,7 +144,7 @@ const replies = {
   '/api/display-devices': [
     { device_id: '{d1}', display_name: '\\\\.\\DISPLAY1', friendly_name: 'LG UltraGear 27GP950', hdr_supported: true, hdr_enabled: true, primary: true, x: 0, y: 0, width: 3840, height: 2160, refresh: 144, scale: 150, virtual: false },
     { device_id: '{d2}', display_name: '\\\\.\\DISPLAY2', friendly_name: 'Dell U2415', hdr_supported: false, hdr_enabled: false, primary: false, x: -1200, y: -220, width: 1200, height: 1920, refresh: 60, scale: 100, virtual: false },
-    { device_id: '{d3}', display_name: '\\\\.\\DISPLAY3', friendly_name: 'Rubylight Virtual Display', hdr_supported: true, hdr_enabled: false, primary: false, x: 3840, y: 0, width: 2560, height: 1600, refresh: 120, scale: 200, virtual: true },
+    { device_id: '{d3}', display_name: '\\\\.\\DISPLAY3', friendly_name: 'MintRemote Virtual Display', hdr_supported: true, hdr_enabled: false, primary: false, x: 3840, y: 0, width: 2560, height: 1600, refresh: 120, scale: 200, virtual: true },
   ],
   '/api/apps': { apps: [
     { uuid: 'desktop', name: 'Desktop' }, { uuid: 'steam', name: 'Steam Big Picture', cmd: 'steam://open/bigpicture' },
@@ -200,16 +200,16 @@ const replies = {
         error: 'The CoopHelper.exe in C:\\Program Files\\Co-op helper isn\'t Co-op helper 2.4.2\'s: download 2.4.2 from its release page and choose its folder' },
       blocked: { state: 'failed', path: null, chosen: 'C:\\Program Files\\Co-op helper', version: null, problem: 'blocked',
         error: 'C:\\Program Files\\Co-op helper\\CoopHelper.exe is marked as downloaded from the internet. Unblock the zip before extracting: right-click CoopHelper.zip, choose Properties, tick Unblock, then unpack it again into a new folder' },
-      notice: { state: 'configured', path: 'C:\\ProgramData\\Butterpollo\\coop\\2.4.2', chosen: 'C:\\Program Files\\Co-op helper',
+      notice: { state: 'configured', path: 'C:\\ProgramData\\MintRemote\\coop\\2.4.2', chosen: 'C:\\Program Files\\Co-op helper',
         version: '2.4.2', problem: null, error: null,
-        notice: 'The CoopHelper.exe in C:\\Program Files\\Co-op helper isn\'t Co-op helper 2.4.2\'s: download 2.4.2 from its release page and choose its folder. Until then Rubylight runs the Co-op helper 2.4.2 an earlier Rubylight installed, in C:\\ProgramData\\Butterpollo\\coop\\2.4.2' },
+        notice: 'The CoopHelper.exe in C:\\Program Files\\Co-op helper isn\'t Co-op helper 2.4.2\'s: download 2.4.2 from its release page and choose its folder. Until then MintRemote runs the Co-op helper 2.4.2 an earlier MintRemote installed, in C:\\ProgramData\\MintRemote\\coop\\2.4.2' },
     }[process.env.SHOT_COOP || 'configured'] },
     available: true, reason: null, elevates: true, admin_protection: false, open_refusal: null, opened: false,
     games: [{ app: 'steam-620', name: 'Skybound', status: 'unknown', reason: null, handler: null, players: null, entry: 'Skybound (Co-op)' }],
     catalog_error: null, sessions: [] },
   '/api/logs/analysis': { status: true, findings: [], since: '2026-10-31T08:02:11Z', until: '2026-10-31T09:41:57Z', read_bytes: 812_544 },
   '/api/session/console': { status: true, recovery: { session_id: 1, console_session_id: 1, can_reattach: false,
-    reason: 'Rubylight already runs on the physical console.' } },
+    reason: 'MintRemote already runs on the physical console.' } },
   '/api/display/golden_status': { status: true, exists: true, comparison_available: true, current_mismatch_reason: '' },
   '/api/privacy-curtain': { status: true, mode: 'off', active: false, emergency_dismissed: false, can_toggle: false, monitors_covered: 0 },
   // SHOT_TIP: tip, back (it did not help) or applied.
@@ -301,7 +301,7 @@ replies['/api/dvr'] = {
   reason: { off: 'disabled', pyrowave: 'pyrowave' }[clipsState] ?? 'none',
   ring_buffered_secs: clipsState === 'off' ? 0 : 48, ring_capacity_secs: 60, recording: clipsState === 'recording',
   recording_elapsed_secs: clipsState === 'recording' ? 134 : 0, quota_used_bytes: clipUsed, quota_limit_bytes: 20 * GiB,
-  clips_dir_available: true, container: 'mp4', enabled: clipsState !== 'off', clips_dir: 'D:\\Clips\\Rubylight',
+  clips_dir_available: true, container: 'mp4', enabled: clipsState !== 'off', clips_dir: 'D:\\Clips\\MintRemote',
 };
 replies['/api/dvr/clips'] = { clips: clipsState === 'empty' ? [] : clipFixture, next_cursor: null,
   quota_used_bytes: clipUsed, quota_limit_bytes: 20 * GiB };
@@ -352,7 +352,7 @@ if (work) {
       shared_folders: [{ id: 1, name: 'Projects', path: 'C:\\Users\\Alex\\Projects', read_only: true }] },
     checks: [
       { id: 'windows', state: 'pass', title: 'Windows Pro/Enterprise', detail: 'Windows 11 Pro, build 26100.' },
-      { id: 'console', state: 'pass', title: 'Local sign-in', detail: 'Rubylight is running in the active physical session.' },
+      { id: 'console', state: 'pass', title: 'Local sign-in', detail: 'MintRemote is running in the active physical session.' },
       done ? { id: 'provider', state: 'pass', title: 'Child sessions', detail: 'Enabled.' }
         : { id: 'provider', state: 'blocked', title: 'Child sessions', detail: 'Windows child sessions are disabled.',
           repair: { id: 'enable_child_sessions', label: 'Enable child sessions', summary: 'Enables native Windows child-session support.',
@@ -462,11 +462,11 @@ replies['/api/session-guests/invites'] = {
     const log = Array.from({ length: 220 }, (_, i) => `${new Date(Date.now() - (220 - i) * 1700).toISOString()} ${said[i % 13 === 7 ? 3 : i % 41 === 30 ? 5 : [0, 1, 2, 4][i % 4]].map((word, at) => at ? word : word.padStart(5)).join(' ')}`).join('\n') + '\n';
     replies['/api/logs/tail'] = { status: true, offset: Buffer.byteLength(log), size: Buffer.byteLength(log), text: log, reset: false };
     replies['/api/logs/analysis'].findings = [{ id: 'amf-full', category: 'encoder', level: 'error', title: 'The encoder fell behind', explanation: 'The graphics card could not encode every frame in time, so some were dropped.',
-      fix: 'Lower the resolution or frame rate, or choose the Speed quality preset.', link: 'https://github.com/RamazanKara/Rubylight', setting: 'amd_quality', count: 5,
+      fix: 'Lower the resolution or frame rate, or choose the Speed quality preset.', link: 'https://github.com/OFNEFO/MintRemote', setting: 'amd_quality', count: 5,
       first_seen: new Date(Date.now() - 340_000).toISOString(), last_seen: new Date(Date.now() - 52_000).toISOString(), sample: said[5][1] }];
   }
   if (process.env.SHOT_UPDATE) Object.assign(replies['/api/updates'], { checked_at: now - 900, next_check_at: now + 2700, update_available: true, latest_version: '3.0.0',
-    update_check_interval: 3600, releases: [{ tag_name: 'v3.0.0', name: 'Rubylight 3.0', body: 'A new console.', html_url: 'https://github.com/RamazanKara/Rubylight/releases', prerelease: false, published_at: '2026-10-28T10:00:00Z' }] });
+    update_check_interval: 3600, releases: [{ tag_name: 'v3.0.0', name: 'MintRemote 3.0', body: 'A new console.', html_url: 'https://github.com/OFNEFO/MintRemote/releases', prerelease: false, published_at: '2026-10-28T10:00:00Z' }] });
   const nvidia = process.env.SHOT_NVIDIA;
   if (nvidia) {
     metadata.gpus = [{ name: 'NVIDIA GeForce RTX 5080', vendor: 0x10de, dedicated_memory: 16 << 30, luid: [1, 0], pnp_id: null }];

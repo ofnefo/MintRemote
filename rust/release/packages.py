@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Writes the Rubylight host's winget, Scoop and Chocolatey files from a release's SHA256SUMS.
+"""Writes the MintRemote host's winget, Scoop and Chocolatey files from a release's SHA256SUMS.
 
   packages.py --version 8.1.0 --sha256sums SHA256SUMS --out packages
 
@@ -23,7 +23,7 @@ DOCS = f"{REPOSITORY}/blob/main/docs/getting-started.md"
 FIRST = (8, 1, 0)
 SUMMARY = "Moonlight-compatible game-streaming host with virtual displays and controllers"
 DESCRIPTION = (
-    "Rubylight streams games and the desktop from a Windows PC to Moonlight-compatible apps such "
+    "MintRemote streams games and the desktop from a Windows PC to Moonlight-compatible apps such "
     "as Nightjar. It installs a Windows service, a firewall rule, a virtual display driver and a "
     "virtual gamepad driver, and needs an AMD, NVIDIA or Intel graphics card with a video encoder."
 )
@@ -42,7 +42,7 @@ def rubylight(release: Release, released: str) -> dict[str, str]:
     version = release.version
     if tuple(map(int, version.split("."))) < FIRST:
         raise ValueError(
-            f"Rubylight {version} cannot be packaged: its setup does not know --installed-by "
+            f"MintRemote {version} cannot be packaged: its setup does not know --installed-by "
             f"(since {'.'.join(map(str, FIRST))})"
         )
     setup = f"rubylight-setup-{version}.exe"
@@ -53,7 +53,7 @@ def rubylight(release: Release, released: str) -> dict[str, str]:
         if page:
             codes[-1]["ReturnResponseUrl"] = page
     files = winget(
-        "RamazanKara.Rubylight",
+        "RamazanKara.MintRemote",
         version,
         {
             "MinimumOSVersion": "10.0.0.0",
@@ -69,10 +69,10 @@ def rubylight(release: Release, released: str) -> dict[str, str]:
             "ExpectedReturnCodes": codes,
             "UpgradeBehavior": "install",
             "ElevationRequirement": "elevatesSelf",
-            # The Apps entry kept its key when Butterpollo became Rubylight (setup's `register`).
+            # The Apps entry kept its key when Butterpollo became MintRemote (setup's `register`).
             "ProductCode": "Butterpollo",
             "AppsAndFeaturesEntries": [
-                {"DisplayName": "Rubylight", "Publisher": "Rubylight", "ProductCode": "Butterpollo"}
+                {"DisplayName": "MintRemote", "Publisher": "MintRemote", "ProductCode": "Butterpollo"}
             ],
             "ReleaseDate": released,
             "Installers": [
@@ -87,7 +87,7 @@ def rubylight(release: Release, released: str) -> dict[str, str]:
             "Publisher": "RamazanKara",
             "PublisherUrl": "https://github.com/RamazanKara",
             "PublisherSupportUrl": f"{REPOSITORY}/issues",
-            "PackageName": "Rubylight",
+            "PackageName": "MintRemote",
             "PackageUrl": REPOSITORY,
             "License": "GPL-3.0-only",
             "LicenseUrl": f"{REPOSITORY}/blob/v{version}/LICENSE",
@@ -111,7 +111,7 @@ def rubylight(release: Release, released: str) -> dict[str, str]:
             ],
             "architecture": {"64bit": {"url": release.url(portable), "hash": release.sha256(portable)}},
             "extract_dir": "butterpollo-rust-release",
-            "shortcuts": [["Start Rubylight.exe", "Rubylight"]],
+            "shortcuts": [["Start MintRemote.exe", "MintRemote"]],
             "checkver": "github",
             "autoupdate": {
                 "architecture": {"64bit": {"url": release.url(portable).replace(version, "$version")}},

@@ -180,13 +180,13 @@ fn allowed(h: &Shared, c: &Connection, bit: u32, name: &str) -> Result<Client, F
     {
         return Err(Failure::new(
             ErrorCode::FileTransferDisabled,
-            "File transfer is off on this PC. Turn it on in the Rubylight console.",
+            "File transfer is off on this PC. Turn it on in the MintRemote console.",
         ));
     }
     if !client.allows(bit) {
         return Err(Failure::new(
             ErrorCode::Forbidden,
-            format!("Turn on {name} for this device in the Rubylight console."),
+            format!("Turn on {name} for this device in the MintRemote console."),
         ));
     }
     Ok(client)
@@ -304,9 +304,9 @@ pub(super) fn failure(what: &str, error: UserFolderError) -> Failure {
             tracing::error!(error = %UserFolderError::NoUserShell, "native API: {what}");
             Failure::new(
                 ErrorCode::Internal,
-                "Rubylight runs as administrator without the Windows desktop, so it can't reach your files. Start it without administrator rights, or use the Windows service.",
+                "MintRemote runs as administrator without the Windows desktop, so it can't reach your files. Start it without administrator rights, or use the Windows service.",
             )
-            .explained("Rubylight can't reach your files on the PC", None)
+            .explained("MintRemote can't reach your files on the PC", None)
         }
         UserFolderError::InvalidName(error) => Failure::new(
             ErrorCode::InvalidName,

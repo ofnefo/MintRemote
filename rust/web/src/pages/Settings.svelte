@@ -479,11 +479,11 @@
         if (has(edits, key) && sameValue(edits[key], value)) delete edits[key];
       }
       const needsRestart = result.restart_required !== false;
-      const restartNote = needsRestart || saved ? ' Restart Rubylight for earlier changes to apply.' : '';
+      const restartNote = needsRestart || saved ? ' Restart MintRemote for earlier changes to apply.' : '';
       if (needsRestart) saved = true;
       // One notice for the save: a warning wins, with the restart note in the same text.
       if (result.warning) notify(result.warning + restartNote, 'warn', 8000);
-      else if (!needsRestart) notify(saved ? 'Settings saved. Restart Rubylight for earlier changes to apply.' : 'Settings saved.', 'ok');
+      else if (!needsRestart) notify(saved ? 'Settings saved. Restart MintRemote for earlier changes to apply.' : 'Settings saved.', 'ok');
       void load();
     } catch (error) {
       if (pending.size) saveError = reason(error);
@@ -501,7 +501,7 @@
       await api.host.restart();
       saved = false;
       awaiting = [];
-      notify('Rubylight is restarting. This console reconnects when it is back.', 'info', 8000);
+      notify('MintRemote is restarting. This console reconnects when it is back.', 'info', 8000);
     } catch (error) {
       failed('Restart failed', error);
     } finally {
@@ -725,7 +725,7 @@
             <Panel title="Other apps" level={3} flush>
               <PlaceList
                 places={[
-                  { href: '/tokens', icon: 'key', name: 'API tokens', about: 'Let a script or an app control Rubylight without your password.' },
+                  { href: '/tokens', icon: 'key', name: 'API tokens', about: 'Let a script or an app control MintRemote without your password.' },
                   { href: '/webhooks', icon: 'link', name: 'Webhooks', about: 'Tell another service when a stream or a game starts and ends.' },
                 ]}
               />

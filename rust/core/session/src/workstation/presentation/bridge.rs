@@ -115,7 +115,7 @@ pub struct ApprovalScope([u8; 16]);
 impl ApprovalScope {
     pub fn new(publisher: AttachmentId, presentation: PresentationId) -> Self {
         let hash = Sha256::new()
-            .chain_update(b"Rubylight.Workstation.WindowApproval.v1\0")
+            .chain_update(b"MintRemote.Workstation.WindowApproval.v1\0")
             .chain_update(publisher.0.as_bytes())
             .chain_update(presentation.0.as_bytes())
             .finalize();
@@ -254,7 +254,7 @@ impl Binding {
 
     fn key(&self) -> [u8; 16] {
         let hash = Sha256::new()
-            .chain_update(b"Rubylight.Workstation.Window.v1\0")
+            .chain_update(b"MintRemote.Workstation.Window.v1\0")
             .chain_update(self.selection.generation.to_le_bytes())
             .chain_update(self.selection.scope.0)
             .chain_update(

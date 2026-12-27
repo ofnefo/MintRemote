@@ -12,7 +12,7 @@ use sha2::{Digest, Sha256};
 use subtle::ConstantTimeEq;
 use uuid::Uuid;
 
-const DOMAIN: &[u8] = b"Rubylight.Workstation.Confirmation.v1\0";
+const DOMAIN: &[u8] = b"MintRemote.Workstation.Confirmation.v1\0";
 const REQUEST_LEN: usize = 24;
 const RESPONSE_LEN: usize = 40;
 

@@ -50,7 +50,7 @@ pub enum Target {
     Playnite(String),
 }
 
-/// Recognize only the commands Rubylight imports. A Steam ID alone can
+/// Recognize only the commands MintRemote imports. A Steam ID alone can
 /// survive an edit to the command, and a shortcut ID need not be a game.
 pub fn imported(app: &crate::state::App) -> Option<Target> {
     let cmd = app.cmd.trim();

@@ -114,7 +114,7 @@ fn uinput_devices() -> Result<Backend> {
         leds: &[],
     };
     let keyboard = Device::create(Description {
-        name: "Rubylight Keyboard",
+        name: "MintRemote Keyboard",
         // Every key below the buttons, and the few media keys above them.
         keys: &mut (1u16..=0xf8).chain(0x160..=0x1bd).chain(0x1d0..=0x1df),
         // The desktop tells every keyboard with this light when Caps Lock is on.
@@ -122,7 +122,7 @@ fn uinput_devices() -> Result<Backend> {
         ..plain
     })?;
     let mouse = Device::create(Description {
-        name: "Rubylight Mouse",
+        name: "MintRemote Mouse",
         id: None,
         phys: None,
         keys: &mut (BTN_LEFT..BTN_LEFT + 8),
@@ -144,7 +144,7 @@ fn uinput_devices() -> Result<Backend> {
         ..Default::default()
     };
     let tablet = Device::create(Description {
-        name: "Rubylight Absolute Mouse",
+        name: "MintRemote Absolute Mouse",
         id: None,
         phys: None,
         keys: &mut (BTN_LEFT..BTN_LEFT + 3),

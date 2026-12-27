@@ -6,9 +6,9 @@ use std::{
 };
 
 pub fn show_error(error: &str) {
-    if crate::tray::try_notify("Rubylight could not start", error).is_err() {
+    if crate::tray::try_notify("MintRemote could not start", error).is_err() {
         use std::io::Write;
-        let _ = writeln!(std::io::stderr(), "Rubylight could not start: {error}");
+        let _ = writeln!(std::io::stderr(), "MintRemote could not start: {error}");
     }
 }
 

@@ -580,7 +580,7 @@ impl Receiver {
                 Err(error) => {
                     speaker.session.launch.warnings.set(
                         WARNING,
-                        format!("Microphone unavailable: the Opus decoder could not be loaded ({error:#}). Reinstall Rubylight."),
+                        format!("Microphone unavailable: the Opus decoder could not be loaded ({error:#}). Reinstall MintRemote."),
                     );
                     return;
                 }

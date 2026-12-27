@@ -81,7 +81,7 @@
     !loaded
       ? null
       : lines.length === 0
-        ? { title: 'The log is empty', text: 'Messages from Rubylight show here as it writes them.' }
+        ? { title: 'The log is empty', text: 'Messages from MintRemote show here as it writes them.' }
         : visible.length === 0
           ? {
               title: filter === 'error' ? 'No errors' : 'No warnings or errors',
@@ -188,7 +188,7 @@
 </script>
 
 <div class="page">
-  <PageHeader title="Logs" subtitle="Messages from Rubylight, updated every second. The latest {MAX_LINES} lines are kept.">
+  <PageHeader title="Logs" subtitle="Messages from MintRemote, updated every second. The latest {MAX_LINES} lines are kept.">
     {#snippet actions()}
       <Button href={api.logs.downloadUrl} icon="download">Download log</Button>
       <Button href={api.logs.supportBundleUrl} icon="download"><span class="long">Download support bundle</span><span class="short">Support bundle</span></Button>

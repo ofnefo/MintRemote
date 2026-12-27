@@ -161,7 +161,7 @@ impl Converter {
         if self.layout == OutputLayout::Ayuv {
             // `target()` created the R8G8B8A8_UINT UAV on DXGI_FORMAT_AYUV;
             // confirm the driver accepted it before NVENC opens its D3D12
-            // session (Rubylight #150).
+            // session (MintRemote #150).
             if let Some(loss) = crate::device_loss::DeviceLost::d3d12(&self.compute.device) {
                 self.compute.retire();
                 return Err(anyhow::Error::new(loss)

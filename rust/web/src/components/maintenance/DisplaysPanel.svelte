@@ -22,9 +22,9 @@
 
   const layout = $derived(
     !golden?.exists
-      ? 'Save the displays as they are now, to put them back by hand if they ever get stuck. After a stream Rubylight restores them by itself.'
+      ? 'Save the displays as they are now, to put them back by hand if they ever get stuck. After a stream MintRemote restores them by itself.'
       : !golden.comparison_available
-        ? 'A layout is saved. Rubylight couldn’t compare it with the displays as they are now.'
+        ? 'A layout is saved. MintRemote couldn’t compare it with the displays as they are now.'
         : golden.current_mismatch_reason
           ? 'A layout is saved. The displays are arranged differently right now.'
           : 'A layout is saved and matches the displays as they are now.',
@@ -145,7 +145,7 @@
     if (running !== null) return;
     const ok = await confirm({
       title: 'Reset display settings memory?',
-      message: 'Rubylight forgets the display changes it would undo after a stream. Displays stay as they are now.',
+      message: 'MintRemote forgets the display changes it would undo after a stream. Displays stay as they are now.',
       confirm: 'Reset',
       danger: true,
     });
@@ -168,7 +168,7 @@
     if (running !== null) return;
     const ok = await confirm({
       title: 'Disconnect virtual displays?',
-      message: 'This stops every stream and removes the virtual displays Rubylight created.',
+      message: 'This stops every stream and removes the virtual displays MintRemote created.',
       confirm: 'Disconnect',
       danger: true,
     });
@@ -232,7 +232,7 @@
       {/snippet}
     </Topic>
   {/if}
-  <Topic title="Virtual displays" text="Disconnect stops every stream and removes the virtual displays Rubylight created.">
+  <Topic title="Virtual displays" text="Disconnect stops every stream and removes the virtual displays MintRemote created.">
     {#snippet actions()}
       <Button variant="danger" disabled={running !== null} busy={running === 'disconnect'} onclick={disconnect}>Disconnect</Button>
     {/snippet}

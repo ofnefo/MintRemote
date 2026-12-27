@@ -25,7 +25,7 @@ use tokio_util::sync::CancellationToken;
 
 use crate::ipc::McpIpcClient;
 use crate::process::ProcessManager;
-use crate::tools::RubylightMcpServer;
+use crate::tools::MintRemoteMcpServer;
 
 /// Maximum allowed HTTP request body size (2 MiB).
 pub const DEFAULT_MAX_HTTP_BODY_BYTES: usize = 2 * 1024 * 1024;
@@ -106,11 +106,11 @@ pub fn build_http_router_with_process_manager(
 
     let ipc_template = cfg.ipc;
     let dev_enabled = cfg.dev_enabled;
-    let service: StreamableHttpService<RubylightMcpServer, LocalSessionManager> =
+    let service: StreamableHttpService<MintRemoteMcpServer, LocalSessionManager> =
         StreamableHttpService::new(
             move || {
                 let session_ipc = Arc::new(ipc_template.spawn_session_client());
-                Ok(RubylightMcpServer::new_with_process_manager(
+                Ok(MintRemoteMcpServer::new_with_process_manager(
                     session_ipc,
                     dev_enabled,
                     Arc::clone(&process_manager),

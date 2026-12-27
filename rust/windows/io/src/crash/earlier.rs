@@ -1,6 +1,6 @@
 //! One line in the log for each crash of an earlier run, at the next start: when it was, the
 //! exception's code, the module it happened in with its version, and the place there. A support
-//! file then says where Rubylight crashed without the memory dump, which can hold anything.
+//! file then says where MintRemote crashed without the memory dump, which can hold anything.
 
 #[cfg(test)]
 use super::CrashPlace;
@@ -82,7 +82,7 @@ fn log(dump: &Dump, crash: Option<&Crash>) {
             crashed_at,
             pid,
             helper,
-            "an earlier Rubylight process crashed; its dump can't be read"
+            "an earlier MintRemote process crashed; its dump can't be read"
         );
         return;
     };
@@ -92,7 +92,7 @@ fn log(dump: &Dump, crash: Option<&Crash>) {
             pid,
             helper,
             rubylight = version,
-            "an earlier Rubylight process crashed with a panic; the log of that time says where"
+            "an earlier MintRemote process crashed with a panic; the log of that time says where"
         );
         return;
     };
@@ -114,7 +114,7 @@ fn log(dump: &Dump, crash: Option<&Crash>) {
             module_version = place.version,
             offset = place.offset_text(),
             callers,
-            "an earlier Rubylight process crashed"
+            "an earlier MintRemote process crashed"
         ),
         None => tracing::error!(
             crashed_at,
@@ -124,7 +124,7 @@ fn log(dump: &Dump, crash: Option<&Crash>) {
             code,
             address = format!("{:#x}", exception.address),
             callers,
-            "an earlier Rubylight process crashed at an address in no module"
+            "an earlier MintRemote process crashed at an address in no module"
         ),
     }
 }
@@ -147,7 +147,7 @@ mod tests {
 
     fn paths() -> Vec<String> {
         [
-            r"C:\Users\Ann Lee\Rubylight\butterpollo.exe",
+            r"C:\Users\Ann Lee\MintRemote\butterpollo.exe",
             r"C:\Users\Ann Lee\Overlays\overlay.dll",
             r"C:\Windows\System32\nvwgf2umx.dll",
         ]
@@ -257,7 +257,7 @@ mod tests {
         );
         dump(4321, EVENING, &driver);
         let line = concat!(
-            "ERROR an earlier Rubylight process crashed ",
+            "ERROR an earlier MintRemote process crashed ",
             r#"crashed_at="2026-12-17T20:15:03.123Z" pid=4321 rubylight="v8.2.0.0" "#,
             r#"code="0xC0000005" module="nvwgf2umx.dll" module_version="v32.0.15.9174" "#,
             r#"offset="0xd17" callers="overlay.dll+0x20, butterpollo.exe+0x8f0""#,
@@ -276,16 +276,16 @@ mod tests {
             lines(&crashes),
             [
                 concat!(
-                    "ERROR an earlier Rubylight process crashed with a panic; the log of that ",
+                    "ERROR an earlier MintRemote process crashed with a panic; the log of that ",
                     r#"time says where crashed_at="2026-12-17T20:15:03.12Z" pid=5 rubylight="v8.2.0.0""#,
                 ),
                 concat!(
-                    "ERROR an earlier Rubylight process crashed at an address in no module ",
+                    "ERROR an earlier MintRemote process crashed at an address in no module ",
                     r#"crashed_at="2026-12-17T20:15:03.121Z" pid=99 rubylight="v8.2.0.0" "#,
                     r#"code="0xC0000005" address="0x10" callers="butterpollo.exe+0x1""#,
                 ),
                 concat!(
-                    "ERROR an earlier Rubylight process crashed; its dump can't be read ",
+                    "ERROR an earlier MintRemote process crashed; its dump can't be read ",
                     r#"crashed_at="2026-12-17T20:15:03.122Z" pid=7"#,
                 ),
             ]

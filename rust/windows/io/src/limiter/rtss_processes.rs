@@ -29,13 +29,13 @@ static WATCH: Mutex<Option<Watch>> = Mutex::new(None);
 
 pub(crate) fn host_started(pid: u32) {
     *STARTED.lock().unwrap() = Some(pid);
-    tracing::info!(pid, "Rubylight started RTSS");
+    tracing::info!(pid, "MintRemote started RTSS");
 }
 
 /// Before the host ends an RTSS it started.
 pub(crate) fn host_closes(pid: u32) {
     if CLOSED.lock().unwrap().replace(pid) != Some(pid) {
-        tracing::info!(pid, "Rubylight closes the RTSS it started");
+        tracing::info!(pid, "MintRemote closes the RTSS it started");
     }
 }
 
@@ -60,7 +60,7 @@ fn told(seen: Seen) -> String {
         .and_then(|at| at.replace_nanosecond(0).ok())
         .and_then(|at| at.format(&Rfc3339).ok());
     let ours = STARTED.lock().unwrap().is_some_and(|ours| ours == pid);
-    let by = if ours { ", by Rubylight" } else { "" };
+    let by = if ours { ", by MintRemote" } else { "" };
     match started {
         Some(started) => format!("pid {pid}, started {started}{by}"),
         None => format!("pid {pid}{by}"),

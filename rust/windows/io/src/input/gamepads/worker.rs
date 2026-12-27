@@ -46,7 +46,7 @@ impl Driver for Gamepads {
     #[cfg(windows)]
     fn refusal(gone: &str, next: &str) -> String {
         format!(
-            "The virtual gamepad driver (Rubylight Virtual Gamepad) keeps refusing the host's connection (0x80070006){gone}. {next}. If controllers stay unavailable, disable and re-enable Rubylight Virtual Gamepad under System devices in Device Manager, or run Rubylight setup again."
+            "The virtual gamepad driver (MintRemote Virtual Gamepad) keeps refusing the host's connection (0x80070006){gone}. {next}. If controllers stay unavailable, disable and re-enable MintRemote Virtual Gamepad under System devices in Device Manager, or run MintRemote setup again."
         )
     }
     #[cfg(windows)]

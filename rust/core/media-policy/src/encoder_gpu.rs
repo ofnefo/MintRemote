@@ -1,4 +1,4 @@
-//! Rubylight streams with an AMD GPU and its AMF video encoder, an NVIDIA GPU
+//! MintRemote streams with an AMD GPU and its AMF video encoder, an NVIDIA GPU
 //! and its NVENC encoder, or an Intel GPU and its hardware Quick Sync (QSV)
 //! encoder. This is the one place that decides whether a machine qualifies and
 //! words the refusal; setup and the host both use it. There is no generation
@@ -18,7 +18,7 @@ pub const NVIDIA_VENDOR: u32 = 0x10de;
 pub const INTEL_VENDOR: u32 = 0x8086;
 /// What a Moonlight client sees when a launch finds no encoder: the host
 /// console has the specific reason.
-pub const NO_ENCODER_LAUNCH: &str = "No video encoder is ready. Sign in at the PC and unlock it, then try again. If it keeps failing, set Video encoder in Settings, Picture on the PC to Automatic, or update the graphics driver. Rubylight needs an AMD (AMF), NVIDIA (NVENC) or Intel (Quick Sync) graphics card.";
+pub const NO_ENCODER_LAUNCH: &str = "No video encoder is ready. Sign in at the PC and unlock it, then try again. If it keeps failing, set Video encoder in Settings, Picture on the PC to Automatic, or update the graphics driver. MintRemote needs an AMD (AMF), NVIDIA (NVENC) or Intel (Quick Sync) graphics card.";
 
 pub fn is_amd(vendor: u32) -> bool {
     vendor == AMD_VENDOR
@@ -37,7 +37,7 @@ pub fn display_bound(capture: &str) -> bool {
         .iter()
         .any(|alias| capture.trim().eq_ignore_ascii_case(alias))
 }
-/// Whether Rubylight has a native encoder for this vendor's GPUs.
+/// Whether MintRemote has a native encoder for this vendor's GPUs.
 pub fn encodes(vendor: u32) -> bool {
     is_amd(vendor) || is_nvidia(vendor) || is_intel(vendor)
 }
@@ -95,11 +95,11 @@ impl std::fmt::Display for Refusal {
         match self {
             Self::NoGpu => write!(
                 f,
-                "Rubylight needs an AMD Radeon, NVIDIA or Intel graphics card for its video encoder, and Windows lists no graphics card with a working driver on this PC. If this PC has one, install its graphics driver from amd.com/support, nvidia.com/drivers or intel.com/content/www/us/en/download-center/home.html, then try again."
+                "MintRemote needs an AMD Radeon, NVIDIA or Intel graphics card for its video encoder, and Windows lists no graphics card with a working driver on this PC. If this PC has one, install its graphics driver from amd.com/support, nvidia.com/drivers or intel.com/content/www/us/en/download-center/home.html, then try again."
             ),
             Self::NoEncoderGpu { found } => write!(
                 f,
-                "Rubylight needs an AMD Radeon, NVIDIA or Intel graphics card for its video encoder, and this PC has only {}. Install a supported graphics card and its driver, then try again.",
+                "MintRemote needs an AMD Radeon, NVIDIA or Intel graphics card for its video encoder, and this PC has only {}. Install a supported graphics card and its driver, then try again.",
                 found.join(", ")
             ),
             Self::SoftwareOnly => f.write_str(
@@ -107,19 +107,19 @@ impl std::fmt::Display for Refusal {
             ),
             Self::NoRuntime { gpu, vendor } if is_nvidia(*vendor) => write!(
                 f,
-                "This PC has an NVIDIA graphics card ({gpu}), but its driver has no NVENC video encoder (nvEncodeAPI64.dll is missing from Windows\\System32), and Rubylight cannot stream without it. Install the latest NVIDIA graphics driver from nvidia.com/drivers, restart Windows if the driver asks, then try again."
+                "This PC has an NVIDIA graphics card ({gpu}), but its driver has no NVENC video encoder (nvEncodeAPI64.dll is missing from Windows\\System32), and MintRemote cannot stream without it. Install the latest NVIDIA graphics driver from nvidia.com/drivers, restart Windows if the driver asks, then try again."
             ),
             Self::NoRuntime { gpu, vendor } if is_amd(*vendor) => write!(
                 f,
-                "This PC has an AMD graphics card ({gpu}), but its driver has no AMF video encoder (amfrt64.dll is missing from Windows\\System32), and Rubylight cannot stream without it. Install the latest AMD Radeon graphics driver from amd.com/support, restart Windows if the driver asks, then try again."
+                "This PC has an AMD graphics card ({gpu}), but its driver has no AMF video encoder (amfrt64.dll is missing from Windows\\System32), and MintRemote cannot stream without it. Install the latest AMD Radeon graphics driver from amd.com/support, restart Windows if the driver asks, then try again."
             ),
             Self::NoRuntime { gpu, .. } => write!(
                 f,
-                "This PC has an Intel graphics card ({gpu}), but its driver did not provide a working Quick Sync video encoder, and Rubylight cannot stream without it. Install the latest Intel graphics driver from intel.com/content/www/us/en/download-center/home.html, restart Windows if the driver asks, then try again."
+                "This PC has an Intel graphics card ({gpu}), but its driver did not provide a working Quick Sync video encoder, and MintRemote cannot stream without it. Install the latest Intel graphics driver from intel.com/content/www/us/en/download-center/home.html, restart Windows if the driver asks, then try again."
             ),
             Self::UnsupportedAdapter { adapter, supported } => write!(
                 f,
-                "{adapter} is not an AMD, NVIDIA or Intel graphics card, and Rubylight encodes only on those. This PC also has {supported}: connect the monitor to it, choose it under Graphics card in the console's settings, or use WGC capture, then reconnect."
+                "{adapter} is not an AMD, NVIDIA or Intel graphics card, and MintRemote encodes only on those. This PC also has {supported}: connect the monitor to it, choose it under Graphics card in the console's settings, or use WGC capture, then reconnect."
             ),
         }
     }
@@ -152,7 +152,7 @@ pub fn check(adapters: &[Adapter], runtimes: Runtimes) -> Result<(), Refusal> {
 }
 
 /// Whether a stream can encode on `adapter`, given every adapter on the PC.
-/// An adapter Rubylight cannot encode on fails with the machine-wide reason
+/// An adapter MintRemote cannot encode on fails with the machine-wide reason
 /// when no supported adapter exists, or names the one to use instead.
 pub fn check_adapter(adapter: &Adapter, all: &[Adapter]) -> Result<(), Refusal> {
     if encodes(adapter.vendor) {

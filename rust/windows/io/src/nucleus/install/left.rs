@@ -10,10 +10,10 @@ use std::path::{Path, PathBuf};
 
 /// The Nucleus folders an earlier session may have left settings in to put
 /// back: the one `configured` names (`nucleus_path`) and the copy an earlier
-/// Rubylight installed below `data`, each that is there, by the path Windows
+/// MintRemote installed below `data`, each that is there, by the path Windows
 /// resolved. Unlike [`super::installed`], neither need hold the pinned release:
 /// putting back runs nothing, so the user's settings come back from a folder
-/// Rubylight no longer runs Nucleus from. Each is otherwise checked as
+/// MintRemote no longer runs Nucleus from. Each is otherwise checked as
 /// [`super::chosen`] checks one, since SYSTEM writes there and applies what it
 /// holds to the user's hive: on a fixed drive inside this PC, named by its
 /// own full path, no link in it or on its way, below folders only SYSTEM,
@@ -96,7 +96,7 @@ pub(super) fn left_in_checked(data: &Path, configured: &str, checks: &Checks) ->
         })()
         .with_context(|| {
             format!(
-                "Rubylight doesn't put back the settings a co-op session left in {}",
+                "MintRemote doesn't put back the settings a co-op session left in {}",
                 folder.display()
             )
         });

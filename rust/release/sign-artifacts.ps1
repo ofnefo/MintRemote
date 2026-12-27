@@ -8,16 +8,16 @@ param(
 )
 $ErrorActionPreference = 'Stop'
 $distribution = Join-Path $TargetDirectory 'butterpollo-rust-release'
-# Rubylight's own binaries, signed by the "binaries" request. Keep this list
+# MintRemote's own binaries, signed by the "binaries" request. Keep this list
 # and .signpath/binaries.xml in step; rust/release/test_release.py checks.
 $binaries = @(
-    'butterpollo.exe', 'butterpollo-service.exe', 'Start Rubylight.exe',
+    'butterpollo.exe', 'butterpollo-service.exe', 'Start MintRemote.exe',
     'butterpollo-setup.exe', 'butterpollo-performance.exe',
     'butterpollo-protocol-performance.exe', 'butterpollo-video-packet-performance.exe',
     'rubylight-mcp.exe',
     'vulkan-layer/butterpollo_vulkan_layer.dll'
 )
-# Rubylight's own display driver package (rust/build.ps1): an INF, its DLL
+# MintRemote's own display driver package (rust/build.ps1): an INF, its DLL
 # and an unsigned catalog, next to install-local.ps1 and nefconc.exe. The DLL
 # is signed with the binaries, the catalog is made again from the signed DLL,
 # then the "driver" request signs it (.signpath/driver.xml); install-local.ps1
@@ -74,8 +74,8 @@ function Assert-Metadata([string]$Path) {
     # and the release: the restrictions in .signpath/*.xml.
     $expected = if ((Split-Path -Leaf $Path) -eq 'butterpollo-service.exe') { $serviceVersion } else { $Version }
     $info = (Get-Item -LiteralPath $Path).VersionInfo
-    if ($info.ProductName -ne 'Rubylight' -or $info.ProductVersion -ne $expected) {
-        throw "$Path has product '$($info.ProductName)' version '$($info.ProductVersion)', not Rubylight $expected"
+    if ($info.ProductName -ne 'MintRemote' -or $info.ProductVersion -ne $expected) {
+        throw "$Path has product '$($info.ProductName)' version '$($info.ProductVersion)', not MintRemote $expected"
     }
 }
 # A service the package took from the previous release, signed there
@@ -108,7 +108,7 @@ if ($Phase -eq 'CheckMetadata') {
         Assert-Covered $catalog $d.Path
     }
     Assert-Publisher (Join-Path $TargetDirectory "butterpollo-setup-$Version.exe")
-    Write-Host "Rubylight ${Version}: every signature is valid, timestamped and by $Subject"
+    Write-Host "MintRemote ${Version}: every signature is valid, timestamped and by $Subject"
 } elseif ($Phase -eq 'StageBinaries') {
     foreach ($name in Get-Release) {
         $source = Join-Path $distribution $name

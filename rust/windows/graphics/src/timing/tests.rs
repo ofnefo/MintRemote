@@ -386,7 +386,7 @@ fn disable_power_throttling_falls_back_to_execution_speed_on_win10() {
 #[test]
 fn wait_paced_skips_sub_lead_waits_and_decays_latched_lead_over_accumulated_deadlines() -> Result<()>
 {
-    // Regression test for Rubylight #211: sub-lead deadlines (~194 µs batches at 2.375 Gbps)
+    // Regression test for MintRemote #211: sub-lead deadlines (~194 µs batches at 2.375 Gbps)
     // must return immediately without arming Windows' ~500 µs waitable timer on every batch;
     // once accumulated deadlines exceed the lead, the timer sleeps and decays a spiked lead.
     let timer = Timer::new()?;

@@ -1,5 +1,5 @@
 //! When changed driver settings go back, and the one setting streams share: Vertical sync forced
-//! on while a stream shows Rubylight's virtual display (`nvidia_virtual_display_vsync`).
+//! on while a stream shows MintRemote's virtual display (`nvidia_virtual_display_vsync`).
 //!
 //! The forced Vertical sync is journaled under [`VSYNC_SESSION`] instead of a device, so it stays
 //! until the last stream holding it is gone, and the same worker, journal and startup recovery

@@ -1,8 +1,8 @@
 #![windows_subsystem = "windows"]
-//! Rubylight setup. Installs or updates Rubylight, replacing an installed
-//! Vibepollo, Rubylight C++, Apollo or Sunshine in place (settings, paired
+//! MintRemote setup. Installs or updates MintRemote, replacing an installed
+//! Vibepollo, MintRemote C++, Apollo or Sunshine in place (settings, paired
 //! devices, apps and drivers are kept) or keeping them and installing alongside
-//! them with its own service, ports and settings, and removes Rubylight again.
+//! them with its own service, ports and settings, and removes MintRemote again.
 //!
 //! rubylight-setup.exe [--quiet] [--install-dir <folder>] [--no-gamepad-driver]
 //!                       [--no-display-driver] [--usbip-driver | --no-usbip-driver]
@@ -75,7 +75,7 @@ use std::{
     time::{Duration, Instant, SystemTime},
 };
 
-const TITLE: &str = "Rubylight setup";
+const TITLE: &str = "MintRemote setup";
 /// How long an in-app update waits for a setup that is already running. The
 /// service's driver repair takes a moment, and the host installs a version by
 /// itself only once: giving up at once would leave the PC on the old one.
@@ -190,7 +190,7 @@ fn parse_arguments(mut args: impl Iterator<Item = String>) -> Result<Arguments, 
     if parsed.side_by_side
         && (parsed.uninstall || parsed.update || parsed.repair_drivers || parsed.repair)
     {
-        return Err("--side-by-side only applies when installing; every other run follows how Rubylight was installed".into());
+        return Err("--side-by-side only applies when installing; every other run follows how MintRemote was installed".into());
     }
     if parsed.side_by_side && parsed.replace_host {
         return Err("choose either --side-by-side or --replace-host".into());
@@ -215,15 +215,15 @@ const USAGE: &str = "rubylight-setup.exe [--quiet] [--install-dir <folder>] [--n
 rubylight-setup.exe --uninstall [--quiet] [--factory-reset] [--remove-drivers]\n\
 rubylight-setup.exe --repair-drivers [--driver display|gamepad]... [--now [--quiet]]\n\
 rubylight-setup.exe --repair [--quiet]\n\n\
---repair-drivers sets the virtual display and gamepad drivers up again from this installation, or only those --driver names. The Rubylight service runs it by itself for a driver that went missing, at most once a day per driver and version, never during a stream and never for a driver left out with --no-display-driver or --no-gamepad-driver. --now is for a person: it shows progress and the result (with --quiet only its log and exit code do) and ignores those limits, though it still refuses while a stream runs.\n\n\
---repair repairs the installed Rubylight once: it starts the service again when it is stopped or does not answer (or puts the service back when only the Apps entry and package remain), sets both drivers up again (without the daily limit, but never one left out at install) and puts back the Windows Firewall rule, the Start menu shortcut, the console certificate trust and the Apps entry.\n\n\
-A quiet setup refuses to install while Rubylight is streaming or a game or Work is still open; --end-streams ends that instead, and the client can reconnect once setup has finished.\n\n\
+--repair-drivers sets the virtual display and gamepad drivers up again from this installation, or only those --driver names. The MintRemote service runs it by itself for a driver that went missing, at most once a day per driver and version, never during a stream and never for a driver left out with --no-display-driver or --no-gamepad-driver. --now is for a person: it shows progress and the result (with --quiet only its log and exit code do) and ignores those limits, though it still refuses while a stream runs.\n\n\
+--repair repairs the installed MintRemote once: it starts the service again when it is stopped or does not answer (or puts the service back when only the Apps entry and package remain), sets both drivers up again (without the daily limit, but never one left out at install) and puts back the Windows Firewall rule, the Start menu shortcut, the console certificate trust and the Apps entry.\n\n\
+A quiet setup refuses to install while MintRemote is streaming or a game or Work is still open; --end-streams ends that instead, and the client can reconnect once setup has finished.\n\n\
 --usbip-driver installs the bundled Steam Deck and DualSense USB audio and haptics driver. It is optional, off by default, and its choice is kept for updates. --no-usbip-driver skips it without removing a shared driver.\n\n\
 --wake-on-lan turns on the wake settings of the wired network adapters, so a client can wake this PC from sleep. It is optional, off by default, and its choice is kept for updates. --no-wake-on-lan leaves the adapters as they are.\n\n\
-By default setup uninstalls Vibepollo, Apollo and Sunshine and imports their settings. --side-by-side keeps them instead: Rubylight installs alongside with its own service (RubylightService), its own ports and new settings, and clients add this PC with the port setup reports. Updates, repairs and uninstalling keep to that. Without another host on this PC it installs the same way, so another host can follow. An installed Rubylight that runs as ApolloService is refused: uninstall it first. Setup does not turn a side-by-side installation into a replacing one; uninstall it and delete its settings first.\n\n\
---installed-by is for the packages of winget and Chocolatey. Setup remembers the name, so Rubylight can say which command updates it, and removing the package also removes Rubylight's drivers. Such a quiet setup never replaces another streaming host by itself: it stops with exit code 4 until --side-by-side or --replace-host says what to do.\n\n\
-Rubylight needs an AMD Radeon GPU with its AMF video encoder, an NVIDIA GPU with its NVENC video encoder or an Intel GPU with its Quick Sync video encoder; setup explains and stops on any other PC.\n\n\
-Exit codes: 0 done, 3010 done but Windows must restart, 1223 cancelled, 4 another streaming host is installed, 5 Rubylight is streaming or something is still open, 6 no graphics card with a video encoder, 1 failed.";
+By default setup uninstalls Vibepollo, Apollo and Sunshine and imports their settings. --side-by-side keeps them instead: MintRemote installs alongside with its own service (MintRemoteService), its own ports and new settings, and clients add this PC with the port setup reports. Updates, repairs and uninstalling keep to that. Without another host on this PC it installs the same way, so another host can follow. An installed MintRemote that runs as ApolloService is refused: uninstall it first. Setup does not turn a side-by-side installation into a replacing one; uninstall it and delete its settings first.\n\n\
+--installed-by is for the packages of winget and Chocolatey. Setup remembers the name, so MintRemote can say which command updates it, and removing the package also removes MintRemote's drivers. Such a quiet setup never replaces another streaming host by itself: it stops with exit code 4 until --side-by-side or --replace-host says what to do.\n\n\
+MintRemote needs an AMD Radeon GPU with its AMF video encoder, an NVIDIA GPU with its NVENC video encoder or an Intel GPU with its Quick Sync video encoder; setup explains and stops on any other PC.\n\n\
+Exit codes: 0 done, 3010 done but Windows must restart, 1223 cancelled, 4 another streaming host is installed, 5 MintRemote is streaming or something is still open, 6 no graphics card with a video encoder, 1 failed.";
 
 fn main() {
     let started = SystemTime::now();
@@ -289,10 +289,10 @@ fn main() {
         log::open();
     }
     std::panic::set_hook(Box::new(|crash| log::crashed(&crash.to_string())));
-    // Read-only refusals first, before the UAC prompt: Rubylight streams
+    // Read-only refusals first, before the UAC prompt: MintRemote streams
     // only through AMD AMF, NVIDIA NVENC or Intel Quick Sync, and an install or update needs
     // this setup.exe to carry its package. Neither needs administrator
-    // rights to decide, so a PC that cannot run Rubylight (or a package-less
+    // rights to decide, so a PC that cannot run MintRemote (or a package-less
     // setup) is refused without ever asking to elevate.
     let installs = !args.uninstall && !args.repair_drivers && !args.repair;
     let refusal = installs.then(gpu::refusal).flatten();
@@ -306,14 +306,14 @@ fn main() {
         })
         .flatten();
     let preflight = if let Some(refusal) = refusal {
-        Some(("This PC cannot run Rubylight", anyhow::Error::new(refusal)))
+        Some(("This PC cannot run MintRemote", anyhow::Error::new(refusal)))
     } else {
         payload_problem.map(|error| {
             (
                 if args.update {
-                    "Rubylight could not be updated"
+                    "MintRemote could not be updated"
                 } else {
-                    "Rubylight could not be installed"
+                    "MintRemote could not be installed"
                 },
                 error,
             )
@@ -340,7 +340,7 @@ fn main() {
                 if !args.quiet {
                     ui::message_box(
                         TITLE,
-                        &format!("Could not start Rubylight Setup as administrator: {error:#}"),
+                        &format!("Could not start MintRemote Setup as administrator: {error:#}"),
                     );
                 }
                 1
@@ -350,7 +350,7 @@ fn main() {
     }
     if args.repair_drivers {
         // Run as SYSTEM, whose %TEMP% nobody looks in: log with the host once
-        // the profile folder is verified as Rubylight's (never follow an
+        // the profile folder is verified as MintRemote's (never follow an
         // untrusted junction as SYSTEM).
         let profile = install::profile();
         if install::prepare_profile(&profile, true).is_ok() {
@@ -379,15 +379,15 @@ fn main() {
     let _setup_lock = match lock {
         Ok(file) => Some(file),
         Err(error) if system::setup_lock_contended(&error) => {
-            log::line("another Rubylight setup is running; not starting a second one");
+            log::line("another MintRemote setup is running; not starting a second one");
             if args.repair_drivers && !args.now {
                 std::process::exit(0);
             }
             std::process::exit(refused(
                 &args,
-                "Another Rubylight setup is running",
+                "Another MintRemote setup is running",
                 &anyhow::anyhow!(
-                    "Another Rubylight setup is running on this PC. Close it, then run setup again. Nothing has been changed."
+                    "Another MintRemote setup is running on this PC. Close it, then run setup again. Nothing has been changed."
                 ),
             ));
         }
@@ -408,7 +408,7 @@ fn main() {
                 &args,
                 "The setup-wide lock could not be taken",
                 &anyhow::anyhow!(
-                    "Rubylight setup could not take its lock ({error}), so nothing has been changed. Check the Rubylight folder permissions, then run setup again."
+                    "MintRemote setup could not take its lock ({error}), so nothing has been changed. Check the MintRemote folder permissions, then run setup again."
                 ),
             ));
         }
@@ -460,7 +460,7 @@ fn main() {
                 let usbip_driver = usbip::selected(&install::profile(), args.usbip_driver);
                 let usbip_answer = args.usbip_driver;
                 let wake_on_lan = args.wake_on_lan;
-                match ui::progress(TITLE, "Updating Rubylight", true, move |progress| {
+                match ui::progress(TITLE, "Updating MintRemote", true, move |progress| {
                     let mut notes = Vec::new();
                     let mut restart_needed = false;
                     let folder = install::install_path(&folder)?;
@@ -506,7 +506,7 @@ fn main() {
                 }) {
                     Ok(true) => 3010,
                     Ok(false) => 0,
-                    Err(error) => failed(true, "Rubylight could not be updated", &error),
+                    Err(error) => failed(true, "MintRemote could not be updated", &error),
                 }
             }
             _ => failed(
@@ -597,7 +597,7 @@ fn run_install(args: &Arguments) -> i32 {
             }
         }
         // Updating from inside a stream is fine: the stream ends while
-        // Rubylight restarts and the client connects again afterwards, as
+        // MintRemote restarts and the client connects again afterwards, as
         // with Vibepollo's installer. A new side-by-side installation has no
         // host of its own to ask; the default port's answer is the other's.
         if found.current().is_some() || !side_by_side {
@@ -651,14 +651,14 @@ fn run_install(args: &Arguments) -> i32 {
             if choice.other && options {
                 pages = every_page;
             } else if choice.other {
-                if let Some(picked) = ui::pick_folder("Choose where to install Rubylight", &folder)
+                if let Some(picked) = ui::pick_folder("Choose where to install MintRemote", &folder)
                 {
                     if system::local_drive(&picked) {
                         folder = detect::chosen_folder(&picked);
                     } else {
                         ui::message_box(
                             TITLE,
-                            "Choose a folder on a drive of this PC. The Rubylight service cannot run from a network or removable drive.",
+                            "Choose a folder on a drive of this PC. The MintRemote service cannot run from a network or removable drive.",
                         );
                     }
                 }
@@ -673,7 +673,7 @@ fn run_install(args: &Arguments) -> i32 {
             let choice = ui::ask(
                 TITLE,
                 "Steam Deck and DualSense USB audio and haptics",
-                "The bundled usbip-win2 driver enables native Steam Deck controllers and DualSense USB audio for waveform haptics. A compatible client is required.\n\nInstalling it can reconnect USB devices and require a Windows restart. Setup never restarts Windows automatically. Existing USB/IP installations are kept, and this shared driver remains installed when Rubylight is removed.",
+                "The bundled usbip-win2 driver enables native Steam Deck controllers and DualSense USB audio for waveform haptics. A compatible client is required.\n\nInstalling it can reconnect USB devices and require a Windows restart. Setup never restarts Windows automatically. Existing USB/IP installations are kept, and this shared driver remains installed when MintRemote is removed.",
                 if pages.wake {
                     "Next"
                 } else {
@@ -751,7 +751,7 @@ fn run_install(args: &Arguments) -> i32 {
         side_by_side,
         installed_by: args.installed_by,
     };
-    let result = ui::progress(TITLE, "Installing Rubylight", args.quiet, move |progress| {
+    let result = ui::progress(TITLE, "Installing MintRemote", args.quiet, move |progress| {
         install::install(&options, &progress)
     });
     if let Err(error) = &result {
@@ -833,7 +833,7 @@ fn unanswered_host(args: &Arguments, found: &detect::Found) -> Option<String> {
     (!hosts.is_empty()).then(|| detect::in_words(&hosts))
 }
 fn not_installed(args: &Arguments, error: &anyhow::Error) -> i32 {
-    failed(args.quiet, "Rubylight could not be installed", error);
+    failed(args.quiet, "MintRemote could not be installed", error);
     exit::code(error)
 }
 fn run_uninstall(args: &Arguments) -> i32 {
@@ -844,13 +844,13 @@ fn run_uninstall(args: &Arguments) -> i32 {
     if !args.quiet {
         let choice = ui::ask(
             TITLE,
-            "Remove Rubylight?",
+            "Remove MintRemote?",
             if detect::side_by_side() {
-                "Streaming stops and the Rubylight service is removed. Other hosts on this PC and the drivers they use are not changed."
+                "Streaming stops and the MintRemote service is removed. Other hosts on this PC and the drivers they use are not changed."
             } else {
-                "Streaming stops and the Rubylight service is removed. Drivers stay installed unless you run uninstall with --remove-drivers; shared USBip always stays installed and can be removed separately in Windows Settings."
+                "Streaming stops and the MintRemote service is removed. Drivers stay installed unless you run uninstall with --remove-drivers; shared USBip always stays installed and can be removed separately in Windows Settings."
             },
-            "Remove Rubylight",
+            "Remove MintRemote",
             None,
             Some((
                 "Factory reset: delete all settings, paired devices, logs, clips, backups and co-op copies",
@@ -862,7 +862,7 @@ fn run_uninstall(args: &Arguments) -> i32 {
         }
         options.factory_reset = choice.checked;
     }
-    let result = ui::progress(TITLE, "Removing Rubylight", args.quiet, move |progress| {
+    let result = ui::progress(TITLE, "Removing MintRemote", args.quiet, move |progress| {
         uninstall::uninstall(&options, &progress)
     });
     match result {
@@ -870,7 +870,7 @@ fn run_uninstall(args: &Arguments) -> i32 {
             if !args.quiet {
                 ui::finished(
                     TITLE,
-                    "Rubylight was removed",
+                    "MintRemote was removed",
                     &removed.notes.join("\n\n"),
                     true,
                     None,
@@ -881,7 +881,7 @@ fn run_uninstall(args: &Arguments) -> i32 {
             }
             if removed.restart { 3010 } else { 0 }
         }
-        Err(error) => failed(args.quiet, "Rubylight could not be removed", &error),
+        Err(error) => failed(args.quiet, "MintRemote could not be removed", &error),
     }
 }
 /// Apply the Wake-on-LAN settings after an install or update. A failure is a
@@ -891,7 +891,7 @@ fn wake_on_lan_notes(install: &std::path::Path, notes: &mut Vec<String>) {
         Ok(changes) if changes.is_empty() => log::line("Wake-on-LAN: already set up"),
         Ok(changes) => log::line(format!("Wake-on-LAN is set up: {}.", changes.join("; "))),
         Err(error) => notes.push(format!(
-            "Wake-on-LAN could not be set up: {error:#}. The Rubylight console can try again."
+            "Wake-on-LAN could not be set up: {error:#}. The MintRemote console can try again."
         )),
     }
 }
@@ -1071,7 +1071,7 @@ mod tests {
             assert!(error.contains("--side-by-side only applies"), "{error}");
         }
         assert!(USAGE.contains("[--side-by-side | --replace-host]"));
-        assert!(USAGE.contains("RubylightService"));
+        assert!(USAGE.contains("MintRemoteService"));
         assert!(USAGE.contains("uninstalls Vibepollo"));
     }
     #[test]
@@ -1199,7 +1199,7 @@ mod tests {
         // that cannot be taken at all refuses too (fail closed), never a
         // continue-without-it warning.
         assert!(main.contains("system::try_setup_lock()"));
-        assert!(main.contains("Another Rubylight setup is running"));
+        assert!(main.contains("Another MintRemote setup is running"));
         assert!(main.contains("The setup-wide lock could not be taken"));
         // Built at runtime so this pin does not match its own source text.
         assert!(!main.contains(concat!("continuing without ", "it")));
@@ -1314,7 +1314,7 @@ mod tests {
     #[test]
     fn a_log_is_offered_only_to_a_user_who_can_open_it() {
         let own = Path::new(r"C:\Users\Admin\AppData\Local\Temp\setup.log");
-        let copy = Path::new(r"C:\ProgramData\Butterpollo\setup.log");
+        let copy = Path::new(r"C:\ProgramData\MintRemote\setup.log");
         // Setup runs as the user of this desktop.
         let (text, readable) = log_place(own, None, None);
         assert_eq!(text, format!("Setup log: {}", own.display()));

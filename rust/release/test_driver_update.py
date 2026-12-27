@@ -39,7 +39,7 @@ class Reading(unittest.TestCase):
         self.assertEqual(du.driver_publishers(listed), {'gamepad': {'Somebody'}, 'display': {''}})
 
     def test_setup_log_problems_are_its_warnings_errors_and_notes(self):
-        log = ('[   0.001] Rubylight setup 8.0.1 (unix time 1)\n[   0.410] warning: a device was skipped\n'
+        log = ('[   0.001] MintRemote setup 8.0.1 (unix time 1)\n[   0.410] warning: a device was skipped\n'
                '[  12.000] note: The service name could not be updated\n[  13.250] exit code 3010\n'
                '[  13.251] no warning: here\n')
         self.assertEqual(du.setup_problems(log), ['warning: a device was skipped', 'note: The service name could not be updated'])
@@ -60,7 +60,7 @@ class Reading(unittest.TestCase):
     def test_only_a_missing_graphics_card_excuses_a_codec(self):
         line = ('2026-12-22T02:00:00.000001Z  WARN butterpollo_stream::state::codec_probe: codec not advertised codec="HEVC" '
                 'reason=HEVC encoding is not available: the encoder driver refused it.')
-        missing = ' Rubylight needs an AMD Radeon, NVIDIA or Intel graphics card, and Windows lists no graphics card with a working driver on this PC.'
+        missing = ' MintRemote needs an AMD Radeon, NVIDIA or Intel graphics card, and Windows lists no graphics card with a working driver on this PC.'
         self.assertEqual(du.host_problems(line + missing), [])
         self.assertEqual(len(du.host_problems(line)), 1)
 
@@ -209,7 +209,7 @@ class Pc:
         self.system32 = root / 'System32'
         self.system32.mkdir()
         (self.system32 / 'version.dll').write_text('a library')
-        self.install, self.profile, self.portable = root / 'Rubylight', root / 'config', root / 'portable'
+        self.install, self.profile, self.portable = root / 'MintRemote', root / 'config', root / 'portable'
         self.version, self.running, self.host, self.drivers = None, False, None, {}
         self.updates, self.logs, self.killed, self.before = 0, 0, threading.Event(), {}
         self.clients, self.apps = {}, [{'name': 'Desktop', 'cmd': ''}]
@@ -220,8 +220,8 @@ class Pc:
         (self.candidate / f'rubylight-setup-{self.NEW}.exe').write_text('the candidate')
         with zipfile.ZipFile(self.candidate / 'butterpollo-rust-release.zip', 'w') as package:
             for name, text in self.package(self.NEW).items():
-                package.writestr(f'Rubylight/{name}', text)
-            package.writestr('Rubylight/licenses/Cargo.lock', f'name = "butterpollo"\nversion = "{self.NEW}"\n')
+                package.writestr(f'MintRemote/{name}', text)
+            package.writestr('MintRemote/licenses/Cargo.lock', f'name = "butterpollo"\nversion = "{self.NEW}"\n')
         # What the real one prints, without a driver.
         (self.candidate / 'installed_driver_probe.exe').write_text(
             'import sys\nif "--restart" in sys.argv:\n    print("READY", flush=True)\n    assert input() == "GONE"\n'
@@ -325,10 +325,10 @@ class Pc:
             vendors = ''.join(card['MatchingDeviceId'] for card in self.cards.values())
             encodes = 'VEN_1002' in vendors and (self.system32 / 'amfrt64.dll').is_file()
             if not (encodes if self.OLD == '7.9.7' else vendors):
-                self.log('error: This PC cannot run Rubylight')
+                self.log('error: This PC cannot run MintRemote')
                 code = 1
             elif self.version and self.version != self.OLD:
-                self.log(f'Rubylight {self.version} is newer than this installer ({self.OLD}).')
+                self.log(f'MintRemote {self.version} is newer than this installer ({self.OLD}).')
                 code = 1
             else:
                 back = self.updates > 0
@@ -421,7 +421,7 @@ class Pc:
 
     def play(self, part):
         """Runs one part of the test and returns its rows as {check: passed}."""
-        for folder in ('temp', 'config', 'Rubylight'):
+        for folder in ('temp', 'config', 'MintRemote'):
             (self.root / folder).mkdir()
         report = du.Report(self.root / 'driver-update' / 'evidence')
         user = types.SimpleNamespace(NAME='somebody', profile=self.root / 'user', start=self.start_portable)
@@ -636,7 +636,7 @@ class Needed(unittest.TestCase):
             self.assertEqual(du.watched([path]), [path])
 
     def test_a_change_to_a_watched_file_builds_the_package_it_is_tested_with(self):
-        # Without the package Rubylight Windows skips the build, and this test with it.
+        # Without the package MintRemote Windows skips the build, and this test with it.
         detect = next(step['run'] for step in workflow('.github/workflows/rust-windows.yml')['jobs']['changes']['steps']
                       if step.get('id') == 'detect')
         globs = re.findall(r"^    '([^']+)',$", detect.split('PACKAGE_GLOBS = (')[1].split('\n)')[0], re.M)

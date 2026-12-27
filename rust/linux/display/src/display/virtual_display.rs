@@ -221,13 +221,13 @@ fn config(
     hdr: bool,
 ) -> driver::DisplayConfig {
     let mode = driver::Mode::new(mode.0, mode.1, mode.2);
-    let mut config = driver::DisplayConfig::for_client(identity, "Rubylight", mode);
+    let mut config = driver::DisplayConfig::for_client(identity, "MintRemote", mode);
     if hdr {
         let caps = driver::edid::HdrCaps {
             max_nits: options.peak_nits,
             ..Default::default()
         };
-        config.edid = driver::edid::Edid::for_client(identity, "Rubylight", mode)
+        config.edid = driver::edid::Edid::for_client(identity, "MintRemote", mode)
             .with_hdr(caps)
             .build();
         config.properties |= driver::Properties::HDR;
@@ -522,7 +522,7 @@ fn kwin(identity: [u8; 16], mode: Timing) -> Result<VirtualOutput> {
     Ok(VirtualOutput::create(
         &desktop::connect()?,
         &name,
-        "Rubylight",
+        "MintRemote",
         size,
     )?)
 }

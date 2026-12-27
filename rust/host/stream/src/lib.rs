@@ -1,4 +1,4 @@
-//! Rubylight host stream runtime: Moonlight HTTP/RTSP/ENet servers, session lifecycle,
+//! MintRemote host stream runtime: Moonlight HTTP/RTSP/ENet servers, session lifecycle,
 //! capture/encode/audio/input workers, and hardware/process orchestration.
 pub mod assist;
 pub mod auto_lock;

@@ -337,7 +337,7 @@ fn inhibit_desktop() -> zbus::Result<zbus::blocking::Connection> {
         &bus,
         "org.freedesktop.ScreenSaver",
         "/org/freedesktop/ScreenSaver",
-        &("Rubylight", REASON),
+        &("MintRemote", REASON),
     ) {
         tracing::debug!(%error, "could not inhibit screen blanking");
     }

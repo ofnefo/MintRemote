@@ -1,5 +1,5 @@
-# The binary contract and portable controller profiles shared between the Rubylight
-# host and the Rubylight UMDF2 VHF virtual gamepad driver (rust/drivers/rubylight-vgamepad):
+# The binary contract and portable controller profiles shared between the MintRemote
+# host and the MintRemote UMDF2 VHF virtual gamepad driver (rust/drivers/rubylight-vgamepad):
 # control IOCTLs, HID descriptors, input/output/feature encoders, DirectInput PID force
 # feedback, Steam Controller haptic/settings rings, report pump, and lifecycle state machine.
 #
@@ -16,7 +16,7 @@ version = "0.1.0"
 edition = "2024"
 rust-version = "1.88"
 license = "MIT"
-description = "Host-driver contract and profiles of the Rubylight virtual gamepad driver"
+description = "Host-driver contract and profiles of the MintRemote virtual gamepad driver"
 publish = false
 
 [lints.rust]

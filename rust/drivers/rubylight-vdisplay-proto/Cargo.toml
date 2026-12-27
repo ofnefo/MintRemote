@@ -1,4 +1,4 @@
-# The binary contract between the Rubylight host and the Rubylight virtual display
+# The binary contract between the MintRemote host and the MintRemote virtual display
 # driver (rust/drivers/rubylight-vdisplay): control IOCTLs, the frame-push ring and the
 # mode/EDID arithmetic the driver advertises.
 #
@@ -13,7 +13,7 @@ version = "0.1.0"
 edition = "2024"
 rust-version = "1.88"
 license = "MIT OR Apache-2.0"
-description = "Host-driver contract of the Rubylight virtual display driver"
+description = "Host-driver contract of the MintRemote virtual display driver"
 publish = false
 
 [lints.rust]

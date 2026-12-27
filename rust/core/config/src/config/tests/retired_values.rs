@@ -84,7 +84,7 @@ pyrowave_critical_fec_percentage=20",
 
 #[test]
 fn rtx_hdr_settings_are_kept_and_its_peak_brightness_is_renamed() {
-    // Profiles, apps and devices saved by Vibepollo and earlier Rubylight
+    // Profiles, apps and devices saved by Vibepollo and earlier MintRemote
     // releases: the NVIDIA image enhancements read them again.
     let mut config = super::Config::parse(
         "rtx_hdr = true
@@ -403,7 +403,7 @@ fn retired_vigem_controllers_become_their_vhf_pads() {
     assert!(!migrate_app(app.as_object_mut().unwrap()));
 }
 
-/// A Vibepollo or Rubylight 2.0 file with every setting under its
+/// A Vibepollo or MintRemote 2.0 file with every setting under its
 /// earlier name, a setting this host does not know, and a comment.
 const EARLIER_NAMES: &str = "# Vibepollo\nrtss_path = D:\\Tools\\RTSS\nnvenc_force_split_encode = driver_decides\nrtx_hdr_peak_brightness = \"1400\"\nport = 48123\nframe_limiter_auto_virtual_framegen = vrr\nexperimental_packed_444 = false\nfuture_setting = kept\n";
 
@@ -563,7 +563,7 @@ fn a_setting_sent_under_an_earlier_name_is_saved_under_the_current_one() {
     assert!(!config.values.contains_key("rtss_install_path"));
 }
 
-/// A Vibepollo or earlier Rubylight file that holds `frame_limiter_auto_virtual_framegen`
+/// A Vibepollo or earlier MintRemote file that holds `frame_limiter_auto_virtual_framegen`
 /// (renamed to `virtual_display_refresh`) and `experimental_packed_444` (retired and dropped).
 #[test]
 fn the_virtual_display_refresh_keeps_its_value_and_packed_444_is_dropped() {
@@ -682,7 +682,7 @@ fn the_phase_lock_hold_setting_is_dropped() {
     assert_eq!(layer, serde_json::json!({"max_bitrate": 50000}));
 }
 
-/// An app record from Apollo, Vibepollo or an earlier Rubylight, as
+/// An app record from Apollo, Vibepollo or an earlier MintRemote, as
 /// apps.json holds it: removed switches go, renamed ones and renamed or
 /// folded overrides take their current names in the app and in its devices'
 /// blocks, and a second pass changes nothing.

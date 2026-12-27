@@ -61,7 +61,7 @@ pub const WINDOW_WAIT: Duration = Duration::from_secs(90);
 const WATCH: Duration = Duration::from_millis(100);
 /// How long the Nucleus Co-op window the console opened gets to close.
 const CLOSE_WAIT: Duration = Duration::from_secs(5);
-/// The stream's warning when Rubylight's replaced or unused handler stays.
+/// The stream's warning when MintRemote's replaced or unused handler stays.
 pub const HANDLER_NOT_REMOVED: &str = "nucleus_handler_not_removed";
 
 /// Why a co-op launch is refused, and the status its answer carries.
@@ -113,7 +113,7 @@ pub trait Pc: Send + Sync {
     /// the folder the user chose, whose refusal is an
     /// [`install::Unusable`](butterpollo_session::nucleus::install::Unusable).
     fn installed(&self, configured: &str) -> Result<Option<PathBuf>>;
-    /// Why [`Self::installed`] runs the copy an earlier Rubylight installed
+    /// Why [`Self::installed`] runs the copy an earlier MintRemote installed
     /// rather than the folder `configured` names (it holds another release),
     /// and what the console says meanwhile; None when it runs that folder.
     fn instead(&self, configured: &str) -> Option<(Unusable, String)>;
@@ -130,7 +130,7 @@ pub trait Pc: Send + Sync {
     fn catalog(&self, folder: &Path) -> Result<Catalog>;
     /// The XInput slots the PC's own controllers leave free.
     fn free_pads(&self) -> Result<usize>;
-    /// The game of `app` for Rubylight's own one-player handler: its .exe on
+    /// The game of `app` for MintRemote's own one-player handler: its .exe on
     /// this PC, for a Steam link the one Steam starts. Another launcher's
     /// link names none.
     fn one_player(&self, app: &App) -> Result<Setup, Refusal>;
@@ -155,12 +155,12 @@ pub trait Pc: Send + Sync {
     /// when it isn't that one's program
     /// ([`butterpollo_win_io::nucleus::user_copy`]).
     fn user_copy(&self, folder: &Path) -> Result<PathBuf>;
-    /// Write Rubylight's one-player handler for `setup` into the Nucleus at
+    /// Write MintRemote's one-player handler for `setup` into the Nucleus at
     /// `folder` and add its game to Nucleus' game list; with the user's own
     /// copy at `copy`, then give that copy `folder`'s handlers and add the
     /// game to its list, as the user. Refused while Nucleus Co-op runs.
     fn write_own(&self, folder: &Path, copy: Option<&Path>, setup: &Setup) -> Result<Handler>;
-    /// Remove Rubylight's handler `own`, which a hub handler replaces or no
+    /// Remove MintRemote's handler `own`, which a hub handler replaces or no
     /// game uses ([`Catalog::stale`]), and its game, also from the list of
     /// the user's own copy at `copy`, as the user; refused while Nucleus
     /// Co-op runs.
@@ -168,7 +168,7 @@ pub trait Pc: Send + Sync {
     /// What a session's start needs that doesn't need Nucleus Co-op closed
     /// (administrator rights when it runs elevated, the signed-in user, the
     /// compatibility settings an earlier session left put back, `own`'s
-    /// handler file being Rubylight's, a game list that takes `own`'s game
+    /// handler file being MintRemote's, a game list that takes `own`'s game
     /// and loses `stale`'s): checked before the console's window closes for
     /// it.
     fn ready(&self, folder: &Path, run: Run, own: Option<&Setup>, stale: &[&Handler])
@@ -246,7 +246,7 @@ fn ended(session: &coop::Session) -> Option<&End> {
 pub enum Install {
     /// No folder chosen, and no earlier install.
     Missing,
-    /// The copy an earlier Rubylight installed below the host's data.
+    /// The copy an earlier MintRemote installed below the host's data.
     Installed(PathBuf),
     /// `nucleus_path`, the folder the user chose.
     Configured(PathBuf),
@@ -275,7 +275,7 @@ impl Install {
 /// Why a launch finds no Nucleus Co-op to run.
 pub fn not_set_up() -> String {
     format!(
-        "The co-op helper is not set up: download the co-op helper {} and choose its folder on a game's Play together panel in the Rubylight console",
+        "The co-op helper is not set up: download the co-op helper {} and choose its folder on a game's Play together panel in the MintRemote console",
         butterpollo_session::nucleus::install::VERSION
     )
 }
@@ -295,7 +295,7 @@ pub enum GameStatus {
     /// Why not: the host's text, as a launch would answer it.
     Missing(Missing),
     /// Not for co-op, for `missing`, but a background stream of it runs
-    /// Rubylight's own handler, `run` says how.
+    /// MintRemote's own handler, `run` says how.
     Own { missing: Missing, run: Run },
     /// The entry's name gives it the id another app or an earlier entry
     /// already has (two apps named alike): the library can't list it.

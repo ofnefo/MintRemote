@@ -68,12 +68,12 @@ fn a_driver_script_past_the_deadline_is_not_reported_as_failed() {
 #[test]
 fn a_pc_that_refuses_the_locally_signed_driver_gets_a_note_naming_why() {
     let mut notes = Vec::new();
-    let output = "WARNUNG: [RubylightVirtualDisplay] DRIVER_UNSUPPORTED: This PC refuses a display driver signed on the PC (Smart App Control is on). A signed Rubylight release installs it; until then streams use a physical display.\n";
+    let output = "WARNUNG: [MintRemoteVirtualDisplay] DRIVER_UNSUPPORTED: This PC refuses a display driver signed on the PC (Smart App Control is on). A signed MintRemote release installs it; until then streams use a physical display.\n";
     assert!(!driver_result(0, output, &mut notes, "virtual display"));
     assert_eq!(
         notes,
         [
-            "The virtual display driver was not installed: This PC refuses a display driver signed on the PC (Smart App Control is on). A signed Rubylight release installs it; until then streams use a physical display."
+            "The virtual display driver was not installed: This PC refuses a display driver signed on the PC (Smart App Control is on). A signed MintRemote release installs it; until then streams use a physical display."
         ]
     );
 }
@@ -83,7 +83,7 @@ fn libvirtualdisplay_goes_only_once_rubylights_device_runs() {
     // Smart App Control, S mode, App Control or a failed install: the
     // driver step added a note, and the old driver stays.
     let mut notes = Vec::new();
-    let refused = "WARNING: [RubylightVirtualDisplay] DRIVER_UNSUPPORTED: Smart App Control is on, and it refuses a display driver signed on this PC, so streams use a physical display.\n";
+    let refused = "WARNING: [MintRemoteVirtualDisplay] DRIVER_UNSUPPORTED: Smart App Control is on, and it refuses a display driver signed on this PC, so streams use a physical display.\n";
     let restart = driver_result(0, refused, &mut notes, "virtual display");
     assert!(!libvirtualdisplay_replaced(
         false,
@@ -91,7 +91,7 @@ fn libvirtualdisplay_goes_only_once_rubylights_device_runs() {
         restart
     ));
     let mut notes = Vec::new();
-    let failed = "WARNING: [RubylightVirtualDisplay] DRIVER_WARNING: Rubylight display driver setup did not complete.\nWARNING: [RubylightVirtualDisplay] Installer best-effort driver action failed: Windows did not start the display driver (Error, problem 31)\n";
+    let failed = "WARNING: [MintRemoteVirtualDisplay] DRIVER_WARNING: MintRemote display driver setup did not complete.\nWARNING: [MintRemoteVirtualDisplay] Installer best-effort driver action failed: Windows did not start the display driver (Error, problem 31)\n";
     let restart = driver_result(0, failed, &mut notes, "virtual display");
     assert!(!libvirtualdisplay_replaced(
         false,
@@ -108,7 +108,7 @@ fn libvirtualdisplay_goes_only_once_rubylights_device_runs() {
     ));
 }
 /// A kept host may still use SudoVDA: its driver and HDR layer stay
-/// through every run, even with Rubylight's own device up and running.
+/// through every run, even with MintRemote's own device up and running.
 #[test]
 fn side_by_side_never_replaces_libvirtualdisplay() {
     assert!(!libvirtualdisplay_replaced(true, false, false));
@@ -120,17 +120,17 @@ fn side_by_side_never_replaces_libvirtualdisplay() {
     assert!(display_step.contains("detect::side_by_side()"));
 }
 
-/// Rubylight's own virtual gamepad driver fails or gets refused -> becomes a setup note,
+/// MintRemote's own virtual gamepad driver fails or gets refused -> becomes a setup note,
 /// and the earlier gamepad driver stays installed until replacement succeeds without reboot.
 #[test]
 fn a_failed_rubylight_gamepad_install_becomes_a_setup_note() {
     let mut notes = Vec::new();
-    let output = "WARNING: [RubylightVirtualGamepad] DRIVER_WARNING: Rubylight virtual gamepad driver setup did not complete.\nWARNING: [RubylightVirtualGamepad] Installer best-effort driver action failed: pnputil /add-driver failed with exit code 5\n";
+    let output = "WARNING: [MintRemoteVirtualGamepad] DRIVER_WARNING: MintRemote virtual gamepad driver setup did not complete.\nWARNING: [MintRemoteVirtualGamepad] Installer best-effort driver action failed: pnputil /add-driver failed with exit code 5\n";
     assert!(!driver_result(0, output, &mut notes, "virtual gamepad"));
     assert_eq!(
         notes,
         [
-            "The virtual gamepad driver could not be set up: pnputil /add-driver failed with exit code 5 The Rubylight service tries again within a day, or run \"butterpollo-setup.exe --repair-drivers --now\" in an administrator shell; the setup log has the details."
+            "The virtual gamepad driver could not be set up: pnputil /add-driver failed with exit code 5 The MintRemote service tries again within a day, or run \"butterpollo-setup.exe --repair-drivers --now\" in an administrator shell; the setup log has the details."
         ]
     );
     assert!(!libvirtualdisplay_replaced(false, true, false));
@@ -185,12 +185,12 @@ fn a_failed_libvirtualdisplay_removal_is_a_note_about_removing_it() {
 #[test]
 fn a_failed_rubylight_display_install_becomes_a_setup_note() {
     let mut notes = Vec::new();
-    let output = "WARNING: [RubylightVirtualDisplay] DRIVER_WARNING: Rubylight display driver setup did not complete.\nWARNING: [RubylightVirtualDisplay] Installer best-effort driver action failed: pnputil /add-driver failed with exit code 5\n";
-    assert!(!driver_result(0, output, &mut notes, "Rubylight display"));
+    let output = "WARNING: [MintRemoteVirtualDisplay] DRIVER_WARNING: MintRemote display driver setup did not complete.\nWARNING: [MintRemoteVirtualDisplay] Installer best-effort driver action failed: pnputil /add-driver failed with exit code 5\n";
+    assert!(!driver_result(0, output, &mut notes, "MintRemote display"));
     assert_eq!(
         notes,
         [
-            "The Rubylight display driver could not be set up: pnputil /add-driver failed with exit code 5 The Rubylight service tries again within a day, or run \"butterpollo-setup.exe --repair-drivers --now\" in an administrator shell; the setup log has the details."
+            "The MintRemote display driver could not be set up: pnputil /add-driver failed with exit code 5 The MintRemote service tries again within a day, or run \"butterpollo-setup.exe --repair-drivers --now\" in an administrator shell; the setup log has the details."
         ]
     );
     let mut notes = Vec::new();
@@ -198,7 +198,7 @@ fn a_failed_rubylight_display_install_becomes_a_setup_note() {
         0,
         "RESTART_REQUIRED\n",
         &mut notes,
-        "Rubylight display"
+        "MintRemote display"
     ));
     assert!(notes.is_empty());
 }
@@ -566,7 +566,7 @@ fn a_person_is_told_which_drivers_were_set_up_again() {
 #[test]
 fn driver_repair_rejects_reparse_points_under_install_and_drivers() -> Result<()> {
     let root = tempfile::tempdir()?;
-    let install = root.path().join("Rubylight");
+    let install = root.path().join("MintRemote");
     let display_dir = install.join("drivers").join("rubylight-display");
     std::fs::create_dir_all(&display_dir)?;
     std::fs::write(display_dir.join("install-local.ps1"), b"# ok\n")?;
@@ -921,7 +921,7 @@ fn the_packages_driver_version_is_read_in_either_encoding() {
     assert_eq!(inf_version(b"[Version]\nDriverVer=\n"), None);
 }
 /// A package without the scripts: the step fails, and setting up the drivers returns it. The
-/// steps are the test's own, so it is the same on a PC with Rubylight and changes nothing there.
+/// steps are the test's own, so it is the same on a PC with MintRemote and changes nothing there.
 #[test]
 fn a_driver_missing_from_the_package_is_returned_as_failed() {
     let package = tempfile::tempdir().unwrap();
@@ -1011,7 +1011,7 @@ fn a_gamepad_turned_off_in_device_manager_is_left_alone_and_named() -> Result<()
     assert_eq!(
         notes,
         [
-            "The virtual gamepad is turned off in Device Manager. It stays off, and its driver was not updated. To use it, enable Rubylight Virtual Gamepad under System devices there, then run setup again."
+            "The virtual gamepad is turned off in Device Manager. It stays off, and its driver was not updated. To use it, enable MintRemote Virtual Gamepad under System devices there, then run setup again."
         ]
     );
     let repair = run_repair_steps(
@@ -1047,7 +1047,7 @@ fn a_display_turned_off_in_device_manager_is_left_alone_and_named() {
     assert_eq!(
         notes,
         [
-            "The virtual display is turned off in Device Manager. It stays off, and its driver was not updated. To use it, enable Rubylight Virtual Display under Display adapters there, then run setup again."
+            "The virtual display is turned off in Device Manager. It stays off, and its driver was not updated. To use it, enable MintRemote Virtual Display under Display adapters there, then run setup again."
         ]
     );
     let step = include_str!("../drivers.rs")
@@ -1081,7 +1081,7 @@ fn that_a_device_is_turned_off_is_told_once() {
     assert!(main.contains("outcome.not_ready.iter().chain(&outcome.notes)"));
 }
 /// A device's key that held only that it was told goes with it at an
-/// uninstall, or Rubylight's own key would stay for an empty one.
+/// uninstall, or MintRemote's own key would stay for an empty one.
 #[test]
 fn forgetting_what_was_told_leaves_no_empty_key() {
     // A Windows checkout may have CRLF line ends.
@@ -1089,7 +1089,7 @@ fn forgetting_what_was_told_leaves_no_empty_key() {
     assert!(code.contains(
         "        forget_told(driver);\n        system::delete_empty_keys(HKEY_LOCAL_MACHINE, state_key(driver), host_service::KEY);"
     ));
-    // Both keys are right under Rubylight's own, where the deleting ends.
+    // Both keys are right under MintRemote's own, where the deleting ends.
     for name in ["VirtualDisplay", "VirtualGamepad"] {
         let key = format!("{}\\{name}", crate::host_service::KEY).replace('\\', "\\\\");
         assert!(code.contains(&format!("\"{key}\"")), "{key}");

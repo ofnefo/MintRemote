@@ -44,7 +44,7 @@ pub(super) struct Pages {
 impl Pages {
     /// Asks the pages `window` shows, each once. Chromium describes a page only from its first
     /// question on, as that costs it some work, and a question about its address bar is not one:
-    /// whoever used that first never heard of the page's text fields (Rubylight#338). So this is
+    /// whoever used that first never heard of the page's text fields (MintRemote#338). So this is
     /// only for a watcher that a touch device wants ([`super::Watch::On`]).
     pub(super) unsafe fn ask(&mut self, window: isize) {
         self.forget();

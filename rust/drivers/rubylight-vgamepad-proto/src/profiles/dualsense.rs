@@ -518,7 +518,7 @@ mod tests {
 
     #[test]
     fn ds5_rumble_stops_without_the_vibration_flag() {
-        // Rubylight #252: Steam and SDL end a rumble with reports that leave out the vibration flag.
+        // MintRemote #252: Steam and SDL end a rumble with reports that leave out the vibration flag.
         let report = |flag0: u8, motor: u8| {
             let mut out = [0u8; OUTPUT_REPORT_SIZE];
             out[..5].copy_from_slice(&[OUTPUT_REPORT_ID, flag0, 0, motor, motor]);

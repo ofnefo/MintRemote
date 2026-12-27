@@ -597,7 +597,7 @@ impl DeviceGuests {
             &notice_id,
             "Guest wants to join",
             &format!(
-                "{name} wants to join the running game. Click to open Rubylight and let them in."
+                "{name} wants to join the running game. Click to open MintRemote and let them in."
             ),
         );
         struct GuestNoticeGuard(String);

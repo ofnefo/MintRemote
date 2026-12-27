@@ -357,7 +357,7 @@ impl AppRoute {
                     (endpoint.id, None)
                 }
                 None => {
-                    let own = connection.create_sink(SINK, "Rubylight Game Audio", 8)?;
+                    let own = connection.create_sink(SINK, "MintRemote Game Audio", 8)?;
                     (SINK.to_owned(), Some(own))
                 }
             };

@@ -7,7 +7,7 @@
 // (`AmtPtpDeviceSpiKm/Hid.h`, MIT, Copyright 2018 Bingxing Wang).
 
 //! Standard HID report descriptors, device identities, and constants for
-//! Rubylight's first-party UMDF2 VHF virtual keyboard, mouse, and Windows
+//! MintRemote's first-party UMDF2 VHF virtual keyboard, mouse, and Windows
 //! Precision Touchpad child devices.
 //!
 //! All three use standard Windows inbox HID class drivers (`kbdhid.sys`,
@@ -16,7 +16,7 @@
 
 use crate::protocol::CONTROLLER_CONTAINER_BASE;
 
-/// pid.codes open-source vendor ID shared with Rubylight's virtual HID devices.
+/// pid.codes open-source vendor ID shared with MintRemote's virtual HID devices.
 pub const VENDOR_ID: u16 = 0x1209;
 pub const MOUSE_PRODUCT_ID: u16 = 0x52B1;
 pub const TOUCHPAD_PRODUCT_ID: u16 = 0x52B2;
@@ -48,9 +48,9 @@ pub const KEYBOARD_HARDWARE_IDS_UTF16: &[u16] = utf16_slice!(b"HID\\VID_1209&PID
 pub const MOUSE_HARDWARE_IDS_UTF16: &[u16] = utf16_slice!(b"HID\\VID_1209&PID_52B1\0\0");
 pub const TOUCHPAD_HARDWARE_IDS_UTF16: &[u16] = utf16_slice!(b"HID\\VID_1209&PID_52B2\0\0");
 
-pub const KEYBOARD_INSTANCE_ID_UTF16: &[u16] = utf16_slice!(b"RubylightKeyboard\0");
-pub const MOUSE_INSTANCE_ID_UTF16: &[u16] = utf16_slice!(b"RubylightMouse\0");
-pub const TOUCHPAD_INSTANCE_ID_UTF16: &[u16] = utf16_slice!(b"RubylightTouchpad\0");
+pub const KEYBOARD_INSTANCE_ID_UTF16: &[u16] = utf16_slice!(b"MintRemoteKeyboard\0");
+pub const MOUSE_INSTANCE_ID_UTF16: &[u16] = utf16_slice!(b"MintRemoteMouse\0");
+pub const TOUCHPAD_INSTANCE_ID_UTF16: &[u16] = utf16_slice!(b"MintRemoteTouchpad\0");
 
 // ── Keyboard & Consumer Controls ─────────────────────────────────────────────
 

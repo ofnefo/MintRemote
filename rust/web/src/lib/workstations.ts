@@ -1591,7 +1591,7 @@ export function formatReservedPortsHint(
   return `Avoid ${parts[0]}, ${parts[1]}, and ${parts[2]}.`;
 }
 
-/** True when `port` collides with Rubylight's host/game-streaming or Windows RDP port reservations. */
+/** True when `port` collides with MintRemote's host/game-streaming or Windows RDP port reservations. */
 export function isHostReservedPort(
   port: number,
   reservations: HostPortReservations = DEFAULT_HOST_PORT_RESERVATIONS,
@@ -1609,9 +1609,9 @@ export function formatHostPortConflict(
     return `Port ${port} is reserved by Windows Remote Desktop (RDP). Choose another port such as ${DEFAULT_WORK_PORT}.`;
   }
   if (port >= reservations.spanStart && port <= reservations.spanEnd) {
-    return `Port ${port} collides with Rubylight’s game streaming ports (${reservations.spanStart}–${reservations.spanEnd}). Choose another port such as ${DEFAULT_WORK_PORT}.`;
+    return `Port ${port} collides with MintRemote’s game streaming ports (${reservations.spanStart}–${reservations.spanEnd}). Choose another port such as ${DEFAULT_WORK_PORT}.`;
   }
-  return `Port ${port} is already reserved by another Rubylight host service. Choose another port such as ${DEFAULT_WORK_PORT}.`;
+  return `Port ${port} is already reserved by another MintRemote host service. Choose another port such as ${DEFAULT_WORK_PORT}.`;
 }
 
 const MAX_SAFE_BIGINT = BigInt(Number.MAX_SAFE_INTEGER);
@@ -1861,7 +1861,7 @@ export function inferFolderDisplayName(path: string): string {
   return base.replace(/[\/\\:]/g, '').trim().slice(0, MAX_WORKSTATION_NAME_BYTES);
 }
 
-/** Extract a valid local Windows `.exe` path from a Rubylight Games/Apps `cmd` string, if present. */
+/** Extract a valid local Windows `.exe` path from a MintRemote Games/Apps `cmd` string, if present. */
 export function extractLibraryExecutable(cmd?: string | null): string | null {
   if (typeof cmd !== 'string') return null;
   const trimmed = cmd.trim();
@@ -2344,7 +2344,7 @@ export function manualRepairGuidance(repair: WorkstationRepairAction): ManualRep
       };
     case 'configure_virtual_audio':
       return {
-        note: 'Work plays its sound through Steam Streaming Speakers. Rubylight adds it from Steam the first time a stream needs it. Make sure Windows Sound settings list it as enabled and not as a default device, or turn off isolated playback, then re-check PC readiness.',
+        note: 'Work plays its sound through Steam Streaming Speakers. MintRemote adds it from Steam the first time a stream needs it. Make sure Windows Sound settings list it as enabled and not as a default device, or turn off isolated playback, then re-check PC readiness.',
         actionLabel: 'Re-check PC',
         opensSetup: false,
       };

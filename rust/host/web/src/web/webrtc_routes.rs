@@ -246,7 +246,7 @@ fn play_refused(h: &Shared, connection: &Connection, path: &str) -> Option<Respo
     if !h.config.read().unwrap().webrtc_server() {
         return Some(error(
             StatusCode::NOT_FOUND,
-            "turn on the WebRTC server in the Rubylight console to play in the browser",
+            "turn on the WebRTC server in the MintRemote console to play in the browser",
         ));
     }
     None
@@ -375,7 +375,7 @@ pub const GUEST_POLICY: &str = "default-src 'self'; script-src 'self'; style-src
 pub(super) async fn favicon() -> impl IntoResponse {
     (
         [(header::CONTENT_TYPE, "image/svg+xml")],
-        "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\"><rect width=\"32\" height=\"32\" rx=\"8\" fill=\"#c41242\"/><text x=\"16\" y=\"24\" font-family=\"sans-serif\" font-size=\"24\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#ffffff\">R</text></svg>",
+        "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\"><rect x=\"1\" y=\"1\" width=\"30\" height=\"30\" rx=\"8\" fill=\"#087f70\"/><path d=\"M8 22V10.5L16 17l8-6.5V22\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"23.5\" cy=\"8.5\" r=\"1.7\" fill=\"#ffffff\"/></svg>",
     )
 }
 
@@ -405,7 +405,7 @@ pub(super) async fn site(state: State<Shared>, method: Method, uri: axum::http::
             (header::CACHE_CONTROL, "no-store"),
             (header::CONTENT_SECURITY_POLICY, "default-src 'none'; frame-ancestors 'none'"),
         ],
-        "<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><title>Rubylight</title></head><body><h1>Rubylight web assets not found</h1><p>Build <code>rust/web</code> or pass <code>--assets &lt;dir&gt;</code> containing <code>index.html</code>.</p></body></html>",
+        "<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><title>MintRemote</title></head><body><h1>MintRemote web assets not found</h1><p>Build <code>rust/web</code> or pass <code>--assets &lt;dir&gt;</code> containing <code>index.html</code>.</p></body></html>",
     )
         .into_response()
 }
@@ -462,7 +462,7 @@ pub(super) fn app_file(
     }
     if kind.starts_with("text/html") {
         // Preserve no-store while forcing immediate revalidation so browser tabs
-        // pick up upgraded builds without requiring Ctrl+F5 (Rubylight#144).
+        // pick up upgraded builds without requiring Ctrl+F5 (MintRemote#144).
         headers.insert(
             header::CACHE_CONTROL,
             "no-cache, no-store, must-revalidate".parse().unwrap(),

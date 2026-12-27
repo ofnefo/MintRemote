@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { after, before, test } from 'node:test';
 import { createTestServer } from './test-server.mjs';
 
-// Rubylight 7.0's pairing cinema: the guided frame around the pairing panel.
+// MintRemote 7.0's pairing cinema: the guided frame around the pairing panel.
 globalThis.location = new URL('http://localhost/');
 globalThis.window = new EventTarget();
 let server, render, steps, Cinema, AccessChoice;

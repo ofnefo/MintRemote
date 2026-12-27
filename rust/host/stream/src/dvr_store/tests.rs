@@ -374,7 +374,7 @@ fn recovery_leaves_files_a_running_stream_writes() {
 
 #[test]
 fn the_folder_and_quota_come_from_the_settings() {
-    let dir = std::env::temp_dir().join("Rubylight").join("config");
+    let dir = std::env::temp_dir().join("MintRemote").join("config");
     let file = dir.join("sunshine.conf");
     let config = Config::parse("").unwrap();
     assert_eq!(clips_dir(&file, &config), dir.join("clips"));
@@ -398,7 +398,7 @@ fn network_and_device_clips_folders_are_refused_without_touching_disk() {
     for raw in [r"\\server\share", r"\\.\pipe\x", "NUL"] {
         let config = Config::parse(&format!("dvr_directory = {raw}\n")).unwrap();
         let dir = clips_dir(
-            Path::new(r"C:\ProgramData\Butterpollo\config\sunshine.conf"),
+            Path::new(r"C:\ProgramData\MintRemote\config\sunshine.conf"),
             &config,
         );
         assert!(refused(&dir), "{raw}");

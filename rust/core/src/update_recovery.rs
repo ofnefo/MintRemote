@@ -292,7 +292,7 @@ mod tests {
     fn an_interrupted_update_is_rolled_back_unless_setup_runs() -> Result<()> {
         let root = tempfile::tempdir()?;
         let profile = root.path().join("config");
-        let install = root.path().join("Butterpollo");
+        let install = root.path().join("MintRemote");
         let backup = profile.join("updates/transaction-1-2/previous");
         std::fs::create_dir_all(&backup)?;
         std::fs::create_dir_all(install.join("assets"))?;
@@ -368,7 +368,7 @@ mod tests {
     fn restore_continues_past_a_file_it_cannot_put_back() -> Result<()> {
         let root = tempfile::tempdir()?;
         let backup = root.path().join("previous");
-        let install = root.path().join("Butterpollo");
+        let install = root.path().join("MintRemote");
         std::fs::create_dir_all(&backup)?;
         std::fs::create_dir_all(&install)?;
         std::fs::write(backup.join("a.dll"), "previous a")?;
@@ -392,7 +392,7 @@ mod tests {
     fn an_update_that_stopped_before_its_backup_is_recorded_as_failed() -> Result<()> {
         let root = tempfile::tempdir()?;
         let profile = root.path().join("config");
-        let install = root.path().join("Butterpollo");
+        let install = root.path().join("MintRemote");
         let other = root.path().join("Other");
         std::fs::create_dir_all(&profile)?;
         std::fs::create_dir(&install)?;
@@ -463,7 +463,7 @@ mod tests {
     fn before_backup_leaves_a_live_setup_process_alone_and_fails_when_gone() -> Result<()> {
         let root = tempfile::tempdir()?;
         let profile = root.path().join("config");
-        let install = root.path().join("Butterpollo");
+        let install = root.path().join("MintRemote");
         std::fs::create_dir_all(&profile)?;
         std::fs::create_dir(&install)?;
         let path = profile.join("update-result.json");

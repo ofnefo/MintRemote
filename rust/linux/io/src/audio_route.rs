@@ -217,7 +217,7 @@ fn find<'a>(available: &'a [Endpoint], wanted: &str) -> Option<&'a Endpoint> {
 }
 /// Makes the host's sink with `channels`, which replaces one of another layout.
 fn own_sink(connection: &Arc<Connection>, channels: usize) -> Result<VirtualSink> {
-    published_sink(connection, SPEAKERS, "Rubylight Speakers", channels).map(|(sink, _)| sink)
+    published_sink(connection, SPEAKERS, "MintRemote Speakers", channels).map(|(sink, _)| sink)
 }
 
 fn published_sink(

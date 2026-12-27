@@ -19,7 +19,7 @@ pub struct Monitor {
 }
 /// The manufacturer in the virtual display driver's EDIDs, as compositors show it: the PNP id
 /// or, from a database that knows it, a name.
-const OWN_MAKES: [&str; 2] = ["RBL", "Rubylight"];
+const OWN_MAKES: [&str; 2] = ["RBL", "MintRemote"];
 
 impl Monitor {
     pub(crate) fn of(head: &Head) -> Self {
@@ -70,7 +70,7 @@ impl Monitor {
         .iter()
         .any(|value| value.eq_ignore_ascii_case(hint))
     }
-    /// Whether this is a Rubylight virtual display rather than a physical one.
+    /// Whether this is a MintRemote virtual display rather than a physical one.
     pub fn is_rubylight(&self) -> bool {
         self.monitor_device_path.starts_with("rubylight:")
     }

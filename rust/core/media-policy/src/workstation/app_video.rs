@@ -1065,10 +1065,10 @@ mod tests {
         let mut config = Config::default();
         config.values.insert("encoder".into(), "amf".into());
         for (key, value) in [
-            ("credentials_file", r"C:\ProgramData\Butterpollo\creds.json"),
-            ("file_state", r"C:\ProgramData\Butterpollo\state.json"),
-            ("cert", r"C:\ProgramData\Butterpollo\cert.pem"),
-            ("pkey", r"C:\ProgramData\Butterpollo\key.pem"),
+            ("credentials_file", r"C:\ProgramData\MintRemote\creds.json"),
+            ("file_state", r"C:\ProgramData\MintRemote\state.json"),
+            ("cert", r"C:\ProgramData\MintRemote\cert.pem"),
+            ("pkey", r"C:\ProgramData\MintRemote\key.pem"),
             (
                 "shared_folders",
                 r#"[{"id":"docs","name":"Docs","path":"D:\\Secret"}]"#,

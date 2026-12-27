@@ -9,7 +9,7 @@ use std::{
 };
 type Tuning = BTreeMap<String, i64>;
 /// The driver profile settings NVIDIA's own RTX HDR reads for a game, with
-/// their range in the profile and the offset to Rubylight's values. The
+/// their range in the profile and the offset to MintRemote's values. The
 /// profile's peak brightness (0x00dd48fc) is the PC monitor's; a stream uses
 /// the device's screen (`hdr_peak_brightness`) instead.
 const SETTINGS: [(&str, u32, u32, u32, i64); 3] = [
@@ -17,7 +17,7 @@ const SETTINGS: [(&str, u32, u32, u32, i64); 3] = [
     ("rtx_hdr_contrast", 0x00dd_48fe, 0, 200, -100),
     ("rtx_hdr_saturation", 0x00dd_48ff, 0, 200, -100),
 ];
-/// Rubylight's values from one profile's settings, read by `read`; only
+/// MintRemote's values from one profile's settings, read by `read`; only
 /// values in range count, and `own_only` keeps those stored in the profile
 /// itself rather than inherited.
 fn values(read: &mut dyn FnMut(u32) -> Option<Value>, own_only: bool) -> Tuning {

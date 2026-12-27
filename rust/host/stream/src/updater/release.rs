@@ -5,7 +5,7 @@ use serde_json::Value;
 use std::time::Duration;
 
 /// The repository was RamazanKara/Butterpollo until the product became
-/// Rubylight. Before the rename only the old name answers; after it, the old
+/// MintRemote. Before the rename only the old name answers; after it, the old
 /// name redirects to an API address `client` refuses, so the new one is first.
 pub(crate) const REPOSITORIES: [&str; 2] = ["RamazanKara/Rubylight", "RamazanKara/Butterpollo"];
 /// Installer names, current first. Releases also carry the old name so that
@@ -98,7 +98,7 @@ pub(super) fn named_installer(
         .iter()
         .map(|repository| format!("https://github.com/{repository}/releases/download/{tag}/{name}"))
         .find(|url| asset["browser_download_url"] == *url)
-        .context("installer is not from the Rubylight release repository")?;
+        .context("installer is not from the MintRemote release repository")?;
     let digest = asset["digest"]
         .as_str()
         .and_then(|s| s.strip_prefix("sha256:"))
@@ -129,7 +129,7 @@ pub(super) fn client_with(timeout: Option<Duration>) -> Result<reqwest::Client> 
         builder = builder.timeout(timeout);
     }
     Ok(builder
-        .user_agent("Rubylight")
+        .user_agent("MintRemote")
         .redirect(reqwest::redirect::Policy::custom(|attempt| {
             let url = attempt.url();
             if attempt.previous().len() < 5

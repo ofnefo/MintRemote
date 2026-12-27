@@ -609,7 +609,7 @@ class ElevatedHelper(unittest.TestCase):
         source = (pathlib.Path(__file__).parent / 'e2e.py').read_text(encoding='utf-8')
         function = next(node for node in ast.parse(source).body
                         if isinstance(node, ast.FunctionDef) and node.name == '_run_elevated_steps')
-        names = dict(ELEVATED_REQUEST_DIR=folder, ELEVATED_TASK_NAME='RubylightWebrtcE2eHost',
+        names = dict(ELEVATED_REQUEST_DIR=folder, ELEVATED_TASK_NAME='MintRemoteWebrtcE2eHost',
                      json=json, os=os, subprocess=subprocess, time=time)
         exec(compile(ast.Module([function], []), 'e2e.py', 'exec'), names)
         with patch('subprocess.run', side_effect=answers), patch('subprocess.CREATE_NO_WINDOW', 0, create=True):

@@ -1,8 +1,8 @@
 //! Removes the libvirtualdisplay (Sunshine/Vibepollo) virtual display driver
-//! that Rubylight installed before it moved to its own driver: the
+//! that MintRemote installed before it moved to its own driver: the
 //! `Root\SunshineVirtualDisplay` device, its driver packages and its Vulkan
 //! HDR layer registration. Setup runs it on an install or update once
-//! Rubylight's own device runs, and the uninstall with the drivers; with
+//! MintRemote's own device runs, and the uninstall with the drivers; with
 //! nothing left it changes nothing. Elevated.
 //!
 //! The SignPath Foundation certificate the old driver added to
@@ -63,7 +63,7 @@ pub fn remove(windows: &mut impl Windows) -> Removal {
 
 fn steps(windows: &mut impl Windows, restart: &mut bool) -> Result<()> {
     remove_driver_package(windows, HARDWARE_ID, CATALOG, "libvirtualdisplay", restart)?;
-    // Both registry views; Rubylight registers its own layer.
+    // Both registry views; MintRemote registers its own layer.
     for view in [View::Native64, View::Wow32] {
         let Some(names) = windows.layers(view)? else {
             continue;

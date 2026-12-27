@@ -141,7 +141,7 @@
 
   function remove() {
     chosen = null;
-    // Desktop goes back to the picture Rubylight brings, which other clients show.
+    // Desktop goes back to the picture MintRemote brings, which other clients show.
     draft.setCover(savedPath ? broughtPicture(draft.app.name) : (draft.saved['image-path'] ?? ''));
   }
 </script>

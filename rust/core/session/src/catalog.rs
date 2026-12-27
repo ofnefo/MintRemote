@@ -249,12 +249,12 @@ pub fn artwork(app: &App, assets: &Path) -> PathBuf {
         fallback
     }
 }
-/// The pictures Rubylight brings: `box.png` for an app without a cover and the ones its own
+/// The pictures MintRemote brings: `box.png` for an app without a cover and the ones its own
 /// entries, Desktop and Steam Big Picture, start with.
 const BUILT_IN: [&str; 4] = ["box.png", "desktop.png", "desktop-alt.png", "steam.png"];
 
 /// The cover somebody chose or a launcher brought, for Nightjar's library. `None` for an app that
-/// has only a picture Rubylight brings: Nightjar draws such an app itself, while other clients
+/// has only a picture MintRemote brings: Nightjar draws such an app itself, while other clients
 /// still get [`artwork`].
 pub fn own_artwork(app: &App, assets: &Path) -> Option<PathBuf> {
     let path = artwork(app, assets);

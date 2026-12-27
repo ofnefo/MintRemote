@@ -77,7 +77,7 @@
       <p class="state" role="status">No game on this PC has “{query.trim()}” in its name.</p>
     {:else if !focused}
       <h1>No games yet</h1>
-      <p class="state">Add them in the Rubylight console on your PC.</p>
+      <p class="state">Add them in the MintRemote console on your PC.</p>
     {:else}
       {#if locked}
         <p class="locked" role="status">{locked}</p>

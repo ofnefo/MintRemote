@@ -29,7 +29,7 @@ async fn another_release_kept_runs_the_earlier_install_with_a_notice_and_is_neve
     let pc = Arc::new(fake::Pc::installed());
     let why = r"The co-op helper in D:\Old isn't version 2.4.2: download 2.4.2 from its release page and choose its folder";
     let notice = format!(
-        r"{why}. Until then Rubylight runs the co-op helper 2.4.2 an earlier Rubylight installed, in C:\Nucleus"
+        r"{why}. Until then MintRemote runs the co-op helper 2.4.2 an earlier MintRemote installed, in C:\Nucleus"
     );
     *pc.instead.lock().unwrap() = Some((
         Unusable {
@@ -39,7 +39,7 @@ async fn another_release_kept_runs_the_earlier_install_with_a_notice_and_is_neve
         notice.clone(),
     ));
     f.host.nucleus.use_pc(pc.clone());
-    // Kept by an earlier Rubylight: the earlier install runs, and says why.
+    // Kept by an earlier MintRemote: the earlier install runs, and says why.
     kept_by_hand(&f, r"D:\Old");
     let install = panel(&f).await["install"].clone();
     assert_eq!(install["state"], "configured");
@@ -72,7 +72,7 @@ async fn a_refused_folder_is_never_kept_and_says_why() {
         ),
         (
             Problem::Untrusted,
-            r"Rubylight doesn't run the co-op helper from D:\Downloads",
+            r"MintRemote doesn't run the co-op helper from D:\Downloads",
         ),
     ] {
         pc.unusable.lock().unwrap().insert(
@@ -165,7 +165,7 @@ async fn open_answers_503_when_the_folder_could_not_be_checked() {
 async fn choosing_a_folder_and_open_are_refused_without_the_service() {
     let f = Fixture::new();
     let pc = Arc::new(fake::Pc::installed());
-    let why = "Co-op sessions need the host to run as the Rubylight Windows service, which starts the co-op helper as the signed-in user";
+    let why = "Co-op sessions need the host to run as the MintRemote Windows service, which starts the co-op helper as the signed-in user";
     *pc.unavailable.lock().unwrap() = Some(why.into());
     f.host.nucleus.use_pc(pc.clone());
     for (path, body) in [
@@ -283,7 +283,7 @@ async fn each_game_with_an_exe_shows_its_coop_status() {
              "handler": null, "players": null, "runs": null, "entry": "Counter-Strike 2 (Co-op)"},
             {"app": "portal1", "name": "Portal", "status": "launcher", "reason": null,
              "handler": null, "players": null, "runs": null, "entry": "Portal (Co-op)"},
-            // Rubylight's own handler: as the user, or elevated as the
+            // MintRemote's own handler: as the user, or elevated as the
             // game asks.
             {"app": "ice", "name": "Ice", "status": "no_handler", "reason": no_handler("Ice"),
              "handler": null, "players": null, "runs": "user", "entry": "Ice (Co-op)"},
@@ -365,11 +365,11 @@ async fn each_game_with_an_exe_shows_its_coop_status() {
     #[cfg(windows)]
     assert_eq!(
         body["open_refusal"],
-        "The co-op helper needs administrator rights, and Windows' Administrator protection keeps them from Rubylight, so the co-op helper can't open on this PC; games Rubylight adds itself still stream if they need no administrator rights"
+        "The co-op helper needs administrator rights, and Windows' Administrator protection keeps them from MintRemote, so the co-op helper can't open on this PC; games MintRemote adds itself still stream if they need no administrator rights"
     );
     assert_eq!(
         body["games"][0]["reason"],
-        "The co-op helper needs administrator rights for a hub handler, and Windows' Administrator protection keeps them from Rubylight, so the co-op helper can't run this game on this PC; games Rubylight adds itself still stream if they need no administrator rights"
+        "The co-op helper needs administrator rights for a hub handler, and Windows' Administrator protection keeps them from MintRemote, so the co-op helper can't run this game on this PC; games MintRemote adds itself still stream if they need no administrator rights"
     );
     // Before Nucleus Co-op is set up nothing is known yet.
     *pc.installed.lock().unwrap() = None;

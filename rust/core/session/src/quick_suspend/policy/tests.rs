@@ -184,7 +184,7 @@ fn every_refusal_reads_as_plain_english() {
             reason: Reason::NoOwnedProcess,
             program: None
         }),
-        "Only games started by Rubylight can be paused."
+        "Only games started by MintRemote can be paused."
     );
 }
 

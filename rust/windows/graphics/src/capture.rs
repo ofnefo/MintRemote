@@ -1,5 +1,5 @@
 //! Windows screen and window capture backends (WGC, WGC user-session helper,
-//! Desktop Duplication, Rubylight virtual display driver push, and AMD Direct Capture),
+//! Desktop Duplication, MintRemote virtual display driver push, and AMD Direct Capture),
 //! plus GPU/display enumeration and bounded snapshot pooling.
 
 use crate::text::from_wide;
@@ -112,7 +112,7 @@ pub enum Capture {
     Wgc(Box<Wgc>),
     WgcWorker(Box<bridge::Session>),
     Dxgi(Box<Duplication>),
-    /// Frames pushed by Rubylight's own virtual display driver.
+    /// Frames pushed by MintRemote's own virtual display driver.
     IddPush(Box<idd_push::Session>),
     /// AMD Direct Capture: the Radeon driver's presented surface, which
     /// AMD Fluid Motion Frames' generated frames reach.
@@ -318,7 +318,7 @@ impl Capture {
         if WindowTarget::parse(name)?.is_some() {
             return Self::new_options_with_env(name, kind, hdr, config, warnings, env);
         }
-        // Rubylight's display driver pushes its frames itself; without it, or when it
+        // MintRemote's display driver pushes its frames itself; without it, or when it
         // fails, the stream keeps the usual WGC/DDX path.
         if let Some(result) = env::try_idd_push(name, kind, hdr, config, &warnings, env) {
             return result;

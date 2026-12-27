@@ -67,7 +67,7 @@ fn the_catalog_reads_handlers_and_only_the_list_nucleus_reads() {
 fn nucleus_lists_the_game_rubylight_adds() {
     // #59: Nucleus Co-op 2.4.2 reads only content\userprofile.json, so a
     // game added to the AppData list was never shown, nothing was
-    // selected, and the profile Rubylight never appeared.
+    // selected, and the profile MintRemote never appeared.
     let nucleus = tempfile::tempdir().unwrap();
     let game = tempfile::tempdir().unwrap();
     let exe = game.path().join("AC4BFSP.exe");
@@ -179,7 +179,7 @@ fn rubylights_handler_is_written_and_its_game_added_beside_the_users() {
     // A file with our name that someone else wrote stays as it is.
     std::fs::write(&file, HANDLER).unwrap();
     let error = write_own(nucleus.path(), &setup).unwrap_err().to_string();
-    assert!(error.contains("is not Rubylight's handler"), "{error}");
+    assert!(error.contains("is not MintRemote's handler"), "{error}");
     assert_eq!(std::fs::read_to_string(&file).unwrap(), HANDLER);
 
     // A game list the host cannot read is left alone, loudly.
@@ -295,7 +295,7 @@ fn a_game_that_refused_the_hooks_gets_the_next_way_down_to_none() {
     let setup = Setup::new(r"D:\Games\Black Flag\ACBlackFlag.exe", "Black Flag", None);
     let other = Setup::new(r"D:\Games\Other\Game.exe", "Other", None);
     let file = nucleus.path().join("handlers").join(setup.file());
-    let kept = nucleus.path().join("Rubylight-injection-2.json");
+    let kept = nucleus.path().join("MintRemote-injection-2.json");
     let written = |way: Inject| {
         write_own(nucleus.path(), &setup).unwrap();
         let text = std::fs::read_to_string(&file).unwrap();
@@ -337,14 +337,14 @@ fn a_game_that_refused_the_hooks_gets_the_next_way_down_to_none() {
     // game kept there starts at the first way again.
     let older = tempfile::tempdir().unwrap();
     let game = r#"{"Games": {"d:\\games\\black flag\\acblackflag.exe": "none"}}"#;
-    std::fs::write(older.path().join("Rubylight-injection.json"), game).unwrap();
+    std::fs::write(older.path().join("MintRemote-injection.json"), game).unwrap();
     let list = r#"{"Games": ["d:\\games\\black flag\\acblackflag.exe"]}"#;
-    std::fs::write(older.path().join("Rubylight-unhooked.json"), list).unwrap();
+    std::fs::write(older.path().join("MintRemote-unhooked.json"), list).unwrap();
     assert_eq!(
         inject_for(older.path(), &setup.exe_path).unwrap(),
         Inject::default()
     );
-    // A file Rubylight can't read is loud, never taken for the first way.
+    // A file MintRemote can't read is loud, never taken for the first way.
     for broken in [
         "{",
         r#"{"Games": []}"#,
@@ -391,7 +391,7 @@ fn ours_goes_once_the_user_adds_the_game_with_a_hub_handler() {
     // A hub handler is never removed as ours.
     let error = remove_own(nucleus.path(), &after.handlers[0]).unwrap_err();
     assert!(
-        error.to_string().contains("is not Rubylight's handler"),
+        error.to_string().contains("is not MintRemote's handler"),
         "{error}"
     );
     assert!(handlers.join("Borderlands 2.js").exists());

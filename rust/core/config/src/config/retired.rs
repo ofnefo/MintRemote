@@ -24,7 +24,7 @@ pub use fold::{
 };
 pub(super) use fold::{fold_min_qp, fold_min_qp_values};
 
-/// Settings whose values select features Rubylight removed. A value of
+/// Settings whose values select features MintRemote removed. A value of
 /// `key` that `retired` matches is replaced by `current` wherever the host
 /// reads settings, and a value read from sunshine.conf is reported once
 /// (`Config::load_retiring`).

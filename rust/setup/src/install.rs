@@ -73,7 +73,7 @@ pub struct Outcome {
     pub web_port: u16,
     pub side_by_side: bool,
     pub restart_needed: bool,
-    /// Why Rubylight does not answer although setup was to start it.
+    /// Why MintRemote does not answer although setup was to start it.
     pub not_ready: Option<String>,
     pub notes: Vec<String>,
 }
@@ -105,19 +105,19 @@ fn secure_profile_again(
         ),
     });
 }
-/// Rubylight's own processes.
+/// MintRemote's own processes.
 pub const OWN_PROCESSES: [&str; 5] = [
     "butterpollo.exe",
     "butterpollo-service.exe",
-    "Start Rubylight.exe",
+    "Start MintRemote.exe",
     "Start Butterpollo.exe",
     "rubylight-mcp.exe",
 ];
-/// Processes of Rubylight and of the hosts it replaces.
+/// Processes of MintRemote and of the hosts it replaces.
 pub const HOST_PROCESSES: [&str; 11] = [
     "butterpollo.exe",
     "butterpollo-service.exe",
-    "Start Rubylight.exe",
+    "Start MintRemote.exe",
     "Start Butterpollo.exe",
     "rubylight-mcp.exe",
     "sunshine.exe",
@@ -127,12 +127,12 @@ pub const HOST_PROCESSES: [&str; 11] = [
     "playnite-launcher.exe",
     "playnite_launcher.exe",
 ];
-const SERVICE_DISPLAY_NAME: &str = "Rubylight";
+const SERVICE_DISPLAY_NAME: &str = "MintRemote";
 const SERVICE_DESCRIPTION: &str = "Streams games and the desktop to Moonlight and Artemis clients.";
 pub fn profile() -> PathBuf {
     static ROOT: std::sync::OnceLock<PathBuf> = std::sync::OnceLock::new();
     ROOT.get_or_init(|| {
-        let root = system::program_data().join("Butterpollo");
+        let root = system::program_data().join("MintRemote");
         // `prepare_profile` says it when somebody else's link is on the way.
         system::followed(&root).unwrap_or(root)
     })
@@ -145,13 +145,13 @@ pub(crate) fn install_path(folder: &Path) -> Result<PathBuf> {
 /// The product was called Butterpollo before rc.30. Its firewall rule and
 /// Start menu entry carry the name, so setup replaces the old ones; the
 /// service, folders and file names keep theirs so upgrades stay in place.
-pub const FIREWALL_RULE: &str = "Rubylight";
+pub const FIREWALL_RULE: &str = "MintRemote";
 pub const LEGACY_FIREWALL_RULE: &str = "Butterpollo";
 pub fn start_menu_link() -> PathBuf {
-    system::program_data().join("Microsoft\\Windows\\Start Menu\\Programs\\Rubylight.lnk")
+    system::program_data().join("Microsoft\\Windows\\Start Menu\\Programs\\MintRemote.lnk")
 }
 pub fn password_reset_link() -> PathBuf {
-    start_menu_link().with_file_name("Reset Rubylight password.lnk")
+    start_menu_link().with_file_name("Reset MintRemote password.lnk")
 }
 pub fn legacy_start_menu_link() -> PathBuf {
     system::program_data().join("Microsoft\\Windows\\Start Menu\\Programs\\Butterpollo.lnk")
@@ -169,11 +169,11 @@ pub fn refresh_entries(install: &Path, notes: &mut Vec<String>) {
 }
 /// Initial setup, repair and upgrades all install the same two local actions.
 fn shortcuts(install: &Path, notes: &mut Vec<String>) {
-    let launcher = install.join("Start Rubylight.exe");
+    let launcher = install.join("Start MintRemote.exe");
     match system::shortcut(
         &start_menu_link(),
         &launcher,
-        "Open the Rubylight console",
+        "Open the MintRemote console",
         "",
     ) {
         Ok(()) => {
@@ -193,7 +193,7 @@ fn password_shortcut(link: &Path, launcher: &Path) -> Result<()> {
     system::shortcut(
         link,
         launcher,
-        "Reset the Rubylight console password on this PC",
+        "Reset the MintRemote console password on this PC",
         "--reset-password",
     )
 }
@@ -202,7 +202,7 @@ pub fn refresh_service_name() -> Result<()> {
     system::set_service_display_name(detect::service(), SERVICE_DISPLAY_NAME)
 }
 /// What a full installation does to other hosts. Replacing, it takes them all
-/// over; side by side, it leaves them alone and acts only on what is Rubylight's.
+/// over; side by side, it leaves them alone and acts only on what is MintRemote's.
 #[derive(Debug, PartialEq)]
 struct Takeover {
     /// Services stopped first, restarted if setup fails before removing a host.
@@ -257,7 +257,7 @@ pub fn install(options: &Options, progress: &Progress) -> Result<Outcome> {
 /// run no longer finds it to say so.
 fn moved_aside(error: anyhow::Error, aside: &Path) -> anyhow::Error {
     anyhow!(
-        "{error:#}\n\nSetup moved an earlier Rubylight settings folder to {}.",
+        "{error:#}\n\nSetup moved an earlier MintRemote settings folder to {}.",
         aside.display()
     )
 }
@@ -328,13 +328,13 @@ fn install_with(
             outside_other_hosts(&found, &install)?;
         }
     }
-    // An installed Rubylight identifies its profile, even when its folder or
+    // An installed MintRemote identifies its profile, even when its folder or
     // service is gone and setup installs in full.
     *set_aside = prepare_profile(&profile, found.installed())?;
     let mut notes = Vec::new();
     if let Some(aside) = set_aside {
         notes.push(format!(
-            "Setup moved an earlier Rubylight settings folder to {}, and Rubylight starts with new settings. You can delete that folder.",
+            "Setup moved an earlier MintRemote settings folder to {}, and MintRemote starts with new settings. You can delete that folder.",
             aside.display()
         ));
     }
@@ -423,7 +423,7 @@ fn install_with(
     } else {
         // A setup that died mid-import left a partial profile that
         // `migration_source` would refuse forever; journal recovery wipes
-        // it only when nothing of Rubylight's exists yet (see profile.rs).
+        // it only when nothing of MintRemote's exists yet (see profile.rs).
         recover_interrupted_import(&found, &profile)?;
         migration_source(&found, &profile, &install)?
     };
@@ -538,13 +538,13 @@ fn install_with(
     }
 
     // The previous host is removed from here on, so a failure now starts
-    // the service Rubylight runs as instead.
+    // the service MintRemote runs as instead.
     restart.services = vec![service];
     if plan.remove_hosts {
         restart_needed |= remove_hosts(&found, progress, &mut notes)?;
     }
 
-    progress.set("Registering the Rubylight service…");
+    progress.set("Registering the MintRemote service…");
     if plan.remove_hosts {
         // Remaining old services would hold the streaming ports.
         for old in OLD_SERVICES.iter().filter(|s| **s != service) {
@@ -559,7 +559,7 @@ fn install_with(
         SERVICE_DESCRIPTION,
         &install.join("butterpollo-service.exe"),
     )?;
-    // The import committed once Rubylight's service runs from the new
+    // The import committed once MintRemote's service runs from the new
     // installation: a later run must never wipe this profile as a partial
     // import again.
     clear_import_marker(&profile);
@@ -597,7 +597,7 @@ fn install_with(
         ));
     }
 
-    progress.set("Adding Rubylight to Start and Apps…");
+    progress.set("Adding MintRemote to Start and Apps…");
     shortcuts(&install, &mut notes);
     if plan.remove_hosts {
         let _ = std::fs::remove_dir_all(
@@ -614,13 +614,13 @@ fn install_with(
     }
     crate::uninstall::remove_earlier_folder(&install);
     if let Err(error) = register(&install, &entries) {
-        notes.push(format!("Rubylight could not be listed in Apps: {error:#}"));
+        notes.push(format!("MintRemote could not be listed in Apps: {error:#}"));
     }
 
     let web_port = web_port(&profile);
     let mut not_ready = None;
     if options.start {
-        progress.set("Starting Rubylight…");
+        progress.set("Starting MintRemote…");
         match system::start_service_unless_disabled(service) {
             Ok(true) => match wait_ready(probe(&profile), Some(env!("CARGO_PKG_VERSION"))) {
                 Ok(()) => {
@@ -633,7 +633,7 @@ fn install_with(
                 }
                 Err(error) => {
                     not_ready = Some(format!(
-                        "{error:#}.\n\nIt may still be starting. In a minute, open Rubylight from the Start menu. If that does not work, restart Windows and try again."
+                        "{error:#}.\n\nIt may still be starting. In a minute, open MintRemote from the Start menu. If that does not work, restart Windows and try again."
                     ));
                 }
             },
@@ -641,7 +641,7 @@ fn install_with(
             Err(error) => {
                 line(format!("starting the {service} service failed: {error:#}"));
                 not_ready = Some(format!(
-                    "Windows could not start Rubylight: {}.\n\nRestart Windows, then open Rubylight from the Start menu.",
+                    "Windows could not start MintRemote: {}.\n\nRestart Windows, then open MintRemote from the Start menu.",
                     error.root_cause().to_string().trim_end_matches('.')
                 ));
             }
@@ -668,12 +668,12 @@ fn remember_package_manager(options: &Options, notes: &mut Vec<String>) {
         && let Err(error) = detect::record_installed_by(manager)
     {
         notes.push(format!(
-            "That {} installed Rubylight could not be saved: {error:#}",
+            "That {} installed MintRemote could not be saved: {error:#}",
             manager.name()
         ));
     }
 }
-/// Why Rubylight is not ready after an update or a move that succeeded: only a disabled service is
+/// Why MintRemote is not ready after an update or a move that succeeded: only a disabled service is
 /// left stopped then, any other failure is rolled back.
 fn left_disabled(start: bool, service: &str) -> Option<String> {
     (start && system::service_disabled(service) && !system::service_running(service))
@@ -787,10 +787,10 @@ fn remove_hosts(
     Ok(restart_needed)
 }
 
-/// Moves an installed Rubylight out of a folder it cannot stay in (see
+/// Moves an installed MintRemote out of a folder it cannot stay in (see
 /// `unrepairable`) into `install`. The service, the profile and the drivers
 /// stay; only the folder the service runs from changes. Nothing in the old
-/// folder is changed or copied: if Rubylight does not start from `install`,
+/// folder is changed or copied: if MintRemote does not start from `install`,
 /// the service is pointed back at the old folder and runs from it as before.
 /// Afterwards nothing uses the old folder. Its files are left for the user
 /// to delete: deleting in a folder another user controls can be redirected
@@ -807,7 +807,7 @@ fn move_install(
     mut notes: Vec<String>,
 ) -> Result<Outcome> {
     line(format!(
-        "moving Rubylight from {} to {}",
+        "moving MintRemote from {} to {}",
         old.display(),
         install.display()
     ));
@@ -816,7 +816,7 @@ fn move_install(
     let created = create_install(install)?;
     let (staging, entries) = unpack(payload, install, created, progress)?;
     ensure_idle(probe(profile), options.end_streams)?;
-    progress.set("Stopping Rubylight…");
+    progress.set("Stopping MintRemote…");
     // Until the service has started from `install`, a failure starts it
     // again from the old folder.
     let mut restart = stop_running(
@@ -846,7 +846,7 @@ fn move_install(
             &folder.join("butterpollo-service.exe"),
         )
     };
-    progress.set("Moving the Rubylight service…");
+    progress.set("Moving the MintRemote service…");
     let switched = switch_service(
         || point_at(install),
         || {
@@ -862,7 +862,7 @@ fn move_install(
             restart_needed |= drivers.restart;
             drivers_failed = drivers.failed;
             if options.start {
-                progress.set("Starting Rubylight…");
+                progress.set("Starting MintRemote…");
                 if system::start_service_unless_disabled(service)? {
                     wait_ready(probe(profile), Some(env!("CARGO_PKG_VERSION")))?;
                     trust_console_or_warn(profile);
@@ -880,12 +880,12 @@ fn move_install(
     if let Err(SwitchFailure { error, back }) = switched {
         bail!(match back {
             Ok(()) => format!(
-                "Rubylight could not be moved to {}: {error:#}. The service runs from {} again, as before.",
+                "MintRemote could not be moved to {}: {error:#}. The service runs from {} again, as before.",
                 install.display(),
                 old.display()
             ),
             Err(back) => format!(
-                "Rubylight could not be moved to {}: {error:#}. Its service could not be pointed back at {}: {back:#}. Run setup again.",
+                "MintRemote could not be moved to {}: {error:#}. Its service could not be pointed back at {}: {back:#}. Run setup again.",
                 install.display(),
                 old.display()
             ),
@@ -898,7 +898,7 @@ fn move_install(
     crate::uninstall::remove_earlier_folder(install);
     remember_package_manager(options, &mut notes);
     if let Err(error) = register(install, &entries) {
-        notes.push(format!("Rubylight could not be listed in Apps: {error:#}"));
+        notes.push(format!("MintRemote could not be listed in Apps: {error:#}"));
     }
     secure_profile_retried(profile);
     refresh_entries(install, &mut notes);
@@ -910,7 +910,7 @@ fn move_install(
     }
     crate::update::record_installed(profile, &drivers_failed);
     notes.push(format!(
-        "Rubylight was moved from {} and nothing uses that folder any more. Delete it once you no longer need anything in it.",
+        "MintRemote was moved from {} and nothing uses that folder any more. Delete it once you no longer need anything in it.",
         old.display()
     ));
     drop(staging);

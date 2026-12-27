@@ -1,6 +1,6 @@
 //! The create request with a second size (`IOCTL_ADD_PAIR`).
 //!
-//! Part of Rubylight's virtual display control plane, based on punktfunk's `pf-driver-proto`
+//! Part of MintRemote's virtual display control plane, based on punktfunk's `pf-driver-proto`
 //! by Enrico Bühler (unom), MIT OR Apache-2.0 (<https://github.com/unom/punktfunk>).
 
 use super::{AddRequest, Reader, WireError, Writer};

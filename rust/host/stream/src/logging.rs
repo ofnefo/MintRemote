@@ -18,7 +18,7 @@ static FILTER: OnceLock<reload::Handle<EnvFilter, Registry>> = OnceLock::new();
 static RING_ACTIVE: AtomicBool = AtomicBool::new(false);
 static DEV_LOG_RING: Mutex<Option<VecDeque<DevLogEntry>>> = Mutex::new(None);
 
-/// Debug applies to Rubylight's own crates, so the HTTP, TLS and discovery
+/// Debug applies to MintRemote's own crates, so the HTTP, TLS and discovery
 /// libraries do not flood a debug log.
 fn directives(level: &str) -> &str {
     match level {

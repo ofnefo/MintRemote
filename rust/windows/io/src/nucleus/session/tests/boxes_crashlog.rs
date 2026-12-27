@@ -66,7 +66,7 @@ fn a_window_without_the_profile_is_named_with_the_sessions_crash() {
     assert_eq!(
         runner.step(t0 + START_TIMEOUT),
         Some(End::Failed(format!(
-            "The co-op helper shows no profile Rubylight for Game; {HINT}. Its crashlog.txt says: [29.10.2026 12:00:00] System.NullReferenceException: no game"
+            "The co-op helper shows no profile MintRemote for Game; {HINT}. Its crashlog.txt says: [29.10.2026 12:00:00] System.NullReferenceException: no game"
         )))
     );
 }
@@ -97,7 +97,7 @@ fn a_game_nucleus_does_not_list_is_named_with_its_list() {
     assert_eq!(
         timeout(),
         Some(End::Failed(format!(
-            "The co-op helper shows no profile Rubylight for Game; {HINT}"
+            "The co-op helper shows no profile MintRemote for Game; {HINT}"
         )))
     );
     // Not in the list Nucleus reads (#59).

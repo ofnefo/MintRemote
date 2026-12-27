@@ -47,7 +47,7 @@ pub fn run(
     };
     let _lock = lock;
     write_record(&result, &started(&install)).inspect_err(|_| remove_work(&work))?;
-    progress.set("Stopping Rubylight…");
+    progress.set("Stopping MintRemote…");
     stop_for_update(
         &result,
         || system::stop_service(service),
@@ -89,7 +89,7 @@ pub fn run(
             system::prune_pending_renames(&install);
             replace_package(&staged, &install, &entries)?;
             drivers_failed = set_up_drivers(&result, &backup, &install, before_start)?;
-            progress.set("Checking that Rubylight starts…");
+            progress.set("Checking that MintRemote starts…");
             if start {
                 if system::start_service_unless_disabled(service)? {
                     install::wait_ready(install::probe(&profile), Some(env!("CARGO_PKG_VERSION")))?;
@@ -105,7 +105,7 @@ pub fn run(
             // record has no notes channel, so the setup log carries it).
             if let Err(error) = install::register(&install, &entries) {
                 line(format!(
-                    "note: Rubylight could not be listed in Apps: {error:#}"
+                    "note: MintRemote could not be listed in Apps: {error:#}"
                 ));
             }
             Ok(())
@@ -251,7 +251,7 @@ fn prepare(
     }
     let install = std::fs::canonicalize(folder)?;
     let service =
-        system::service_program(detect::service()).context("Rubylight service is not installed")?;
+        system::service_program(detect::service()).context("MintRemote service is not installed")?;
     check_service_folder(&service, &install)?;
     // Both are the installed service's: take back what others may change, and
     // refuse links, which would lead the update elsewhere.
@@ -268,7 +268,7 @@ fn prepare(
     install::ensure_idle(install::probe(profile), end_streams)?;
     let result_path = profile.join("update-result.json");
     if has_pending_recovery(&result_path) {
-        progress.set("Stopping Rubylight…");
+        progress.set("Stopping MintRemote…");
         system::stop_service(detect::service())?;
     }
     recover_or_supersede_for(&result_path, Some(&install))?;
@@ -300,7 +300,7 @@ fn prepare(
         let entries = payload::verify(&staged)?;
         install::unlinked_names(&install, &entries)?;
         let previous = payload::manifest(&install).context(
-            "The installed package has no readable manifest; run the Rubylight installer to repair it",
+            "The installed package has no readable manifest; run the MintRemote installer to repair it",
         )?;
         Ok((entries, previous))
     })();
@@ -529,7 +529,7 @@ fn replace_package(staged: &Path, install: &Path, entries: &[payload::Entry]) ->
 }
 
 /// Shown in the update record when the service was left disabled.
-pub const DISABLED_WARNING: &str = "The Rubylight service is disabled, as it was before, so it was not started. Set its startup type to Manual or Automatic in Services, then start it.";
+pub const DISABLED_WARNING: &str = "The MintRemote service is disabled, as it was before, so it was not started. Set its startup type to Manual or Automatic in Services, then start it.";
 fn finish_update(
     install: &Path,
     work: &Path,
@@ -659,7 +659,7 @@ fn check_service_folder(service: &Path, install: &Path) -> Result<()> {
         || std::fs::canonicalize(service.parent().context("service program has no folder")?)?
             != install
     {
-        bail!("The update folder does not belong to the installed Rubylight service");
+        bail!("The update folder does not belong to the installed MintRemote service");
     }
     Ok(())
 }
@@ -681,7 +681,7 @@ fn has_pending_recovery(result: &Path) -> bool {
 
 /// Supersede any interrupted-update recovery record without touching the old
 /// installation or backup folder — used when `move_install` relocates
-/// Rubylight out of a folder with a link in it.
+/// MintRemote out of a folder with a link in it.
 pub fn supersede_pending(profile: &Path) -> Result<()> {
     let result = profile.join("update-result.json");
     if !has_pending_recovery(&result) {

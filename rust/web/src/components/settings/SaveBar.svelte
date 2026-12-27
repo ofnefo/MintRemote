@@ -111,7 +111,7 @@
         <Button variant="primary" busy={saving} disabled={invalid > 0} onclick={onsave}>{saveError ? 'Retry save' : 'Save changes'}</Button>
       </div>
     {:else}
-      <p class="status">Saved. Some changes apply after Rubylight restarts.</p>
+      <p class="status">Saved. Some changes apply after MintRemote restarts.</p>
       <div class="actions" use:returnFocus={toSettings}>
         <Button icon="refresh" busy={restarting} onclick={onrestart}>Restart now</Button>
         <Button variant="ghost" icon="x" title="Dismiss" onclick={ondismiss}>

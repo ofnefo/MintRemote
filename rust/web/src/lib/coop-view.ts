@@ -11,7 +11,7 @@ import { neutral } from './neutral';
  * `launcher` (a launcher's link starts the app, so no handler can match it), `failed` (the folder chosen
  * can't run Nucleus Co-op, and why), `broken` (the handlers didn't load), `taken` (another app of the same
  * name already lists the co-op entry, so the library shows this one's nowhere), `anti_cheat` (the game
- * ships anti-cheat, so neither co-op nor background streams hook it) and `refused` (Rubylight's own handler
+ * ships anti-cheat, so neither co-op nor background streams hook it) and `refused` (MintRemote's own handler
  * never starts it: a game on a network share, Windows' own program, a missing .exe, a game that needs
  * administrator rights on an account Windows doesn't elevate), shown alike. `handler` and `ready` also say
  * how a background stream runs: as the signed-in user or as administrator. On an account Windows doesn't
@@ -44,7 +44,7 @@ export function sentence(text: string): string {
 }
 
 /**
- * The release the user downloads from its page and unpacks: Rubylight downloads nothing. The host names it
+ * The release the user downloads from its page and unpacks: MintRemote downloads nothing. The host names it
  * (`nucleus::install::RELEASE_PAGE`); these are the same for a host that doesn't.
  */
 export function nucleusRelease(status: CoopStatus): { version: string; page: string } {
@@ -68,7 +68,7 @@ export function folderTitle(problem: CoopInstall['problem']): string {
     case 'version':
       return 'The folder chosen holds another version of the co-op helper';
     case 'untrusted':
-      return 'Rubylight won’t run the co-op helper from the folder chosen';
+      return 'MintRemote won’t run the co-op helper from the folder chosen';
     case 'blocked':
       return 'Windows still blocks the folder chosen';
     default:
@@ -88,15 +88,15 @@ export function refusalTitle(status: number | undefined, forgetting: boolean): s
 /** Games are added in a copy of Nucleus Co-op; another copy starts without them. */
 export const EARLIER_COPY_GAMES = 'Games added in the earlier copy stay in it; this folder starts without them.';
 
-/** The copy an earlier Rubylight installed runs: none chosen yet, or the one chosen isn't the pinned release. */
+/** The copy an earlier MintRemote installed runs: none chosen yet, or the one chosen isn't the pinned release. */
 export function earlierCopyRuns(install: CoopInstall): boolean {
   return install.state === 'installed' || Boolean(install.notice);
 }
 
-/** A background stream run elevated: every hub handler, and Rubylight's own for a game that needs it. */
+/** A background stream run elevated: every hub handler, and MintRemote's own for a game that needs it. */
 export const RUNS_ELEVATED = 'A background stream runs it as administrator.';
 
-/** A background stream run as the signed-in user: Rubylight's own handler for a game that needs nothing more. */
+/** A background stream run as the signed-in user: MintRemote's own handler for a game that needs nothing more. */
 export const RUNS_AS_USER = 'A background stream runs it without administrator rights.';
 
 /**
@@ -112,13 +112,13 @@ export function runsText(game: CoopGame): string | null {
 /**
  * Why an account Windows doesn't elevate has no administrator rights, and what to do or what still works: the
  * host's words (`Account::no_elevation`). An administrator under Windows' Administrator protection gains
- * nothing by signing in as one, and Rubylight never asks anyone to turn a Windows security feature off.
+ * nothing by signing in as one, and MintRemote never asks anyone to turn a Windows security feature off.
  */
-const STILL_RUNS = 'games Rubylight adds itself still stream if they need no administrator rights';
+const STILL_RUNS = 'games MintRemote adds itself still stream if they need no administrator rights';
 export const NO_ELEVATION = {
   standard: 'Windows doesn’t give this account any: sign in to Windows on this PC as an administrator',
-  game: `Windows’ Administrator protection keeps them from Rubylight, so the co-op helper can’t run this game on this PC; ${STILL_RUNS}`,
-  open: `Windows’ Administrator protection keeps them from Rubylight, so the co-op helper can’t open on this PC; ${STILL_RUNS}`,
+  game: `Windows’ Administrator protection keeps them from MintRemote, so the co-op helper can’t run this game on this PC; ${STILL_RUNS}`,
+  open: `Windows’ Administrator protection keeps them from MintRemote, so the co-op helper can’t open on this PC; ${STILL_RUNS}`,
 };
 
 /** Why Open Nucleus Co-op on this PC can't work on an account Windows doesn't elevate, and what to do. */
@@ -210,12 +210,12 @@ export function playTogether(status: CoopStatus, app: string): PlayTogetherView 
     case 'anti_cheat':
       return {
         kind: 'anti_cheat',
-        reason: sentence(game.reason ?? `${name} uses anti-cheat, and Rubylight never hooks a game with anti-cheat`),
+        reason: sentence(game.reason ?? `${name} uses anti-cheat, and MintRemote never hooks a game with anti-cheat`),
       };
     case 'refused':
       return {
         kind: 'anti_cheat',
-        reason: sentence(game.reason ?? `Rubylight can’t start ${name} in the background`),
+        reason: sentence(game.reason ?? `MintRemote can’t start ${name} in the background`),
       };
     case 'no_handler':
       return {

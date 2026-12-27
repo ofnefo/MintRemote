@@ -159,7 +159,7 @@ fn a_game_window_target_reopens_on_itself_never_the_primary_display() {
 #[test]
 fn a_capture_reopens_on_its_own_backend_unless_the_fullscreen_fallback_moved_it() {
     // An ordinary reopen such as the secure desktop's tries the stream's own
-    // backend again: Rubylight's display push and AMD Direct Capture, which
+    // backend again: MintRemote's display push and AMD Direct Capture, which
     // fell back while they were unavailable, get their next try.
     assert_eq!(reopen_backend("wgc", false, false), "wgc");
     assert_eq!(reopen_backend("idd-push", false, false), "idd-push");

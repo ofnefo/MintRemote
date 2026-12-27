@@ -10,7 +10,7 @@ fn main() {
         "vulkan-layer",
         Some("butterpollo_vulkan_layer.dll"),
         "",
-        "Rubylight Vulkan HDR layer",
+        "MintRemote Vulkan HDR layer",
         true,
     );
     embed_resource::compile_for_cdylib(&rc, embed_resource::NONE)

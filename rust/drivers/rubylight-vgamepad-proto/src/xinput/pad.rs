@@ -26,7 +26,7 @@ pub const MAX_REPLY: usize = wire::INFORMATION_EX_LEN;
 /// Which of the device's two interfaces was opened.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Side {
-    /// The Rubylight host, which feeds the pad.
+    /// The MintRemote host, which feeds the pad.
     Host,
     /// Anyone who reads it through XInput.
     Reader,

@@ -60,7 +60,7 @@ function encoder(meta: Metadata): Check {
     return {
       ...base, tone: 'danger', state: 'Retrying', blocking: true,
       headline: 'The video encoder can’t start',
-      text: 'The video encoder could not start. Rubylight keeps retrying.',
+      text: 'The video encoder could not start. MintRemote keeps retrying.',
       help: 'Check Video encoder and Graphics card in Encoder settings: Automatic suits most PCs. If both are right, update or reinstall the graphics driver.',
       detail: warning.message,
     };
@@ -81,7 +81,7 @@ function encoder(meta: Metadata): Check {
       state: 'Unavailable',
       blocking: true,
       headline: 'No video encoder',
-      text: 'No video encoder available. Rubylight keeps retrying.',
+      text: 'No video encoder available. MintRemote keeps retrying.',
       help: 'Check Video encoder and Graphics card in Encoder settings: Automatic suits most PCs. If both are right, update or reinstall the graphics driver.',
     };
   }
@@ -176,9 +176,9 @@ function capture(meta: Metadata): Check {
   const status = meta.capture_status;
   const backend = status.configured_backend || 'auto';
   const method = backend === 'auto'
-    ? 'Rubylight picks the capture method by itself.'
+    ? 'MintRemote picks the capture method by itself.'
     : !linuxHost && backend === 'idd-push'
-      ? `Prefers ${CAPTURE[backend]} on Rubylight virtual displays, with Windows capture as fallback.`
+      ? `Prefers ${CAPTURE[backend]} on MintRemote virtual displays, with Windows capture as fallback.`
       : `Uses ${CAPTURE[backend] ?? 'the configured capture method'}.`;
   if (status.error) {
     return {
@@ -251,7 +251,7 @@ const WARNING_TITLES: Record<string, string> = {
   codec_support: 'Codecs missing',
   games_uncapped: 'No frame limiter for games',
   pyrowave_check: 'Codecs missing',
-  firewall_blocked: linuxHost ? 'A firewall blocks Rubylight' : 'Windows Firewall blocks Rubylight',
+  firewall_blocked: linuxHost ? 'A firewall blocks MintRemote' : 'Windows Firewall blocks MintRemote',
   webrtc_server: 'Browser streaming can’t start',
   update_failed: 'The automatic update failed',
   display_driver_not_updated: 'The virtual display driver is not set up for this version',
@@ -259,8 +259,8 @@ const WARNING_TITLES: Record<string, string> = {
   windows_restart: 'Restart Windows to finish setup',
   gamepad_driver_broken: 'Controllers don’t work in games',
   gamepad_driver_waits: 'Controllers don’t work in games',
-  service_restart_limit: 'Rubylight had stopped',
-  host_crashed: 'Rubylight had crashed',
+  service_restart_limit: 'MintRemote had stopped',
+  host_crashed: 'MintRemote had crashed',
   guest_port: 'Guest links don’t work',
   work_encoder: 'Work uses the processor',
   encoder_crash_focus: 'Static area sharpening is off',
@@ -278,7 +278,7 @@ export function hostWarnings(metadata: Metadata): HostWarning[] {
   return (metadata.warnings ?? [])
     // The encoder check shows this one, and it clears itself on recovery.
     .filter((warning) => warning.code !== 'video_encoder')
-    .map((warning) => ({ ...warning, title: WARNING_TITLES[warning.code] ?? 'Rubylight warning' }));
+    .map((warning) => ({ ...warning, title: WARNING_TITLES[warning.code] ?? 'MintRemote warning' }));
 }
 
 /** A dismissed warning stays hidden until its text changes: the key it's hidden by. */

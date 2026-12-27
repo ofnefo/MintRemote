@@ -1,4 +1,4 @@
-//! Rubylight's virtual gamepad driver when it is gone or doesn't start: Home, the tray and the
+//! MintRemote's virtual gamepad driver when it is gone or doesn't start: Home, the tray and the
 //! log say so, and a person sets it up again with one click.
 //!
 //! The service sets up a missing driver by itself, once a day (rust/service/src/driver_watch.rs).
@@ -197,7 +197,7 @@ fn warning(state: GamepadDriver, why: Option<&str>) -> Option<(&'static str, Str
         GamepadDriver::Off => {
             return Some((
                 WAITS,
-                "Rubylight Virtual Gamepad is switched off in Windows, so controllers don't work in games. Enable it in Device Manager under System devices.".into(),
+                "MintRemote Virtual Gamepad is switched off in Windows, so controllers don't work in games. Enable it in Device Manager under System devices.".into(),
             ));
         }
         GamepadDriver::NeedsRestart => {
@@ -238,13 +238,13 @@ pub fn status(h: &Shared) -> Value {
 /// it went.
 pub fn repair(h: &Shared) -> Result<(), String> {
     if !butterpollo_win_io::service::is_installed_host(&h.directory) {
-        return Err("Only the installed Rubylight can set up its drivers.".into());
+        return Err("Only the installed MintRemote can set up its drivers.".into());
     }
     let setup = std::env::current_exe()
         .ok()
         .and_then(|host| Some(host.parent()?.join("uninstall.exe")))
         .filter(|setup| setup.is_file())
-        .ok_or("Rubylight's setup is missing in its folder. Run the Rubylight installer again.")?;
+        .ok_or("MintRemote's setup is missing in its folder. Run the MintRemote installer again.")?;
     repair_with(
         h,
         move || run_setup(&setup),
@@ -321,7 +321,7 @@ fn run_setup(setup: &Path) -> Repair {
 }
 /// How setup starts and ends what it says of a driver that failed (rust/setup/src/install/drivers.rs).
 const SETUP_FAILED: &str = "The virtual gamepad driver could not be set up: ";
-const SETUP_ADVICE: &str = "The Rubylight service tries again within a day";
+const SETUP_ADVICE: &str = "The MintRemote service tries again within a day";
 /// What setup's exit code and its answer mean.
 fn ended(code: Option<i32>, said: &[u8]) -> Repair {
     /// ERROR_SUCCESS_REBOOT_REQUIRED

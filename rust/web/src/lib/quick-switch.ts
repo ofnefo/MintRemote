@@ -44,7 +44,7 @@ export const LIMITS = { pages: 6, actions: 4, diagnostics: 4, games: 6, devices:
 export const ACTIONS: readonly Entry[] = [
   { id: 'action:pair', label: 'Pair a device', icon: 'link', href: '/devices?pair=qr', keywords: 'add phone tablet tv qr code pin new' },
   { id: 'action:sync', label: 'Sync games now', icon: 'refresh', action: 'sync', keywords: 'launchers steam epic gog playnite library refresh' },
-  { id: 'action:restart', label: 'Restart Rubylight', icon: 'power', action: 'restart', keywords: 'reboot reload' },
+  { id: 'action:restart', label: 'Restart MintRemote', icon: 'power', action: 'restart', keywords: 'reboot reload' },
   { id: 'action:bundle', label: 'Download support bundle', icon: 'download', action: 'bundle', keywords: 'logs crash report bug' },
 ];
 

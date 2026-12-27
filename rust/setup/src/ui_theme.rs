@@ -197,7 +197,7 @@ pub fn main_icon_size_for_dpi(dpi: u32) -> i32 {
     ((32 * dpi + 48) / 96).max(32) as i32
 }
 
-/// Loads the executable's Rubylight brand icon at the native pixel size for `dpi`
+/// Loads the executable's MintRemote brand icon at the native pixel size for `dpi`
 /// (32/48/64 px) so high-DPI task dialogs never upscale a 32 px icon.
 pub fn load_brand_icon(dpi: u32) -> Option<HICON> {
     let module = module()?;
@@ -249,7 +249,7 @@ pub fn per_monitor_dpi() -> bool {
     }
 }
 
-/// This executable, whose icon resource 1 is the Rubylight mark (see build.rs).
+/// This executable, whose icon resource 1 is the MintRemote mark (see build.rs).
 pub fn module() -> Option<HMODULE> {
     // SAFETY: the handle of the running executable needs no release.
     unsafe { GetModuleHandleW(PCWSTR::null()) }.ok()

@@ -1,4 +1,4 @@
-//! Unit and integration tests for Rubylight virtual display management.
+//! Unit and integration tests for MintRemote virtual display management.
 
 mod heartbeat;
 mod live;

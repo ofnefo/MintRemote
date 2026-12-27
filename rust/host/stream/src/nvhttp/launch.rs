@@ -309,7 +309,7 @@ fn start_received(
         return xml(
             401,
             &[],
-            Some("There is no game to watch right now. To start one, this device needs Launch apps, in the Rubylight console under Devices.".into()),
+            Some("There is no game to watch right now. To start one, this device needs Launch apps, in the MintRemote console under Devices.".into()),
         );
     }
     // A queued Terminate tile must never close a restored game, including
@@ -445,7 +445,7 @@ fn start_received(
                     ("the internet", "Internet encryption")
                 };
             bail!(
-                "this PC requires encrypted streams on {network} and this device cannot encrypt: update its Moonlight app, or set {setting} to Optional (when supported) in the Rubylight console"
+                "this PC requires encrypted streams on {network} and this device cannot encrypt: update its Moonlight app, or set {setting} to Optional (when supported) in the MintRemote console"
             );
         }
         let scheme = if launch.rtsp_encrypted {
@@ -1098,7 +1098,7 @@ pub fn launch_webrtc(
         if crate::updater::installing(h) {
             return Err(LaunchFailure(
                 503,
-                "Rubylight is installing an update. Reconnect shortly.",
+                "MintRemote is installing an update. Reconnect shortly.",
             )
             .into());
         }

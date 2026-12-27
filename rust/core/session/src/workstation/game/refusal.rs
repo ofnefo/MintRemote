@@ -6,8 +6,8 @@ use std::fmt;
 
 const CONTROLLERS_CHANGED: &str =
     "The controllers at the PC changed, so your stream ended. Start the game again.";
-const CONTROLLER_CAME: &str = "A controller was connected at the PC or in another stream. The game would read it too, so Rubylight closed the game. Disconnect that controller, then start the game again.";
-const SOUND_CHANGED: &str = "The PC’s sound devices changed, so Rubylight could no longer keep the game’s sound to you and closed it.";
+const CONTROLLER_CAME: &str = "A controller was connected at the PC or in another stream. The game would read it too, so MintRemote closed the game. Disconnect that controller, then start the game again.";
+const SOUND_CHANGED: &str = "The PC’s sound devices changed, so MintRemote could no longer keep the game’s sound to you and closed it.";
 pub(super) const SESSION_LOST: &str = "The game’s Windows session ended, and the game with it.";
 
 /// The game was not started, or its device was not let back in.
@@ -74,7 +74,7 @@ impl Refusal {
     pub const fn text(self) -> &'static str {
         match self {
             Self::NotReady => {
-                "To play games in the background, finish setting up Work in Rubylight’s console."
+                "To play games in the background, finish setting up Work in MintRemote’s console."
             }
             Self::WorkOpen => "End the active Work session on this PC before starting the game.",
             Self::OtherPlayer => {
@@ -85,7 +85,7 @@ impl Refusal {
             }
             Self::Closing => "The last background game is still closing. Try again in a moment.",
             Self::NoExecutable => {
-                "Rubylight could not verify the game’s own .exe. If it runs without a launcher, add its .exe under Games → Add games → Choose a program."
+                "MintRemote could not verify the game’s own .exe. If it runs without a launcher, add its .exe under Games → Add games → Choose a program."
             }
             Self::Launcher => {
                 "Background games cannot start a launcher. Under Games → Add games → Choose a program, select the game’s own .exe."
@@ -94,39 +94,39 @@ impl Refusal {
                 "This library entry starts its game with extra options, which background games don’t support yet."
             }
             Self::AntiCheat => {
-                "This game uses anti-cheat, so Rubylight doesn’t run it in the background."
+                "This game uses anti-cheat, so MintRemote doesn’t run it in the background."
             }
             Self::AlreadyOpen => "This game is already open on the PC. Close it there first.",
             Self::CardFull => {
                 "The PC’s graphics card has too little free memory for another game. Close a game or program there, then try again."
             }
             Self::Client => {
-                "Background games need a current version of Nightjar with an encrypted stream. To stream as usual, turn off Stream in the background for this device in Rubylight’s console."
+                "Background games need a current version of Nightjar with an encrypted stream. To stream as usual, turn off Stream in the background for this device in MintRemote’s console."
             }
             Self::Surround => {
                 "Background games have stereo sound. Set the sound of this device to stereo, then start the game again."
             }
             Self::Session => {
-                "Windows could not open a separate session for the game. Sign in at the PC, then check Work in Rubylight’s console."
+                "Windows could not open a separate session for the game. Sign in at the PC, then check Work in MintRemote’s console."
             }
             Self::Worker(reason) => reason.text(),
             Self::Picture => {
-                "Rubylight could not confirm a separate picture for the game, so it stayed closed. Check Work in Rubylight’s console."
+                "MintRemote could not confirm a separate picture for the game, so it stayed closed. Check Work in MintRemote’s console."
             }
             Self::Encoder => {
                 "The PC’s graphics card could not start another stream. End a stream or recording there, then try again."
             }
             Self::Sound => {
-                "Rubylight could not confirm that only you hear the game, so it stayed closed. Check the virtual speakers under Work in Rubylight’s console."
+                "MintRemote could not confirm that only you hear the game, so it stayed closed. Check the virtual speakers under Work in MintRemote’s console."
             }
             Self::NoPrivatePad => {
-                "This version of Rubylight can’t keep your controller apart from the PC’s own, so the game stayed closed."
+                "This version of MintRemote can’t keep your controller apart from the PC’s own, so the game stayed closed."
             }
             Self::PcController => {
                 "A controller is connected to the PC or used in another stream, and the game would read it too. Disconnect it there, then start the game again."
             }
             Self::Controllers => {
-                "Rubylight could not confirm that only your controller reaches the game, so it stayed closed. Try again."
+                "MintRemote could not confirm that only your controller reaches the game, so it stayed closed. Try again."
             }
             Self::ControllerCame => CONTROLLER_CAME,
             Self::ControllersChanged => CONTROLLERS_CHANGED,
@@ -135,14 +135,14 @@ impl Refusal {
                 "Windows could not start the game. Check the .exe in this library entry."
             }
             Self::NoWindow => {
-                "The game showed no window, so Rubylight closed it. It may be waiting for its launcher or a sign-in. Start it once at the PC, then try again."
+                "The game showed no window, so MintRemote closed it. It may be waiting for its launcher or a sign-in. Start it once at the PC, then try again."
             }
             Self::Exited => {
                 "The game closed right after it started. It may need its launcher, or allow only one copy on this PC."
             }
             Self::TooSlow => "The game took too long to get ready. Try again.",
             Self::NotAllowed => {
-                "This device may not start games on this PC. Check its permissions in Rubylight’s console."
+                "This device may not start games on this PC. Check its permissions in MintRemote’s console."
             }
             Self::Cancelled => "The start was cancelled.",
         }
@@ -196,9 +196,9 @@ impl End {
             Self::ControllersChanged => CONTROLLERS_CHANGED,
             Self::SoundLost => SOUND_CHANGED,
             Self::SessionLost => SESSION_LOST,
-            Self::PausedTooLong => "The game was paused too long, so Rubylight closed it.",
+            Self::PausedTooLong => "The game was paused too long, so MintRemote closed it.",
             Self::Interrupted => "The stream was ended at the PC.",
-            Self::HostStopping => "Rubylight is stopping on the PC, so the game was closed.",
+            Self::HostStopping => "MintRemote is stopping on the PC, so the game was closed.",
         })
     }
 }

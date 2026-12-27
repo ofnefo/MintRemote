@@ -40,7 +40,7 @@ fn displays_are_described_with_position_size_and_scale() {
         },
         DisplayState {
             name: r"\\.\DISPLAY9".into(),
-            label: "Rubylight".into(),
+            label: "MintRemote".into(),
             virtual_display: true,
             primary: false,
             rect: rect(2560, 0, 1920, 1080),
@@ -49,7 +49,7 @@ fn displays_are_described_with_position_size_and_scale() {
     ];
     assert_eq!(
         describe_displays(&displays),
-        r#"\\.\DISPLAY1 "DELL U2720Q" 0,0 2560x1440 120dpi(125%) primary; \\.\DISPLAY2 -1080,-240 1080x1920 96dpi(100%); \\.\DISPLAY9 "Rubylight" virtual 2560,0 1920x1080 dpi unreadable"#
+        r#"\\.\DISPLAY1 "DELL U2720Q" 0,0 2560x1440 120dpi(125%) primary; \\.\DISPLAY2 -1080,-240 1080x1920 96dpi(100%); \\.\DISPLAY9 "MintRemote" virtual 2560,0 1920x1080 dpi unreadable"#
     );
     assert_eq!(primary_of(&displays), r"\\.\DISPLAY1");
     assert_eq!(describe_displays(&[]), "none");

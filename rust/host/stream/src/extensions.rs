@@ -343,7 +343,7 @@ fn pen_barrel_roll(config: &Config) -> bool {
 
 /// Input (F): cursor shapes for a client-drawn cursor (0x5540), while `client_cursor` is
 /// on and the stream uses a capture that can supply the pointer apart from the desktop:
-/// Desktop Duplication (`ddx`/`dxgi`), or Rubylight virtual display driver push
+/// Desktop Duplication (`ddx`/`dxgi`), or MintRemote virtual display driver push
 /// (`idd-push`, or `auto` on a virtual display) when the installed `rubylight-vdisplay`
 /// driver advertises `CAP_HARDWARE_CURSOR`.
 pub fn cursor_shape_for_launch(h: &Shared, config: &Config, launch: &Launch) -> bool {
@@ -587,7 +587,7 @@ mod tests {
     }
 
     /// The client-drawn cursor is offered with Desktop Duplication capture, or with
-    /// Rubylight virtual display driver push (`idd-push` / `auto` virtual display) when the
+    /// MintRemote virtual display driver push (`idd-push` / `auto` virtual display) when the
     /// installed driver advertises `CAP_HARDWARE_CURSOR`, while `client_cursor` is on.
     #[test]
     fn cursor_shapes_need_desktop_duplication_or_vdisplay_hardware_cursor() {

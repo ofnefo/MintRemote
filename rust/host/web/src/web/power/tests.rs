@@ -251,7 +251,7 @@ async fn a_console_poll_leaves_the_idle_time_and_a_post_refreshes_it() {
     use crate::test_support::request_with;
     let f = Fixture::new();
     Fake::new().on(&f.host);
-    let poll = [("X-Rubylight-Poll", "1")];
+    let poll = [("X-MintRemote-Poll", "1")];
     for path in ["/api/config", "/api/metadata", "/api/clients/pending"] {
         request_with(&f, "GET", path, Value::Null, &poll).await;
     }

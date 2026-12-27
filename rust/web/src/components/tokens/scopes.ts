@@ -125,8 +125,8 @@ export function scopeLabel(path: string): string {
     '/api/playnite/launch': 'Launch a Playnite game',
     '/api/lossless_scaling/status': 'Lossless Scaling status',
     '/api/radeon': 'Radeon settings',
-    '/api/restart': 'Restart Rubylight',
-    '/api/quit': 'Quit Rubylight',
+    '/api/restart': 'Restart MintRemote',
+    '/api/quit': 'Quit MintRemote',
   };
   return exact[clean] ?? clean.replace(/^\/api\//, '/api/').replaceAll('{id}', 'an item').replaceAll('{number}', 'a number');
 }
@@ -162,8 +162,8 @@ export function scopeGroup(path: string): string {
     playnite: 'Library & launchers',
     lossless_scaling: 'Library & launchers',
     webhooks: 'Webhooks',
-    restart: 'Rubylight control',
-    quit: 'Rubylight control',
+    restart: 'MintRemote control',
+    quit: 'MintRemote control',
   };
   return groups[segment] ?? (segment ? segment.replaceAll('_', ' ').replace(/^\w/, (c) => c.toUpperCase()) : 'Other');
 }

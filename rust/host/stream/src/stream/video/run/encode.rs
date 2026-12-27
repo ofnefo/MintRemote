@@ -387,7 +387,7 @@ pub(super) fn encode_frame(
                 if backend == "idd-push" {
                     tracing::warn!(
                         capture = backend,
-                        "the Rubylight virtual display hardware cursor is unavailable or inactive; the OS pointer stays in the video"
+                        "the MintRemote virtual display hardware cursor is unavailable or inactive; the OS pointer stays in the video"
                     );
                 } else if cfg!(target_os = "linux") {
                     tracing::warn!(
@@ -397,7 +397,7 @@ pub(super) fn encode_frame(
                 } else {
                     tracing::warn!(
                         capture = backend,
-                        "the device-drawn cursor needs Desktop Duplication or Rubylight virtual display hardware cursor capture; the pointer stays in the video"
+                        "the device-drawn cursor needs Desktop Duplication or MintRemote virtual display hardware cursor capture; the pointer stays in the video"
                     );
                 }
             }

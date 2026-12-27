@@ -1,4 +1,4 @@
-//! Windows registry read, enumeration and write helpers for Rubylight setup.
+//! Windows registry read, enumeration and write helpers for MintRemote setup.
 use super::wide;
 use anyhow::{Result, bail};
 use windows::{

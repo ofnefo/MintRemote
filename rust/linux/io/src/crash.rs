@@ -87,7 +87,7 @@ pub fn crash_place(path: &Path) -> Option<CrashPlace> {
     let mut text = String::new();
     file.take(4096).read_to_string(&mut text).ok()?;
     let mut lines = text.lines();
-    let first = lines.next()?.strip_prefix("Rubylight ")?;
+    let first = lines.next()?.strip_prefix("MintRemote ")?;
     let (version, signal) = first.split_once(" signal ")?;
     let signal = signal
         .split_ascii_whitespace()

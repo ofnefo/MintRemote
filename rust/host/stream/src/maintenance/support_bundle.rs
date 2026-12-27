@@ -601,7 +601,7 @@ library_recent_games=12"#,
         let logs = f.host.directory.join("logs");
         std::fs::write(
             logs.join("setup.log"),
-            "[   1.250] error: Update failed; the previous version was restored. C:\\\\Users\\\\someone\\\\Rubylight 192.168.1.20 \"nucleus-user\\S-1-5-21-1111111111-2222222222-3333333333-1001\"\n",
+            "[   1.250] error: Update failed; the previous version was restored. C:\\\\Users\\\\someone\\\\MintRemote 192.168.1.20 \"nucleus-user\\S-1-5-21-1111111111-2222222222-3333333333-1001\"\n",
         )
         .unwrap();
         std::fs::write(logs.join("setup.log.1"), "[   0.000] exit code 3010\n").unwrap();

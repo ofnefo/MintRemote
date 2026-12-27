@@ -492,7 +492,7 @@ static ARTWORK_CLIENT: std::sync::LazyLock<Result<reqwest::Client, String>> =
             .redirect(reqwest::redirect::Policy::none())
             .connect_timeout(Duration::from_secs(3))
             .timeout(Duration::from_secs(10))
-            .user_agent("Rubylight-Steam-Artwork/1.0")
+            .user_agent("MintRemote-Steam-Artwork/1.0")
             .build()
             .map_err(|error| error.to_string())
     });
@@ -942,7 +942,7 @@ pub fn games(h: &Shared, appid: Option<u32>) -> Result<Value> {
 /// `/api/steam/launch`: start an installed game on this PC through Steam.
 pub fn launch(h: &Shared, appid: u32) -> Result<Value> {
     if crate::updater::installing(h) {
-        bail!("Rubylight is installing an update");
+        bail!("MintRemote is installing an update");
     }
     // Scan the Steam catalog off-lock so a slow HDD/large library never stalls
     // `launch_transition` for clients or housekeeping.
@@ -963,7 +963,7 @@ pub fn launch(h: &Shared, appid: u32) -> Result<Value> {
     }
     let _transition = h.launch_transition.lock().unwrap();
     if crate::updater::installing(h) {
-        bail!("Rubylight is installing an update");
+        bail!("MintRemote is installing an update");
     }
     let environment = butterpollo_win_io::process::user_environment()?;
     butterpollo_win_io::process::Process::shell_detached(

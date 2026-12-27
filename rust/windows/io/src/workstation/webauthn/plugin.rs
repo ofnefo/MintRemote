@@ -44,7 +44,7 @@ pub(in crate::workstation) fn attach(id: &str, host: u32, image_id: u128) -> Res
     Ok(())
 }
 
-const STAGED_PREFIX: &str = "Rubylight-Work-";
+const STAGED_PREFIX: &str = "MintRemote-Work-";
 const STAGED_SUFFIX: &str = ".dll";
 
 fn is_staged_dll_name(name: &str) -> bool {
@@ -57,7 +57,7 @@ fn is_staged_dll_name(name: &str) -> bool {
     hex.len() == 32 && hex.bytes().all(|b| b.is_ascii_hexdigit())
 }
 
-/// Best-effort startup sweep deleting orphaned `Rubylight-Work-<32-hex>.dll`
+/// Best-effort startup sweep deleting orphaned `MintRemote-Work-<32-hex>.dll`
 /// files left beside the executable after a crash or forced kill. Sharing
 /// violations and permission errors from live helpers are ignored.
 pub fn sweep_stale_staged_dlls(dir: &std::path::Path) -> usize {
@@ -483,21 +483,21 @@ mod tests {
         let dir = tempfile::tempdir().unwrap();
         let stale_lower = dir
             .path()
-            .join("Rubylight-Work-0123456789abcdef0123456789abcdef.dll");
+            .join("MintRemote-Work-0123456789abcdef0123456789abcdef.dll");
         let stale_upper = dir
             .path()
-            .join("Rubylight-Work-FEDCBA9876543210FEDCBA9876543210.dll");
-        let wrong_len = dir.path().join("Rubylight-Work-0123.dll");
+            .join("MintRemote-Work-FEDCBA9876543210FEDCBA9876543210.dll");
+        let wrong_len = dir.path().join("MintRemote-Work-0123.dll");
         let wrong_hex = dir
             .path()
-            .join("Rubylight-Work-zzzz456789abcdef0123456789abcdef.dll");
+            .join("MintRemote-Work-zzzz456789abcdef0123456789abcdef.dll");
         let wrong_ext = dir
             .path()
-            .join("Rubylight-Work-0123456789abcdef0123456789abcdef.txt");
-        let unrelated = dir.path().join("Rubylight.dll");
+            .join("MintRemote-Work-0123456789abcdef0123456789abcdef.txt");
+        let unrelated = dir.path().join("MintRemote.dll");
         let matching_dir = dir
             .path()
-            .join("Rubylight-Work-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.dll");
+            .join("MintRemote-Work-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.dll");
 
         for file in [
             &stale_lower,

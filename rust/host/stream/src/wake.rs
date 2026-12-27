@@ -40,7 +40,7 @@ const NIC_CACHE: Duration = Duration::from_secs(60);
 /// How long the `--idle-seconds` helper may take.
 const IDLE_HELPER_WAIT: Duration = Duration::from_secs(10);
 /// The wake grace's power request, as `powercfg /requests` shows it.
-const GRACE_REASON: &str = "A device is connecting to Rubylight after a wake";
+const GRACE_REASON: &str = "A device is connecting to MintRemote after a wake";
 
 /// What the host asks Windows.
 pub trait PowerSystem: Send + Sync {

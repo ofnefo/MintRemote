@@ -65,7 +65,7 @@ impl StreamPreparation {
         self.screen_changes = Some(changes.clone());
     }
 
-    /// The stream shows Rubylight's virtual display, its own or a running game's.
+    /// The stream shows MintRemote's virtual display, its own or a running game's.
     pub fn on_virtual_display(&self) -> bool {
         let prepared = self.display._state.lock().unwrap();
         prepared.virtual_mode || prepared.joined

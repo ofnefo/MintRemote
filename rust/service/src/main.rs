@@ -1,4 +1,4 @@
-//! Rubylight's Windows service, ApolloService: it runs the host,
+//! MintRemote's Windows service, ApolloService: it runs the host,
 //! `butterpollo.exe`, as SYSTEM in the console session, starts it again when
 //! it exits or the session changes, and stops it with the service. What
 //! changes with the host from release to release (putting back what a Nucleus
@@ -29,7 +29,7 @@ mod update_recovery;
 /// version is the host's.
 pub const SERVICE_VERSION: &str = env!("CARGO_PKG_VERSION");
 
-/// `%ProgramData%\Butterpollo\config`, the installed host's profile, as
+/// `%ProgramData%\MintRemote\config`, the installed host's profile, as
 /// `butterpollo_core::paths::installed_profile`. Falls back to
 /// `C:\ProgramData` when the variable is unset, as it is for some service
 /// accounts.
@@ -37,7 +37,7 @@ pub fn installed_profile() -> std::path::PathBuf {
     std::path::PathBuf::from(
         std::env::var_os("PROGRAMDATA").unwrap_or_else(|| r"C:\ProgramData".into()),
     )
-    .join("Butterpollo")
+    .join("MintRemote")
     .join("config")
 }
 

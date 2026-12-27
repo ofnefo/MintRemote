@@ -138,7 +138,7 @@ test('Essentials says what Default virtual display does on this PC', async () =>
   // A host that does not say counts as able, as its own virtual display gate does.
   assert.match(onHome(mode, '', {}).description, /virtual display matching each device/);
   const pre23h2 = onHome(mode, '', { [VIRTUAL_DISPLAY_OS]: false });
-  assert.match(pre23h2.description, /cannot run Rubylight’s virtual display driver/);
+  assert.match(pre23h2.description, /cannot run MintRemote’s virtual display driver/);
   assert.equal(pre23h2.control.options[0].label, 'Automatic (physical monitor)');
   // The driver decides too: installed but not ready, and missing, promise no screen.
   assert.match(onHome(mode, '', {}, { capable: true, ready: false }).description, /once the driver is ready/);
@@ -243,7 +243,7 @@ test('restart notice follows the host answer and stays latched across later live
   // The restart notice follows the host's answer and stays latched across later live-only saves.
   assert.match(
     await source('pages/Settings.svelte'),
-    /const needsRestart = result\.restart_required !== false;\r?\n\s*const restartNote = needsRestart \|\| saved \? ' Restart Rubylight for earlier changes to apply\.' : '';\r?\n\s*if \(needsRestart\) saved = true;[\s\S]*?else if \(!needsRestart\) notify\(saved \? 'Settings saved\. Restart Rubylight for earlier changes to apply\.' : 'Settings saved\.', 'ok'\);/,
+    /const needsRestart = result\.restart_required !== false;\r?\n\s*const restartNote = needsRestart \|\| saved \? ' Restart MintRemote for earlier changes to apply\.' : '';\r?\n\s*if \(needsRestart\) saved = true;[\s\S]*?else if \(!needsRestart\) notify\(saved \? 'Settings saved\. Restart MintRemote for earlier changes to apply\.' : 'Settings saved\.', 'ok'\);/,
   );
 });
 

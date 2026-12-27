@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { after, before, test } from 'node:test';
 import { createTestServer } from './test-server.mjs';
 
-// Rubylight 7.0's live command stage: what Home and Sessions show while a device streams.
+// MintRemote 7.0's live command stage: what Home and Sessions show while a device streams.
 globalThis.location = new URL('http://localhost/');
 globalThis.window = new EventTarget();
 let server, render, telemetry, moveApi, Stage, Timeline, Sparklines;
@@ -176,7 +176,7 @@ test('the stage leads with the first running stream and names the game on its de
 
 test('copied diagnostics carry the figures and no address or device id', () => {
   const text = telemetry.diagnosticsText(stream(), 'Portal 2');
-  assert.match(text, /^Rubylight stream: Portal 2\nPicture: 2400 × 1080, 120 fps, HDR, HEVC, AMD AMF\n/);
+  assert.match(text, /^MintRemote stream: Portal 2\nPicture: 2400 × 1080, 120 fps, HDR, HEVC, AMD AMF\n/);
   assert.match(text, /Frame rate: 120 of 120 fps/);
   assert.match(text, /Pipeline: Capture 0\.60 ms, Convert 0\.30 ms, Encode 2\.4 ms, Pace and send 0\.60 ms/);
   assert.match(text, /Health: Healthy\. Every stage on this PC is keeping up\.$/);

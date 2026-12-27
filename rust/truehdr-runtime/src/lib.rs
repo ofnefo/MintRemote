@@ -1,5 +1,5 @@
 //! MSVC Rust DLL adapting NVIDIA's NGX C ABI to the GNU Rust host. It is the
-//! only code that links NVIDIA's NGX library, so it ships in Rubylight's
+//! only code that links NVIDIA's NGX library, so it ships in MintRemote's
 //! NVIDIA component, which the console downloads at the user's request, and
 //! never in the signed installer. No C++ adapter is compiled. ABI definitions
 //! are from RTX Video SDK 1.1.0: TrueHDR (RTX HDR) and VSR (RTX Video
@@ -105,7 +105,7 @@ struct FeatureCommonInfo {
 }
 /// `NVSDK_NGX_Version_API` of the SDK's headers.
 const NGX_VERSION: u32 = 0x15;
-// `NGX_APPLICATION_ID`: NVIDIA's application ID for Rubylight, from the build's
+// `NGX_APPLICATION_ID`: NVIDIA's application ID for MintRemote, from the build's
 // `RUBYLIGHT_NGX_APPLICATION_ID`; 0, the SDK's default, without one.
 include!(concat!(env!("OUT_DIR"), "/application_id.rs"));
 /// NVIDIA's PCI vendor id.

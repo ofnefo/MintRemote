@@ -675,7 +675,7 @@ fn the_console_names_why_setup_did_not_install_the_driver() {
     for recorded in [None, Some(" ".into())] {
         assert!(
             crate::display::virtual_display::problem_text_for(&missing, recorded, Some(22631))
-                .starts_with("Rubylight's display driver is not installed")
+                .starts_with("MintRemote's display driver is not installed")
         );
     }
 }

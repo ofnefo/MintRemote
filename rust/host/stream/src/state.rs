@@ -158,7 +158,7 @@ pub struct Host {
     /// NVIDIA component (`butterpollo_media_policy::nvidia_enhance` bits); 0 without
     /// it and on other GPUs.
     pub nvidia_enhancements: std::sync::atomic::AtomicU8,
-    /// Whether the installed Rubylight virtual display driver advertises
+    /// Whether the installed MintRemote virtual display driver advertises
     /// `CAP_HARDWARE_CURSOR` (probed on startup and refreshed when virtual displays open).
     pub vdisplay_hardware_cursor: std::sync::atomic::AtomicBool,
     /// Whether that driver makes a display with a second size (`CAP_ADD_PAIR`), for a
@@ -394,7 +394,7 @@ impl Host {
                 .is_some_and(|runtime| runtime.is_busy_with_admission_held())
     }
 
-    /// Probe whether the installed Rubylight virtual display driver advertises
+    /// Probe whether the installed MintRemote virtual display driver advertises
     /// `CAP_HARDWARE_CURSOR` and publish the result for protocol offers.
     #[cfg(any(test, feature = "test-support"))]
     pub fn reconnect_fixture(&self) -> Option<&Arc<crate::stream::reconnect_harness::Fixture>> {

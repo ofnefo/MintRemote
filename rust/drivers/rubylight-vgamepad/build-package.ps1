@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-Build the Rubylight virtual gamepad driver and lay out its package (.inf, .dll, .cat).
+Build the MintRemote virtual gamepad driver and lay out its package (.inf, .dll, .cat).
 
 .DESCRIPTION
 Builds the driver with the MSVC toolchain and the Windows Driver Kit, stamps the INF, checks
@@ -87,7 +87,7 @@ if ($TestSign) {
         New-Item -ItemType Directory -Force $signing | Out-Null
         $rsa = [System.Security.Cryptography.RSA]::Create(2048)
         $request = [System.Security.Cryptography.X509Certificates.CertificateRequest]::new(
-            'CN=Rubylight Virtual Gamepad Test Signing (not trusted)', $rsa,
+            'CN=MintRemote Virtual Gamepad Test Signing (not trusted)', $rsa,
             [System.Security.Cryptography.HashAlgorithmName]::SHA256,
             [System.Security.Cryptography.RSASignaturePadding]::Pkcs1)
         $request.CertificateExtensions.Add(

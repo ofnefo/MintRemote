@@ -154,7 +154,7 @@ fn external_manifest_text(exe: &Path) -> Result<Option<String>> {
     let path = external_manifest(exe);
     let not_a_file = || {
         anyhow::anyhow!(
-            "{} is a link or a folder, not a manifest, so Rubylight does not read it: replace it with the file or remove it",
+            "{} is a link or a folder, not a manifest, so MintRemote does not read it: replace it with the file or remove it",
             path.display()
         )
     };
@@ -185,7 +185,7 @@ fn external_manifest_text(exe: &Path) -> Result<Option<String>> {
         .with_context(|| format!("reading {}", path.display()))?;
     if bytes.len() as u64 > MANIFEST_LIMIT {
         bail!(
-            "{} is larger than {} KiB, which no manifest is, so Rubylight does not read it: remove it",
+            "{} is larger than {} KiB, which no manifest is, so MintRemote does not read it: remove it",
             path.display(),
             MANIFEST_LIMIT / 1024
         );

@@ -129,7 +129,7 @@ pub fn power_off(restart: bool) -> Result<()> {
 /// A logind inhibitor, held until dropped.
 pub(crate) struct Inhibitor(#[allow(dead_code)] zbus::zvariant::OwnedFd);
 pub(crate) fn inhibit(what: &str, reason: &str) -> Result<Inhibitor> {
-    let fd = ask("Inhibit", &(what, "Rubylight", reason, "block"))?
+    let fd = ask("Inhibit", &(what, "MintRemote", reason, "block"))?
         .body()
         .deserialize()?;
     Ok(Inhibitor(fd))

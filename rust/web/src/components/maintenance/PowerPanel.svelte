@@ -57,7 +57,7 @@
       if (awaiting && !power.fix.running) {
         const lost = !done || done.at === awaiting.previous;
         awaiting = null;
-        if (lost) notify('Rubylight restarted before it reported the Wake-on-LAN changes. Check again to see the settings now.', 'danger');
+        if (lost) notify('MintRemote restarted before it reported the Wake-on-LAN changes. Check again to see the settings now.', 'danger');
         else if (done.errors.length) notify('Some Wake-on-LAN changes failed. The wake status lists them.', 'danger');
       }
     } catch (error) {
@@ -197,7 +197,7 @@
         </dd>
         <dt>Last sleep</dt>
         <dd>
-          {#if !power.last_sleep}<span class="muted">Not since Rubylight started</span>
+          {#if !power.last_sleep}<span class="muted">Not since MintRemote started</span>
           {:else if power.last_sleep.error}<div class="tone-danger"><FailureText title={`This PC could not sleep ${ago(power.last_sleep.at)}.`} detail={power.last_sleep.error} /></div>
           {:else}{ago(power.last_sleep.at)}{/if}
         </dd>

@@ -1,4 +1,4 @@
-//! WDK link flags, VHF/CM libraries, and Rubylight VERSIONINFO resource for rubylight_vgamepad.dll.
+//! WDK link flags, VHF/CM libraries, and MintRemote VERSIONINFO resource for rubylight_vgamepad.dll.
 include!("../../../assets/version_info.rs");
 
 fn main() -> Result<(), wdk_build::ConfigError> {
@@ -18,7 +18,7 @@ fn link_version_resource() {
         "rubylight-vgamepad",
         Some("rubylight_vgamepad.dll"),
         "",
-        "Rubylight virtual gamepad driver",
+        "MintRemote virtual gamepad driver",
         true,
     );
     let res = rc.with_extension("res");

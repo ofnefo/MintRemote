@@ -1,6 +1,6 @@
 include!("../assets/version_info.rs");
 
-// Embeds the Rubylight icon (rust/assets/butterpollo.ico) as icon resource 1
+// Embeds the MintRemote icon (rust/assets/butterpollo.ico) as icon resource 1
 // of every binary in this crate: Explorer, Start, the taskbar and shortcuts
 // show it, and the tray loads it from the executable. The version
 // information names the release; the installer and uninstall.exe are this
@@ -34,7 +34,7 @@ fn main() {
         "setup",
         Some("butterpollo-setup.exe"),
         &extra,
-        "Rubylight Setup",
+        "MintRemote Setup",
         false,
     );
     embed_resource::compile(&rc, embed_resource::NONE)

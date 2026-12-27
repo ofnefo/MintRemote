@@ -152,7 +152,7 @@ pub(super) fn focus_verdict(
 fn focus_left_out() -> butterpollo_media_policy::encoder_focus::Support {
     butterpollo_media_policy::encoder_focus::Support::Unsupported {
         reason: butterpollo_media_policy::encoder_focus::Reason::CodecUnsupported,
-        message: "the graphics driver crashed with it; update the driver, or choose Try again in the Rubylight console".into(),
+        message: "the graphics driver crashed with it; update the driver, or choose Try again in the MintRemote console".into(),
     }
 }
 
@@ -455,7 +455,7 @@ impl Host {
             Ok(true) => {}
             Ok(false) => tracing::warn!(
                 %key,
-                "encoder rehearsals did not end well with this graphics driver; they stay off until the driver or Rubylight is updated"
+                "encoder rehearsals did not end well with this graphics driver; they stay off until the driver or MintRemote is updated"
             ),
             Err(error) => {
                 tracing::debug!(error = %format!("{error:#}"), "no encoder rehearsal: its note could not be written");
@@ -910,15 +910,15 @@ impl Host {
             let crashes = CRASH_ATTEMPTS;
             let message = if self.pyrowave_crashed_out() {
                 format!(
-                    "{codec} isn't offered to devices: its check crashed {crashes} times ({reason}). Rubylight tries it again after a restart."
+                    "{codec} isn't offered to devices: its check crashed {crashes} times ({reason}). MintRemote tries it again after a restart."
                 )
             } else if lasting {
                 format!(
-                    "{codec} isn't offered to devices: its check failed ({reason}). Rubylight checks it again after a graphics driver update or a restart."
+                    "{codec} isn't offered to devices: its check failed ({reason}). MintRemote checks it again after a graphics driver update or a restart."
                 )
             } else {
                 format!(
-                    "{codec} isn't offered to devices: its check failed ({reason}). Rubylight tries it again while no stream runs."
+                    "{codec} isn't offered to devices: its check failed ({reason}). MintRemote tries it again while no stream runs."
                 )
             };
             self.warnings.set(PYROWAVE_WARNING, message);

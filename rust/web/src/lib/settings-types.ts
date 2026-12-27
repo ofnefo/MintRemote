@@ -160,7 +160,7 @@ export const NATIVE_ENCODERS = '@native_encoders';
 
 /**
  * Not a setting: visibleWhen also gets, under this name, whether this
- * Windows can run Rubylight's virtual display driver (Windows 11 23H2 or
+ * Windows can run MintRemote's virtual display driver (Windows 11 23H2 or
  * later): false where it cannot, absent where the host does not say.
  */
 export const VIRTUAL_DISPLAY_OS = '@virtual_display_os';

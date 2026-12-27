@@ -19,11 +19,11 @@ fn failure(refused: Refused) -> Failure {
     match refused {
         Refused::Permission => Failure::new(
             ErrorCode::PermissionRequired,
-            "Turn on Launch apps or Host control for this device in the Rubylight console.",
+            "Turn on Launch apps or Host control for this device in the MintRemote console.",
         ),
         Refused::Off => Failure::new(
             ErrorCode::Forbidden,
-            "Remote wake relay is off on this PC. Turn it on with Play over the internet in the Rubylight console.",
+            "Remote wake relay is off on this PC. Turn it on with Play over the internet in the MintRemote console.",
         ),
         Refused::Relay(Refusal::NotOnLan) => Failure::new(
             ErrorCode::Forbidden,
@@ -32,7 +32,7 @@ fn failure(refused: Refused) -> Failure {
         Refused::Relay(Refusal::TooManyRelays) => Failure::new(
             ErrorCode::InvalidRequest,
             format!(
-                "This PC has {MAX_RELAYS} wake relays. Remove one in the Rubylight console first."
+                "This PC has {MAX_RELAYS} wake relays. Remove one in the MintRemote console first."
             ),
         ),
         Refused::Relay(Refusal::UnknownRelay) => Failure::new(

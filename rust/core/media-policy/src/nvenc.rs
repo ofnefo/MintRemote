@@ -175,7 +175,7 @@ pub const fn input_444(ten_bit: bool) -> Input444 {
 /// Whether NVENC can convert and encode a stream on the D3D12 compute path:
 /// every 4:2:0 or packed 4:4:4 stream, and 8-bit native 4:4:4 (`AYUV`).
 /// 10-bit native 4:4:4 stays on D3D11 + CUDA because NVENC's D3D12 interface
-/// refuses `YUV444_10BIT` ("Invalid buffer format", Rubylight #150).
+/// refuses `YUV444_10BIT` ("Invalid buffer format", MintRemote #150).
 pub const fn supports_d3d12_compute(yuv444: bool, ten_bit: bool) -> bool {
     !(yuv444 && ten_bit)
 }
@@ -317,7 +317,7 @@ pub const SPLIT_DISABLED: u32 = 15;
 
 /// Whether this codec and GPU can spread one frame over several NVENC
 /// engines at all: HEVC and AV1 from API 12.2, with more than one engine and
-/// without HEVC weighted prediction. API 12.1 is excluded because Rubylight
+/// without HEVC weighted prediction. API 12.1 is excluded because MintRemote
 /// always sets a fixed slice mode there, which keeps the driver from
 /// splitting (see [`Tuning::slice_mode`]).
 pub fn split_capable(codec: u8, api: ApiVersion, engines: u32, weighted: bool) -> bool {

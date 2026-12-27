@@ -176,7 +176,7 @@ pub(super) fn guest_reach_of(mapping: &MappingStatus, host: &GuestHost) -> Guest
             holder = Some(router);
         }
     } else if ipv4_mapped {
-        notes.push("The router forwarded the ports but did not say its internet address, so Rubylight can't tell whether guests reach it. Type your public address if you know it works.".to_owned());
+        notes.push("The router forwarded the ports but did not say its internet address, so MintRemote can't tell whether guests reach it. Type your public address if you know it works.".to_owned());
     }
     let address = match (holder, mapping.guest_ipv6) {
         (Some(ip), _) if ipv4_mapped && !renumbered => Some(format!("{ip}:{guest_port}")),

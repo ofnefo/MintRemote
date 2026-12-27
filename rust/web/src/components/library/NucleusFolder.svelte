@@ -1,6 +1,6 @@
 <script lang="ts">
   // Where Nucleus Co-op is: a link to the release's page, which the user downloads and unpacks
-  // themselves (Rubylight downloads nothing), and the folder they chose, which the host checks as it's
+  // themselves (MintRemote downloads nothing), and the folder they chose, which the host checks as it's
   // kept. A folder the host refuses stays unsaved and says why; so does a change or a forget while a co-op
   // session runs. A kept folder that isn't the pinned release runs the earlier install instead (`notice`).
   import { untrack } from 'svelte';
@@ -68,7 +68,7 @@
 
 <div class="folder">
   {#if status.install.notice}
-    <Banner tone="warn" title="Rubylight runs the earlier copy">{sentence(status.install.notice)}</Banner>
+    <Banner tone="warn" title="MintRemote runs the earlier copy">{sentence(status.install.notice)}</Banner>
   {/if}
   <p class="note">
     <a class="release" href={release.page} target="_blank" rel="noreferrer">Download the co-op helper {release.version}<Icon name="external" size={14} /></a>

@@ -155,12 +155,12 @@ fn a_detail_with_a_known_failure_takes_the_rules_words() {
 
 #[test]
 fn the_callers_own_words_win() {
-    let mut error = ApiError::new(ErrorCode::Internal, "Rubylight can't reach your files.");
-    error.title = Some("Rubylight can't reach your files".into());
+    let mut error = ApiError::new(ErrorCode::Internal, "MintRemote can't reach your files.");
+    error.title = Some("MintRemote can't reach your files".into());
     let error = explain(error);
     assert_eq!(
         error.title.as_deref(),
-        Some("Rubylight can't reach your files")
+        Some("MintRemote can't reach your files")
     );
     assert_eq!(
         error.next_step, None,

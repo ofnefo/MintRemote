@@ -215,7 +215,7 @@ pub(super) fn validate_streaming_session(
         return Ok(());
     }
     bail!(
-        "The host Windows session is disconnected or changing. Retry in a moment. After using Remote Desktop, open Troubleshoot in the Rubylight console and choose Return to console, or sign in at the PC."
+        "The host Windows session is disconnected or changing. Retry in a moment. After using Remote Desktop, open Troubleshoot in the MintRemote console and choose Return to console, or sign in at the PC."
     )
 }
 
@@ -414,7 +414,7 @@ pub(super) fn reattach_blocker(
         Some("Only this host's signed-in RDP session can be returned to the console.")
     } else if console_has_user && !same_disconnected_user {
         Some(
-            "The physical console has a signed-in user. Rubylight can return to it only if that session is disconnected and Windows verifies that both sessions belong to the same user. Active sessions, different users and unverifiable owners are not disconnected.",
+            "The physical console has a signed-in user. MintRemote can return to it only if that session is disconnected and Windows verifies that both sessions belong to the same user. Active sessions, different users and unverifiable owners are not disconnected.",
         )
     } else {
         None

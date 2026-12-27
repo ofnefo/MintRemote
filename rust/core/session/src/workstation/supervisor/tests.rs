@@ -1258,7 +1258,7 @@ fn a_start_that_is_held_back_never_reaches_the_worker() {
     host.end(4).unwrap();
 }
 
-/// Rubylight#341: a program the limited worker can't open ended the whole start.
+/// MintRemote#341: a program the limited worker can't open ended the whole start.
 #[test]
 fn a_program_the_worker_cannot_open_leaves_the_others_usable() {
     let (mut host, state) = fixture();

@@ -4,7 +4,7 @@
 //! monitor stays SDR whatever the adapter's FP16 caps say.
 //!
 //! Adapted from punktfunk's `pf_driver_proto::edid` (Enrico Bühler (unom), MIT OR
-//! Apache-2.0). Rubylight's identity: manufacturer `RBY`, product name `Rubylight`, the
+//! Apache-2.0). MintRemote's identity: manufacturer `RBY`, product name `MintRemote`, the
 //! per-monitor serial at base offset 0x0C (which [`get_serial`] reads back in the mode
 //! callbacks). The IddCx mode callbacks declare the supported timings; the EDID does not
 //! impose a smaller, fixed frequency range on those modes.
@@ -117,7 +117,7 @@ const BASE: [u8; 128] = [
     0x45, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x1E,
     0x00, 0x00, 0x00, 0x10, 0x00, 0x00, 0x00, 0x00, // dummy descriptor: mode limits come from IddCx
     0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
-    0x00, 0x00, 0x00, 0x00, 0x00, 0xFC, 0x00, 0x52, // name descriptor "Rubylight"
+    0x00, 0x00, 0x00, 0x00, 0x00, 0xFC, 0x00, 0x52, // name descriptor "MintRemote"
     0x75, 0x62, 0x79, 0x6C, 0x69, 0x67, 0x68, 0x74,
     0x0A, 0x20, 0x20, 0x20, 0x00, 0x00, 0x00, 0x00, // fourth descriptor unused...
     0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
@@ -264,7 +264,7 @@ mod tests {
         let e = generate(3, ClientLuminance::default(), None);
         assert_eq!(&manufacturer(&e), b"RBY");
         assert_eq!(e[0x5D], 0xFC, "name descriptor");
-        assert_eq!(&e[0x5F..0x69], b"Rubylight\n");
+        assert_eq!(&e[0x5F..0x69], b"MintRemote\n");
         assert_eq!(e[0x7E], 1, "one extension");
     }
 

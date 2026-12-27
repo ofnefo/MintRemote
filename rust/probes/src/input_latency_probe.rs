@@ -143,13 +143,13 @@ fn watch(seconds: u64, out: &str) -> windows::core::Result<()> {
         let class = WNDCLASSW {
             lpfnWndProc: Some(window_proc),
             hInstance: instance.into(),
-            lpszClassName: w!("RubylightInputLatencyProbe"),
+            lpszClassName: w!("MintRemoteInputLatencyProbe"),
             ..Default::default()
         };
         RegisterClassW(&class);
         let hwnd = CreateWindowExW(
             WINDOW_EX_STYLE::default(),
-            w!("RubylightInputLatencyProbe"),
+            w!("MintRemoteInputLatencyProbe"),
             PCWSTR::null(),
             WINDOW_STYLE::default(),
             0,

@@ -1,4 +1,4 @@
-# Single source of truth for all Rubylight host settings.
+# Single source of truth for all MintRemote host settings.
 # Edit this catalog and run `python tools/generated_docs.py` to regenerate:
 # - rust/core/config/src/config/{catalog_gen,retired_gen}.rs
 # - rust/web/src/lib/schema/*.gen.ts
@@ -482,7 +482,7 @@ keys = [
 
 [[docs.sections]]
 heading = "### Games"
-after_note = "Earlier releases kept these five options once for each launcher, under `<launcher>_auto_sync`, `<launcher>_autosync_remove_uninstalled`, `<launcher>_sync_all_installed`, `<launcher>_recent_games` and `<launcher>_recent_max_age_days` (`steam`, `epic`, `battlenet`, `microsoft`, `ea`, `ubisoft`, `gog`, `library_local` and `playnite`). Rubylight folds them into the shared settings when it loads a configuration: the shared value is the one every launcher agreed on, and a launcher whose value differed keeps its own key, which the sync still reads in place of the shared value. Saving a different value for a shared setting applies it to every launcher again."
+after_note = "Earlier releases kept these five options once for each launcher, under `<launcher>_auto_sync`, `<launcher>_autosync_remove_uninstalled`, `<launcher>_sync_all_installed`, `<launcher>_recent_games` and `<launcher>_recent_max_age_days` (`steam`, `epic`, `battlenet`, `microsoft`, `ea`, `ubisoft`, `gog`, `library_local` and `playnite`). MintRemote folds them into the shared settings when it loads a configuration: the shared value is the one every launcher agreed on, and a launcher whose value differed keeps its own key, which the sync still reads in place of the shared value. Saving a different value for a shared setting applies it to every launcher again."
 keys = [
   "remote_monitor_confirm_app_replacement",
   "terminate_on_pause",
@@ -778,7 +778,7 @@ restart = true
 category = "general"
 group = "Tray"
 label = "System tray icon"
-description = "Show a Rubylight icon in the Windows system tray with a quick link to this console."
+description = "Show a MintRemote icon in the Windows system tray with a quick link to this console."
 control = { kind = "toggle" }
 
 [[setting]]
@@ -790,7 +790,7 @@ restart = true
 category = "general"
 group = "Tray"
 label = "Hide tray stop controls"
-description = "Hide Disconnect, Restart, and Quit from the tray menu so local users cannot stop Rubylight from the tray."
+description = "Hide Disconnect, Restart, and Quit from the tray menu so local users cannot stop MintRemote from the tray."
 inactive_hint = "Enable System tray icon to use this setting."
 control = { kind = "toggle" }
 visible_when = { on = "system_tray", default = true }
@@ -915,7 +915,7 @@ category = "general"
 group = "Privacy"
 label = "Physical monitor privacy curtain"
 description = "Cover physical monitors with a black screen or poster while streaming, hidden from stream capture. Press Ctrl+Alt+Esc or the restore hotkey to dismiss."
-details = "Uses Windows capture exclusion (WDA_EXCLUDEFROMCAPTURE) so Windows Graphics Capture still captures the real desktop and game while people near the PC see only the curtain. Lifts automatically when the stream ends or Rubylight stops."
+details = "Uses Windows capture exclusion (WDA_EXCLUDEFROMCAPTURE) so Windows Graphics Capture still captures the real desktop and game while people near the PC see only the curtain. Lifts automatically when the stream ends or MintRemote stops."
 validate = { kind = "select" }
 control = { kind = "select", options = [{ value = "off", label = "Off" }, { value = "blank", label = "Black screen" }, { value = "poster", label = "Privacy poster" }] }
 rust_accessor = { kind = "enum_ci", method = "privacy_curtain_mode", ret = "PrivacyCurtainMode", variants = [["off", "PrivacyCurtainMode::Off"], ["blank", "PrivacyCurtainMode::Blank"], ["poster", "PrivacyCurtainMode::Poster"]], doc = "Physical monitor privacy curtain mode: `off` (default), `blank`, or `poster`." }
@@ -930,7 +930,7 @@ category = "general"
 group = "Privacy"
 label = "Privacy poster image"
 description = "Local PNG, JPEG, or BMP image shown on physical monitors in Privacy poster mode. Falls back to a built-in dark poster if empty or unreadable."
-details = "Must point to a local file on this PC (network shares are rejected for security). Leave empty to show Rubylight's built-in dark privacy screen."
+details = "Must point to a local file on this PC (network shares are rejected for security). Leave empty to show MintRemote's built-in dark privacy screen."
 inactive_hint = "Set Physical monitor privacy curtain to Privacy poster to use this setting."
 control = { kind = "text", placeholder = "C:\\Users\\You\\Pictures\\privacy-poster.png", mono = true, browse = "file" }
 visible_when = { text_eq = "privacy_curtain_mode", default = "off", value = "poster" }
@@ -944,7 +944,7 @@ default = "info"
 category = "advanced"
 group = "Logging"
 label = "Log level"
-description = "Detail level written to the Rubylight log. Applies immediately; use Debug when reporting issues."
+description = "Detail level written to the MintRemote log. Applies immediately; use Debug when reporting issues."
 details = "Information logs encoder config, display setup, and 5-second timing summaries. Debug adds GPU scheduling, discovery, and probe details; Verbose logs everything."
 validate = { kind = "select" }
 control = { kind = "select", options = [{ value = "verbose", label = "Verbose" }, { value = "debug", label = "Debug" }, { value = "info", label = "Information" }, { value = "warning", label = "Warning" }, { value = "error", label = "Error" }, { value = "none", label = "Off" }] }
@@ -1006,7 +1006,7 @@ restart = true
 category = "advanced"
 group = "Logging"
 label = "Log file path"
-description = "File path for the Rubylight log. Relative paths are stored inside the configuration folder."
+description = "File path for the MintRemote log. Relative paths are stored inside the configuration folder."
 control = { kind = "text", placeholder = "Standard log file", mono = true }
 doc_default = "`logs/butterpollo.log`"
 
@@ -1049,7 +1049,7 @@ restart = true
 category = "network"
 group = "Ports and addresses"
 label = "Base port"
-description = "Starting network port used by Moonlight and Rubylight services. Change only if another program conflicts; moves this console's port too."
+description = "Starting network port used by Moonlight and MintRemote services. Change only if another program conflicts; moves this console's port too."
 details = "Uses base-5 and base for Moonlight HTTPS and HTTP, base+1 for this web console, base+2 for browser guests, base+9, +10 and +11 for video, control and audio, base+13 for the microphone, and base+21 to set up streams."
 control = { kind = "number", min = 1029, max = 65514, step = 1 }
 validate = { kind = "int_range", min = 1029, max = 65514, error = "port must be between 1029 and 65514" }
@@ -1078,7 +1078,7 @@ category = "network"
 group = "Ports and addresses"
 label = "Listen address"
 description = "Restrict connections and discovery to one local IP address on this PC. Leave empty to listen on all network interfaces."
-details = "Enter a numeric IP address, not a hostname. If the address is not ready at boot, Rubylight waits and retries until it appears."
+details = "Enter a numeric IP address, not a hostname. If the address is not ready at boot, MintRemote waits and retries until it appears."
 control = { kind = "text", placeholder = "All addresses", mono = true }
 
 [[setting]]
@@ -1105,9 +1105,9 @@ category = "network"
 group = "Discovery and internet"
 label = "Automatic port forwarding"
 description = "Opens streaming ports to the internet automatically via your router (UPnP, PCP, or NAT-PMP). Enable only for remote play."
-details = "Requires UPnP, PCP, or NAT-PMP enabled on your router. Port forwards renew while Rubylight runs and clear on exit. If Console access is set to Any network, the console port is forwarded too."
+details = "Requires UPnP, PCP, or NAT-PMP enabled on your router. Port forwards renew while MintRemote runs and clear on exit. If Console access is set to Any network, the console port is forwarded too."
 control = { kind = "toggle" }
-caution_when = { when = { on = "upnp", default = false }, message = "Streaming ports are exposed to the internet while Rubylight runs." }
+caution_when = { when = { on = "upnp", default = false }, message = "Streaming ports are exposed to the internet while MintRemote runs." }
 doc_summary = "Forward streaming ports automatically through UPnP, PCP, or NAT-PMP for remote play. [Play over the internet](#play-over-the-internet)"
 
 [[setting]]
@@ -1120,8 +1120,8 @@ restart = true
 category = "network"
 group = "Discovery and internet"
 label = "Play over the internet"
-description = "Let paired Nightjar devices connect from outside your home network without manual port forwarding. Rubylight uses public servers to find the way to this PC."
-details = "After the restart, open Nightjar once at home on each device; it learns the way there. Only paired Nightjar devices can decrypt the published connection info after pairing on your home network. Connection order: LAN, IPv6, router port map, then direct hole punch. Symmetric NAT on both sides still requires port forwarding. The STUN and DHT servers it contacts are listed under Privacy in Rubylight's documentation."
+description = "Let paired Nightjar devices connect from outside your home network without manual port forwarding. MintRemote uses public servers to find the way to this PC."
+details = "After the restart, open Nightjar once at home on each device; it learns the way there. Only paired Nightjar devices can decrypt the published connection info after pairing on your home network. Connection order: LAN, IPv6, router port map, then direct hole punch. Symmetric NAT on both sides still requires port forwarding. The STUN and DHT servers it contacts are listed under Privacy in MintRemote's documentation."
 control = { kind = "toggle" }
 doc_summary = "Let paired Nightjar devices connect over the internet without port forwarding using STUN and a public DHT. Requires a restart. [Play over the internet](#play-over-the-internet)"
 
@@ -1228,11 +1228,11 @@ default = ""
 category = "network"
 group = "File transfer"
 label = "File transfer folder"
-description = "Folder used for uploads and downloads. Leave empty to use Downloads\\Rubylight."
+description = "Folder used for uploads and downloads. Leave empty to use Downloads\\MintRemote."
 inactive_hint = "Enable File transfer to use this setting."
-control = { kind = "text", placeholder = "Downloads\\Rubylight", mono = true, browse = "directory" }
+control = { kind = "text", placeholder = "Downloads\\MintRemote", mono = true, browse = "directory" }
 visible_when = { on = "file_transfer", default = false }
-rust_accessor = { kind = "opt_path", method = "file_transfer_dir", doc = "The folder transfers use; `None` (empty) is the signed-in user's `Downloads\\Rubylight`." }
+rust_accessor = { kind = "opt_path", method = "file_transfer_dir", doc = "The folder transfers use; `None` (empty) is the signed-in user's `Downloads\\MintRemote`." }
 
 [[setting]]
 key = "file_transfer_max_mb"
@@ -1427,7 +1427,7 @@ category = "advanced"
 group = "AI troubleshooting"
 label = "Let an AI assistant find stream problems"
 description = "An assistant on this PC may ask to read stream measurements and suggest settings. You allow each request here for one hour and apply every change yourself."
-details = "Off by default. The assistant never sees the screen, types or clicks. PINs, tokens and the names and addresses Rubylight knows are left out of what it reads, and it usually sends the rest to its provider. No port is opened."
+details = "Off by default. The assistant never sees the screen, types or clicks. PINs, tokens and the names and addresses MintRemote knows are left out of what it reads, and it usually sends the rest to its provider. No port is opened."
 control = { kind = "toggle" }
 validate = { kind = "bool", error = "mcp_troubleshooting_enabled must be true or false" }
 
@@ -1912,7 +1912,7 @@ category = "input"
 group = "Keyboard"
 label = "Keyboard driver mode"
 description = "Virtual keyboard also works in games that ignore software input."
-details = "Automatic uses Virtual keyboard when the Rubylight input driver is installed and Windows injection otherwise. Each game or device can have its own setting."
+details = "Automatic uses Virtual keyboard when the MintRemote input driver is installed and Windows injection otherwise. Each game or device can have its own setting."
 inactive_hint = "Enable Keyboard input to use this setting. Paired devices also need Keyboard permission."
 validate = { kind = "select" }
 control = { kind = "select", options = [{ value = "auto", label = "Automatic" }, { value = "virtual_keyboard", label = "Virtual keyboard" }, { value = "injection", label = "Windows injection" }] }
@@ -1975,13 +1975,13 @@ category = "input"
 group = "Mouse, pen and touch"
 label = "Mouse driver mode"
 description = "Virtual mouse emulates a real USB mouse for best game and anti-cheat compatibility. Injection uses standard Windows software input."
-details = "Automatic uses Virtual mouse when the Rubylight input driver or usbip-win2 is installed and Injection otherwise. Each game or device can have its own setting."
+details = "Automatic uses Virtual mouse when the MintRemote input driver or usbip-win2 is installed and Injection otherwise. Each game or device can have its own setting."
 inactive_hint = "Enable Mouse input to use this setting. Paired devices also need Mouse permission."
 validate = { kind = "select" }
 control = { kind = "select", options = [{ value = "auto", label = "Automatic" }, { value = "virtual_mouse", label = "Virtual mouse (USB)" }, { value = "injection", label = "Windows injection" }] }
 aliases = { spellings = { vmouse = "virtual_mouse", sendinput = "injection" } }
 visible_when = { ref = "mouseOn" }
-doc_summary = "How mouse movement is sent to Windows: auto (Virtual mouse when the Rubylight input driver or usbip-win2 is installed), virtual_mouse, or injection."
+doc_summary = "How mouse movement is sent to Windows: auto (Virtual mouse when the MintRemote input driver or usbip-win2 is installed), virtual_mouse, or injection."
 
 [[setting]]
 key = "native_touchpad"
@@ -1993,7 +1993,7 @@ category = "input"
 group = "Mouse, pen and touch"
 label = "Native touchpad gestures"
 description = "Forward client touchpad input as a Windows precision touchpad so multi-finger scrolling and gestures work. Off emulates a regular mouse."
-details = "Uses the Rubylight input driver, or usbip-win2 if that driver cannot provide a touchpad. Without either, the device's touchpad works as a mouse."
+details = "Uses the MintRemote input driver, or usbip-win2 if that driver cannot provide a touchpad. Without either, the device's touchpad works as a mouse."
 inactive_hint = "Enable Mouse input to use this setting. Paired devices also need Mouse permission."
 control = { kind = "toggle" }
 visible_when = { ref = "mouseOn" }
@@ -2028,12 +2028,12 @@ category = "input"
 group = "Controllers"
 label = "Xbox compatibility in SDL games"
 description = "Restores buttons and sticks when older SDL games detect only LT and RT. Quit and relaunch the game to apply changes."
-details = "Automatic disables SDL Raw Input when Rubylight launches a game with 1–4 virtual Xbox One or Xbox Series controllers. On also covers later connections. Off keeps the game’s defaults. Explicit SDL input settings take priority. XInput supports four controllers and may change button mappings."
+details = "Automatic disables SDL Raw Input when MintRemote launches a game with 1–4 virtual Xbox One or Xbox Series controllers. On also covers later connections. Off keeps the game’s defaults. Explicit SDL input settings take priority. XInput supports four controllers and may change button mappings."
 inactive_hint = "Enable Controller input to use this setting. Paired devices also need Controllers permission."
 control = { kind = "select", options = [{ value = "auto", label = "Automatic" }, { value = "on", label = "On" }, { value = "off", label = "Off" }] }
 visible_when = { ref = "controllerOn" }
 validate = { kind = "select" }
-doc_summary = "Disable SDL Raw Input for games Rubylight starts with 1–4 virtual Xbox One or Xbox Series controllers. On also covers later connections. Off keeps the game's defaults."
+doc_summary = "Disable SDL Raw Input for games MintRemote starts with 1–4 virtual Xbox One or Xbox Series controllers. On also covers later connections. Off keeps the game's defaults."
 
 [[setting]]
 key = "motion_as_ds4"
@@ -2332,7 +2332,7 @@ category = "input"
 group = "Steam Deck and back grips"
 label = "Steam Deck controller mode"
 description = "Automatic passes a Steam Deck through natively when Steam is running so Steam Input works, and uses a virtual controller otherwise."
-details = "Native Steam Deck passthrough requires usbip-win2 and exposes trackpads, gyro, and back grips to Steam. Without it, Rubylight falls back to a virtual controller."
+details = "Native Steam Deck passthrough requires usbip-win2 and exposes trackpads, gyro, and back grips to Steam. Without it, MintRemote falls back to a virtual controller."
 inactive_hint = "Enable Controller input to use this setting. Paired devices also need Controllers permission."
 validate = { kind = "select" }
 control = { kind = "select", options = [{ value = "auto", label = "Automatic" }, { value = "steam_deck", label = "Native Steam Deck" }, { value = "virtual_pad", label = "Virtual controller" }] }
@@ -2450,7 +2450,7 @@ category = "video"
 group = "Preset"
 label = "Stream preset"
 description = "Balance delay and picture quality. Your custom settings take priority."
-details = "Balanced is Rubylight's defaults. Lowest latency holds every frame, recovery keyframes included, to one frame's bitrate share, turns off NVENC two-pass and spatial AQ, splits NVENC frames across engines, and keeps one frame in flight. Reference quality removes the recovery-keyframe size limit on AMD and loosens NVENC's VBV to five frames. Work keeps quality presets at defaults and disables the automatic gaming pace-based frame cap for steady desktop text and UI pacing. Each game or device can have its own setting."
+details = "Balanced is MintRemote's defaults. Lowest latency holds every frame, recovery keyframes included, to one frame's bitrate share, turns off NVENC two-pass and spatial AQ, splits NVENC frames across engines, and keeps one frame in flight. Reference quality removes the recovery-keyframe size limit on AMD and loosens NVENC's VBV to five frames. Work keeps quality presets at defaults and disables the automatic gaming pace-based frame cap for steady desktop text and UI pacing. Each game or device can have its own setting."
 validate = { kind = "host" }
 control = { kind = "select", options_ref = "stream_presets" }
 aliases = { match = "dash" }
@@ -2465,8 +2465,8 @@ override_allowed = true
 category = "encoders"
 group = "Capture"
 label = "Capture method"
-description = "How Rubylight captures frames from Windows. Automatic picks the fastest method for each display."
-details = "Automatic uses Direct driver push on Rubylight virtual displays, Windows Graphics Capture on physical displays, and falls back to Desktop Duplication if WGC stalls on exclusive fullscreen. AMD Direct Capture reads directly from Radeon drivers on connected displays. No method captures driver frame-generation frames."
+description = "How MintRemote captures frames from Windows. Automatic picks the fastest method for each display."
+details = "Automatic uses Direct driver push on MintRemote virtual displays, Windows Graphics Capture on physical displays, and falls back to Desktop Duplication if WGC stalls on exclusive fullscreen. AMD Direct Capture reads directly from Radeon drivers on connected displays. No method captures driver frame-generation frames."
 validate = { kind = "select" }
 control = { kind = "select", options = [{ value = "auto", label = "Automatic" }, { value = "idd-push", label = "Direct driver push" }, { value = "ddx", label = "Desktop Duplication" }, { value = "wgc", label = "Windows Graphics Capture" }, { value = "amd", label = "AMD Direct Capture" }] }
 aliases = { match = "case", spellings = { dxgi = "ddx", dda = "ddx" } }
@@ -2910,7 +2910,7 @@ default = ""
 category = "video"
 group = "Stream DVR and clips"
 label = "Clips folder"
-description = "Folder where saved clips and recordings are stored. Leave empty for the default clips folder next to Rubylight's config."
+description = "Folder where saved clips and recordings are stored. Leave empty for the default clips folder next to MintRemote's config."
 inactive_hint = "Enable Instant replay & clips to use this setting."
 control = { kind = "text", placeholder = "clips", mono = true, browse = "directory" }
 visible_when = { on = "dvr_enabled", default = false }
@@ -3323,7 +3323,7 @@ category = "encoders"
 group = "NVIDIA NVENC"
 label = "Quality preset"
 description = "Higher presets (P1-P7) improve compression at the same bitrate but add encode latency. P1 is fastest."
-details = "Rubylight automatically uses a faster preset if frames would miss the frame rate."
+details = "MintRemote automatically uses a faster preset if frames would miss the frame rate."
 inactive_hint = "Applies when encoding with NVIDIA NVENC."
 validate = { kind = "int_range", min = 1, max = 7, error = "nvenc_preset must be between 1 and 7" }
 control = { kind = "select", options = [{ value = "1", label = "P1 (fastest)" }, { value = "2", label = "P2" }, { value = "3", label = "P3" }, { value = "4", label = "P4" }, { value = "5", label = "P5" }, { value = "6", label = "P6" }, { value = "7", label = "P7 (slowest)" }] }
@@ -3464,8 +3464,8 @@ advanced = true
 category = "encoders"
 group = "NVIDIA NVENC"
 label = "Maximum GPU clocks while streaming"
-description = "Keep GPU clocks high for Rubylight when the GPU is lightly loaded. This can increase power use."
-details = "Changes the Rubylight driver profile only. Restart the host to apply the change."
+description = "Keep GPU clocks high for MintRemote when the GPU is lightly loaded. This can increase power use."
+details = "Changes the MintRemote driver profile only. Restart the host to apply the change."
 inactive_hint = "Applies when encoding with NVIDIA NVENC."
 control = { kind = "toggle" }
 visible_when = { ref = "nvenc" }
@@ -3720,7 +3720,7 @@ category = "encoders"
 group = "Capture"
 label = "D3D12 for virtual displays"
 description = "Keeps a stream smoother while a game uses the whole graphics card. Leave it on Automatic unless streams with a virtual display stutter or stay black."
-details = "Automatic turns it on for every graphics card. Off always uses D3D11: try it if 4K HDR feels slower. Needs Windows 11 24H2 or later, and a change applies when the next virtual display is created. If a display fails with it, or the card copies its picture too slowly, Rubylight goes back to D3D11 until it restarts."
+details = "Automatic turns it on for every graphics card. Off always uses D3D11: try it if 4K HDR feels slower. Needs Windows 11 24H2 or later, and a change applies when the next virtual display is created. If a display fails with it, or the card copies its picture too slowly, MintRemote goes back to D3D11 until it restarts."
 control = { kind = "select", options = [{ value = "auto", label = "Automatic" }, { value = "enabled", label = "On" }, { value = "disabled", label = "Off" }] }
 aliases_ref = "switchWords"
 visible_when = { ref = "virtualDisplayOs" }
@@ -3737,7 +3737,7 @@ override_allowed = true
 category = "display"
 group = "Streamed display"
 label = "Physical monitor action"
-description = "Controls how Rubylight adjusts physical monitors when streaming one directly. Changes revert when the stream ends."
+description = "Controls how MintRemote adjusts physical monitors when streaming one directly. Changes revert when the stream ends."
 details = "Verify only fails if the chosen monitor is off. Turn on enables it; Make primary moves the taskbar there; Only display disables other monitors. Do nothing skips monitor, resolution, refresh, and HDR changes."
 validate = { kind = "select" }
 control = { kind = "select", options = [{ value = "verify_only", label = "Verify monitor is on" }, { value = "ensure_active", label = "Turn monitor on" }, { value = "ensure_primary", label = "Turn on and make primary" }, { value = "ensure_only_display", label = "Turn on and disable others" }, { value = "disabled", label = "Do nothing" }] }
@@ -3755,7 +3755,7 @@ category = "display"
 group = "Resolution and refresh rate"
 label = "Display resolution"
 description = "Match device switches the streamed display to the device's resolution and restores it afterward."
-details = "If a physical monitor lacks the requested resolution, Rubylight keeps its native mode and scales the video. Virtual displays always match the client unless Fixed resolution is chosen."
+details = "If a physical monitor lacks the requested resolution, MintRemote keeps its native mode and scales the video. Virtual displays always match the client unless Fixed resolution is chosen."
 validate = { kind = "select" }
 control = { kind = "select", options = [{ value = "auto", label = "Match device" }, { value = "disabled", label = "Keep current" }, { value = "manual", label = "Fixed resolution" }], fixed = { value = "manual", key = "dd_manual_resolution" } }
 
@@ -3970,7 +3970,7 @@ category = "frame-limiting"
 group = "Frame limiter"
 label = "Frame limiter"
 description = "Caps games at the stream's frame rate with RivaTuner Statistics Server (RTSS). Automatic does this on virtual displays only."
-details = "Where RTSS is missing, Rubylight sets the NVIDIA driver's frame limit. The NVIDIA driver's limit counts whole frames, applies to every program during the stream, and a game that is already open may need a restart. Your own limit comes back afterwards. AMD and Intel cards need RTSS. In Automatic mode, RTSS stops capping if the display refresh is below 1.5x the cap to avoid periodic stutter."
+details = "Where RTSS is missing, MintRemote sets the NVIDIA driver's frame limit. The NVIDIA driver's limit counts whole frames, applies to every program during the stream, and a game that is already open may need a restart. Your own limit comes back afterwards. AMD and Intel cards need RTSS. In Automatic mode, RTSS stops capping if the display refresh is below 1.5x the cap to avoid periodic stutter."
 validate = { kind = "select" }
 control = { kind = "select", options = [{ value = "auto", label = "Automatic (virtual displays)" }, { value = "always", label = "Always (physical and virtual)" }, { value = "off", label = "Off (never limit games)" }] }
 aliases = { match = "letters", spellings = { true = "always", 1 = "always", yes = "always", on = "always", enabled = "always", enable = "always", false = "off", 0 = "off", no = "off", disabled = "off", disable = "off", none = "off", automatic = "auto" } }
@@ -4245,7 +4245,7 @@ advanced = true
 category = "library"
 group = "App behavior"
 label = "App shutdown timeout"
-description = "Seconds an app gets to exit cleanly when you quit it before Rubylight forces it closed. Set to 0 to force-close immediately."
+description = "Seconds an app gets to exit cleanly when you quit it before MintRemote forces it closed. Set to 0 to force-close immediately."
 details = "Range 0 to 300 seconds. Takes effect on the next app launch. Applies to manual quits for apps without a custom shutdown timeout; see Game exit grace delay for games exiting on their own."
 control = { kind = "number", min = 0, max = 300, step = 1, unit = "s" }
 caution_when = { when = { str_trim_eq = "exit_timeout", default = "", value = "0" }, message = "Apps will be force-closed immediately without time to save or shut down." }
@@ -4360,7 +4360,7 @@ category = "library"
 group = "App behavior"
 label = "Steam account"
 description = "Steam restarts with this account before a Steam game starts, which can take a minute. Usually set for one device under Devices, or for one game."
-details = "Only accounts signed in on this PC with Remember me on. This includes the account Steam is in now, or it could not come back. Rubylight never sees a password. While Steam runs a game, downloads or is used at the PC, it keeps its account: the game starts as usual and the device is told why. A device that joins or takes over a running game plays on with that game's account and saves. Games that Playnite starts, a game's own .exe and the desktop use whichever account Steam is in at that moment."
+details = "Only accounts signed in on this PC with Remember me on. This includes the account Steam is in now, or it could not come back. MintRemote never sees a password. While Steam runs a game, downloads or is used at the PC, it keeps its account: the game starts as usual and the device is told why. A device that joins or takes over a running game plays on with that game's account and saves. Games that Playnite starts, a game's own .exe and the desktop use whichever account Steam is in at that moment."
 control = { kind = "steam-account" }
 
 [[setting]]
@@ -4372,7 +4372,7 @@ category = "library"
 group = "App behavior"
 label = "Bring back the earlier Steam account"
 description = "Two minutes after the last stream, Steam restarts with the account it had before a device changed it."
-details = "Off keeps the device's account until a Steam game without an account of its own needs the earlier one. With this on, it waits while Steam runs a game, downloads or is used at the PC. If someone changes the account meanwhile, theirs stays. Before you uninstall Rubylight, check which account Steam is in."
+details = "Off keeps the device's account until a Steam game without an account of its own needs the earlier one. With this on, it waits while Steam runs a game, downloads or is used at the PC. If someone changes the account meanwhile, theirs stays. Before you uninstall MintRemote, check which account Steam is in."
 control = { kind = "toggle" }
 rust_accessor = { kind = "bool", method = "steam_account_return", doc = "Whether the Steam account from before a device's own comes back after the stream (`steam_account_return`, on by default)." }
 validate = { kind = "bool", error = "steam_account_return must be true or false" }
@@ -4668,7 +4668,7 @@ default = true
 category = "library"
 group = "Playnite"
 label = "Playnite integration"
-description = "Sync and launch games through Playnite using the Rubylight Playnite plugin. Turning off stops Playnite-linked games from launching."
+description = "Sync and launch games through Playnite using the MintRemote Playnite plugin. Turning off stops Playnite-linked games from launching."
 details = "Install the plugin from Games › Install plugin. Automatically ends the stream when Playnite reports the game has closed."
 control = { kind = "toggle" }
 
@@ -4777,7 +4777,7 @@ category = "library"
 group = "Playnite"
 label = "Playnite Fullscreen app"
 description = "Add a Playnite (Fullscreen) entry to your library so you can browse and launch games directly from your device."
-inactive_hint = "Enable Playnite integration and install the Rubylight plugin in Playnite."
+inactive_hint = "Enable Playnite integration and install the MintRemote plugin in Playnite."
 control = { kind = "toggle" }
 visible_when = { ref = "playnite" }
 
@@ -4957,7 +4957,7 @@ settings_30_default = "true"
 category = "input"
 group = "Mouse, pen and touch"
 label = "Client-rendered cursor"
-description = "Let the client draw the mouse cursor locally for zero cursor lag. Works on Rubylight's virtual displays and with Desktop Duplication; otherwise the cursor stays in the video."
+description = "Let the client draw the mouse cursor locally for zero cursor lag. Works on MintRemote's virtual displays and with Desktop Duplication; otherwise the cursor stays in the video."
 control = { kind = "toggle" }
 rust_accessor = { kind = "bool", method = "client_cursor", doc = "Let a device draw the cursor itself (on by default)." }
 
@@ -5040,7 +5040,7 @@ label = "Co-op helper folder"
 description = "Folder containing the unpacked co-op helper 2.4.2 (under C:\\Program Files) required for multi-instance co-op and for background games when you select Co-op helper."
 details = "Validated on save; folders that cannot launch the helper are rejected with the reason."
 control = { kind = "text", placeholder = "C:\\Program Files\\Co-op helper", mono = true, browse = "directory" }
-rust_accessor = { kind = "opt_path", method = "nucleus_path", doc = "The Nucleus Co-op folder: `nucleus_path`, or None for an earlier Rubylight's install, if any." }
+rust_accessor = { kind = "opt_path", method = "nucleus_path", doc = "The Nucleus Co-op folder: `nucleus_path`, or None for an earlier MintRemote's install, if any." }
 
 [[setting]]
 key = "nucleus_coop_players"

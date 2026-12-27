@@ -177,7 +177,7 @@ impl ApprovedExecutable {
         Self::open(path, false, false)
     }
 
-    /// [`Self::pin`] for a program Rubylight just looked up. Only here a program gets the mark of
+    /// [`Self::pin`] for a program MintRemote just looked up. Only here a program gets the mark of
     /// an app from the Store.
     pub(in crate::workstation) fn pin_found(found: &Found) -> Result<Self> {
         Self::open(found.path(), found.is_store_app(), false)

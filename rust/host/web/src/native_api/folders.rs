@@ -43,7 +43,7 @@ fn shared(h: &Shared) -> Result<Vec<SharedFolderConfig>, Failure> {
     if folders.is_empty() {
         return Err(Failure::new(
             ErrorCode::FoldersDisabled,
-            "This PC shares no folders. Add one in the Rubylight console.",
+            "This PC shares no folders. Add one in the MintRemote console.",
         ));
     }
     Ok(folders)
@@ -62,13 +62,13 @@ fn granted(
     let Some(access) = client.folder_access(id) else {
         return Err(Failure::new(
             ErrorCode::Forbidden,
-            "This folder isn't shared with this device. Share it in the Rubylight console.",
+            "This folder isn't shared with this device. Share it in the MintRemote console.",
         ));
     };
     if write && access != FolderAccess::Write {
         return Err(Failure::new(
             ErrorCode::Forbidden,
-            "This device may only read this folder. Let it write in the Rubylight console.",
+            "This device may only read this folder. Let it write in the MintRemote console.",
         ));
     }
     let folder = folders
@@ -220,7 +220,7 @@ pub(super) async fn list(State(h): State<Shared>, Extension(c): Extension<Connec
     if folders.is_empty() {
         return Err(Failure::new(
             ErrorCode::Forbidden,
-            "This PC shares no folder with this device. Share one in the Rubylight console.",
+            "This PC shares no folder with this device. Share one in the MintRemote console.",
         )
         .into());
     }

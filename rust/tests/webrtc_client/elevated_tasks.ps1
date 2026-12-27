@@ -19,10 +19,10 @@
 param([string] $Dir = 'C:\src\butterpollo-release\webrtc-e2e', [switch] $DryRun, [string] $Categories)
 $ErrorActionPreference = 'Continue'
 if ($Categories -and -not $DryRun) { throw '-Categories is for -DryRun only' }
-$taskName = 'RubylightWebrtcE2eHost'
+$taskName = 'MintRemoteWebrtcE2eHost'
 $staging = 'C:\tests\webrtc-host'
 $launcher = 'C:\ProgramData\ButterpolloRelease\system_launch.exe'
-$rule = 'Rubylight WebRTC e2e test host'
+$rule = 'MintRemote WebRTC e2e test host'
 $requestFile = Join-Path $Dir 'request.json'
 $resultFile = Join-Path $Dir 'result.json'
 # The folder is the user's: a link or junction there could point a read, the delete or the answer

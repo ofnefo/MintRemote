@@ -23,7 +23,7 @@ async function fixture(t, initial = {}, metadata = {}) {
   page.on('pageerror', error => errors.push(error.message));
   page.on('console', message => { if (['error', 'warning'].includes(message.type())) errors.push(message.text()); });
   t.after(async () => {
-    assert.match(await page.title(), /Rubylight$/);
+    assert.match(await page.title(), /MintRemote$/);
     assert.equal(await page.locator('vite-error-overlay').count(), 0);
     await page.close();
     assert.deepEqual(errors, []);
@@ -117,7 +117,7 @@ test('direct driver push can be selected, saved, reloaded and reset to Automatic
   const tip = row.getByRole('note', { name: 'About Capture method' });
   assert(await tip.isVisible());
   const explanation = await tip.innerText();
-  assert.match(explanation, /Direct driver push on Rubylight virtual displays/);
+  assert.match(explanation, /Direct driver push on MintRemote virtual displays/);
   assert.match(explanation, /Windows Graphics Capture on physical displays, and falls back to Desktop Duplication/);
   await save(page);
   assert.deepEqual(writes, [{ capture: 'idd-push' }]);

@@ -1,4 +1,4 @@
-//! One answer to which GPU Rubylight's virtual display renders on and which GPU
+//! One answer to which GPU MintRemote's virtual display renders on and which GPU
 //! its `idd-push` capture opens: the GPU the Graphics card setting names, else
 //! the one Automatic pins ([`pinned_choice`]), under the LUID Windows uses for
 //! it now. The display's render adapter (set when the display is created and
@@ -22,7 +22,7 @@ pub fn missing_gpu_text(adapter_name: &str, pnp_id: &str) -> String {
         adapter_name
     };
     format!(
-        "The GPU chosen under Graphics card ({named}) is not available: Windows lists no such GPU now, as when it is unplugged or disabled or its driver is restarting. Rubylight does not switch to another GPU on its own: reconnect it, or choose another GPU or Automatic under Graphics card, then reconnect."
+        "The GPU chosen under Graphics card ({named}) is not available: Windows lists no such GPU now, as when it is unplugged or disabled or its driver is restarting. MintRemote does not switch to another GPU on its own: reconnect it, or choose another GPU or Automatic under Graphics card, then reconnect."
     )
 }
 
@@ -84,7 +84,7 @@ pub(crate) fn capture_luid(
         |other| other.name.clone(),
     );
     bail!(
-        "The Rubylight display renders on {rendering}, but Graphics card names {}: the display driver did not take the chosen GPU. Rubylight does not capture on another GPU on its own: reconnect to try again, or choose Automatic or {rendering} under Graphics card.",
+        "The MintRemote display renders on {rendering}, but Graphics card names {}: the display driver did not take the chosen GPU. MintRemote does not capture on another GPU on its own: reconnect to try again, or choose Automatic or {rendering} under Graphics card.",
         gpu.name
     )
 }
@@ -204,7 +204,7 @@ mod tests {
             capture_luid((1, 0), card, "", listed(desktop())).unwrap_err()
         );
         assert!(
-            text.starts_with("The Rubylight display renders on AMD Radeon(TM) Graphics, but Graphics card names AMD Radeon RX 7900 XT"),
+            text.starts_with("The MintRemote display renders on AMD Radeon(TM) Graphics, but Graphics card names AMD Radeon RX 7900 XT"),
             "{text}"
         );
         // On a GPU Windows no longer lists, after a driver restart.

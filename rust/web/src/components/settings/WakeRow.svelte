@@ -22,7 +22,7 @@
 
   const ready = $derived(power ? readiness(power) : null);
   const changes = $derived(power?.fix.changes ?? []);
-  /** Something to turn on that Rubylight can change itself. */
+  /** Something to turn on that MintRemote can change itself. */
   const offer = $derived(!!power && !power.fix.error && changes.length > 0);
   const running = $derived(turning || power?.fix.running === true);
 

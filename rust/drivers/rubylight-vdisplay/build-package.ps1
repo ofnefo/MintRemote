@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-Build the Rubylight virtual display driver and lay out its package (.inf, .dll, .cat).
+Build the MintRemote virtual display driver and lay out its package (.inf, .dll, .cat).
 
 .DESCRIPTION
 Builds the driver with the MSVC toolchain and the Windows Driver Kit, stamps the INF, checks
@@ -92,7 +92,7 @@ if ($TestSign) {
         # first blamed on the certificate's shape was /INTEGRITYCHECK; see the check above.)
         $rsa = [System.Security.Cryptography.RSA]::Create(2048)
         $request = [System.Security.Cryptography.X509Certificates.CertificateRequest]::new(
-            'CN=Rubylight Virtual Display Test Signing (not trusted)', $rsa,
+            'CN=MintRemote Virtual Display Test Signing (not trusted)', $rsa,
             [System.Security.Cryptography.HashAlgorithmName]::SHA256,
             [System.Security.Cryptography.RSASignaturePadding]::Pkcs1)
         $request.CertificateExtensions.Add(

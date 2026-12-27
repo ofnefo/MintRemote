@@ -1,7 +1,7 @@
 ﻿#Requires -Version 7
 <#
 .SYNOPSIS
-Stream-test and install a published Rubylight release on the Radeon host, or
+Stream-test and install a published MintRemote release on the Radeon host, or
 with -Package a build that isn't published.
 
 .DESCRIPTION
@@ -47,7 +47,7 @@ param(
     # PyroWave, ...) and BUTTERPOLLO_TEST_PYTHON.
     [string] $Settings = (Join-Path $Work 'settings.ps1'),
     # Give the HDR receiver an HDR source even when the workstation monitor
-    # is in SDR. Requires the Rubylight virtual display driver.
+    # is in SDR. Requires the MintRemote virtual display driver.
     [switch] $VirtualHdr,
     # Run the core 5-stream validation matrix (h264, hevc, av1, hevc-recovery,
     # pyrowave) plus protocol checks and install; writes VALIDATION-FAST.json

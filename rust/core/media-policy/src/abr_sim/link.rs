@@ -2,7 +2,7 @@
 //! one-way delay, and the loss processes, all in integer microseconds.
 //!
 //! Adapted from Punktfunk's `abr/sim/link.rs` (<https://github.com/punktfunk/punktfunk>,
-//! Copyright (c) 2026 unom - Enrico Bühler, used under the MIT license); modified for Rubylight
+//! Copyright (c) 2026 unom - Enrico Bühler, used under the MIT license); modified for MintRemote
 //! in 2026: packets instead of a fluid byte queue, so every packet has an arrival time the
 //! congestion controller's trendline can read, and loss drawn per packet in wire order.
 //!

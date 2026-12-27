@@ -1,6 +1,6 @@
 <script lang="ts">
   import FailureText from '../FailureText.svelte';
-  // The NVIDIA components: Rubylight's NVIDIA adapter and NVIDIA's RTX Video
+  // The NVIDIA components: MintRemote's NVIDIA adapter and NVIDIA's RTX Video
   // files, which RTX HDR and RTX Video enhancement need. The host downloads
   // them from its own release at the user's request and checks every file.
   import { onDestroy, onMount } from 'svelte';
@@ -15,7 +15,7 @@
   import { reason } from './util';
 
   const ABOUT =
-    'RTX HDR and RTX Video enhancement need them: Rubylight’s NVIDIA adapter and NVIDIA’s RTX Video files, downloaded from this version’s release.';
+    'RTX HDR and RTX Video enhancement need them: MintRemote’s NVIDIA adapter and NVIDIA’s RTX Video files, downloaded from this version’s release.';
 
   let component = $state<NvidiaComponent | null>(null);
   let loadError = $state('');
@@ -150,7 +150,7 @@
           <dt>Installed</dt>
           <dd>
             {#if component.installed && component.outdated}
-              <Badge tone="warn">For an earlier Rubylight</Badge>
+              <Badge tone="warn">For an earlier MintRemote</Badge>
             {:else if component.installed}
               <Badge tone="ok">Yes</Badge>
             {:else if component.state === 'failed'}
@@ -168,7 +168,7 @@
           <div class="error" role="alert"><FailureText title="The NVIDIA component is unavailable." detail={component.error} /></div>
         {/if}
         {#if component.installed && component.outdated && !component.error}
-          <p class="muted hint">Rubylight fetches this version’s NVIDIA components on its own and keeps using the installed ones until then.</p>
+          <p class="muted hint">MintRemote fetches this version’s NVIDIA components on its own and keeps using the installed ones until then.</p>
         {/if}
         <div class="row">
           {#if component.state !== 'ready' || component.outdated}

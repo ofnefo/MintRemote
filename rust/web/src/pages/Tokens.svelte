@@ -28,7 +28,7 @@
 </script>
 
 <div class="page">
-  <PageHeader title="API tokens" subtitle="Let a script use parts of Rubylight without your password." />
+  <PageHeader title="API tokens" subtitle="Let a script use parts of MintRemote without your password." />
   <!-- Nothing to list yet: the page starts with making the first one. -->
   {#if error || tokens === null || tokens.length}<TokenList {tokens} {error} onchange={load} />{/if}
   <div bind:this={create}><CreateToken oncreated={load} /></div>

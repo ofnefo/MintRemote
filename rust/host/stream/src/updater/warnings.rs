@@ -176,7 +176,7 @@ pub(super) fn restart_text() -> Option<String> {
 /// The version makes a dismissed warning news again when a later one asks.
 pub(super) fn restart_warning(version: &str) -> String {
     format!(
-        "Restart Windows to finish setting up the drivers of Rubylight {version}. Until then, the virtual display or controllers may not work."
+        "Restart Windows to finish setting up the drivers of MintRemote {version}. Until then, the virtual display or controllers may not work."
     )
 }
 /// Raises [`RESTART_WINDOWS`] with `text`, or takes it back.
@@ -191,16 +191,16 @@ pub(super) fn tell_restart(h: &Shared, text: Option<String>) {
 fn driver_warning(driver: &str, older_works: bool, version: &str) -> Option<String> {
     Some(match (driver, older_works) {
         ("display", true) => format!(
-            "The virtual display driver could not be updated for Rubylight {version}. Streams go on with the older driver. Run the Rubylight {version} installer from the release page on this PC: it repairs the driver or says what stops it."
+            "The virtual display driver could not be updated for MintRemote {version}. Streams go on with the older driver. Run the MintRemote {version} installer from the release page on this PC: it repairs the driver or says what stops it."
         ),
         ("display", false) => format!(
-            "The virtual display driver could not be set up for Rubylight {version}. Until it works, streams show a physical monitor. Run the Rubylight {version} installer from the release page on this PC: it repairs the driver or says what stops it."
+            "The virtual display driver could not be set up for MintRemote {version}. Until it works, streams show a physical monitor. Run the MintRemote {version} installer from the release page on this PC: it repairs the driver or says what stops it."
         ),
         ("gamepad", true) => format!(
-            "The virtual gamepad driver could not be updated for Rubylight {version}. Controllers go on with the older driver. Run the Rubylight {version} installer from the release page on this PC: it repairs the driver or says what stops it."
+            "The virtual gamepad driver could not be updated for MintRemote {version}. Controllers go on with the older driver. Run the MintRemote {version} installer from the release page on this PC: it repairs the driver or says what stops it."
         ),
         ("gamepad", false) => format!(
-            "The virtual gamepad driver could not be set up for Rubylight {version}. Until it works, controllers may not work in games. Run the Rubylight {version} installer from the release page on this PC: it repairs the driver or says what stops it."
+            "The virtual gamepad driver could not be set up for MintRemote {version}. Until it works, controllers may not work in games. Run the MintRemote {version} installer from the release page on this PC: it repairs the driver or says what stops it."
         ),
         _ => return None,
     })
@@ -208,7 +208,7 @@ fn driver_warning(driver: &str, older_works: bool, version: &str) -> Option<Stri
 /// What the console says of an automatic update that failed, and what to do.
 fn failed_install_warning(version: &str, reason: &str) -> String {
     format!(
-        "The automatic update to Rubylight {} could not be installed: {}. This PC keeps the version it has; install the update under Settings, This PC, Updates when nobody is playing.",
+        "The automatic update to MintRemote {} could not be installed: {}. This PC keeps the version it has; install the update under Settings, This PC, Updates when nobody is playing.",
         version.trim_start_matches('v'),
         reason.trim_end().trim_end_matches('.')
     )
@@ -236,6 +236,6 @@ pub(super) fn setup_failure(
         Err(error) => error.to_string(),
     };
     anyhow::anyhow!(
-        "The installer stopped before it replaced Rubylight ({exit}). Try again, or run the installer from the release page on this PC."
+        "The installer stopped before it replaced MintRemote ({exit}). Try again, or run the installer from the release page on this PC."
     )
 }

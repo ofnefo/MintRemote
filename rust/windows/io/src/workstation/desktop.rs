@@ -675,7 +675,7 @@ impl ControlWindow {
             let class = WNDCLASSW {
                 lpfnWndProc: Some(window_proc),
                 hInstance: HINSTANCE(module.0),
-                lpszClassName: w!("RubylightWorkstationOwner"),
+                lpszClassName: w!("MintRemoteWorkstationOwner"),
                 hCursor: LoadCursorW(None, IDC_ARROW)?,
                 ..Default::default()
             };
@@ -696,8 +696,8 @@ impl ControlWindow {
             };
             let hwnd = CreateWindowExW(
                 extended,
-                w!("RubylightWorkstationOwner"),
-                w!("Rubylight Work sign-in"),
+                w!("MintRemoteWorkstationOwner"),
+                w!("MintRemote Work sign-in"),
                 style,
                 position,
                 position,

@@ -667,7 +667,7 @@ pub fn relaunch_elevated() -> Result<i32> {
         if waited.0 != 0 && waited.0 != 128 {
             let _ = CloseHandle(process);
             bail!(
-                "the elevated setup did not finish within 2 hours; it may still be running — check for a Rubylight setup window before running setup again"
+                "the elevated setup did not finish within 2 hours; it may still be running — check for a MintRemote setup window before running setup again"
             );
         }
         let mut code = 0u32;

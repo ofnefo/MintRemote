@@ -253,7 +253,7 @@ fn a_stuck_earlier_set_is_waited_for_once_and_retired_once_it_ends() {
     let error = format!("{:#}", next.retire_earlier().unwrap_err());
     assert!(
         error.starts_with("an earlier co-op session's controllers are still plugged in")
-            && error.ends_with("restart Rubylight and start again"),
+            && error.ends_with("restart MintRemote and start again"),
         "{error}"
     );
     assert!(started.elapsed() >= RETIRE_TIMEOUT - Duration::from_millis(100));

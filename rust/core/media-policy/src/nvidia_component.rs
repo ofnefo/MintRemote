@@ -1,4 +1,4 @@
-//! The NVIDIA component: Rubylight's NGX adapter (`butterpollo_truehdr.dll`,
+//! The NVIDIA component: MintRemote's NGX adapter (`butterpollo_truehdr.dll`,
 //! built from `rust/truehdr-runtime`) and NVIDIA's RTX Video runtime
 //! (`nvngx_truehdr.dll`, `nvngx_vsr.dll` and NVIDIA's licence). RTX HDR and
 //! RTX Video enhancement need it. The signed installer carries none of it:
@@ -73,7 +73,7 @@ pub fn wanted(name: &str) -> bool {
     name == ADAPTER || RUNTIME.iter().any(|file| file.name == name)
 }
 
-/// `%ProgramData%\Butterpollo\nvidia` for the installed host, the profile's
+/// `%ProgramData%\MintRemote\nvidia` for the installed host, the profile's
 /// own `nvidia` folder for any other.
 pub fn root(profile: &Path, installed_profile: &Path, data_root: &Path) -> PathBuf {
     if profile == installed_profile {
@@ -284,8 +284,8 @@ mod tests {
 
     #[test]
     fn the_installed_host_keeps_the_component_in_program_data() {
-        let installed = Path::new(r"C:\ProgramData\Butterpollo\config");
-        let data_root = Path::new(r"C:\ProgramData\Butterpollo");
+        let installed = Path::new(r"C:\ProgramData\MintRemote\config");
+        let data_root = Path::new(r"C:\ProgramData\MintRemote");
         assert_eq!(
             root(installed, installed, data_root),
             data_root.join("nvidia")

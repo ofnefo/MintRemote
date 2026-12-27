@@ -1,4 +1,4 @@
-//! The service's watch over Rubylight's virtual display and virtual gamepad
+//! The service's watch over MintRemote's virtual display and virtual gamepad
 //! drivers. Setup installs both, but a failed driver step, an uninstalled
 //! device or a driver package Windows dropped can leave one missing: Artemis
 //! then reports its "SudoVDA" display driver as not installed, or controllers

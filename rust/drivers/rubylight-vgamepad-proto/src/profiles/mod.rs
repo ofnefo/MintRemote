@@ -472,7 +472,7 @@ mod tests {
         assert!(find_profile(Profile::SteamController).is_some());
         assert_ne!(
             DEVICE_INTERFACE_GUID, 0x27debbf5_1d1e_4e9c_906d_d104b1418b2b,
-            "Rubylight interface GUID must stay distinct from Vibeshine's"
+            "MintRemote interface GUID must stay distinct from Vibeshine's"
         );
     }
 

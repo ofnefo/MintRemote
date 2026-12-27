@@ -125,7 +125,7 @@ impl Edid {
         let name = if name.bytes().any(|byte| byte.is_ascii_graphic()) {
             name
         } else {
-            "Rubylight"
+            "MintRemote"
         };
         Self {
             manufacturer: *b"RBL",

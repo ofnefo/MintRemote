@@ -42,7 +42,7 @@ const PARENT: &str = "Sign in to a graphical desktop on this PC and check Work a
 const PARENT: &str = "Enable Windows child sessions before signing in. Close any existing child session and sign in at the PC.";
 #[cfg(any(windows, test))]
 const LISTENER: &str = "Windows Remote Desktop must own the loopback RDP listener.";
-const ACL: &str = "Work can't use its settings: there is a link on the way to Rubylight's settings folder. Put a normal folder there, then check again.";
+const ACL: &str = "Work can't use its settings: there is a link on the way to MintRemote's settings folder. Put a normal folder there, then check again.";
 pub const STALE_SETUP: &str = "Work settings changed or are being saved. Refresh Setup and review the current settings before saving again.";
 #[cfg(target_os = "linux")]
 const CHECKING: &str = "Checking the private Linux desktop and the saved Work settings.";
@@ -75,7 +75,7 @@ const CHILD_AUDIO: &str = RefusalReason::ChildAudio.text();
 const CHILD_MICROPHONE: &str = RefusalReason::ChildMicrophone.text();
 const CHILD_DESKTOP: &str = RefusalReason::ChildDesktop.text();
 /// The host crashed or was ended while a background game ran.
-const GAME_LEFT: &str = "A background game from before Rubylight restarted is still open on this PC, in a Windows session of its own that shows no window. To close it, save your work, sign out of Windows and sign in again. What the game has not saved is lost.";
+const GAME_LEFT: &str = "A background game from before MintRemote restarted is still open on this PC, in a Windows session of its own that shows no window. To close it, save your work, sign out of Windows and sign in again. What the game has not saved is lost.";
 #[cfg(target_os = "linux")]
 const RECOVER: &str = "Work could not confirm that the previous private desktop closed. Check for an existing session before retrying cleanup.";
 #[cfg(windows)]
@@ -219,7 +219,7 @@ struct Offered {
 pub struct LeftOut {
     pub id: u64,
     pub name: String,
-    /// Why, where Rubylight knows it: an app from the Microsoft Store.
+    /// Why, where MintRemote knows it: an app from the Microsoft Store.
     pub reason: Option<Refusal>,
 }
 
@@ -476,7 +476,7 @@ fn claim_setup(
     }
     if crate::updater::installing(h) {
         return Err(
-            "Rubylight is installing an update. Wait for it to restart before changing Work settings.",
+            "MintRemote is installing an update. Wait for it to restart before changing Work settings.",
         );
     }
     Ok(guard)
@@ -2523,7 +2523,7 @@ mod tests {
         }
     }
 
-    /// Rubylight#341: one application Windows does not let Work open stopped all of Work,
+    /// MintRemote#341: one application Windows does not let Work open stopped all of Work,
     /// and nothing said which.
     #[test]
     fn a_ready_work_names_the_applications_it_goes_on_without() {

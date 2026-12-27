@@ -235,8 +235,8 @@ test('a setting read only at the start says beside it that it waits for a restar
   // The mark is there before anything is touched, on the short start page too.
   assert.match(row(key, { compact: true }), /Applies after a restart/);
   assert.equal(note(row(key)), undefined);
-  assert.match(note(row(key, { changed: true })), /^Save it, then restart Rubylight/);
-  assert.match(note(row(key, { resetting: true })), /^Save it, then restart Rubylight/);
+  assert.match(note(row(key, { changed: true })), /^Save it, then restart MintRemote/);
+  assert.match(note(row(key, { resetting: true })), /^Save it, then restart MintRemote/);
   assert.match(note(row(key, { awaitsRestart: true })), /^Saved, but not in use yet/);
   // Every other setting never mentions one.
   assert.doesNotMatch(row('phase_lock', { changed: true }), /restart/i);

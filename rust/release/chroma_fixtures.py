@@ -284,7 +284,7 @@ def scene_browser(width, height):
     page_height = height - top + SCROLL * STEP + 40
     layer = Canvas(width, page_height, '#ffffff')
     layer.rect(0, 0, width, 64, '#0b57d0')
-    layer.text(48, 14, 'Rubylight Docs', Font.get('segoeuib.ttf', 24), '#ffffff')
+    layer.text(48, 14, 'MintRemote Docs', Font.get('segoeuib.ttf', 24), '#ffffff')
     for index, name in enumerate(['Guide', 'Reference', 'Releases', 'Community']):
         layer.text(width - 560 + index * 130, 20, name, page, '#ffffff')
     column = min(880, width - 460)
@@ -531,7 +531,7 @@ def scene_desktop(width, height):
         base.pixels[index] = np.array(hex_color('#0a3a6a'), np.float32) * (1 - index / height) + \
             np.array(hex_color('#5a2a6a'), np.float32) * (index / height)
     ui = Font.get('segoeui.ttf', 12)
-    for index, name in enumerate(['This PC', 'Recycle Bin', 'Steam', 'Rubylight', 'Notes.txt', 'Photos']):
+    for index, name in enumerate(['This PC', 'Recycle Bin', 'Steam', 'MintRemote', 'Notes.txt', 'Photos']):
         y = 16 + index * 92
         base.rect(28, y, 76, y + 48, ['#ffb900', '#a0a0a0', '#1b2838', '#c41e3a', '#ffffff', '#0078d7'][index])
         base.text(52, y + 54, name, ui, '#ffffff', 'm')

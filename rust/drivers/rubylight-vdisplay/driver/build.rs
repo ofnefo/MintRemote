@@ -2,8 +2,8 @@
 //! calls the IddCx DDIs and which needs `IddMinimumVersionRequired` exported.
 //!
 //! From punktfunk's pf-vdisplay build script by Enrico Bühler (unom), MIT OR Apache-2.0.
-//! The VERSIONINFO resource is Rubylight's own: SignPath signs the DLL only when it names
-//! Rubylight and the release (rust/release/sign-artifacts.ps1).
+//! The VERSIONINFO resource is MintRemote's own: SignPath signs the DLL only when it names
+//! MintRemote and the release (rust/release/sign-artifacts.ps1).
 include!("../../../assets/version_info.rs");
 
 fn main() -> Result<(), wdk_build::ConfigError> {
@@ -23,7 +23,7 @@ fn link_version_resource() {
         "rubylight-vdisplay",
         Some("rubylight_vdisplay.dll"),
         "",
-        "Rubylight virtual display driver",
+        "MintRemote virtual display driver",
         true,
     );
     let res = rc.with_extension("res");

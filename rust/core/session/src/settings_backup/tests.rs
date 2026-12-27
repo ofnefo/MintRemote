@@ -160,11 +160,11 @@ fn settings_backup_refuses_damaged_foreign_or_unsafe_archives() {
     );
     refused(
         tampered(&plain, |_, manifest| manifest.version = VERSION + 1, true),
-        "newer Rubylight",
+        "newer MintRemote",
     );
     refused(
         tampered(&plain, |_, manifest| manifest.format = "other".into(), true),
-        "no Rubylight settings backup",
+        "no MintRemote settings backup",
     );
     for unsafe_path in [
         "../evil.txt",

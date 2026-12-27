@@ -68,7 +68,7 @@
     if (acting) return;
     if (action === 'installNow' && !(await confirm({
       title: 'Install now and end streams?',
-      message: 'Streams end and games started from a device close, so save your game first. Rubylight restarts after installing.',
+      message: 'Streams end and games started from a device close, so save your game first. MintRemote restarts after installing.',
       confirm: 'Install now',
       danger: true,
     }))) return;
@@ -105,10 +105,10 @@
           {#if latest}<span class="num">{latest.tag_name}</span>
             {#if latest.prerelease}<span class="muted"> · Pre-release</span>{/if}
             {#if latest.published_at}<span class="muted"> · {localTime(latest.published_at)}</span>{/if}
-          {:else}<span class="muted">{updates.checked_at ? 'No releases found for your update settings' : updates.previous_check_at ? 'Not checked since Rubylight started' : 'Not checked yet'}</span>{/if}
+          {:else}<span class="muted">{updates.checked_at ? 'No releases found for your update settings' : updates.previous_check_at ? 'Not checked since MintRemote started' : 'Not checked yet'}</span>{/if}
         </dd>
       </dl>
-      {#if updates.check_failed}<p class="notice warn" role="alert">The last check failed. Check that this PC can reach GitHub.{updates.check_error ? ` (${updates.check_error})` : ''}{updates.next_check_at != null ? ' Rubylight tries again automatically.' : ''}</p>{/if}
+      {#if updates.check_failed}<p class="notice warn" role="alert">The last check failed. Check that this PC can reach GitHub.{updates.check_error ? ` (${updates.check_error})` : ''}{updates.next_check_at != null ? ' MintRemote tries again automatically.' : ''}</p>{/if}
       {#if loadError}<div class="notice warn" role="alert"><FailureText title="Could not refresh update status." detail={loadError} /></div>{/if}
       {#if (updates.phase === 'waiting' || updates.phase === 'ready') && updates.now && updates.waiting_for}
         <p class="notice" role="status">{updates.queued_version} installs when that stream ends: {updates.waiting_for} Install now doesn’t wait and ends it.</p>
@@ -120,13 +120,13 @@
         <p class="notice" role="status">Downloading {updates.queued_version}: {progress}%</p>
         <progress max="100" value={progress} aria-label="Update download">{progress}%</progress>
       {:else if updates.phase === 'installing'}
-        <p class="notice" role="status">{reconnecting ? 'Rubylight is restarting. Reconnecting…' : 'Installing the update. Rubylight will restart shortly…'}</p>
+        <p class="notice" role="status">{reconnecting ? 'MintRemote is restarting. Reconnecting…' : 'Installing the update. MintRemote will restart shortly…'}</p>
       {:else if updates.phase === 'failed'}
         <div class="notice warn" role="alert"><FailureText title="The update failed." detail={updates.error ?? undefined} /></div>
       {/if}
       {#if lastInstall}
         <div class:warn={lastInstall.phase !== 'installed' || driversFailed} class="notice" role="status">
-          {#if lastInstall.phase === 'installed' && driversFailed}Rubylight {lastInstall.version} is installed, but a driver is not set up for it. Run the installer of this version from the release page on this PC.
+          {#if lastInstall.phase === 'installed' && driversFailed}MintRemote {lastInstall.version} is installed, but a driver is not set up for it. Run the installer of this version from the release page on this PC.
           {:else if lastInstall.phase === 'installed'}Installed {lastInstall.version} successfully.
           {:else if lastInstall.error}<FailureText title="The update failed." detail={lastInstall.error} />
           {:else}The last update did not report that it finished. If Installed above still shows the old version, install it again.{/if}
@@ -139,7 +139,7 @@
       {#if updates.installed_by}
         <p class="muted">Installed with {updates.installed_by.name}. {updates.install_supported ? 'You can update here or with this command:' : 'Update it with this command:'} <code>{updates.installed_by.command}</code></p>
       {:else if available && !updates.install_supported}
-        <p class="notice">This copy of Rubylight can’t update itself. Download the new version from the release page.</p>
+        <p class="notice">This copy of MintRemote can’t update itself. Download the new version from the release page.</p>
       {/if}
       <div class="row">
         <Button icon="refresh" busy={acting === 'check' || updates.checking} disabled={queued || acting !== null} onclick={() => act('check')}>Check now</Button>
@@ -162,7 +162,7 @@
           <dt>Automatic installation</dt><dd>{!updates.install_supported ? linuxHost ? 'Unavailable — requires a release package' : 'Unavailable — requires the Windows service' : updates.update_check_interval <= 0 ? 'Off — automatic update checks are disabled' : updates.auto_update ? 'On — installs when idle' : 'Off — notify me first'}</dd>
         </dl>
         <Disclosure variant="inline" title="How installing works">
-          <p class="about"><strong>Install when idle</strong> waits for streams, pending connections and running apps to stop, then installs after one minute of idle time. <strong>Install now</strong> installs right away: the stream ends, games started from a device close, and you can connect again once Rubylight has restarted. Settings and paired devices stay in place.</p>
+          <p class="about"><strong>Install when idle</strong> waits for streams, pending connections and running apps to stop, then installs after one minute of idle time. <strong>Install now</strong> installs right away: the stream ends, games started from a device close, and you can connect again once MintRemote has restarted. Settings and paired devices stay in place.</p>
         </Disclosure>
         {#if latest && notes}<Disclosure variant="inline" title="Release notes for {latest.name || latest.tag_name}"><pre class="notes">{notes}</pre></Disclosure>{/if}
         </div>

@@ -433,7 +433,7 @@ fn rounded_fps(mhz: u32) -> u32 {
 }
 
 /// The stream card's wording for [`SourceRateWarning::Below`]. `pushed`: the
-/// capture is Rubylight's own virtual display (`idd-push`), where either the
+/// capture is MintRemote's own virtual display (`idd-push`), where either the
 /// virtual display's delivery or the game can limit the rate; `game`: a game is
 /// streaming, not the desktop. `source_mhz` and `limit_mhz` are in millihertz: a
 /// 144 fps stream says 144 and 59.94 fps rounds to 60.
@@ -442,7 +442,7 @@ pub fn below_message(pushed: bool, game: bool, source_mhz: u32, limit_mhz: u32) 
     let limit_fps = limit_mhz.saturating_add(500) / 1000;
     if pushed {
         format!(
-            "Rubylight's virtual display is delivering about {source_fps} fps, below the {limit_fps} fps this stream can show. Check the virtual display mode or driver and the game's frame rate, or lower the stream's frame rate to match."
+            "MintRemote's virtual display is delivering about {source_fps} fps, below the {limit_fps} fps this stream can show. Check the virtual display mode or driver and the game's frame rate, or lower the stream's frame rate to match."
         )
     } else if game {
         format!(
@@ -455,7 +455,7 @@ pub fn below_message(pushed: bool, game: bool, source_mhz: u32, limit_mhz: u32) 
     }
 }
 
-/// Whether a low source rate on idd-push shows Rubylight's virtual display
+/// Whether a low source rate on idd-push shows MintRemote's virtual display
 /// itself delivering fewer frames than the stream can show.
 ///
 /// `_display_mhz` is retained for signature compatibility with callers that

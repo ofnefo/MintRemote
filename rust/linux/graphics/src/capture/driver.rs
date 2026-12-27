@@ -1,4 +1,4 @@
-//! Takes the frames of a Rubylight virtual display straight from its kernel driver: the buffer
+//! Takes the frames of a MintRemote virtual display straight from its kernel driver: the buffer
 //! the compositor or a full-screen game drew, without a copy and without the compositor's help.
 use super::{
     ClaimGrid, Device, GpuImage, Picture, Pixel, for_cpu, instant,

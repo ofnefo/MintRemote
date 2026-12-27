@@ -89,7 +89,7 @@ pub fn virtual_display_status() -> serde_json::Value {
 fn driver_problem(error: &anyhow::Error) -> String {
     let recorded = crate::desktop::registry_string(
         windows::Win32::System::Registry::HKEY_LOCAL_MACHINE,
-        "SOFTWARE\\Rubylight\\VirtualDisplay",
+        "SOFTWARE\\MintRemote\\VirtualDisplay",
         "Problem",
     );
     problem_text(error, recorded)
@@ -121,9 +121,9 @@ pub(super) fn problem_text_for(
         .downcast_ref::<windows::core::Error>()
         .map(|e| e.code());
     if code == Some(ERROR_NO_MORE_ITEMS.to_hresult()) {
-        "Rubylight's display driver is not installed, or Windows must restart to finish installing it. The Rubylight service sets it up again a minute after it finds it missing, unless a stream is running; to do it now, run \"butterpollo-setup.exe --repair-drivers --now\" from the Rubylight folder in an administrator shell.".into()
+        "MintRemote's display driver is not installed, or Windows must restart to finish installing it. The MintRemote service sets it up again a minute after it finds it missing, unless a stream is running; to do it now, run \"butterpollo-setup.exe --repair-drivers --now\" from the MintRemote folder in an administrator shell.".into()
     } else if code == Some(ERROR_ACCESS_DENIED.to_hresult()) {
-        "Rubylight's display driver refused this process. Install Rubylight with its setup and let the service run the host.".into()
+        "MintRemote's display driver refused this process. Install MintRemote with its setup and let the service run the host.".into()
     } else {
         format!("{error:#}")
     }
@@ -235,7 +235,7 @@ impl std::fmt::Debug for RenderResolver {
 /// The render adapter a display asks for after a driver restart or a GPU
 /// reset: the one `resolver` finds now, under its live LUID, never the frozen
 /// one. A chosen GPU that is missing leaves none and is logged (the resolver
-/// sets the console warning): Rubylight never moves the display to another
+/// sets the console warning): MintRemote never moves the display to another
 /// GPU on its own, and capture then fails with the same reason. Without a
 /// resolver the previous adapter stays.
 pub(super) fn reresolve_render_adapter(

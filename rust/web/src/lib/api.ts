@@ -1,4 +1,4 @@
-// Typed client for the Rubylight admin API (/api on the console port).
+// Typed client for the MintRemote admin API (/api on the console port).
 // Sessions live in HttpOnly cookies; writes carry the session's CSRF token.
 import { polled } from './format';
 import { hostWords, t } from './i18n';
@@ -114,7 +114,7 @@ const SLOW_TIMEOUT_MS = 10 * 60_000;
 /** The host did not answer in time, so the request was abandoned (status 0). */
 export class TimeoutError extends ApiError {
   constructor(milliseconds: number) {
-    super(0, `The host did not answer within ${Math.round(milliseconds / 1000)} seconds. Check that Rubylight is running, then try again.`);
+    super(0, `The host did not answer within ${Math.round(milliseconds / 1000)} seconds. Check that MintRemote is running, then try again.`);
   }
 }
 
@@ -230,7 +230,7 @@ async function send(
   const current = watchSession();
   const logout = path === '/api/auth/logout';
   const headers: Record<string, string> = {};
-  if (background) headers['X-Rubylight-Poll'] = '1';
+  if (background) headers['X-MintRemote-Poll'] = '1';
   if (method !== 'GET') {
     if (!csrfToken) await refreshCsrf();
     if (!logout && !current()) throw new ApiError(401, 'The session has ended.');

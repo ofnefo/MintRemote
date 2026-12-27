@@ -445,7 +445,7 @@ impl PowerRequest {
                     "/org/freedesktop/ScreenSaver",
                     Some("org.freedesktop.ScreenSaver"),
                     "Inhibit",
-                    &("Rubylight", reason),
+                    &("MintRemote", reason),
                 )?
                 .body()
                 .deserialize()?;

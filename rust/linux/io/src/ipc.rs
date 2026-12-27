@@ -240,7 +240,7 @@ impl Pipe {
             }
             return Err(error.into());
         }
-        // Rubylight's helpers send no empty message: this is the peer's end.
+        // MintRemote's helpers send no empty message: this is the peer's end.
         ensure!(read > 0, "the helper closed its pipe");
         ensure!(read as usize <= MESSAGE_LIMIT, "oversized helper message");
         bytes.truncate(read as usize);
@@ -257,7 +257,7 @@ mod tests {
 
     #[test]
     fn a_peer_is_checked_before_its_messages() {
-        let prefix = r"\\.\pipe\Rubylight.Test-";
+        let prefix = r"\\.\pipe\MintRemote.Test-";
         let (server, name) = Pipe::server(prefix).unwrap();
         assert!(!server.connected(std::process::id()).unwrap());
         assert!(Pipe::client(&name, 1, prefix).is_err());

@@ -1,4 +1,4 @@
-//! Whether Rubylight's virtual display and virtual gamepad drivers are there,
+//! Whether MintRemote's virtual display and virtual gamepad drivers are there,
 //! read from Plug and Play inside the service: no process starts for it. A
 //! device counts as there when its interface is present, or when it is
 //! installed and switched off, which the user may have done on purpose.
@@ -42,8 +42,8 @@ impl Driver {
     /// `rubylight_vgamepad_proto::protocol::ROOT_HARDWARE_ID`).
     fn hardware_id(self) -> &'static str {
         match self {
-            Self::Display => r"Root\RubylightVDisplay",
-            Self::Gamepad => r"Root\RubylightVirtualGamepad",
+            Self::Display => r"Root\MintRemoteVDisplay",
+            Self::Gamepad => r"Root\MintRemoteVirtualGamepad",
         }
     }
     /// Its setup class: display adapters, and system devices for the gamepad

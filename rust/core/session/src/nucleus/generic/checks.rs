@@ -95,7 +95,7 @@ fn clean_drive_path(path: &str) -> String {
     format!("{}\\{}", &path[..2], parts.join("\\"))
 }
 
-/// Why Rubylight never writes its handler for `exe_path`, checked before
+/// Why MintRemote never writes its handler for `exe_path`, checked before
 /// anything opens the path: the host runs as SYSTEM, which must not reach
 /// out to a network share, and Windows' own programs (`windows`, the
 /// Windows folder) are no game. A folder in the user's profile is fine.
@@ -110,7 +110,7 @@ pub fn refused_path(exe_path: &str, windows: &str) -> Option<String> {
     }
     let Some(local) = on_this_pc(exe_path) else {
         return Some(format!(
-            "{exe_path} is on a network share: Rubylight starts only a game on this PC's own drives"
+            "{exe_path} is on a network share: MintRemote starts only a game on this PC's own drives"
         ));
     };
     let clean_windows = on_this_pc(windows).unwrap_or_else(|| normalized(windows));

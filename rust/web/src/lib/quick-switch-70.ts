@@ -1,4 +1,4 @@
-// The Rubylight 7.0 command palette (Ctrl+K, QuickSwitcher.svelte): quick-switch.ts's search,
+// The MintRemote 7.0 command palette (Ctrl+K, QuickSwitcher.svelte): quick-switch.ts's search,
 // grouped as Recent, Games, Devices, Pages, Host actions, Diagnostics and Settings. Host actions
 // know the host's state: a theme the console doesn't use yet, Leave all streams while a
 // device streams, and Quit game while a game runs. Pure, so QuickSwitch70.test.mjs checks it

@@ -15,7 +15,7 @@ fn a_game_list_the_host_cannot_edit_is_refused_before_anything_changes() {
         r#"{"Games":[{"GameGuid":"A","ExePath":"C:\\A.exe"}]}"#,
     )
     .unwrap();
-    check_list(nucleus.path(), Some(&setup), &["Rubylight-x"]).unwrap();
+    check_list(nucleus.path(), Some(&setup), &["MintRemote-x"]).unwrap();
     // A game list the catalog reads but no edit could keep whole.
     for broken in ["{", r#"{"Games":7}"#, "[1]"] {
         std::fs::write(&list, broken).unwrap();
@@ -28,7 +28,7 @@ fn a_game_list_the_host_cannot_edit_is_refused_before_anything_changes() {
     std::fs::write(&list, r#"{"Games":[{"GameGuid":}]}"#).unwrap();
     let error = format!(
         "{:#}",
-        check_list(nucleus.path(), None, &["Rubylight-x"]).unwrap_err()
+        check_list(nucleus.path(), None, &["MintRemote-x"]).unwrap_err()
     );
     assert!(error.contains("userprofile.json"), "{error}");
     assert_eq!(
@@ -262,7 +262,7 @@ fn what_a_session_the_host_never_ended_forced_is_put_back_first() {
     std::fs::write(settings_journal(folder), b"{").unwrap();
     let error = format!("{:#}", write_settings(folder).err().unwrap());
     assert!(
-        error.contains("Rubylight-settings.json can't be read") && error.contains("delete it"),
+        error.contains("MintRemote-settings.json can't be read") && error.contains("delete it"),
         "{error}"
     );
 }

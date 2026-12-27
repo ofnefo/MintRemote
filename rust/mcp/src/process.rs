@@ -33,7 +33,7 @@ pub const ISOLATED_PORT_MIN: u16 = 48_518;
 /// Highest isolated loopback test port allowed in a [`RunManifest`].
 pub const ISOLATED_PORT_MAX: u16 = 48_599;
 
-/// Canonical Rubylight host port offsets relative to `--port` (`http`),
+/// Canonical MintRemote host port offsets relative to `--port` (`http`),
 /// matching `butterpollo_config::config::Ports::from_base` exactly.
 pub const HOST_PORT_OFFSETS: &[(&str, i32)] = &[
     ("https", -5),
@@ -141,7 +141,7 @@ impl RunManifest {
 
     /// Validates that `self.ports` is non-empty, stays strictly inside
     /// `ISOLATED_PORT_MIN..=ISOLATED_PORT_MAX` off all installed default ports,
-    /// and that any declared Rubylight host service ports match the exact
+    /// and that any declared MintRemote host service ports match the exact
     /// `Ports::from_base` offsets (`https = base - 5`, `http = base`,
     /// `web = base + 1`, `guest = base + 2`, `video = base + 9`,
     /// `control = base + 10`, `audio = base + 11`, `mic = base + 13`,
@@ -161,7 +161,7 @@ impl RunManifest {
             }
             if is_installed_default_port(port) {
                 return Err(format!(
-                    "manifest port '{name}'={port} collides with installed Rubylight default service port"
+                    "manifest port '{name}'={port} collides with installed MintRemote default service port"
                 ));
             }
             if !(ISOLATED_PORT_MIN..=ISOLATED_PORT_MAX).contains(&port) {
@@ -189,7 +189,7 @@ impl RunManifest {
                 };
                 if is_installed_default_port(derived_u16) {
                     return Err(format!(
-                        "manifest host base port {base} derives '{svc}'={derived_u16} which collides with installed Rubylight default service port"
+                        "manifest host base port {base} derives '{svc}'={derived_u16} which collides with installed MintRemote default service port"
                     ));
                 }
                 if !(ISOLATED_PORT_MIN..=ISOLATED_PORT_MAX).contains(&derived_u16) {
@@ -1878,7 +1878,7 @@ mod tests {
         // Reject installed profile_dir (including parent traversal and symlinked paths!)
         let installed_prof_path = dir.path().join("installed-prof.json");
         let installed_prof = RunManifest {
-            profile_dir: Some(PathBuf::from(r"C:\ProgramData\Butterpollo\config")),
+            profile_dir: Some(PathBuf::from(r"C:\ProgramData\MintRemote\config")),
             ..manifest.clone()
         };
         std::fs::write(
@@ -1895,7 +1895,7 @@ mod tests {
 
         let traversal_prof_path = dir.path().join("traversal-prof.json");
         let traversal_prof = RunManifest {
-            profile_dir: Some(PathBuf::from(r"C:\ProgramData\Butterpollo\sub\..\config")),
+            profile_dir: Some(PathBuf::from(r"C:\ProgramData\MintRemote\sub\..\config")),
             ..manifest.clone()
         };
         std::fs::write(
@@ -1969,7 +1969,7 @@ mod tests {
     fn identity_verification_refuses_filename_only_different_dirs_and_unverifiable() {
         // Windows semantics: same filename in a different directory MUST BE REFUSED.
         let win_installed = ProcessIdentity {
-            exe_path: PathBuf::from(r"C:\Program Files\Rubylight\butterpollo.exe"),
+            exe_path: PathBuf::from(r"C:\Program Files\MintRemote\butterpollo.exe"),
             started_unix_ms: 1_700_000_000_000,
         };
         let win_isolated_exe = Path::new(r"C:\Temp\e2e\butterpollo.exe");
@@ -2160,7 +2160,7 @@ mod tests {
             host_pipe: Some(dir.path().join("host.sock")),
             host_launch_args: vec![
                 "--config-dir".to_owned(),
-                r"C:\ProgramData\Butterpollo\config".to_owned(),
+                r"C:\ProgramData\MintRemote\config".to_owned(),
                 "--mcp-pipe".to_owned(),
                 dir.path().join("host.sock").to_string_lossy().into_owned(),
             ],

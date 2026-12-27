@@ -51,7 +51,7 @@ impl Retained {
     /// `VirtualDisplay::owns_monitor` route and device-path check at the
     /// guard's current output name and generation (with no pending recovery
     /// restore). Returns `false` for inert/released leases and for any other
-    /// monitor, including another Rubylight virtual display reassigned the
+    /// monitor, including another MintRemote virtual display reassigned the
     /// same OS display name.
     pub fn owns_monitor(&self, monitor: &Monitor) -> bool {
         crate::lock_unpoisoned(&self.guard)

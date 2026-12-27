@@ -408,13 +408,13 @@ fn the_copys_handlers_are_the_hosts() {
     let handlers = host.path().join("handlers");
     std::fs::create_dir_all(handlers.join("Puzzle")).unwrap();
     std::fs::write(handlers.join("Puzzle.js"), b"Game.GUID = 'Puzzle';").unwrap();
-    // Rubylight's own: the launched game's, and another account's game's.
+    // MintRemote's own: the launched game's, and another account's game's.
     let ours = format!("{}\n// Written for S-1-5-21-1-2-3-1001\n", generic::MARKER);
     let theirs_too = format!("{}\n// Written for S-1-5-21-1-2-3-1002\n", generic::MARKER);
-    std::fs::write(handlers.join("Rubylight-game.js"), &ours).unwrap();
-    std::fs::write(handlers.join("Rubylight-other.js"), &theirs_too).unwrap();
+    std::fs::write(handlers.join("MintRemote-game.js"), &ours).unwrap();
+    std::fs::write(handlers.join("MintRemote-other.js"), &theirs_too).unwrap();
     // A hub handler named like ours is still a hub handler.
-    std::fs::write(handlers.join("Rubylight-hub.js"), b"Game.GUID = 'Hub';").unwrap();
+    std::fs::write(handlers.join("MintRemote-hub.js"), b"Game.GUID = 'Hub';").unwrap();
     std::fs::write(handlers.join("Puzzle").join("x.dll"), b"x").unwrap();
     std::fs::write(handlers.join("notes.txt"), b"x").unwrap();
     let theirs = copy.path().join("handlers");
@@ -424,7 +424,7 @@ fn the_copys_handlers_are_the_hosts() {
     std::fs::write(theirs.join("Puzzle.js"), b"old").unwrap();
     std::fs::write(theirs.join("readme.txt"), b"kept").unwrap();
     // An earlier launch's game's handler of ours: gone on this one.
-    std::fs::write(theirs.join("Rubylight-other.js"), &theirs_too).unwrap();
+    std::fs::write(theirs.join("MintRemote-other.js"), &theirs_too).unwrap();
     let mirrored = mirror_handlers(host.path(), copy.path(), "rubylight-GAME.js", None).unwrap();
     assert_eq!(mirrored, 3);
     let mut names: Vec<_> = std::fs::read_dir(&theirs)
@@ -436,8 +436,8 @@ fn the_copys_handlers_are_the_hosts() {
         names,
         [
             "Puzzle.js",
-            "Rubylight-game.js",
-            "Rubylight-hub.js",
+            "MintRemote-game.js",
+            "MintRemote-hub.js",
             "readme.txt"
         ]
     );
@@ -446,13 +446,13 @@ fn the_copys_handlers_are_the_hosts() {
         b"Game.GUID = 'Puzzle';"
     );
     assert_eq!(
-        std::fs::read_to_string(theirs.join("Rubylight-game.js")).unwrap(),
+        std::fs::read_to_string(theirs.join("MintRemote-game.js")).unwrap(),
         ours
     );
     // A host's copy without handlers leaves the copy none.
     std::fs::remove_dir_all(&handlers).unwrap();
     assert_eq!(
-        mirror_handlers(host.path(), copy.path(), "Rubylight-game.js", None).unwrap(),
+        mirror_handlers(host.path(), copy.path(), "MintRemote-game.js", None).unwrap(),
         0
     );
     assert!(!theirs.join("Puzzle.js").exists());
@@ -505,7 +505,7 @@ fn the_copys_nucleus_lists_our_game_from_its_own_list() {
         std::slice::from_ref(&own.guid)
     );
     assert!(files::list(copy.path()).is_file());
-    // A list the copy's Nucleus wrote in a way Rubylight can't edit
+    // A list the copy's Nucleus wrote in a way MintRemote can't edit
     // refuses the launch before anything is written.
     let other = Setup::new(r"D:\Puzzle\Puzzle.exe", "Puzzle", None);
     std::fs::write(files::list(copy.path()), b"[not a list").unwrap();

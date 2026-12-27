@@ -29,7 +29,7 @@ pub(super) enum Target {
     /// `unrepairable`), so the installation moves to another folder.
     Move(PathBuf),
 }
-/// Whether an installed Rubylight service is updated in place, with a
+/// Whether an installed MintRemote service is updated in place, with a
 /// backup and rollback. An installation whose folder or manifest is gone has
 /// nothing to restore; the full installation repairs it instead. Another
 /// folder is refused unless the installed one has to be left.
@@ -54,7 +54,7 @@ pub(super) fn target(found: &detect::Found, install: &Path) -> Result<Target> {
             return Ok(Target::Move(current.to_owned()));
         }
         bail!(
-            "Rubylight is installed in {}. Install the update into that folder so the previous version can be restored if needed. Nothing has been changed.",
+            "MintRemote is installed in {}. Install the update into that folder so the previous version can be restored if needed. Nothing has been changed.",
             current.display()
         );
     }
@@ -66,7 +66,7 @@ pub(super) fn target(found: &detect::Found, install: &Path) -> Result<Target> {
     }
     Ok(Target::InPlace)
 }
-/// Whether setup would update an installed Rubylight where it is, which never
+/// Whether setup would update an installed MintRemote where it is, which never
 /// touches another host, rather than install in full.
 pub(crate) fn updates_in_place(found: &detect::Found, install: &Path) -> bool {
     matches!(target(found, install), Ok(Target::InPlace))
@@ -85,14 +85,14 @@ pub(crate) fn unrepairable(install: &Path) -> Option<anyhow::Error> {
 }
 /// The installed service's folder, which the SYSTEM service runs programs
 /// from. Earlier installers locked down a folder the user had created (such
-/// as D:\Rubylight) but left that user its owner, who can change its
+/// as D:\MintRemote) but left that user its owner, who can change its
 /// permissions back at any time. Once the caller has identified the
 /// installed service, that owner is replaced, as `prepare_profile` does for
 /// the profile.
 pub(crate) fn prepare_install(install: &Path) -> Result<()> {
     if let Some(reason) = unrepairable(install) {
         bail!(
-            "Rubylight in {} was left as it is and keeps running. {reason:#}",
+            "MintRemote in {} was left as it is and keeps running. {reason:#}",
             install.display()
         );
     }
@@ -122,7 +122,7 @@ pub(crate) fn closed(install: &Path) -> Option<PathBuf> {
         .filter_map(|entry| payload::safe_join(install, &entry.path).ok())
         .find(|file| std::fs::File::open(file).is_err_and(denied))
 }
-/// Program Files' folder for Rubylight, unless `install` is that one.
+/// Program Files' folder for MintRemote, unless `install` is that one.
 fn elsewhere(install: &Path) -> Result<Option<PathBuf>> {
     let new = super::install_path(&detect::default_folder())?;
     let install = super::install_path(install)?;
@@ -135,7 +135,7 @@ pub(crate) fn refuse_closed(install: &Path) -> Result<()> {
         return Ok(());
     };
     bail!(
-        "Rubylight in {} keeps running, but Windows doesn't let setup open {}. {}",
+        "MintRemote in {} keeps running, but Windows doesn't let setup open {}. {}",
         install.display(),
         file.display(),
         help_for_closed(install)?
@@ -143,12 +143,12 @@ pub(crate) fn refuse_closed(install: &Path) -> Result<()> {
 }
 pub(super) fn help_for_closed(install: &Path) -> Result<&'static str> {
     Ok(if elsewhere(install)?.is_some() {
-        "Run the Rubylight installer: it moves Rubylight to Program Files and keeps your settings and paired devices."
+        "Run the MintRemote installer: it moves MintRemote to Program Files and keeps your settings and paired devices."
     } else {
-        "Restart the PC and try again. If that doesn't help, uninstall Rubylight without the factory reset, which keeps your settings and paired devices, and install it again."
+        "Restart the PC and try again. If that doesn't help, uninstall MintRemote without the factory reset, which keeps your settings and paired devices, and install it again."
     })
 }
-/// Where Rubylight goes from `install` if that stays [`closed`]: to Program Files, as from behind
+/// Where MintRemote goes from `install` if that stays [`closed`]: to Program Files, as from behind
 /// somebody else's link. `None` if it can stay, or is there already.
 pub(super) fn way_out(install: &Path) -> Result<Option<PathBuf>> {
     let Some(file) = closed(install) else {
@@ -165,7 +165,7 @@ pub(super) fn way_out(install: &Path) -> Result<Option<PathBuf>> {
     ));
     Ok(Some(new))
 }
-/// Gives `install`, or what is Rubylight's in it, back to administrators alone.
+/// Gives `install`, or what is MintRemote's in it, back to administrators alone.
 /// Who may change it stops nobody (#331): what fails is in the log. A link
 /// inside does.
 pub(crate) fn lock_down(install: &Path) -> Result<()> {
@@ -248,12 +248,12 @@ pub(super) fn outside_other_hosts(found: &detect::Found, install: &Path) -> Resu
     }
     Ok(())
 }
-/// Side by side runs as `RubylightService`. Another program's service of that
-/// name is not Rubylight's to stop or point elsewhere; `program` is what it runs.
+/// Side by side runs as `MintRemoteService`. Another program's service of that
+/// name is not MintRemote's to stop or point elsewhere; `program` is what it runs.
 pub(super) fn refuse_foreign_service(program: Option<&Path>) -> Result<()> {
     match program {
         Some(program) if !detect::our_service(program) => bail!(
-            "A service named {} already exists and runs {}, which is not Rubylight. Setup does not stop or change it, and Rubylight needs that name to install side by side. Remove that service, then run setup again. Nothing has been changed.",
+            "A service named {} already exists and runs {}, which is not MintRemote. Setup does not stop or change it, and MintRemote needs that name to install side by side. Remove that service, then run setup again. Nothing has been changed.",
             host_service::SIDE_BY_SIDE,
             program.display()
         ),
@@ -264,7 +264,7 @@ pub(super) fn profile_empty(profile: &Path) -> Result<bool> {
     match std::fs::read_dir(profile) {
         Ok(mut entries) => Ok(entries.next().transpose()?.is_none()),
         Err(error) if error.kind() == std::io::ErrorKind::NotFound => Ok(true),
-        Err(error) => Err(error).context("checking the existing Rubylight profile"),
+        Err(error) => Err(error).context("checking the existing MintRemote profile"),
     }
 }
 pub(super) fn migration_source(
@@ -295,7 +295,7 @@ pub(super) fn migration_source(
         let root = system::win32_path(&root)?;
         if folder_inside(install, &root)? {
             bail!(
-                "Choose an installation folder outside {}; removing the previous host could delete Rubylight's files",
+                "Choose an installation folder outside {}; removing the previous host could delete MintRemote's files",
                 root.display()
             );
         }
@@ -326,7 +326,7 @@ pub(super) fn migration_source(
     }
     if !profile_empty(profile)? {
         bail!(
-            "Rubylight already has settings in {}, and {name} has its own in {}. To keep Rubylight's, uninstall {name} first; to import {name}'s instead, move the Rubylight folder elsewhere. Then run setup again. Nothing has been changed.",
+            "MintRemote already has settings in {}, and {name} has its own in {}. To keep MintRemote's, uninstall {name} first; to import {name}'s instead, move the MintRemote folder elsewhere. Then run setup again. Nothing has been changed.",
             profile.display(),
             source.display()
         );
@@ -335,9 +335,9 @@ pub(super) fn migration_source(
 }
 /// The journal of an import in progress, beside the profile (`config`) in
 /// the settings root: which host's settings are being imported into which
-/// profile. Written before the import starts and cleared once Rubylight's
+/// profile. Written before the import starts and cleared once MintRemote's
 /// service is registered from the new installation, so a power loss or
-/// crash in between is told apart from settings Rubylight itself owns.
+/// crash in between is told apart from settings MintRemote itself owns.
 pub(super) const IMPORT_MARKER: &str = "import-in-progress.json";
 pub(super) fn import_marker_path(profile: &Path) -> PathBuf {
     profile.parent().unwrap_or(profile).join(IMPORT_MARKER)
@@ -435,12 +435,12 @@ pub(super) fn interrupted_import(profile: &Path) -> Option<serde_json::Value> {
 }
 /// Recover from a setup that died (power loss, a crash) while importing a
 /// previous host's settings: the partial profile it left would otherwise
-/// make every later setup refuse ("Rubylight already has settings"), with
+/// make every later setup refuse ("MintRemote already has settings"), with
 /// the only way out a manual folder move. When the journal is there, no
-/// Rubylight service or Apps entry exists yet (the import never committed)
+/// MintRemote service or Apps entry exists yet (the import never committed)
 /// and the previous host is still installed with its settings, the partial
 /// profile is wiped so this run imports again from that host. Conservative:
-/// a Rubylight service or entry means the profile may be Rubylight's own,
+/// a MintRemote service or entry means the profile may be MintRemote's own,
 /// and it is never touched.
 pub(super) fn recover_interrupted_import(found: &detect::Found, profile: &Path) -> Result<()> {
     let Some(marker) = interrupted_import(profile) else {
@@ -448,11 +448,11 @@ pub(super) fn recover_interrupted_import(found: &detect::Found, profile: &Path) 
     };
     if found.service_install.is_some() || found.butterpollo.is_some() {
         line(format!(
-            "an import into {} was interrupted, but a Rubylight service or Apps entry exists, so its settings are left untouched",
+            "an import into {} was interrupted, but a MintRemote service or Apps entry exists, so its settings are left untouched",
             profile.display()
         ));
         // The settings stay, but the stale journal goes: it described an import
-        // that will never be resumed into a profile that is already Rubylight's
+        // that will never be resumed into a profile that is already MintRemote's
         // own, and leaving it would re-report (and re-enter this branch) on
         // every later setup.
         clear_import_marker(profile);
@@ -516,7 +516,7 @@ pub(super) fn recover_interrupted_import(found: &detect::Found, profile: &Path) 
 /// Runs the import and the steps before the previous host is removed. When
 /// one fails, the profile this run imported into is removed again:
 /// `migration_source` found it empty, and a retry refuses to import over
-/// settings it would take for Rubylight's own.
+/// settings it would take for MintRemote's own.
 #[cfg(test)]
 pub(super) fn undo_import_on_error(
     profile: &Path,
@@ -678,7 +678,7 @@ pub(super) fn secure_profile(profile: &Path) -> Result<()> {
     Ok(())
 }
 /// `path` once an administrator's links on the way are followed. A file is not
-/// followed itself: what it leads to isn't Rubylight's.
+/// followed itself: what it leads to isn't MintRemote's.
 fn real_place(path: &Path, is_file: bool) -> Result<PathBuf> {
     match (path.parent(), path.file_name()) {
         (Some(folder), Some(name)) if is_file => Ok(system::followed(folder)?.join(name)),
@@ -737,7 +737,7 @@ pub(crate) fn share_settings(profile: &Path) {
     );
     if !matches!(reset, Ok((0, _))) {
         line(format!(
-            "note: Start Rubylight may not find the port until settings are saved in the console: the permissions of {settings} could not be reset"
+            "note: Start MintRemote may not find the port until settings are saved in the console: the permissions of {settings} could not be reset"
         ));
     }
 }
@@ -792,7 +792,7 @@ pub(super) fn secure_profile_with(
 /// The name of the root the host makes for the console's certificate
 /// (`butterpollo_crypto::crypto::CONSOLE_ROOT_NAME`). certutil's `-delstore`
 /// by this name also removes the roots whose name adds a host's own unit.
-pub(super) const CONSOLE_ROOT_NAME: &str = "Rubylight local console";
+pub(super) const CONSOLE_ROOT_NAME: &str = "MintRemote local console";
 /// Browsers open the console without a warning once its root is trusted
 /// (see `ConsoleCertificate`). Roots of an earlier console certificate go.
 /// [`trust_console`] where setup has no notes to show, as in an update.
@@ -833,8 +833,8 @@ pub(super) fn nucleus_user_root(root: &Path) -> PathBuf {
     root.join("nucleus-user")
 }
 /// Makes the profile's folder safe for the SYSTEM service, returning where a
-/// folder it could not trust was moved. `installed`: a Rubylight service is
-/// registered, which identifies the folder as Rubylight's.
+/// folder it could not trust was moved. `installed`: a MintRemote service is
+/// registered, which identifies the folder as MintRemote's.
 pub(crate) fn prepare_profile(profile: &Path, installed: bool) -> Result<Option<PathBuf>> {
     let given = profile.parent().context("profile has no parent")?;
     let root = &match system::followed(given) {
@@ -902,7 +902,7 @@ pub(crate) fn prepare_profile(profile: &Path, installed: bool) -> Result<Option<
     std::fs::rename(root, &aside)
         .with_context(|| {
             format!(
-                "Setup could not move the earlier Rubylight settings folder {} to {}; another program may have a file in it open",
+                "Setup could not move the earlier MintRemote settings folder {} to {}; another program may have a file in it open",
                 root.display(),
                 aside.display()
             )

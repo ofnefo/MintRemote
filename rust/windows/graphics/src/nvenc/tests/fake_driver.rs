@@ -234,7 +234,7 @@ unsafe extern "C" fn initialize(
         {
             // The D3D12 interface refuses an H.264 session whose maximum
             // extent is below the picture with `NV_ENC_ERR_INVALID_PARAM`
-            // (Rubylight #190).
+            // (MintRemote #190).
             _NVENCSTATUS_NV_ENC_ERR_INVALID_PARAM
         } else if (d.d3d12 && d.reject_d3d12_format == Some(p.bufferFormat))
             || (d.reject_map
@@ -498,7 +498,7 @@ unsafe extern "C" fn encode(raw: *mut c_void, parameters: *mut NV_ENC_PIC_PARAMS
             let (_, config) = d.initialized.unwrap();
             assert_eq!(
                 config.rcParams.qpMapMode, _NV_ENC_QP_MAP_MODE_NV_ENC_QP_MAP_DELTA,
-                "a map goes only to an encoder initialized with the map's mode, stricter than NVIDIA's documents: likely what crashed in Rubylight #340"
+                "a map goes only to an encoder initialized with the map's mode, stricter than NVIDIA's documents: likely what crashed in MintRemote #340"
             );
             let (columns, rows) =
                 butterpollo_media_policy::nvenc::delta_grid(codec, p.inputWidth, p.inputHeight);
@@ -703,7 +703,7 @@ unsafe extern "C" fn reconfigure(
         assert_eq!(
             config.rcParams.qpMapMode,
             d.initialized.unwrap().1.rcParams.qpMapMode,
-            "the map's mode is the one the encoder was initialized with (Rubylight #340)"
+            "the map's mode is the one the encoder was initialized with (MintRemote #340)"
         );
         d.reconfigured = Some((p, config));
         if d.reject_reconfigure || (d.reject_in_place && p.resetEncoder() == 0) {

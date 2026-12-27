@@ -136,7 +136,7 @@ test('a button removed under the focus hands it on, and one the focus has left d
 
 test('a background switch says what the host says: how games run, or why none can and where to change it', async () => {
   const hint = (host, on) => body('BackgroundGameHint', { host, on, blocks: 'Nothing starts on this device while this is on' });
-  // The co-op helper and Workstation both need an installed Rubylight, which no setting here brings.
+  // The co-op helper and Workstation both need an installed MintRemote, which no setting here brings.
   const guide = 'docs/getting-started.md#install-or-run-portable';
   assert.match(readFileSync(new URL('../../docs/getting-started.md', import.meta.url), 'utf8'), /^## Install or run portable\r?$/m);
   const places = {

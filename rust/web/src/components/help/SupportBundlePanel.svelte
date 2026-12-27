@@ -1,5 +1,5 @@
 <script lang="ts">
-  // Help's support bundle: Rubylight's logs and diagnostics in one download, with addresses, names
+  // Help's support bundle: MintRemote's logs and diagnostics in one download, with addresses, names
   // and game titles replaced by marks. The crash memory dump comes only when asked for.
   import Button from '../Button.svelte';
   import Panel from '../Panel.svelte';
@@ -9,11 +9,11 @@
   let includeDump = $state(false);
 </script>
 
-<Panel id="support" title="Support bundle" description="Rubylight’s logs, setup’s log and diagnostics in one file, for a bug report. Addresses, user and device names and game titles are replaced by marks such as [lan‑ip] or [app‑1].">
+<Panel id="support" title="Support bundle" description="MintRemote’s logs, setup’s log and diagnostics in one file, for a bug report. Addresses, user and device names and game titles are replaced by marks such as [lan‑ip] or [app‑1].">
   <div class="stack">
     <Toggle
       label="Include the crash memory dump"
-      hint="A memory dump can hold anything Rubylight had in memory, such as names, addresses and passwords. Include it only when asked, and share it privately."
+      hint="A memory dump can hold anything MintRemote had in memory, such as names, addresses and passwords. Include it only when asked, and share it privately."
       bind:checked={includeDump}
     />
     <div class="row">

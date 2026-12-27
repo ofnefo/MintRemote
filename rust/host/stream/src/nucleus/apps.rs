@@ -1,4 +1,4 @@
-//! Which apps a co-op entry lists for, and how Rubylight's own one-player
+//! Which apps a co-op entry lists for, and how MintRemote's own one-player
 //! handler would run a game: what the library and the console's game page show.
 use super::*;
 
@@ -45,7 +45,7 @@ pub fn steam_arguments(launch: &str, command: &str) -> String {
         .to_string()
 }
 
-/// What an app passes its program, for Rubylight's handler.
+/// What an app passes its program, for MintRemote's handler.
 pub(super) fn arguments(app: &App) -> String {
     command(app)
         .map(butterpollo_win_io::process::command_arguments)
@@ -160,7 +160,7 @@ pub fn starts_exe(app: &App) -> bool {
     })
 }
 
-/// Refuses a game Rubylight's handler never starts (on a network share, or
+/// Refuses a game MintRemote's handler never starts (on a network share, or
 /// Windows' own program) before anything opens its path as SYSTEM.
 #[cfg(windows)]
 pub(super) fn refuse_path(exe_path: &str) -> Result<(), Missing> {
@@ -209,14 +209,14 @@ fn probe_failed(exe: &str, error: anyhow::Error) -> NoRun {
         lasting: false,
         missing: Missing::Refused {
             reason: format!(
-                "Rubylight could not check {} as the signed-in user: {error:#}",
+                "MintRemote could not check {} as the signed-in user: {error:#}",
                 file_name(exe)
             ),
         },
     }
 }
 
-/// `setup` as Rubylight's own handler starts it: refused for a path the host
+/// `setup` as MintRemote's own handler starts it: refused for a path the host
 /// must not open or for a launcher, and an Unreal root stub's game in its
 /// place. The hub and anti-cheat checks come after.
 fn prepared(pc: &dyn Pc, mut setup: Setup) -> Result<Setup, NoRun> {
@@ -310,7 +310,7 @@ pub(super) fn own_status(pc: &dyn Pc, app: &App) -> Result<Option<Run>, NoRun> {
 }
 
 /// Why [`own_status`] has no run, and whether that stands until the .exe
-/// changes: not when Rubylight could not tell ([`NotRun::Unknown`]), which
+/// changes: not when MintRemote could not tell ([`NotRun::Unknown`]), which
 /// the console asks again at its next refresh.
 pub(super) struct NoRun {
     pub(super) missing: Missing,
@@ -330,7 +330,7 @@ impl From<Missing> for NoRun {
 pub(super) enum NotRun {
     /// The game or the account rules it out.
     Refused(String),
-    /// Rubylight could not tell (no signed-in user yet, a read that failed).
+    /// MintRemote could not tell (no signed-in user yet, a read that failed).
     Unknown(String),
 }
 impl From<NotRun> for String {
@@ -341,7 +341,7 @@ impl From<NotRun> for String {
     }
 }
 
-/// How a session of Rubylight's own handler for `setup` runs Nucleus Co-op
+/// How a session of MintRemote's own handler for `setup` runs Nucleus Co-op
 /// ([`elevation::choose`]), or why it is refused. `folder` also walks the
 /// game's folder as the user, as Nucleus does at launch.
 pub(super) fn run_of(pc: &dyn Pc, setup: &Setup, folder: bool) -> Result<Run, NotRun> {
@@ -349,13 +349,13 @@ pub(super) fn run_of(pc: &dyn Pc, setup: &Setup, folder: bool) -> Result<Run, No
         .map(|own| handler::needs_admin(&own))
         .map_err(|error| {
             NotRun::Refused(format!(
-                "Rubylight's handler for {} did not parse: {error}",
+                "MintRemote's handler for {} did not parse: {error}",
                 setup.name
             ))
         })?;
     let unknown = |error: anyhow::Error| {
         NotRun::Unknown(format!(
-            "Rubylight could not tell whether {} needs administrator rights: {error:#}",
+            "MintRemote could not tell whether {} needs administrator rights: {error:#}",
             file_name(&setup.exe_path)
         ))
     };
@@ -376,7 +376,7 @@ pub(super) fn not_on_this_pc(exe: &str) -> String {
 }
 
 /// Whether `app` starts a launcher's .exe (`steam.exe -applaunch`), which
-/// Rubylight's handler refuses: the console says so rather than "no handler".
+/// MintRemote's handler refuses: the console says so rather than "no handler".
 pub fn starts_launcher(app: &App) -> bool {
     executable(app).is_some_and(generic::launcher)
 }
@@ -385,7 +385,7 @@ pub fn starts_launcher(app: &App) -> bool {
 pub(super) enum Chosen {
     /// A hub or user handler, with the game the user added.
     Hub(Match),
-    /// Rubylight's own one-player handler, written as the session starts.
+    /// MintRemote's own one-player handler, written as the session starts.
     Own(Setup),
 }
 impl Chosen {
@@ -397,7 +397,7 @@ impl Chosen {
     }
 }
 
-/// Rubylight's own handler for a background stream of `app`, which has no
+/// MintRemote's own handler for a background stream of `app`, which has no
 /// hub handler. A game shipping anti-cheat is refused: Nucleus Co-op's
 /// hooks would look like cheating.
 pub(super) fn own_handler(pc: &dyn Pc, catalog: &Catalog, app: &App) -> Result<Chosen, Refusal> {

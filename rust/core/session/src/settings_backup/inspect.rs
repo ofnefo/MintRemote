@@ -39,11 +39,11 @@ fn is_metadata_file(name: &str) -> bool {
 
 pub(super) fn validate_manifest_header(manifest: &Manifest) -> Result<()> {
     if manifest.format != FORMAT {
-        bail!("the archive is no Rubylight settings backup");
+        bail!("the archive is no MintRemote settings backup");
     }
     if manifest.version > VERSION {
         bail!(
-            "the backup was made by a newer Rubylight ({}); update this PC first",
+            "the backup was made by a newer MintRemote ({}); update this PC first",
             manifest.host_version
         );
     }
@@ -113,7 +113,7 @@ pub(super) fn scan_archive<R: Read + Seek>(reader: R) -> Result<Inspected> {
     }
     let manifest_bytes = {
         let mut file = zip.by_name(MANIFEST).map_err(|_| {
-            anyhow::anyhow!("the archive is no Rubylight settings backup: it has no backup.json")
+            anyhow::anyhow!("the archive is no MintRemote settings backup: it has no backup.json")
         })?;
         if !file.is_file() {
             bail!("{MANIFEST} in the archive is not a plain file");

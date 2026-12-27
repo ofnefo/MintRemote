@@ -8,7 +8,7 @@ export const settings: Setting[] = [
     key: SETTING,
     label: 'Stream preset',
     description: 'Balance delay and picture quality. Your custom settings take priority.',
-    details: "Balanced is Rubylight's defaults. Lowest latency holds every frame, recovery keyframes included, to one frame's bitrate share, turns off NVENC two-pass and spatial AQ, splits NVENC frames across engines, and keeps one frame in flight. Reference quality removes the recovery-keyframe size limit on AMD and loosens NVENC's VBV to five frames. Work keeps quality presets at defaults and disables the automatic gaming pace-based frame cap for steady desktop text and UI pacing. Each game or device can have its own setting.",
+    details: "Balanced is MintRemote's defaults. Lowest latency holds every frame, recovery keyframes included, to one frame's bitrate share, turns off NVENC two-pass and spatial AQ, splits NVENC frames across engines, and keeps one frame in flight. Reference quality removes the recovery-keyframe size limit on AMD and loosens NVENC's VBV to five frames. Work keeps quality presets at defaults and disables the automatic gaming pace-based frame cap for steady desktop text and UI pacing. Each game or device can have its own setting.",
     category: 'video',
     group: 'Preset',
     control: { kind: 'select', options: presets.map((preset) => ({ value: preset.id, label: preset.label })) },
@@ -18,8 +18,8 @@ export const settings: Setting[] = [
   {
     key: 'capture',
     label: 'Capture method',
-    description: 'How Rubylight captures frames from Windows. Automatic picks the fastest method for each display.',
-    details: 'Automatic uses Direct driver push on Rubylight virtual displays, Windows Graphics Capture on physical displays, and falls back to Desktop Duplication if WGC stalls on exclusive fullscreen. AMD Direct Capture reads directly from Radeon drivers on connected displays. No method captures driver frame-generation frames.',
+    description: 'How MintRemote captures frames from Windows. Automatic picks the fastest method for each display.',
+    details: 'Automatic uses Direct driver push on MintRemote virtual displays, Windows Graphics Capture on physical displays, and falls back to Desktop Duplication if WGC stalls on exclusive fullscreen. AMD Direct Capture reads directly from Radeon drivers on connected displays. No method captures driver frame-generation frames.',
     category: 'encoders',
     group: 'Capture',
     control: { kind: 'select', options: [{ value: 'auto', label: 'Automatic' }, { value: 'idd-push', label: 'Direct driver push' }, { value: 'ddx', label: 'Desktop Duplication' }, { value: 'wgc', label: 'Windows Graphics Capture' }, { value: 'amd', label: 'AMD Direct Capture' }] },
@@ -337,7 +337,7 @@ export const settings: Setting[] = [
   {
     key: 'dvr_directory',
     label: 'Clips folder',
-    description: "Folder where saved clips and recordings are stored. Leave empty for the default clips folder next to Rubylight's config.",
+    description: "Folder where saved clips and recordings are stored. Leave empty for the default clips folder next to MintRemote's config.",
     category: 'video',
     group: 'Stream DVR and clips',
     control: { kind: 'text', placeholder: 'clips', mono: true, browse: 'directory' },

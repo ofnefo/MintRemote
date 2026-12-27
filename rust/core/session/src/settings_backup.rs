@@ -9,7 +9,7 @@
 //!
 //! The idea and the tray's export, import and restore follow Foundation
 //! Sunshine v2025.1011.143611 (AlkaidLab/foundation-sunshine#248, GPL-3.0);
-//! the archive format and its checks are Rubylight's.
+//! the archive format and its checks are MintRemote's.
 //!
 //! A restore is staged: the console checks the archive and shows what changes
 //! ([`summarize`]), the host saves the current state as a backup of its own,
@@ -589,7 +589,7 @@ pub fn read<R: Read + Seek>(reader: R) -> Result<Archive> {
         }
     }
     let manifest: Manifest = serde_json::from_slice(
-        &manifest.context("the archive is no Rubylight settings backup: it has no backup.json")?,
+        &manifest.context("the archive is no MintRemote settings backup: it has no backup.json")?,
     )
     .context("the archive's backup.json cannot be read")?;
     inspect::validate_manifest_header(&manifest)?;

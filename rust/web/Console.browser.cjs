@@ -166,7 +166,7 @@ test('hardware metrics stay off until enabled and save the interval and selectio
   const consoleErrors = [];
   page.on('console', message => { if (['error', 'warning'].includes(message.type())) consoleErrors.push(message.text()); });
   await page.goto(base + '/settings/pc');
-  await page.waitForFunction(() => document.title === 'Settings · Rubylight');
+  await page.waitForFunction(() => document.title === 'Settings · MintRemote');
   const enabled = page.getByRole('switch', { name: /^Hardware metrics/ });
   const hardware = page.locator('summary', { hasText: 'Hardware metrics' });
   await hardware.waitFor();
@@ -254,7 +254,7 @@ test('disabled pairing offers to turn it on right there instead of claiming no r
 test('an unavailable host retries automatically and recovers with a usable navigation shell', async t => {
   const { page } = await fixture(t, { failures: 2 });
   await page.goto(base + '/settings/general');
-  await page.getByRole('heading', { name: 'Cannot connect to Rubylight' }).waitFor();
+  await page.getByRole('heading', { name: 'Cannot connect to MintRemote' }).waitFor();
   await page.getByRole('button', { name: 'Retry now' }).click();
   await page.getByRole('navigation', { name: 'Main' }).waitFor();
   // The older address opens the tab under its own.
@@ -341,7 +341,7 @@ test('a slow first-run check never mounts Home while opening account setup', asy
     await route.fulfill({ json: { credentials_configured: false, authenticated: false } });
   });
   await page.goto(base + '/');
-  await page.getByText('Loading Rubylight…').waitFor();
+  await page.getByText('Loading MintRemote…').waitFor();
   // Give an already-cached Home chunk time to load ahead of the auth decision.
   await page.waitForTimeout(500);
   release();
@@ -708,10 +708,10 @@ test('on a phone, webhook rows line up with the note under them and the header n
   const row = page.locator('li', { hasText: 'home.example' });
   await row.waitFor();
   const inset = node => node.getBoundingClientRect().left + parseFloat(getComputedStyle(node).paddingLeft);
-  const note = await page.locator('p', { hasText: 'X-Rubylight-Signature' }).evaluate(inset);
+  const note = await page.locator('p', { hasText: 'X-MintRemote-Signature' }).evaluate(inset);
   const content = await row.evaluate(inset);
   assert.ok(Math.abs(content - note) < 1, `row content at ${content}, note at ${note}`);
-  const name = await page.locator('code', { hasText: 'X-Rubylight-Signature' }).evaluate(node =>
+  const name = await page.locator('code', { hasText: 'X-MintRemote-Signature' }).evaluate(node =>
     [node.getClientRects().length, getComputedStyle(node).whiteSpace]);
   assert.deepEqual(name, [1, 'nowrap']);
 });
@@ -1866,7 +1866,7 @@ test('the host control checkbox drives the saved flag and keeps its section open
   await page.goto(base + '/devices');
   await page.getByRole('button', { name: 'Settings Phone', exact: true }).click();
   await page.getByText('Custom permissions', { exact: true }).click();
-  const box = page.getByLabel('Host control: change graphics driver settings, quit games, install a Rubylight update and manage guests from this device', { exact: true });
+  const box = page.getByLabel('Host control: change graphics driver settings, quit games, install a MintRemote update and manage guests from this device', { exact: true });
   assert.equal(await box.isChecked(), false);
   const section = page.locator('details').filter({ has: page.locator('summary', { hasText: 'Custom permissions' }) });
   await box.check();
@@ -1917,7 +1917,7 @@ test('login and account setup remain readable on mobile in both themes', async t
     for (const colorScheme of ['light', 'dark']) {
       await page.emulateMedia({ colorScheme });
       await page.goto(base + '/');
-      await page.getByRole('heading', { name: credentials ? 'Sign in' : 'Set up Rubylight', exact: true }).waitFor();
+      await page.getByRole('heading', { name: credentials ? 'Sign in' : 'Set up MintRemote', exact: true }).waitFor();
       if (!credentials) {
         const username = page.locator('form summary').filter({ hasText: 'Username' });
         assert.equal(await page.locator('#new-username').isVisible(), false);
@@ -1960,7 +1960,7 @@ async function consoleProof(page, name) {
 }
 
 test('forgot password gives local instructions only and never requests a reset', async t => {
-  for (const program of [undefined, 'C:\\Program Files\\Rubylight\\butterpollo.exe', '/usr/lib/rubylight/butterpollo']) {
+  for (const program of [undefined, 'C:\\Program Files\\MintRemote\\butterpollo.exe', '/usr/lib/rubylight/butterpollo']) {
     const { page, writes } = await fixture(t, {
       page: { viewport: { width: 390, height: 844 } },
       api: (_, endpoint) => endpoint === '/api/auth/status'
@@ -1971,15 +1971,15 @@ test('forgot password gives local instructions only and never requests a reset',
     await summary.press('Enter');
     const help = page.locator('.forgot');
     const windows = program?.endsWith('.exe');
-    await help.getByText(windows ? 'Reset Rubylight password' : program ? 'rubylight --help' : /Open this page on the PC itself/).waitFor();
+    await help.getByText(windows ? 'Reset MintRemote password' : program ? 'rubylight --help' : /Open this page on the PC itself/).waitFor();
     const text = await help.innerText();
     const box = await summary.boundingBox();
     assert(box.height >= 44 && box.y + box.height < (await help.locator('p').first().boundingBox()).y);
     if (windows) {
       assert.match(text, /administrator prompt/);
-      assert.match(text, /Start Rubylight\.exe/);
+      assert.match(text, /Start MintRemote\.exe/);
       await consoleProof(page, 'shell-password-help-light-390');
-    } else assert.doesNotMatch(text, /Windows|Start Rubylight|administrator prompt/);
+    } else assert.doesNotMatch(text, /Windows|Start MintRemote|administrator prompt/);
     assert.doesNotMatch(text, /PowerShell|--creds|NAME PASSWORD|butterpollo/i);
     assert.equal(await help.locator('form, input, a, button').count(), 0);
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));

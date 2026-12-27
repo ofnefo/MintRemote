@@ -647,7 +647,7 @@ struct Asset {
     sha256: String,
 }
 
-/// `name` in `release`: from a Rubylight release repository, with GitHub's
+/// `name` in `release`: from a MintRemote release repository, with GitHub's
 /// SHA-256 digest and a sane size.
 fn asset(release: &Value, name: &str, downloads: &str) -> Result<Asset> {
     let tag = release["tag_name"]
@@ -663,7 +663,7 @@ fn asset(release: &Value, name: &str, downloads: &str) -> Result<Asset> {
         .iter()
         .map(|repository| format!("{downloads}/{repository}/releases/download/{tag}/{name}"))
         .find(|url| found["browser_download_url"] == *url)
-        .with_context(|| format!("{name} is not from the Rubylight release repository"))?;
+        .with_context(|| format!("{name} is not from the MintRemote release repository"))?;
     let sha256 = found["digest"]
         .as_str()
         .and_then(|digest| digest.strip_prefix("sha256:"))
@@ -697,7 +697,7 @@ async fn release(h: &Shared) -> Result<Value> {
         }
         if response.status() == reqwest::StatusCode::NOT_FOUND {
             bail!(
-                "Rubylight {VERSION} has no published release to download the NVIDIA components from"
+                "MintRemote {VERSION} has no published release to download the NVIDIA components from"
             );
         }
         return Ok(response.error_for_status()?.json().await?);

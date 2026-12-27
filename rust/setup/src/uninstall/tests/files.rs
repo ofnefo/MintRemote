@@ -90,12 +90,12 @@ fn the_hdr_layer_the_host_registered_verbatim_goes_with_its_folder() {
         assert!(layer_in(registered, install), "{registered} stays");
     }
     assert!(layer_in(
-        r"\\?\UNC\server\share\Rubylight\vulkan-layer\VkLayer_butterpollo_hdr.json",
-        Path::new(r"\\server\share\Rubylight")
+        r"\\?\UNC\server\share\MintRemote\vulkan-layer\VkLayer_butterpollo_hdr.json",
+        Path::new(r"\\server\share\MintRemote")
     ));
     for other in [
         r"\\?\C:\Program Files\ButterpolloRust2\vulkan-layer\VkLayer_butterpollo_hdr.json",
-        r"C:\Program Files\Rubylight\vulkan-layer/VkLayer_butterpollo_hdr.json",
+        r"C:\Program Files\MintRemote\vulkan-layer/VkLayer_butterpollo_hdr.json",
         r"C:\games\Steam\SteamOverlayVulkanLayer64.json",
     ] {
         assert!(!layer_in(other, install), "{other} was removed");
@@ -109,7 +109,7 @@ fn an_earlier_folders_hdr_layer_goes_once_its_manifest_is_gone() {
         gone
     ));
     assert!(!stale_layer(
-        r"C:\Program Files\Rubylight\vulkan-layer/VkLayer_butterpollo_hdr.json",
+        r"C:\Program Files\MintRemote\vulkan-layer/VkLayer_butterpollo_hdr.json",
         |_| true
     ));
     // Other programs' layers stay, even with their files gone.
@@ -138,10 +138,10 @@ fn the_install_folder_goes_with_the_folders_an_earlier_version_left() {
     // 2.6.x shipped licenses\libvpl; an update to 3.0 deleted its files
     // and left the folders, so the uninstaller found them behind.
     let temp = tempfile::tempdir().unwrap();
-    let root = temp.path().join("Rubylight");
+    let root = temp.path().join("MintRemote");
     licensed_package(&root);
     std::fs::create_dir_all(root.join("licenses\\libvpl\\third-party\\empty")).unwrap();
-    // A libvpl file an update could not delete is Rubylight's too.
+    // A libvpl file an update could not delete is MintRemote's too.
     write(&root.join("licenses\\libvpl\\LICENSE"), "intel");
     write(&root.join("licenses\\libvpl\\x\\y.txt"), "intel");
     let touched = remove_package(&root);
@@ -153,7 +153,7 @@ fn the_install_folder_goes_with_the_folders_an_earlier_version_left() {
 #[test]
 fn the_install_folder_goes_with_what_a_cut_off_update_left_half_written() {
     let temp = tempfile::tempdir().unwrap();
-    let root = temp.path().join("Rubylight");
+    let root = temp.path().join("MintRemote");
     package(&root);
     let new = ".butterpollo-new-77-1700000000000000000";
     write(&root.join(new), "half");
@@ -222,7 +222,7 @@ fn junction(at: &Path, to: &Path) {
 #[test]
 fn leftover_folders_keep_the_users_files_and_never_follow_a_link_out() {
     let temp = tempfile::tempdir().unwrap();
-    let root = temp.path().join("Rubylight");
+    let root = temp.path().join("MintRemote");
     package(&root);
     write(&root.join("notes.txt"), "mine");
     write(&root.join("licenses\\mine\\note.txt"), "mine");
@@ -257,7 +257,7 @@ fn setup_staging_goes_with_the_uninstall_and_its_links_lead_nowhere() {
     let outside = temp.path().join("outside");
     write(&outside.join("keep.txt"), "not ours");
     // A transaction cut short, an unpacked package and a download.
-    let root = temp.path().join("Rubylight");
+    let root = temp.path().join("MintRemote");
     package(&root);
     let staging = root.join(STAGING);
     write(&staging.join("package\\butterpollo.exe"), "new");
@@ -269,7 +269,7 @@ fn setup_staging_goes_with_the_uninstall_and_its_links_lead_nowhere() {
         &staging.join("transaction-42-7\\previous\\butterpollo.exe"),
         "old",
     );
-    write(&staging.join("Rubylight-setup.exe"), "download");
+    write(&staging.join("MintRemote-setup.exe"), "download");
     link(&staging.join("transaction-42-7\\through"), &outside);
     let touched = remove_package(&root);
     remove_leftover_folders(&root, &touched);
@@ -297,7 +297,7 @@ fn a_staging_file_in_use_goes_at_the_next_restart_with_its_folders() {
     let staging = temp.path().join(STAGING);
     let held = staging.join("transaction-42-7\\package\\butterpollo.exe");
     write(&held, "new");
-    write(&staging.join("Rubylight-setup.exe"), "download");
+    write(&staging.join("MintRemote-setup.exe"), "download");
     std::fs::create_dir_all(staging.join("empty")).unwrap();
     // Open without sharing, as a running updater would hold it.
     let open = std::fs::OpenOptions::new()
@@ -312,7 +312,7 @@ fn a_staging_file_in_use_goes_at_the_next_restart_with_its_folders() {
     for path in held.ancestors().take(4) {
         assert!(later.iter().any(|p| p == path), "{path:?} not in {later:?}");
     }
-    let download = staging.join("Rubylight-setup.exe");
+    let download = staging.join("MintRemote-setup.exe");
     assert!(!download.exists() || later.contains(&download), "{later:?}");
     assert!(!staging.join("empty").exists());
     assert_eq!(later.last(), Some(&staging), "{later:?}");
@@ -330,7 +330,7 @@ fn a_staging_file_in_use_goes_at_the_next_restart_with_its_folders() {
 #[test]
 fn an_installation_of_only_the_package_leaves_nothing_behind() {
     let install = tempfile::tempdir().unwrap();
-    let root = install.path().join("Butterpollo");
+    let root = install.path().join("MintRemote");
     package(&root);
     remove_package(&root);
     std::fs::remove_dir(&root).unwrap();
@@ -368,15 +368,15 @@ fn pending_rename_pruning_drops_stale_install_deletions_and_keeps_unrelated_and_
         words.push(0);
         words
     };
-    let install = Path::new(r"C:\Program Files\Rubylight");
+    let install = Path::new(r"C:\Program Files\MintRemote");
     let initial = encode(&[
-        (r"\??\C:\Program Files\Rubylight\uninstall.exe", ""),
+        (r"\??\C:\Program Files\MintRemote\uninstall.exe", ""),
         (r"\??\C:\Other\a.dll", r"\??\C:\Other\b.dll"),
-        (r"\??\C:\Program Files\Rubylight2\uninstall.exe", ""),
-        (r"\??\C:\Program Files\Rubylight\.butterpollo-old-123", ""),
+        (r"\??\C:\Program Files\MintRemote2\uninstall.exe", ""),
+        (r"\??\C:\Program Files\MintRemote\.butterpollo-old-123", ""),
         (
-            r"\??\C:\Program Files\Rubylight\butterpollo.exe",
-            r"\??\C:\Program Files\Rubylight\next.exe",
+            r"\??\C:\Program Files\MintRemote\butterpollo.exe",
+            r"\??\C:\Program Files\MintRemote\next.exe",
         ),
         (r"\??\C:\Other\c.dll", ""),
         (r"\\?\C:\program files\rubylight\butterpollo.dll", ""),
@@ -384,18 +384,18 @@ fn pending_rename_pruning_drops_stale_install_deletions_and_keeps_unrelated_and_
     let pruned = system::prune_pending_rename_words(&initial, install).unwrap();
     let expected = encode(&[
         (r"\??\C:\Other\a.dll", r"\??\C:\Other\b.dll"),
-        (r"\??\C:\Program Files\Rubylight2\uninstall.exe", ""),
-        (r"\??\C:\Program Files\Rubylight\.butterpollo-old-123", ""),
+        (r"\??\C:\Program Files\MintRemote2\uninstall.exe", ""),
+        (r"\??\C:\Program Files\MintRemote\.butterpollo-old-123", ""),
         (
-            r"\??\C:\Program Files\Rubylight\butterpollo.exe",
-            r"\??\C:\Program Files\Rubylight\next.exe",
+            r"\??\C:\Program Files\MintRemote\butterpollo.exe",
+            r"\??\C:\Program Files\MintRemote\next.exe",
         ),
         (r"\??\C:\Other\c.dll", ""),
     ]);
     assert_eq!(pruned, expected);
 
     // Pruning the only entry returns an empty Vec so the caller deletes the value.
-    let only_ours = encode(&[(r"\??\C:\Program Files\Rubylight\uninstall.exe", "")]);
+    let only_ours = encode(&[(r"\??\C:\Program Files\MintRemote\uninstall.exe", "")]);
     assert_eq!(
         system::prune_pending_rename_words(&only_ours, install),
         Some(Vec::new())
@@ -403,7 +403,7 @@ fn pending_rename_pruning_drops_stale_install_deletions_and_keeps_unrelated_and_
     // Unchanged list returns None so the registry is not rewritten.
     assert_eq!(system::prune_pending_rename_words(&expected, install), None);
     // Truncated odd-string buffer fails closed.
-    let mut truncated: Vec<u16> = r"\??\C:\Program Files\Rubylight\uninstall.exe"
+    let mut truncated: Vec<u16> = r"\??\C:\Program Files\MintRemote\uninstall.exe"
         .encode_utf16()
         .collect();
     truncated.push(0);
@@ -412,9 +412,9 @@ fn pending_rename_pruning_drops_stale_install_deletions_and_keeps_unrelated_and_
         None
     );
     // UNC paths are normalized consistently.
-    let unc = encode(&[(r"\??\UNC\server\share\Rubylight\uninstall.exe", "")]);
+    let unc = encode(&[(r"\??\UNC\server\share\MintRemote\uninstall.exe", "")]);
     assert_eq!(
-        system::prune_pending_rename_words(&unc, Path::new(r"\\server\share\Rubylight")),
+        system::prune_pending_rename_words(&unc, Path::new(r"\\server\share\MintRemote")),
         Some(Vec::new())
     );
 }
@@ -439,7 +439,7 @@ fn only_a_settings_folders_own_untrusted_copies_are_swept_with_it() {
         "Butterpollo.untrusted"
     ));
     let temp = tempfile::tempdir().unwrap();
-    let root = temp.path().join("Butterpollo");
+    let root = temp.path().join("MintRemote");
     write(&root.join("config\\sunshine.conf"), "ours");
     let aside = temp.path().join("Butterpollo.untrusted-1700000000");
     write(&aside.join("config\\sunshine.conf"), "moved aside");

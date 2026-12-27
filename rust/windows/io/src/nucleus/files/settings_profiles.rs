@@ -1,11 +1,11 @@
-//! `Settings.ini` completion/journal restoration, `metaInfo.json`, and Rubylight game profile files.
+//! `Settings.ini` completion/journal restoration, `metaInfo.json`, and MintRemote game profile files.
 
 use super::*;
 
 /// The file in Nucleus' folder that keeps the values a session forced in
 /// `Settings.ini` until they are put back.
 pub(super) fn settings_journal(folder: &Path) -> PathBuf {
-    folder.join("Rubylight-settings.json")
+    folder.join("MintRemote-settings.json")
 }
 
 /// Write `path` below `root` whole: a temporary file, on the disk before it
@@ -20,7 +20,7 @@ fn write_whole(root: &Path, path: &Path, bytes: &[u8]) -> Result<()> {
 fn ansi_settings(path: &Path, text: &[u8]) -> Result<()> {
     ensure!(
         !profile::utf16_ini(text),
-        "{} is saved as UTF-16 (Unicode) text, which Rubylight does not edit: save it as ANSI, or delete it and Rubylight writes the co-op helper's defaults",
+        "{} is saved as UTF-16 (Unicode) text, which MintRemote does not edit: save it as ANSI, or delete it and MintRemote writes the co-op helper's defaults",
         path.display()
     );
     Ok(())
@@ -218,7 +218,7 @@ fn session_settings(path: &Path) -> Result<(Vec<u8>, profile::Settings)> {
 
 /// Set what a session needs in the `Settings.ini` of the user's own copy at
 /// `copy` ([`super::super::user_copy`]), called as that user. The copy is
-/// Rubylight's and only its sessions run it, so the values stay: no
+/// MintRemote's and only its sessions run it, so the values stay: no
 /// journal, and nothing in the copy is ever put back as the host.
 pub fn write_copy_settings(copy: &Path) -> Result<()> {
     let path = copy.join("Settings.ini");
@@ -309,7 +309,7 @@ fn listed(profiles: &Path) -> Result<Vec<(String, u32, Option<String>)>> {
 }
 
 /// Write the session's profile for the game `guid`: the host's own
-/// "Rubylight" profile if the game has one, else a new one after the
+/// "MintRemote" profile if the game has one, else a new one after the
 /// user's. Returns its number. Nucleus' n-th listed entry loads
 /// `Profile[n].json`, so a number that is not the file's place in the list
 /// would load another profile: that is refused, as is overwriting a profile
@@ -336,7 +336,7 @@ pub fn write_profile(
         .find(|(file, _, _)| file.eq_ignore_ascii_case(&name))
     {
         Some((_, _, title)) if title.as_deref() != Some(profile::TITLE) => bail!(
-            "The co-op helper's profile {name} for {guid} is not Rubylight's: delete or renumber the game's profiles in the co-op helper"
+            "The co-op helper's profile {name} for {guid} is not MintRemote's: delete or renumber the game's profiles in the co-op helper"
         ),
         Some(_) => true,
         None => false,
@@ -354,7 +354,7 @@ pub fn write_profile(
         }
         let files: Vec<&str> = after.iter().map(|(file, _, _)| file.as_str()).collect();
         bail!(
-            "The co-op helper would not load Rubylight's profile {name} for {guid} (its folder lists {}): delete or renumber the game's profiles in the co-op helper",
+            "The co-op helper would not load MintRemote's profile {name} for {guid} (its folder lists {}): delete or renumber the game's profiles in the co-op helper",
             files.join(", ")
         );
     }

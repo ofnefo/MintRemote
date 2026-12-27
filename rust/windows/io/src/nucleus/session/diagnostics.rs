@@ -95,7 +95,7 @@ impl Crashlog {
 }
 
 impl Runner {
-    /// Rubylight's own handler's game refused ProtoInput's hooks: Nucleus
+    /// MintRemote's own handler's game refused ProtoInput's hooks: Nucleus
     /// shows [`generic::INJECT_FAILED`] as it starts the game or once the
     /// game runs, and ends it when the box is answered, which nobody does
     /// during a background stream (#59). The game is kept so its next
@@ -201,13 +201,13 @@ impl Runner {
                 None => waits,
             },
             Err(error) => format!(
-                "{waits}; Rubylight could not read whether Windows forces randomization for images (Mandatory ASLR) on it: {error:#}. If it does, you can {exempt}"
+                "{waits}; MintRemote could not read whether Windows forces randomization for images (Mandatory ASLR) on it: {error:#}. If it does, you can {exempt}"
             ),
         };
         self.failure(why)
     }
 
-    /// Give up the way Rubylight's own handler's game refused, and say so.
+    /// Give up the way MintRemote's own handler's game refused, and say so.
     fn refuse_way(&self, said: &str, ends: &str) -> String {
         let Some((folder, exe)) = &self.own_game else {
             return format!("{} showed \"{said}\", and {ends}", self.title);
@@ -218,13 +218,13 @@ impl Runner {
         );
         match files::refuse_inject(folder, exe) {
             Ok(Inject::None) => {
-                format!("{refused}: start the stream again, and Rubylight starts it without them")
+                format!("{refused}: start the stream again, and MintRemote starts it without them")
             }
             Ok(_) => format!(
-                "{refused}: start the stream again, and Rubylight has the co-op helper hook it another way"
+                "{refused}: start the stream again, and MintRemote has the co-op helper hook it another way"
             ),
             Err(error) => {
-                format!("{refused}; Rubylight could not keep that for its next start: {error:#}")
+                format!("{refused}; MintRemote could not keep that for its next start: {error:#}")
             }
         }
     }
@@ -335,7 +335,7 @@ impl Runner {
             )
         } else if self.played {
             format!(
-                "The co-op helper did not start {} after Rubylight pressed Play on the profile {TITLE}",
+                "The co-op helper did not start {} after MintRemote pressed Play on the profile {TITLE}",
                 self.title
             )
         } else if !self.hid {

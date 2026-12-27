@@ -139,7 +139,7 @@
     <Banner tone="danger" title="This file can’t be restored" live>{problem}</Banner>
   {/if}
   {#if late}
-    <Banner tone="warn" live>Rubylight has not come back after 90 seconds. Check the PC, then reload this page.</Banner>
+    <Banner tone="warn" live>MintRemote has not come back after 90 seconds. Check the PC, then reload this page.</Banner>
   {/if}
   {#if inspection}
     <div class="review" aria-live="polite">

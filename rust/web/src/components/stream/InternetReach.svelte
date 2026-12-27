@@ -48,7 +48,7 @@
     {/if}
   {/if}
   <p class="muted note">
-    Rubylight forwards only {ports} on your router, while an internet link works or a guest watches, and removes them
+    MintRemote forwards only {ports} on your router, while an internet link works or a guest watches, and removes them
     after; also with automatic port forwarding off. Guests' browsers warn that the connection is not private, since the PC's
     certificate is its own: they continue past the warning to join.
   </p>

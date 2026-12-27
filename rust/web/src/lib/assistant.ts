@@ -70,7 +70,7 @@ const CALLS: Record<string, string> = {
   streams: 'Read the last streams',
   live: 'Watched the running stream',
   doctor: 'Asked what limits a stream',
-  logs: 'Read the log, without the names and addresses Rubylight knows',
+  logs: 'Read the log, without the names and addresses MintRemote knows',
   settings: 'Read the streaming settings',
   propose: 'Suggested a settings change',
   proposals: 'Checked your answer to a suggestion',
@@ -90,7 +90,7 @@ export interface RightText {
 export const RIGHTS: readonly RightText[] = [
   {
     right: 'log',
-    on: 'It can read the log. Names, addresses and paths Rubylight recognizes are left out, but a filter can miss one.',
+    on: 'It can read the log. Names, addresses and paths MintRemote recognizes are left out, but a filter can miss one.',
     off: 'It cannot read the log.',
     allow: 'Let it read the log',
     withdraw: 'Stop it reading the log',
@@ -124,7 +124,7 @@ export function assistantConfigSnippet(): string {
     {
       mcpServers: {
         'rubylight-troubleshoot': {
-          command: linuxHost ? 'rubylight-mcp' : 'C:\\Program Files\\Rubylight\\rubylight-mcp.exe',
+          command: linuxHost ? 'rubylight-mcp' : 'C:\\Program Files\\MintRemote\\rubylight-mcp.exe',
           args: ['--troubleshoot'],
         },
       },

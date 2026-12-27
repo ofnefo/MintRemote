@@ -45,10 +45,10 @@
   async function quit() {
     if (action || phase === 'stopped') return;
     const ok = await confirm({
-      title: 'Quit Rubylight?',
+      title: 'Quit MintRemote?',
       message: linuxHost
-        ? 'Streaming stops and this console goes offline. Start Rubylight again to reconnect.'
-        : 'Streaming stops and this console goes offline.\n\nWhen Rubylight runs as a service, Windows restarts it after a crash but not after Quit. It stays stopped until you start the service again or restart the PC.',
+        ? 'Streaming stops and this console goes offline. Start MintRemote again to reconnect.'
+        : 'Streaming stops and this console goes offline.\n\nWhen MintRemote runs as a service, Windows restarts it after a crash but not after Quit. It stays stopped until you start the service again or restart the PC.',
       confirm: 'Quit',
       danger: true,
     });
@@ -67,20 +67,20 @@
 
 <Topic
   id="host"
-  title="Rubylight"
+  title="MintRemote"
   level={2}
   state={states[phase]}
-  text="Restart ends streams and applies settings that need it. Quit stops Rubylight until it is started again."
+  text="Restart ends streams and applies settings that need it. Quit stops MintRemote until it is started again."
 >
   {#snippet actions()}
     <Button icon="refresh" busy={action === 'restart'} disabled={phase === 'stopped' || action !== null} onclick={restart}>Restart</Button>
     <Button variant="danger" icon="power" busy={action === 'quit'} disabled={phase === 'stopped' || action !== null} onclick={quit}>Quit</Button>
   {/snippet}
   {#if phase === 'restarting'}
-    <p class="notice" role="status">Restarting. This console reconnects when Rubylight is back.</p>
+    <p class="notice" role="status">Restarting. This console reconnects when MintRemote is back.</p>
   {:else if phase === 'late'}
-    <p class="notice warn" role="alert">Rubylight has not come back after 90 seconds. Check the PC, then reload this page.</p>
+    <p class="notice warn" role="alert">MintRemote has not come back after 90 seconds. Check the PC, then reload this page.</p>
   {:else if phase === 'stopped'}
-    <p class="notice danger" role="status">Rubylight has stopped. This console is offline until Rubylight starts again.</p>
+    <p class="notice danger" role="status">MintRemote has stopped. This console is offline until MintRemote starts again.</p>
   {/if}
 </Topic>

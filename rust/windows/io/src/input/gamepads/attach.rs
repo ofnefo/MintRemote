@@ -9,7 +9,7 @@ const USB_DRIVER: &str = if cfg!(windows) {
     "Linux USB/IP"
 };
 const HID_HELP: &str = if cfg!(windows) {
-    "Run Rubylight setup again to update the gamepad driver, then reconnect."
+    "Run MintRemote setup again to update the gamepad driver, then reconnect."
 } else {
     "Load uhid and check access to /dev/uhid, then reconnect."
 };
@@ -19,7 +19,7 @@ const USB_MISSING: &str = if cfg!(windows) {
     "the host cannot access the vhci_hcd attach interface"
 };
 #[cfg(target_os = "linux")]
-const USB_HELP: &str = "Check that the vhci_hcd module is loaded and that Rubylight has access to its attach interface, then reconnect.";
+const USB_HELP: &str = "Check that the vhci_hcd module is loaded and that MintRemote has access to its attach interface, then reconnect.";
 
 fn deck_issue(error: &anyhow::Error) -> String {
     #[cfg(windows)]

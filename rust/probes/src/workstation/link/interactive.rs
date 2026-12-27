@@ -24,7 +24,7 @@ use windows::{
     core::{PCWSTR, w},
 };
 
-const CLASS: PCWSTR = w!("Rubylight.Workstation.Isolation");
+const CLASS: PCWSTR = w!("MintRemote.Workstation.Isolation");
 const CONSOLE: usize = 0x524c_434f;
 const CHILD: usize = 0x524c_4348;
 
@@ -322,9 +322,9 @@ impl Window {
                 trace: Vec::new(),
             };
             let title = if console {
-                w!("Rubylight console input test")
+                w!("MintRemote console input test")
             } else {
-                w!("Rubylight child input test")
+                w!("MintRemote child input test")
             };
             window.main = CreateWindowExW(
                 WS_EX_TOOLWINDOW,

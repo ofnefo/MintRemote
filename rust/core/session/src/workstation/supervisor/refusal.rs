@@ -269,7 +269,7 @@ impl RefusalReason {
                 "Work could not set up the private Remote Desktop microphone. Turn off isolated microphone in Setup and retry to check the other routes."
             }
             Self::OwnerSecurityKey => {
-                "The private Remote Desktop security key channel could not start. Check the Rubylight installation and Windows policies for Remote Desktop plug-ins."
+                "The private Remote Desktop security key channel could not start. Check the MintRemote installation and Windows policies for Remote Desktop plug-ins."
             }
             Self::ChildDesktop => {
                 "Windows could not verify the isolated child desktop after sign-in. If you recently enabled child sessions, save your work, sign out of Windows, and sign back in before retrying."

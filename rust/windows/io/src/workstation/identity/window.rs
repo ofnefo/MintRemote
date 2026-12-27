@@ -1168,7 +1168,7 @@ mod tests {
             thread_id: 0x22,
             blocked_by: None,
             owner: None,
-            class_name: "RubylightTestWindow".into(),
+            class_name: "MintRemoteTestWindow".into(),
             style: WS_VISIBLE.0,
             ex_style: 0,
             visible: true,

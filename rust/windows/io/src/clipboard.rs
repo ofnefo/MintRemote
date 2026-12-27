@@ -43,7 +43,7 @@ impl Open {
             let owner = CreateWindowExW(
                 WINDOW_EX_STYLE(0),
                 w!("STATIC"),
-                w!("Rubylight clipboard"),
+                w!("MintRemote clipboard"),
                 WINDOW_STYLE(0),
                 0,
                 0,

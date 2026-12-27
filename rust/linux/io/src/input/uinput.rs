@@ -428,7 +428,7 @@ mod tests {
     #[ignore = "creates a kernel input device"]
     fn a_keyboard_can_be_made_where_uinput_is_open() {
         let device = Device::create(Description {
-            name: "Rubylight test keyboard",
+            name: "MintRemote test keyboard",
             id: None,
             phys: None,
             keys: &mut (1..=100),

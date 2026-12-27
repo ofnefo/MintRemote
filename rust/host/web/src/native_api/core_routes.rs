@@ -86,7 +86,7 @@ fn file_fingerprint(path: &Path) -> String {
 
 /// What identifies a cover image file: its path, size and modification time.
 /// `None` when the app has none of its own and `/appasset` would send a picture
-/// Rubylight brings.
+/// MintRemote brings.
 fn cover_fingerprint(app: &App, assets: &Path) -> Option<String> {
     let path = butterpollo_session::catalog::own_artwork(app, assets)?;
     Some(file_fingerprint(&path))
@@ -289,7 +289,7 @@ pub(super) async fn usb_tunnel(
     if !client.allows_usb() {
         return Err(Failure::new(
             ErrorCode::UsbDisabled,
-            "Turn on USB devices for this device in the Rubylight console.",
+            "Turn on USB devices for this device in the MintRemote console.",
         )
         .into());
     }
@@ -398,7 +398,7 @@ mod cover_tests {
         };
         let own = cover_fingerprint(&app("dota.png"), &assets);
         // None, a missing file and a file that isn't an image all end at the placeholder. The
-        // picture Desktop starts with is Rubylight's own.
+        // picture Desktop starts with is MintRemote's own.
         let none = ["", "gone.png", "notes.txt", "desktop.png"]
             .map(|image| cover_fingerprint(&app(image), &assets));
         let _ = std::fs::remove_dir_all(&assets);

@@ -151,7 +151,7 @@ impl From<Refusal> for Failure {
 pub fn permission_required(name: &str) -> Failure {
     Failure::new(
         ErrorCode::PermissionRequired,
-        format!("Turn on {name} for this device in the Rubylight console."),
+        format!("Turn on {name} for this device in the MintRemote console."),
     )
 }
 
@@ -171,7 +171,7 @@ pub fn require_host_control(client: &Client) -> Result<(), Failure> {
     native::host_control(client).then_some(()).ok_or_else(|| {
         Failure::new(
             ErrorCode::HostControlRequired,
-            "Turn on Host control for this device in the Rubylight console.",
+            "Turn on Host control for this device in the MintRemote console.",
         )
     })
 }

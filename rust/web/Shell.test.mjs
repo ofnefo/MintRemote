@@ -150,7 +150,7 @@ test('Overview, Sessions, Library and the shell heartbeat share one /api/session
     }
     if (path.endsWith('/api/session-guests')) {
       guestCalls++;
-      guestPollHeader = init?.headers?.['X-Rubylight-Poll'] ?? null;
+      guestPollHeader = init?.headers?.['X-MintRemote-Poll'] ?? null;
       return new Response(
         JSON.stringify({ status: true, guests: [], waiting: [] }),
         { status: 200, headers: { 'Content-Type': 'application/json' } },

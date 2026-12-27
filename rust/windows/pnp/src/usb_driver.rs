@@ -1,5 +1,5 @@
 //! Who may use usbip-win2, the USB driver setup can install for USB audio, haptics and forwarded
-//! USB devices. A copy that Rubylight installed is limited to the Rubylight service, administrators
+//! USB devices. A copy that MintRemote installed is limited to the MintRemote service, administrators
 //! and the driver's own shutdown task. A copy somebody else installed stays as it is. The driver
 //! sets its access list in its own code, so the limit is a property of the installed device: setup
 //! records it after each driver step, and the host does after a repair and as it starts, because a
@@ -24,7 +24,7 @@ use windows::{
 
 /// The interface the driver's client, and with it the host, opens.
 pub const INTERFACE: GUID = GUID::from_u128(0xb4030c06_dc5f_4fcc_87eb_e5515a0935c0);
-/// SYSTEM, which the Rubylight service runs as, administrators, and LOCAL SERVICE: the driver's
+/// SYSTEM, which the MintRemote service runs as, administrators, and LOCAL SERVICE: the driver's
 /// installer adds a task under that account that detaches all devices as Windows shuts down.
 pub const ACCESS: &str = "D:P(A;;GA;;;SY)(A;;GA;;;BA)(A;;GRGW;;;LS)";
 /// How long the device may take to come back from a restart.
@@ -45,7 +45,7 @@ struct Entry {
     folder: String,
 }
 
-/// Whether Rubylight installed the copy that is there now. Setup's script always runs the installer
+/// Whether MintRemote installed the copy that is there now. Setup's script always runs the installer
 /// as SYSTEM, for the same components and folder; a person's copy names their own account.
 pub fn installed_by_rubylight() -> bool {
     let read = |name| value(ENTRY, name).unwrap_or_default();
@@ -96,7 +96,7 @@ pub enum Limited {
     RestartRequired,
 }
 
-/// Limits the device of a copy that Rubylight installed. `restart` restarts the devices with these
+/// Limits the device of a copy that MintRemote installed. `restart` restarts the devices with these
 /// instance IDs, which drops what is attached to them, and answers whether that took effect without
 /// restarting Windows; it only runs for a device that still has another list. `warn` hears of what
 /// failed without deciding how this ends.

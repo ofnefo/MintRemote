@@ -57,7 +57,7 @@ fn finger(event: u8, id: u32, x: f32) -> Event {
     }
 }
 
-/// The text field watcher hears where a tap was (Rubylight#338), from the desktop's own corner
+/// The text field watcher hears where a tap was (MintRemote#338), from the desktop's own corner
 /// and not from the leftmost monitor's, and nothing of a scroll or of two fingers.
 #[test]
 fn a_tap_is_told_with_its_place_on_the_desktop() {

@@ -18,7 +18,7 @@ use std::{
 };
 
 /// The subfolder of the user's Downloads folder transfers use by default.
-pub const DEFAULT_SUBFOLDER: &str = "Rubylight";
+pub const DEFAULT_SUBFOLDER: &str = "MintRemote";
 const MAX_COLLISIONS: u32 = 9999;
 
 #[derive(Debug)]
@@ -39,7 +39,7 @@ impl std::fmt::Display for UserFolderError {
                 f.write_str("the signed-in user changed during the file operation")
             }
             Self::NoUserShell => f.write_str(
-                "file transfer runs as the signed-in user. Start Rubylight as that user, not as root",
+                "file transfer runs as the signed-in user. Start MintRemote as that user, not as root",
             ),
             Self::InvalidName(error) => error.fmt(f),
             Self::NotPlainFile => f.write_str("not a plain file"),
@@ -198,7 +198,7 @@ pub struct UserFolder {
 }
 impl UserFolder {
     /// The transfer folder, created if missing: `custom` when the settings name one, otherwise
-    /// `Rubylight` in the user's Downloads folder.
+    /// `MintRemote` in the user's Downloads folder.
     pub fn open(custom: Option<&Path>) -> Result<Self, UserFolderError> {
         let path = match custom {
             Some(path) if !path.is_absolute() => {
@@ -247,7 +247,7 @@ impl UserFolder {
             pin: Arc::new(pin),
         };
         if let Err(error) = folder.sweep() {
-            tracing::warn!(%error, "could not clean up stale Rubylight uploads");
+            tracing::warn!(%error, "could not clean up stale MintRemote uploads");
         }
         folder
     }

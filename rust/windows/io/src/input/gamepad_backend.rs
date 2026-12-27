@@ -70,7 +70,7 @@ fn without_interface(device: recovery::DevnodeState) -> GamepadDriver {
 pub fn gamepad_driver_problem() -> Option<String> {
     crate::steam::registry_string(
         windows::Win32::System::Registry::HKEY_LOCAL_MACHINE,
-        "SOFTWARE\\Rubylight\\VirtualGamepad",
+        "SOFTWARE\\MintRemote\\VirtualGamepad",
         "Problem",
     )
     .filter(|problem| !problem.trim().is_empty())
@@ -188,11 +188,11 @@ fn unavailable_detail(
 ) -> String {
     if let Some(VigemMissing(pad)) = error.downcast_ref::<VigemMissing>() {
         format!(
-            "{pad} (ViGEmBus) controller unavailable ({error:#}); {IGNORED}. Rubylight doesn't install ViGEmBus: install it from github.com/nefarius/ViGEmBus/releases, or choose another controller type."
+            "{pad} (ViGEmBus) controller unavailable ({error:#}); {IGNORED}. MintRemote doesn't install ViGEmBus: install it from github.com/nefarius/ViGEmBus/releases, or choose another controller type."
         )
     } else if error.downcast_ref::<XinputPadMissing>().is_some() {
         format!(
-            "Xbox 360 (works without focus) controller unavailable ({error:#}); {IGNORED}. Run Rubylight setup again to update the gamepad driver, or choose another controller type."
+            "Xbox 360 (works without focus) controller unavailable ({error:#}); {IGNORED}. Run MintRemote setup again to update the gamepad driver, or choose another controller type."
         )
     } else {
         recovery::diagnosis(error, recorded, devnode, state)

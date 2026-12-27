@@ -73,7 +73,7 @@ const RUN_TIMEOUT: Duration = Duration::from_secs(8);
 const POLL_RECHECK_INTERVAL: Duration = Duration::from_millis(50);
 const MAX_DRAIN_MESSAGES: usize = 128;
 const MAX_SKIPPED_PER_STEP: usize = 256;
-const INPUT_CLASS: PCWSTR = w!("RubylightWorkstationInputProbe");
+const INPUT_CLASS: PCWSTR = w!("MintRemoteWorkstationInputProbe");
 
 /// Unassigned Win32 virtual-key code (Microsoft VK table: 0xE8 is unassigned).
 /// Ordinary user keyboards never emit this virtual key.
@@ -1860,7 +1860,7 @@ mod tests {
             "7777",
             "1234",
             "WinSta0",
-            "RubylightWorkstationInputProbe",
+            "MintRemoteWorkstationInputProbe",
             "S-1-5-",
             "hwnd",
             "pid",

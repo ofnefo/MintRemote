@@ -19,7 +19,7 @@ const GRACE: Duration = Duration::from_secs(120);
 const UNPLUG_WAIT: Duration = Duration::from_secs(2);
 /// Why a launch with a controller ends at once on a host that was started without administrator
 /// rights: its virtual controllers can't appear for as long as it runs.
-const NEEDS_ADMINISTRATOR: &str = "This Rubylight was started without administrator rights, so a stream with a controller can't start. Start Rubylight as administrator, or install it.";
+const NEEDS_ADMINISTRATOR: &str = "This MintRemote was started without administrator rights, so a stream with a controller can't start. Start MintRemote as administrator, or install it.";
 struct Entry {
     pads: Arc<GamepadThread>,
     profile: u16,

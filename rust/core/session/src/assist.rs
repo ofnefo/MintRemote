@@ -327,7 +327,7 @@ impl Service {
         let pc = self.host.pc();
         let warnings: Vec<_> = pc.warnings.iter().map(|w| w.message.as_str()).collect();
         json!({
-            "what": "Rubylight host",
+            "what": "MintRemote host",
             "version": pc.version,
             "encoder": {"state": pc.encoder, "codecs": pc.codecs},
             "graphics_cards": pc.gpus,
@@ -557,7 +557,7 @@ impl Service {
         Ok(json!({
             "id": id,
             "state": "waiting",
-            "next": "Tell the owner to open Rubylight's console and apply or decline it. Nothing has changed yet.",
+            "next": "Tell the owner to open MintRemote's console and apply or decline it. Nothing has changed yet.",
         }))
     }
 

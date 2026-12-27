@@ -284,7 +284,7 @@ fn quitting_closes_a_store_launched_game_but_not_the_store_or_older_programs() {
     for client in [
         r"C:\Program Files (x86)\Steam\steam.exe",
         r"C:\Program Files (x86)\Epic Games\Launcher\Portal\Binaries\Win64\EpicGamesLauncher.exe",
-        r"C:\Program Files\Butterpollo\butterpollo.exe",
+        r"C:\Program Files\MintRemote\butterpollo.exe",
     ] {
         assert!(!foreign_game(client, launched + 1, launched), "{client}");
     }

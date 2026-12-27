@@ -1,4 +1,4 @@
-/* Rubylight design tokens: the only place raw values live. See DESIGN.md.
+/* MintRemote design tokens: the only place raw values live. See DESIGN.md.
    One ink-violet neutral ramp and one ruby, in a dark and a light theme. The media block is
    dark in both. Tokens.test.mjs checks every text/background pair for 4.5:1 and keeps the two
    dark blocks identical, so edit both together. RawCssValues.test.mjs rejects raw colours,
@@ -108,14 +108,14 @@
   --muted: #64616c;
   --line: #e3e2e7;
   --line-strong: #84818c;
-  --accent: #c81942;
-  --accent-strong: #a51236;
+  --accent: #087f70;
+  --accent-strong: #066b5f;
   --accent-ink: #ffffff;
-  --accent-soft: #ffeaed;
-  --accent-line: #fbbfc8;
-  --accent-text: #b61441;
+  --accent-soft: #e5f5f2;
+  --accent-line: #b5ded7;
+  --accent-text: #087266;
   /* The app icon's fixed colours (rust/assets/make-icon.ps1): the same in both themes. */
-  --brand: #c41242;
+  --brand: #087f70;
   --brand-ink: #ffffff;
   --focus: #18161d;
   --ok: #006940;
@@ -123,7 +123,7 @@
   --warn: #885500;
   --warn-soft: #fdf1d8;
   --warn-line: #ebcd90;
-  /* Danger leans to vermilion, so it never reads as the ruby of a primary action. */
+  /* Danger leans to vermilion, so it never reads as the mint of a primary action. */
   --danger: #b5290a;
   --danger-soft: #ffebe5;
   --danger-line: #fdbcab;
@@ -160,10 +160,10 @@
   --media-ok: #52db9c;
   --media-warn: #f1bf4e;
   --media-danger: #fb8763;
-  --media-accent: #ce1e49;
-  --media-accent-strong: #b1173d;
-  --media-accent-ink: #ffffff;
-  --media-accent-text: #fa809a;
+  --media-accent: #24c8ae;
+  --media-accent-strong: #19ad96;
+  --media-accent-ink: #05231e;
+  --media-accent-text: #74e4d0;
   --media-focus: #ffffff;
   /* The four pipeline stages and the telemetry traces. */
   --media-viz-1: #6ab2ff;
@@ -199,13 +199,13 @@
   --muted: #a4a1ab;
   --line: #25232a;
   --line-strong: #76727d;
-  --accent: #ce1e49;
-  --accent-strong: #b1173d;
-  --accent-ink: #ffffff;
-  --accent-soft: #3c1820;
-  --accent-line: #76283c;
-  --accent-text: #fa809a;
-  --brand: #c41242;
+  --accent: #24c8ae;
+  --accent-strong: #19ad96;
+  --accent-ink: #05231e;
+  --accent-soft: #103a35;
+  --accent-line: #1f5e55;
+  --accent-text: #74e4d0;
+  --brand: #087f70;
   --brand-ink: #ffffff;
   --focus: #f6f5f8;
   --ok: #52db9c;
@@ -250,13 +250,13 @@
     --muted: #a4a1ab;
     --line: #25232a;
     --line-strong: #76727d;
-    --accent: #ce1e49;
-    --accent-strong: #b1173d;
-    --accent-ink: #ffffff;
-    --accent-soft: #3c1820;
-    --accent-line: #76283c;
-    --accent-text: #fa809a;
-    --brand: #c41242;
+    --accent: #24c8ae;
+    --accent-strong: #19ad96;
+    --accent-ink: #05231e;
+    --accent-soft: #103a35;
+    --accent-line: #1f5e55;
+    --accent-text: #74e4d0;
+    --brand: #087f70;
     --brand-ink: #ffffff;
     --focus: #f6f5f8;
     --ok: #52db9c;

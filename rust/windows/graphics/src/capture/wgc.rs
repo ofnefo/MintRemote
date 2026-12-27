@@ -497,7 +497,7 @@ impl Wgc {
                     // During quick reconnects or client switches while the virtual display
                     // topology is still settling, WGC's `CreateForMonitor` can transiently return
                     // `E_INVALIDARG` (0x80070057) for a few hundred ms before succeeding
-                    // (Rubylight#247). Bound retries so normal startups pay zero delay and
+                    // (MintRemote#247). Bound retries so normal startups pay zero delay and
                     // transient transitions stay on WGC instead of falling back to DDX.
                     const E_INVALIDARG: i32 = 0x8007_0057u32 as i32;
                     const MAX_RETRIES: u32 = 5;

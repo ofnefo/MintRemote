@@ -1,12 +1,12 @@
-//! Deterministic ABR and pacing regression simulator: Rubylight's own controllers in a closed
+//! Deterministic ABR and pacing regression simulator: MintRemote's own controllers in a closed
 //! loop with models of the link, the host's sender and the client's reports.
 //!
 //! Adapted from Punktfunk's `abr/sim` (<https://github.com/punktfunk/punktfunk>, Copyright (c)
-//! 2026 unom - Enrico Bühler, used under the MIT license); modified for Rubylight in 2026. The
+//! 2026 unom - Enrico Bühler, used under the MIT license); modified for MintRemote in 2026. The
 //! method is Punktfunk's: integer arithmetic (kbps, bytes, µs) and an inline splitmix64 seeded
 //! per scenario, a 1 ms tick, an `Instant` that is `base + Duration`, a table of recorded and
 //! modelled links ([`scenarios`]), and a checked-in numeric baseline ([`baseline`]) compared
-//! for equality. What runs in the loop is Rubylight's: [`LinkRate`] (loss after FEC, standing
+//! for equality. What runs in the loop is MintRemote's: [`LinkRate`] (loss after FEC, standing
 //! queues and probes, over [`WireBudget`]), the packet-level [`Congestion`] controller fed
 //! per-packet arrival feedback, the route pacing of [`network_pacing::rate_bps`] (Wi-Fi keeps
 //! twice the bitrate, a wired route 800 Mbps) or the controller's own pace, and Moonlight's

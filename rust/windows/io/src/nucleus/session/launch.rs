@@ -59,7 +59,7 @@ pub(super) fn in_profile_of(
 }
 
 /// Nucleus Co-op from the signed-in user's own copy
-/// ([`super::user_copy`]), as them with their standard rights: Rubylight's
+/// ([`super::user_copy`]), as them with their standard rights: MintRemote's
 /// own handler for a game that needs no administrator rights. The same
 /// environment, job and window as [`Elevated`]'s; its files are written as
 /// the user.
@@ -190,7 +190,7 @@ pub(super) fn rights_note(asked: bool, elevated: &Result<bool>) -> Option<String
             "Co-op helper: started elevated, it runs without administrator rights".into(),
         ),
         (_, Err(error)) => Some(format!(
-            "Co-op helper: Rubylight could not read whether it runs with administrator rights: {error:#}"
+            "Co-op helper: MintRemote could not read whether it runs with administrator rights: {error:#}"
         )),
         _ => None,
     }
@@ -259,7 +259,7 @@ pub(super) fn webview_environment(
     local_app_data: &Path,
     extra: &BTreeMap<String, String>,
 ) -> BTreeMap<String, String> {
-    let folder = local_app_data.join("Butterpollo").join("nucleus-webview");
+    let folder = local_app_data.join("MintRemote").join("nucleus-webview");
     let mut environment = BTreeMap::from([(
         "WEBVIEW2_USER_DATA_FOLDER".to_string(),
         folder.to_string_lossy().into_owned(),

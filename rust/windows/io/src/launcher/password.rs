@@ -67,7 +67,7 @@ fn local_user() -> Result<()> {
             workstation::query_session_connection(session)?,
             process::session_locked()?,
         ),
-        "Sign in to Windows at this PC to reset the Rubylight password."
+        "Sign in to Windows at this PC to reset the MintRemote password."
     );
     ensure!(!setup_runs(), super::SetupRuns);
     Ok(())
@@ -94,7 +94,7 @@ fn administrator() -> Result<()> {
     let admin = unsafe { IsUserAnAdmin() }.as_bool();
     ensure!(
         admin && process::elevated()?,
-        "Windows administrator approval is required to reset the Rubylight password."
+        "Windows administrator approval is required to reset the MintRemote password."
     );
     Ok(())
 }
@@ -146,7 +146,7 @@ impl Profile {
                     && paths::data_root().parent().is_some_and(|parent| {
                         parent.as_os_str().eq_ignore_ascii_case(data.as_os_str())
                     }),
-                "Windows could not verify this Rubylight installation. Repair it and try again."
+                "Windows could not verify this MintRemote installation. Repair it and try again."
             );
             return Ok(Self {
                 directory: paths::installed_profile(),
@@ -157,7 +157,7 @@ impl Profile {
         // write as the same desktop user with their ordinary rights only.
         let user = user_folder::UserContext::current().map_err(|_| {
             anyhow::anyhow!(
-                "For a portable copy, sign in to Windows as the administrator who runs Rubylight."
+                "For a portable copy, sign in to Windows as the administrator who runs MintRemote."
             )
         })?;
         let directory = user.run(paths::portable_profile)??;
@@ -191,8 +191,8 @@ impl Profile {
             let files = ProfileFiles::new(&config, directory);
             Credentials::load(&files.credentials)
         })
-        .map_err(|_| anyhow::anyhow!("The Rubylight sign-in could not be read. Check the settings folder and try again."))?
-        .context("No console account was found for this copy of Rubylight. Open Rubylight on this PC to set it up.")
+        .map_err(|_| anyhow::anyhow!("The MintRemote sign-in could not be read. Check the settings folder and try again."))?
+        .context("No console account was found for this copy of MintRemote. Open MintRemote on this PC to set it up.")
     }
 }
 
@@ -216,21 +216,21 @@ pub(super) fn run(request: Request, save: Save) -> Result<()> {
     ensure!(
         profile.directory == original.directory
             && profile.portable.is_some() == original.portable.is_some(),
-        "The Rubylight sign-in changed. Open password reset again."
+        "The MintRemote sign-in changed. Open password reset again."
     );
     profile
         .access(|directory| save(directory, Some(&account), sign_in.username, &sign_in.password))
         .map_err(|error| {
             if error.is::<CredentialsChanged>() {
-                return anyhow::anyhow!("The Rubylight sign-in changed. Open password reset again.");
+                return anyhow::anyhow!("The MintRemote sign-in changed. Open password reset again.");
             }
             anyhow::anyhow!(
-                "The password could not be saved. Check that the Rubylight settings folder is writable and try again."
+                "The password could not be saved. Check that the MintRemote settings folder is writable and try again."
             )
         })?;
     drop(sign_in.password);
     show(
-        "Password reset. Return to Rubylight and sign in with your new password.",
+        "Password reset. Return to MintRemote and sign in with your new password.",
         MB_ICONINFORMATION,
     );
     Ok(())

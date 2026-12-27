@@ -10,7 +10,7 @@ const host = require('./host.cjs');
 const STAGING = 'C:\\tests\\webrtc-host';
 const LAUNCHER = 'C:\\ProgramData\\ButterpolloRelease\\system_launch.exe';
 const LAUNCH = `${LAUNCHER} ${STAGING}\\butterpollo.exe --config-dir C:\\tests\\webrtc-system --port 48140 --bind 127.0.0.1 --no-tray`;
-const create = command => ['/Create', '/TN', 'RubylightWebrtcE2eHost', '/TR', command, '/SC', 'ONCE', '/ST', '23:59', '/RU', 'SYSTEM', '/RL', 'HIGHEST', '/F'];
+const create = command => ['/Create', '/TN', 'MintRemoteWebrtcE2eHost', '/TR', command, '/SC', 'ONCE', '/ST', '23:59', '/RU', 'SYSTEM', '/RL', 'HIGHEST', '/F'];
 
 const runScript = (dir, categories) => execFileSync('powershell.exe', ['-NoProfile', '-ExecutionPolicy', 'Bypass',
   '-File', path.join(__dirname, 'elevated_tasks.ps1'), '-Dir', dir, '-DryRun', '-Categories', categories.join(',')], {stdio: 'pipe'});
@@ -32,9 +32,9 @@ function dryRun(steps, categories = ['Private']) {
 test('the elevated script runs the harness steps and refuses anything else', () => {
   const cases = [
     [create(LAUNCH), 0],
-    [['/Run', '/TN', 'RubylightWebrtcE2eHost'], 0],
-    [['/End', '/TN', 'RubylightWebrtcE2eHost'], 0],
-    [['/Delete', '/TN', 'RubylightWebrtcE2eHost', '/F'], 0],
+    [['/Run', '/TN', 'MintRemoteWebrtcE2eHost'], 0],
+    [['/End', '/TN', 'MintRemoteWebrtcE2eHost'], 0],
+    [['/Delete', '/TN', 'MintRemoteWebrtcE2eHost', '/F'], 0],
     // The installed system_launch may start only the staged host, with plain arguments.
     [create(`${LAUNCHER} C:\\Windows\\System32\\cmd.exe /c whoami`), 99],
     [create(`${LAUNCHER} ${STAGING}\\other.exe`), 99],
@@ -54,10 +54,10 @@ test('the elevated script runs the harness steps and refuses anything else', () 
     // Only the exact one-shot SYSTEM task, under the harness's own name.
     [create(LAUNCH).map(a => a === 'SYSTEM' ? 'someone' : a), 99],
     [[...create(LAUNCH), '/XML', 'C:\\task.xml'], 99],
-    [create(LAUNCH).map(a => a === 'RubylightWebrtcE2eHost' ? 'ButterpolloReleaseElevated' : a), 99],
+    [create(LAUNCH).map(a => a === 'MintRemoteWebrtcE2eHost' ? 'ButterpolloReleaseElevated' : a), 99],
     [['/Run', '/TN', 'ButterpolloReleaseElevated'], 99],
-    [['/Delete', '/TN', 'RubylightWebrtcE2eHost'], 99],
-    [['/Change', '/TN', 'RubylightWebrtcE2eHost', '/RU', 'SYSTEM'], 99],
+    [['/Delete', '/TN', 'MintRemoteWebrtcE2eHost'], 99],
+    [['/Change', '/TN', 'MintRemoteWebrtcE2eHost', '/RU', 'SYSTEM'], 99],
     [[], 99],
   ];
   const answer = dryRun([...cases.map(([args]) => ({args})), {firewall: true}, {firewall: true, remove: true}]);

@@ -1,4 +1,4 @@
-"""Tests for packages.py. Rubylight 8.0.1's real file list stands in for a later release's: 8.0.1
+"""Tests for packages.py. MintRemote 8.0.1's real file list stands in for a later release's: 8.0.1
 itself cannot be packaged, as its setup does not know --installed-by."""
 
 import json
@@ -13,7 +13,7 @@ HERE = Path(__file__).resolve().parent
 SUMS = HERE / "fixtures" / "SHA256SUMS-8.0.1.txt"
 SETUP = HERE.parent / "setup" / "src"
 VERSION = ".".join(map(str, packages.FIRST))
-WINGET = f"winget/manifests/r/RamazanKara/Rubylight/{VERSION}/RamazanKara.Rubylight.installer.yaml"
+WINGET = f"winget/manifests/r/RamazanKara/Rubylight/{VERSION}/RamazanKara.MintRemote.installer.yaml"
 
 
 def published():
@@ -56,7 +56,7 @@ class PackagesTest(unittest.TestCase):
         register = (SETUP / "install" / "staging.rs").read_text(encoding="utf-8")
         self.assertIn('ProductCode: "Butterpollo"', files[WINGET])
         self.assertIn('{UNINSTALL}\\\\Butterpollo', register)
-        self.assertIn('("DisplayName", Value::Text("Rubylight"))', register)
+        self.assertIn('("DisplayName", Value::Text("MintRemote"))', register)
 
     def test_a_package_never_replaces_a_host_or_ends_a_stream_by_default(self):
         files, _ = rendered()

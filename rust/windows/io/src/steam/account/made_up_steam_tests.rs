@@ -96,7 +96,7 @@ impl Steam {
         let secrets = root.join("config").join("config.vdf");
         std::fs::write(&secrets, SECRETS).unwrap();
         let key = format!(
-            r"{}\Software\Rubylight\Tests\steam-{}-{}",
+            r"{}\Software\MintRemote\Tests\steam-{}-{}",
             crate::process::user_sid().unwrap(),
             std::process::id(),
             COUNT.fetch_add(1, Ordering::Relaxed)

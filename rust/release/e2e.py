@@ -73,7 +73,7 @@ import user_idle
 
 ELEVATED_REQUEST_DIR = pathlib.Path(r'C:\src\butterpollo-release\webrtc-e2e')
 ELEVATED_STAGING = pathlib.Path(r'C:\tests\webrtc-host')
-ELEVATED_TASK_NAME = 'RubylightWebrtcE2eHost'
+ELEVATED_TASK_NAME = 'MintRemoteWebrtcE2eHost'
 ELEVATED_LAUNCHER = r'C:\ProgramData\ButterpolloRelease\system_launch.exe'
 MAX_ELEVATED_TR_LEN = 261
 # Mirrors rust/tests/webrtc_client/elevated_tasks.ps1 ($plain*$last).
@@ -212,7 +212,7 @@ def _run_elevated_steps(steps, timeout=30):
     req_file.write_text(json.dumps(dict(id=req_id, steps=steps)), encoding='utf-8')
     # schtasks writes localized console text in the Windows OEM code page.
     # On a German system even a successful launch can contain 0x81 (ü in CP850).
-    run = subprocess.run(['schtasks.exe', '/Run', '/TN', ELEVATED_TASK_NAME.replace('RubylightWebrtcE2eHost', 'ButterpolloReleaseElevated')],
+    run = subprocess.run(['schtasks.exe', '/Run', '/TN', ELEVATED_TASK_NAME.replace('MintRemoteWebrtcE2eHost', 'ButterpolloReleaseElevated')],
                          capture_output=True, encoding='oem', errors='replace', creationflags=subprocess.CREATE_NO_WINDOW)
     if run.returncode:
         raise RuntimeError(f'ButterpolloReleaseElevated launch failed: {run.stderr or run.stdout}')

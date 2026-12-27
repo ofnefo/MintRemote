@@ -1,5 +1,5 @@
 //! Apply the shared frame pacing policy to Vulkan games. A game reads its period from a
-//! fixed-size file mapped by the Rubylight layer. Keep the same inode across streams.
+//! fixed-size file mapped by the MintRemote layer. Keep the same inode across streams.
 use anyhow::{Context, Result};
 use butterpollo_config::config::Config;
 use butterpollo_media_policy::framegen::{
@@ -18,7 +18,7 @@ mod shared;
 
 const FILE: &str = "frame-limit";
 const LAYER: &str = "vulkan/implicit_layer.d/VkLayer_rubylight_limiter.json";
-const MISSING: &str = "The frame limiter's Vulkan layer is not installed. Reinstall Rubylight, or limit the game itself.";
+const MISSING: &str = "The frame limiter's Vulkan layer is not installed. Reinstall MintRemote, or limit the game itself.";
 
 /// Open once per stream. Never truncate the backing file or replace unrelated profile data.
 fn open(path: &Path) -> Result<File> {
@@ -288,7 +288,7 @@ pub fn status(config: &Config) -> Json {
         "active_provider":"none","rtss_available":false,"configured_path":"","path_configured":false,
         "resolved_path":"","path_exists":false,"hooks_found":false,"rtss_version":null,
         "profile_found":false,"can_bootstrap_profile":false,"process_running":false,
-        "message":if installed {"Rubylight limits Vulkan games while a device streams."} else {MISSING}})
+        "message":if installed {"MintRemote limits Vulkan games while a device streams."} else {MISSING}})
 }
 pub fn follow_display(display: Option<Rate>) {
     let mut state = state();

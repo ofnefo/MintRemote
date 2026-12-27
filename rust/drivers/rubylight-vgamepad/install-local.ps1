@@ -1,4 +1,4 @@
-# Installs Rubylight's virtual gamepad driver package on this PC. Elevated (setup runs it as SYSTEM).
+# Installs MintRemote's virtual gamepad driver package on this PC. Elevated (setup runs it as SYSTEM).
 #
 # Mirrors rust/drivers/rubylight-vdisplay/install-local.ps1:
 #   - An unsigned catalog (development builds and unsigned releases) is signed here with an
@@ -7,8 +7,8 @@
 #   - A signed release catalog is installed as it is, trusting only its publisher certificate
 #     in TrustedPublisher.
 #   - Under Smart App Control, S mode, or enforced App Control (UMCI), an unsigned package
-#     is refused cleanly and recorded under HKLM:\SOFTWARE\Rubylight\VirtualGamepad\Problem.
-#   - -Uninstall removes the Root\RubylightVirtualGamepad device, what is left of XInput pads,
+#     is refused cleanly and recorded under HKLM:\SOFTWARE\MintRemote\VirtualGamepad\Problem.
+#   - -Uninstall removes the Root\MintRemoteVirtualGamepad device, what is left of XInput pads,
 #     INF packages and certificates.
 param(
     [string] $Package = $(if (Test-Path -LiteralPath (Join-Path $PSScriptRoot 'rubylight_vgamepad.inf')) { $PSScriptRoot } else { Join-Path $PSScriptRoot 'target\package' }),
@@ -17,10 +17,10 @@ param(
     [switch] $InstallerBestEffort
 )
 $ErrorActionPreference = 'Stop'
-$hardwareId = 'Root\RubylightVirtualGamepad'
+$hardwareId = 'Root\MintRemoteVirtualGamepad'
 $classGuid = '{4d36e97d-e325-11ce-bfc1-08002be10318}'
-$state = 'HKLM:\SOFTWARE\Rubylight\VirtualGamepad'
-$subject = 'CN=Rubylight Virtual Gamepad (signed on this PC)'
+$state = 'HKLM:\SOFTWARE\MintRemote\VirtualGamepad'
+$subject = 'CN=MintRemote Virtual Gamepad (signed on this PC)'
 $script:restart = $false
 
 function Remove-Trust([string] $thumbprint) {
@@ -101,20 +101,20 @@ function Protect-Catalog([string] $catalog) {
 function Get-Refusal {
     $policy = Get-ItemProperty 'HKLM:\SYSTEM\CurrentControlSet\Control\CI\Policy' -ErrorAction SilentlyContinue
     if ($policy.VerifiedAndReputablePolicyState -eq 1) {
-        return 'Smart App Control is on, and it refuses a virtual gamepad driver signed on this PC, so controller input is ignored. A signed Rubylight release will install the driver. Turning Smart App Control off (Windows Security, App and browser control) and running the Rubylight installer again installs it now, but Windows cannot turn Smart App Control back on without a reset.'
+        return 'Smart App Control is on, and it refuses a virtual gamepad driver signed on this PC, so controller input is ignored. A signed MintRemote release will install the driver. Turning Smart App Control off (Windows Security, App and browser control) and running the MintRemote installer again installs it now, but Windows cannot turn Smart App Control back on without a reset.'
     }
     if ($policy.SkuPolicyRequired -eq 1) {
-        return 'Windows runs in S mode, which refuses a virtual gamepad driver signed on this PC, so controller input is ignored. Switching out of S mode (free, in the Microsoft Store) and running the Rubylight installer again installs it.'
+        return 'Windows runs in S mode, which refuses a virtual gamepad driver signed on this PC, so controller input is ignored. Switching out of S mode (free, in the Microsoft Store) and running the MintRemote installer again installs it.'
     }
     $guard = Get-CimInstance -Namespace root\Microsoft\Windows\DeviceGuard -ClassName Win32_DeviceGuard -ErrorAction SilentlyContinue
     if ($guard.UsermodeCodeIntegrityPolicyEnforcementStatus -eq 2) {
-        return 'An App Control policy on this PC refuses a virtual gamepad driver signed on this PC, so controller input is ignored. Ask whoever manages this PC to allow Rubylight''s virtual gamepad driver, then run the Rubylight installer again.'
+        return 'An App Control policy on this PC refuses a virtual gamepad driver signed on this PC, so controller input is ignored. Ask whoever manages this PC to allow MintRemote''s virtual gamepad driver, then run the MintRemote installer again.'
     }
 }
 # What Windows remembers of XInput pads. They exist only while the host has them plugged in, so a
 # record that stays behind must fail neither the removal nor an update.
 function Remove-PadRecords {
-    Get-PnpDevice -ErrorAction SilentlyContinue | Where-Object InstanceId -Like 'SWD\RubylightXInput\*' |
+    Get-PnpDevice -ErrorAction SilentlyContinue | Where-Object InstanceId -Like 'SWD\MintRemoteXInput\*' |
         ForEach-Object { & pnputil /remove-device $_.InstanceId | Out-Host }
 }
 function Remove-Install($recorded) {
@@ -147,7 +147,7 @@ function Install-Package {
     $catalog = Join-Path $Package 'rubylight_vgamepad.cat'
     $status = (Get-AuthenticodeSignature -LiteralPath $catalog).Status
     # The signer's root is not on this PC: Windows fetches it when it first needs it, which takes the internet.
-    if ($status -eq 'UnknownError') { throw 'Windows could not check who signed the driver. If this PC is offline, connect it to the internet, then run the Rubylight installer again.' }
+    if ($status -eq 'UnknownError') { throw 'Windows could not check who signed the driver. If this PC is offline, connect it to the internet, then run the MintRemote installer again.' }
     if ($status -notin 'NotSigned', 'Valid') { throw "$catalog has a signature Windows rejects ($status)" }
     $refusal = if ($status -eq 'NotSigned') { Get-Refusal }
     if ($refusal) {
@@ -256,7 +256,7 @@ function Install-Package {
         if (-not $hadDevice -or -not (Get-Packages) -or -not (Get-CurrentPackage)) {
             $reason = $failure.Exception
             while ($reason.InnerException) { $reason = $reason.InnerException }
-            Set-Problem "Rubylight's virtual gamepad driver could not be installed ($($reason.Message -replace '\s+', ' ')), so controller input is ignored. Run the Rubylight installer again; its log has the details."
+            Set-Problem "MintRemote's virtual gamepad driver could not be installed ($($reason.Message -replace '\s+', ' ')), so controller input is ignored. Run the MintRemote installer again; its log has the details."
         }
         throw $failure
     } finally {
@@ -284,13 +284,13 @@ try {
     Install-Package
     if ($script:unsupported) {
         if (-not $InstallerBestEffort) { throw $script:unsupported }
-        Write-Warning "[RubylightVirtualGamepad] DRIVER_UNSUPPORTED: $script:unsupported"
+        Write-Warning "[MintRemoteVirtualGamepad] DRIVER_UNSUPPORTED: $script:unsupported"
     }
 } catch {
     if (-not $InstallerBestEffort) { throw }
-    Write-Warning '[RubylightVirtualGamepad] DRIVER_WARNING: Rubylight virtual gamepad driver setup did not complete.'
+    Write-Warning '[MintRemoteVirtualGamepad] DRIVER_WARNING: MintRemote virtual gamepad driver setup did not complete.'
     $reason = $_.Exception
     while ($reason.InnerException) { $reason = $reason.InnerException }
-    Write-Warning "[RubylightVirtualGamepad] Installer best-effort driver action failed: $($reason.Message -replace '\s+', ' ')"
+    Write-Warning "[MintRemoteVirtualGamepad] Installer best-effort driver action failed: $($reason.Message -replace '\s+', ' ')"
 }
 if ($script:restart) { Write-Output 'RESTART_REQUIRED' }

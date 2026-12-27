@@ -1,5 +1,5 @@
 # Capture Windows' reason for refusing a virtual display mode, without changing
-# the driver, display settings, registry, or Rubylight service.
+# the driver, display settings, registry, or MintRemote service.
 # https://learn.microsoft.com/windows-hardware/drivers/display/indirect-display-debugging
 [CmdletBinding()]
 param(
@@ -18,7 +18,7 @@ if (Test-Path -LiteralPath $OutputDirectory) {
 }
 $directory = New-Item -ItemType Directory -Path $OutputDirectory
 $trace = Join-Path $directory.FullName 'IddCx.etl'
-$session = 'RubylightDisplay-' + [guid]::NewGuid().ToString('N')
+$session = 'MintRemoteDisplay-' + [guid]::NewGuid().ToString('N')
 
 # A private session name prevents stopping a trace started by somebody else.
 # Bound the file size and omit high-frequency frame/cursor tracing.

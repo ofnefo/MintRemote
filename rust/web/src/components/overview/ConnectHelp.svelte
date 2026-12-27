@@ -27,7 +27,7 @@
             </span>
           {/if}
         {:else}
-          Rubylight couldn’t read this PC’s address. Check the network connection and retry.
+          MintRemote couldn’t read this PC’s address. Check the network connection and retry.
         {/if}
       </span>
     </li>

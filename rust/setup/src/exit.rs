@@ -3,7 +3,7 @@
 
 /// Another streaming host is installed and nobody chose what happens to it.
 pub const OTHER_HOST: i32 = 4;
-/// Rubylight is streaming or cannot say that it is not, or a game or Work is still open.
+/// MintRemote is streaming or cannot say that it is not, or a game or Work is still open.
 pub const STREAMING: i32 = 5;
 /// No graphics card here can encode a stream.
 pub const NO_ENCODER: i32 = 6;
@@ -31,14 +31,14 @@ pub fn streaming() -> anyhow::Error {
 pub fn still_open() -> anyhow::Error {
     anyhow::Error::new(Refused {
         code: STREAMING,
-        text: "No device is streaming, but Rubylight reports that a game or Work is still open on this PC. Save your work and close it, then run setup again. If nothing is open, add --end-streams: Rubylight 8.0 can report this by mistake after a Work check that failed. Nothing has been changed.".into(),
+        text: "No device is streaming, but MintRemote reports that a game or Work is still open on this PC. Save your work and close it, then run setup again. If nothing is open, add --end-streams: MintRemote 8.0 can report this by mistake after a Work check that failed. Nothing has been changed.".into(),
     })
 }
 pub fn other_host(names: &str) -> anyhow::Error {
     anyhow::Error::new(Refused {
         code: OTHER_HOST,
         text: format!(
-            "{names} is installed on this PC. Add --side-by-side to keep it and install Rubylight alongside, or --replace-host to uninstall it and import its settings. Nothing has been changed."
+            "{names} is installed on this PC. Add --side-by-side to keep it and install MintRemote alongside, or --replace-host to uninstall it and import its settings. Nothing has been changed."
         ),
     })
 }

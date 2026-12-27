@@ -1,4 +1,4 @@
-//! Native, keyboard-accessible password form in Start Rubylight.exe.
+//! Native, keyboard-accessible password form in Start MintRemote.exe.
 use anyhow::{Result, bail, ensure};
 use std::cell::Cell;
 use windows::{
@@ -99,7 +99,7 @@ fn handle(hwnd: HWND, message: u32, w: WPARAM, l: LPARAM) -> Result<isize> {
                     MessageBoxW(
                         Some(hwnd),
                         &HSTRING::from(reason),
-                        w!("Reset Rubylight password"),
+                        w!("Reset MintRemote password"),
                         MB_OK | MB_ICONWARNING,
                     );
                     let _ = SetFocus(Some(GetDlgItem(Some(hwnd), field)?));

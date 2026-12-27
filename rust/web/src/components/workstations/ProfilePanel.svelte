@@ -97,7 +97,7 @@
       <fieldset class="custom-panel" disabled={saving || disabled}>
         <legend>Custom Work limits</legend>
         <p class="custom-note">
-          Leave a field empty to let Rubylight decide.
+          Leave a field empty to let MintRemote decide.
         </p>
         <div class="custom-grid">
           {#if capabilities.cpu_percent}

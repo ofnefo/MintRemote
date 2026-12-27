@@ -127,20 +127,20 @@ fn a_launch_error_does_not_wait_for_windows_to_show_it() {
 #[test]
 fn fixed_menu_items_carry_mnemonics_and_app_names_escape() {
     assert_eq!(
-        with_mnemonic("Open Rubylight", Action::Open),
-        "&Open Rubylight"
+        with_mnemonic("Open MintRemote", Action::Open),
+        "&Open MintRemote"
     );
     assert_eq!(
         with_mnemonic("Quit Tom & Jerry", Action::QuitApp(Some(TEST_GAME))),
         "&Quit Tom && Jerry"
     );
     assert_eq!(
-        with_mnemonic("Restart Rubylight", Action::Restart),
-        "Res&tart Rubylight"
+        with_mnemonic("Restart MintRemote", Action::Restart),
+        "Res&tart MintRemote"
     );
     assert_eq!(
-        with_mnemonic("Quit Rubylight", Action::Quit),
-        "Q&uit Rubylight"
+        with_mnemonic("Quit MintRemote", Action::Quit),
+        "Q&uit MintRemote"
     );
     assert_eq!(
         with_mnemonic("50 Mbps", Action::SetBitrateKbps(50_000)),
@@ -212,16 +212,16 @@ fn a_newer_release_is_named_in_the_menu_and_at_rest_in_the_tooltip() {
     assert!(!state.set_update(Some("9.9.9")), "unchanged");
     let named = [(
         Action::ShowUpdate,
-        "New version: Rubylight 9.9.9...".to_owned(),
+        "New version: MintRemote 9.9.9...".to_owned(),
     )];
     assert_eq!(updates(&state), named);
     assert_eq!(
         with_mnemonic(&named[0].1, Action::ShowUpdate),
-        "&New version: Rubylight 9.9.9..."
+        "&New version: MintRemote 9.9.9..."
     );
     assert_eq!(
         state.tooltip(),
-        "Rubylight — Ready · version 9.9.9 is available"
+        "MintRemote — Ready · version 9.9.9 is available"
     );
     // While something streams the tooltip says only that; the menu still names it.
     state.set_app(
@@ -229,23 +229,23 @@ fn a_newer_release_is_named_in_the_menu_and_at_rest_in_the_tooltip() {
         Some(("Game", TEST_GAME)),
         Some("Streaming Game"),
     );
-    assert_eq!(state.tooltip(), "Rubylight — Streaming Game");
+    assert_eq!(state.tooltip(), "MintRemote — Streaming Game");
     assert_eq!(updates(&state), named);
     state.set_app(Icon::Idle, None, None);
     assert!(state.set_update(None));
     assert_eq!(updates(&state), check);
-    assert_eq!(state.tooltip(), "Rubylight — Ready");
+    assert_eq!(state.tooltip(), "MintRemote — Ready");
 }
 
 #[test]
 fn a_problem_takes_the_place_of_ready_and_leads_to_its_page() {
-    const FIREWALL: &str = "Needs a look: Windows Firewall blocks Rubylight";
+    const FIREWALL: &str = "Needs a look: Windows Firewall blocks MintRemote";
     let mut state = ShownState::default();
     let quiet = state.menu(false);
     assert!(state.set_problem(Some(FIREWALL)));
     assert!(!state.set_problem(Some(FIREWALL)), "unchanged");
     assert_eq!(state.badge_status(), Status::Attention);
-    assert_eq!(state.tooltip(), format!("Rubylight — {FIREWALL}"));
+    assert_eq!(state.tooltip(), format!("MintRemote — {FIREWALL}"));
     let named = Item::Entry {
         action: Action::ShowProblem,
         label: format!("{FIREWALL}..."),
@@ -265,7 +265,7 @@ fn a_problem_takes_the_place_of_ready_and_leads_to_its_page() {
     }
     // It matters more than a newer release, which the menu still names.
     state.set_update(Some("9.9.9"));
-    assert_eq!(state.tooltip(), format!("Rubylight — {FIREWALL}"));
+    assert_eq!(state.tooltip(), format!("MintRemote — {FIREWALL}"));
     state.set_update(None);
 
     // What runs keeps its badge, its tooltip and the first line.
@@ -275,7 +275,7 @@ fn a_problem_takes_the_place_of_ready_and_leads_to_its_page() {
         Some("Streaming Game"),
     );
     assert_eq!(state.badge_status(), Status::Streaming);
-    assert_eq!(state.tooltip(), "Rubylight — Streaming Game");
+    assert_eq!(state.tooltip(), "MintRemote — Streaming Game");
     let items = state.menu(false);
     assert_eq!(items[0], Item::Header("Streaming Game".into()));
     assert_eq!(items[1], named);
@@ -285,7 +285,7 @@ fn a_problem_takes_the_place_of_ready_and_leads_to_its_page() {
     state.set_app(Icon::Idle, None, None);
     assert!(state.set_problem(None));
     assert_eq!(state.badge_status(), Status::Idle);
-    assert_eq!(state.tooltip(), "Rubylight — Ready");
+    assert_eq!(state.tooltip(), "MintRemote — Ready");
     assert_eq!(state.menu(false), quiet);
 }
 
@@ -296,9 +296,9 @@ fn quit_says_how_to_start_rubylight_again() {
         installed.contains("Running streams will end"),
         "{installed}"
     );
-    assert!(installed.ends_with("open Rubylight from the Start menu."));
+    assert!(installed.ends_with("open MintRemote from the Start menu."));
     // A portable copy has no Start menu entry.
-    assert!(quit_question(false).ends_with("open Start Rubylight.exe."));
+    assert!(quit_question(false).ends_with("open Start MintRemote.exe."));
 }
 
 #[test]
@@ -310,14 +310,14 @@ fn tray_small_icon_scales_cleanly_at_100_150_and_200_percent_dpi() {
 
 #[test]
 fn idle_tooltip_says_ready_and_custom_summaries_win() {
-    assert_eq!(tooltip_text(None, Status::Idle, None), "Rubylight — Ready");
+    assert_eq!(tooltip_text(None, Status::Idle, None), "MintRemote — Ready");
     assert_eq!(
         tooltip_text(None, Status::Streaming, None),
-        "Rubylight — Streaming Desktop"
+        "MintRemote — Streaming Desktop"
     );
     assert_eq!(
         tooltip_text(None, Status::Streaming, Some("Skybound")),
-        "Rubylight — Streaming Skybound"
+        "MintRemote — Streaming Skybound"
     );
     assert_eq!(
         tooltip_text(
@@ -325,7 +325,7 @@ fn idle_tooltip_says_ready_and_custom_summaries_win() {
             Status::Streaming,
             Some("Skybound")
         ),
-        "Rubylight — Skybound on Handheld"
+        "MintRemote — Skybound on Handheld"
     );
     enable_dark_menus(false);
 }

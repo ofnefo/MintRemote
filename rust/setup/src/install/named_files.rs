@@ -107,7 +107,7 @@ mod tests {
     #[test]
     fn only_files_in_the_installed_hosts_folder_are_named() -> anyhow::Result<()> {
         let temp = tempfile::tempdir()?;
-        let root = temp.path().join("Butterpollo");
+        let root = temp.path().join("MintRemote");
         let profile = root.join("config");
         std::fs::create_dir_all(profile.join("keys"))?;
         std::fs::write(profile.join("keys/host.pem"), b"key")?;

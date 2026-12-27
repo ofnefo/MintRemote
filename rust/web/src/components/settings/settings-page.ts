@@ -376,7 +376,7 @@ export function focusSettingRow(key: string): boolean {
 export function confirmDiscardChanges(count: number): Promise<boolean> {
   return confirm({
     title: 'Discard unsaved changes?',
-    message: `${count} unsaved ${count === 1 ? 'change is' : 'changes are'} lost. Rubylight keeps its current settings.`,
+    message: `${count} unsaved ${count === 1 ? 'change is' : 'changes are'} lost. MintRemote keeps its current settings.`,
     confirm: 'Discard',
     danger: true,
   });
@@ -384,8 +384,8 @@ export function confirmDiscardChanges(count: number): Promise<boolean> {
 
 export function confirmRestartHost(): Promise<boolean> {
   return confirm({
-    title: 'Restart Rubylight?',
-    message: 'Streams in progress disconnect. This console reconnects by itself when Rubylight is back.',
+    title: 'Restart MintRemote?',
+    message: 'Streams in progress disconnect. This console reconnects by itself when MintRemote is back.',
     confirm: 'Restart',
   });
 }

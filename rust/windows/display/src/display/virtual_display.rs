@@ -1,4 +1,4 @@
-//! Virtual displays from Rubylight's display driver (`rubylight_vdd`): creation, modes and
+//! Virtual displays from MintRemote's display driver (`rubylight_vdd`): creation, modes and
 //! heartbeats.
 
 use super::modes::{

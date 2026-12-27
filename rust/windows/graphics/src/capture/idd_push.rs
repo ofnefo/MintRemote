@@ -1,4 +1,4 @@
-//! Capture from Rubylight's own virtual display driver (rust/drivers/rubylight-vdisplay).
+//! Capture from MintRemote's own virtual display driver (rust/drivers/rubylight-vdisplay).
 //!
 //! The driver copies every frame Windows composes for its monitor into textures this session
 //! creates and shares with it, stamps the frame's present QPC beside it and sets an event
@@ -98,12 +98,12 @@ impl Session {
         warnings: Arc<dyn WarningSink>,
         vdd: Option<&dyn VddBridge>,
     ) -> Result<Self> {
-        let vdd = vdd.context("Rubylight virtual display driver bridge is not configured")?;
+        let vdd = vdd.context("MintRemote virtual display driver bridge is not configured")?;
         let monitor = vdd.owned_display(name)?.with_context(|| {
-            format!("{name} is not a display this host created with the Rubylight display driver")
+            format!("{name} is not a display this host created with the MintRemote display driver")
         })?;
         let exclusive = Exclusive::claim(monitor.session_id).with_context(|| {
-            format!("another stream with different capture settings already captures {name} from the Rubylight display driver")
+            format!("another stream with different capture settings already captures {name} from the MintRemote display driver")
         })?;
         let control = vdd.open_control()?;
         let status = control.query(monitor.session_id)?;
@@ -129,7 +129,7 @@ impl Session {
         };
         if render != (0, 0) && render != adapter {
             bail!(
-                "the Rubylight display renders on GPU {:08x}:{:08x}, but capture opened on {:08x}:{:08x}",
+                "the MintRemote display renders on GPU {:08x}:{:08x}, but capture opened on {:08x}:{:08x}",
                 render.1,
                 render.0,
                 adapter.1,
@@ -153,7 +153,7 @@ impl Session {
         // Defer `Handoff` (its command queue and shared fences) until a copy path
         // actually runs: default zero-copy rings never copy through `pool`.
         if control.caps() & CAP_FENCE_RING == 0 {
-            let warning = "The installed Rubylight display driver does not support the GPU fence transport. Update the display driver; capturing with WGC for now.";
+            let warning = "The installed MintRemote display driver does not support the GPU fence transport. Update the display driver; capturing with WGC for now.";
             tracing::warn!(output = %name, "{warning}");
             warnings.set("capture_fence_ring", warning);
             bail!("{warning}");
@@ -264,7 +264,7 @@ impl Session {
                     tracing::warn!(
                         session = session.monitor.session_id,
                         error = %format!("{error:#}"),
-                        "Rubylight virtual display hardware cursor unavailable; keeping the OS cursor in video"
+                        "MintRemote virtual display hardware cursor unavailable; keeping the OS cursor in video"
                     );
                 }
             }
@@ -283,7 +283,7 @@ impl Session {
             gpu = %session.gpu.display.adapter,
             capture_luid = ?session.adapter,
             render_luid = ?render,
-            "capturing from the Rubylight display driver's frame push"
+            "capturing from the MintRemote display driver's frame push"
         );
         Ok(session)
     }
@@ -331,7 +331,7 @@ impl Session {
                         self.startup,
                         now,
                     );
-                    tracing::warn!(error = %format!("{error:#}"), failures, "the Rubylight frame ring failed before its first frame");
+                    tracing::warn!(error = %format!("{error:#}"), failures, "the MintRemote frame ring failed before its first frame");
                 }
                 return Err(error);
             }
@@ -634,7 +634,7 @@ impl Session {
     /// fence before releasing D3D12 shared textures and fences (#148).
     pub(super) fn clear_ring(&self) {
         if self.remote.has_exited() {
-            tracing::debug!("Rubylight display driver exited; skipping frame ring clear wait");
+            tracing::debug!("MintRemote display driver exited; skipping frame ring clear wait");
             let _ = self.ring.fences.wait_written_within(Duration::ZERO);
             return;
         }
@@ -652,7 +652,7 @@ impl Session {
             Err(error) => {
                 tracing::debug!(
                     error = %format!("{error:#}"),
-                    "Rubylight frame ring was already gone"
+                    "MintRemote frame ring was already gone"
                 );
                 Duration::ZERO
             }
@@ -673,7 +673,7 @@ impl Session {
         {
             tracing::debug!(
                 error = %format!("{error:#}"),
-                "Rubylight hardware cursor was already cleared"
+                "MintRemote hardware cursor was already cleared"
             );
         }
         drop(channel);
@@ -701,7 +701,7 @@ impl Session {
                 tracing::info!(
                     session = self.monitor.session_id,
                     generation = channel.generation,
-                    "armed Rubylight virtual display hardware cursor"
+                    "armed MintRemote virtual display hardware cursor"
                 );
                 self.cursor = Some(channel);
             }
@@ -709,7 +709,7 @@ impl Session {
                 tracing::warn!(
                     session = self.monitor.session_id,
                     error = %format!("{error:#}"),
-                    "Rubylight virtual display hardware cursor unavailable; keeping the OS cursor in video"
+                    "MintRemote virtual display hardware cursor unavailable; keeping the OS cursor in video"
                 );
             }
         }

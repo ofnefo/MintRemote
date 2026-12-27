@@ -19,7 +19,7 @@ fn a_chosen_vigem_pad_without_its_driver_says_what_to_install() {
         message.contains("choose another controller type"),
         "{message}"
     );
-    assert!(!message.contains("Rubylight setup"), "{message}");
+    assert!(!message.contains("MintRemote setup"), "{message}");
     // #108: the DualShock 4 names itself.
     let Err(error) = Backend::vigem(Err(anyhow::anyhow!("no bus")), VIGEM_DS4) else {
         panic!("a backend without its driver");
@@ -30,7 +30,7 @@ fn a_chosen_vigem_pad_without_its_driver_says_what_to_install() {
     // Setup does bring the other driver.
     let message = unavailable(&anyhow::anyhow!("no interface"));
     assert!(message.contains("no interface"), "{message}");
-    assert!(message.contains("Rubylight setup"), "{message}");
+    assert!(message.contains("MintRemote setup"), "{message}");
     // A recorded installation problem takes precedence for VHF, while ViGEmBus keeps its own text.
     assert_eq!(
         unavailable_text(
@@ -74,7 +74,7 @@ fn a_driver_without_the_unfocused_pad_says_how_to_get_it() {
     let message = unavailable(&error);
     for part in [
         "Xbox 360 (works without focus)",
-        "Rubylight setup",
+        "MintRemote setup",
         "choose another controller type",
         "keyboard and mouse remain available",
     ] {

@@ -306,7 +306,7 @@ async fn panel(f: &Fixture) -> Value {
     .await
 }
 
-/// `nucleus_path` as an earlier Rubylight kept it, or as written into the
+/// `nucleus_path` as an earlier MintRemote kept it, or as written into the
 /// settings file by hand: never checked.
 fn kept_by_hand(f: &Fixture, folder: &str) {
     super::super::config::save_setting(&f.host, "nucleus_path", |_| Ok(folder.into())).unwrap();
@@ -390,7 +390,7 @@ async fn a_chosen_folder_is_checked_kept_and_remembered_and_nothing_downloads() 
     f.host.nucleus.use_pc(pc.clone());
     let before = panel(&f).await;
     assert_eq!(before["install"]["state"], "missing");
-    // The console links to the release's page: Rubylight downloads nothing.
+    // The console links to the release's page: MintRemote downloads nothing.
     assert_eq!(
         before["install"]["release"],
         json!({"version": "2.4.2", "page": "https://github.com/SplitScreen-Me/splitscreenme-nucleus/releases/tag/v2.4.2"})
@@ -494,7 +494,7 @@ async fn a_hash_in_the_folder_is_refused_before_anything_is_checked() {
     .await;
     assert_eq!(
         body["error"],
-        "Rubylight can't keep a folder with # in its path: rename the folder, or unpack the release into another one"
+        "MintRemote can't keep a folder with # in its path: rename the folder, or unpack the release into another one"
     );
     assert_eq!(kept(&f), "");
 }
@@ -514,7 +514,7 @@ async fn changing_the_folder_puts_back_what_the_one_left_kept() {
     value(choose(r"D:\Nucleus").await, StatusCode::OK).await;
     assert_eq!(pc.put_back.lock().unwrap().len(), 1);
     // One that can't be put back keeps the folder, and says why.
-    let why = r"D:\Nucleus\Rubylight-layers-S-1-5-21-9.json keeps the compatibility settings a co-op session changed for another Windows account: sign in to this PC as that account, so Rubylight puts them back, then choose the folder again";
+    let why = r"D:\Nucleus\MintRemote-layers-S-1-5-21-9.json keeps the compatibility settings a co-op session changed for another Windows account: sign in to this PC as that account, so MintRemote puts them back, then choose the folder again";
     *pc.put_back_error.lock().unwrap() = Some(why.into());
     let body = value(choose(r"E:\Nucleus").await, StatusCode::CONFLICT).await;
     assert_eq!(body["error"], why);

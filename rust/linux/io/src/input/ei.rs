@@ -1,6 +1,6 @@
 //! Send keyboard and pointer reports only to the socket of a private game's gamescope, or of the
 //! one that is the whole login in SteamOS' Game Mode.
-//! Adapted 2026-12-24 from ouryuk's Rubylight Linux host (#366), GPL-3.0-only.
+//! Adapted 2026-12-24 from ouryuk's MintRemote Linux host (#366), GPL-3.0-only.
 
 use super::uinput::{EV_KEY, EV_REL, EV_SYN, Emit};
 use anyhow::{Context, Result, ensure};
@@ -150,7 +150,7 @@ impl Ei {
         ensure!(!context.is_null(), "libei failed to open an input context");
         // SAFETY: unique live context. libei takes the socket and closes it on teardown.
         unsafe {
-            (api.ei_configure_name)(context, c"Rubylight".as_ptr());
+            (api.ei_configure_name)(context, c"MintRemote".as_ptr());
             let status = (api.ei_setup_backend_fd)(context, fd.into_raw_fd());
             if status < 0 {
                 (api.ei_unref)(context);

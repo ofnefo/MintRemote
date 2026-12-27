@@ -29,7 +29,7 @@ pub const RETRY_INTERVAL: Duration = Duration::from_secs(300);
 /// Maximum bounded retry passes before the background retry task exits.
 pub const RETRY_MAX_ATTEMPTS: usize = 24;
 
-/// OptiScaler proxy DLL names recognized by legacy Rubylight manifests when an
+/// OptiScaler proxy DLL names recognized by legacy MintRemote manifests when an
 /// imported `neural.json` pending entry carries no app-level `proxy` field.
 const PROXIES: [&str; 7] = [
     "dxgi.dll",
@@ -1105,7 +1105,7 @@ fn remove_manifest_with<F: CleanupFs>(
         return Ok(());
     };
     let m: Manifest = serde_json::from_str(&read_text(&mut manifest_file, manifest_len)?)?;
-    ensure!(m.by == "Rubylight");
+    ensure!(m.by == "MintRemote");
     match expected_proxy {
         Some(proxy) => ensure!(proxy == m.proxy),
         None => ensure!(
@@ -1613,7 +1613,7 @@ mod tests {
         )
         .unwrap();
         let (key, name) = RECORDS[0];
-        let manifest = json!({"by":"Rubylight","proxy":"dxgi.dll","release":"old",
+        let manifest = json!({"by":"MintRemote","proxy":"dxgi.dll","release":"old",
             "files":{"custom/provider.dll":placed(),"other.dll":placed()},"folders":["custom"],
             "ini":{"path":"OptiScaler.ini","before":{"FGInput":"  FGInput = original","DisableHudless":null}}});
         fs::write(root.join(name), manifest.to_string()).unwrap();
@@ -1645,7 +1645,7 @@ mod tests {
         fs::write(root.join("dxgi.dll"), b"old").unwrap();
         fs::write(
             root.join(name),
-            json!({"by":"Rubylight","proxy":"dxgi.dll","files":{"dxgi.dll":placed()}}).to_string(),
+            json!({"by":"MintRemote","proxy":"dxgi.dll","files":{"dxgi.dll":placed()}}).to_string(),
         )
         .unwrap();
         assert!(migrate_library(&mut doc));
@@ -1694,7 +1694,7 @@ mod tests {
             "NUL",
         ] {
             let manifest = json!({
-                "by":"Rubylight", "proxy":"dxgi.dll",
+                "by":"MintRemote", "proxy":"dxgi.dll",
                 "files":{"dxgi.dll":placed(), (bad):placed()}
             });
             fs::write(root.join(name), manifest.to_string()).unwrap();
@@ -1721,7 +1721,7 @@ mod tests {
         fs::write(
             anr_root.join(RECORDS[0].1),
             json!({
-                "by": "Rubylight",
+                "by": "MintRemote",
                 "release": "v1",
                 "proxy": "dxgi.dll",
                 "mode": "addon",
@@ -1742,7 +1742,7 @@ mod tests {
         fs::write(
             legacy_root.join(RECORDS[1].1),
             json!({
-                "by": "Rubylight",
+                "by": "MintRemote",
                 "release": "3.0",
                 "proxy": "winmm.dll",
                 "files": { "winmm.dll": placed() }
@@ -1822,7 +1822,7 @@ mod tests {
         fs::write(
             offline_root.join(RECORDS[0].1),
             json!({
-                "by": "Rubylight",
+                "by": "MintRemote",
                 "proxy": "dxgi.dll",
                 "files": { "dxgi.dll": placed() }
             })
@@ -2176,7 +2176,7 @@ mod tests {
         fs::write(
             resolved_root.join(manifest_name),
             json!({
-                "by": "Rubylight",
+                "by": "MintRemote",
                 "proxy": "dxgi.dll",
                 "files": { "dxgi.dll": placed() }
             })
@@ -2813,7 +2813,7 @@ mod tests {
         fs::create_dir_all(&root).unwrap();
         let manifest_name = RECORDS[0].1;
         let manifest_json = json!({
-            "by": "Rubylight",
+            "by": "MintRemote",
             "proxy": "dxgi.dll",
             "files": {
                 "dxgi.dll": placed(),
@@ -2884,7 +2884,7 @@ mod tests {
         fs::write(&ini, "[FrameGen]\nFGInput=changed\n; keep\n").unwrap();
         let manifest_name = RECORDS[0].1;
         let manifest = json!({
-            "by": "Rubylight",
+            "by": "MintRemote",
             "proxy": "dxgi.dll",
             "files": { "custom/sub/provider.dll": placed() },
             "folders": ["custom", "custom/sub", "keep-dir"],
@@ -3033,7 +3033,7 @@ mod tests {
         fs::write(
             offline_root.join(name),
             json!({
-                "by": "Rubylight",
+                "by": "MintRemote",
                 "proxy": "dxgi.dll",
                 "files": { "dxgi.dll": placed() }
             })
@@ -3214,7 +3214,7 @@ mod tests {
         fs::write(
             game_root.join(name),
             json!({
-                "by": "Rubylight",
+                "by": "MintRemote",
                 "proxy": "dxgi.dll",
                 "files": { "dxgi.dll": placed() }
             })
@@ -3458,7 +3458,7 @@ mod tests {
         fs::write(online_b.join("dxgi.dll"), b"old").unwrap();
         fs::write(
             online_b.join(name),
-            json!({ "by": "Rubylight", "proxy": "dxgi.dll", "files": { "dxgi.dll": placed() } })
+            json!({ "by": "MintRemote", "proxy": "dxgi.dll", "files": { "dxgi.dll": placed() } })
                 .to_string(),
         )
         .unwrap();
@@ -3547,7 +3547,7 @@ mod tests {
             fs::write(stage.join("dxgi.dll"), b"old").unwrap();
             fs::write(
                 stage.join(name),
-                json!({ "by": "Rubylight", "proxy": "dxgi.dll", "files": { "dxgi.dll": placed() } })
+                json!({ "by": "MintRemote", "proxy": "dxgi.dll", "files": { "dxgi.dll": placed() } })
                     .to_string(),
             )
             .unwrap();
@@ -3687,13 +3687,13 @@ mod tests {
 
         // Stage both folders with their files and manifests before moving them into place so
         // the 15 ms background retry worker never observes a half-populated directory without
-        // its Rubylight manifest.
+        // its MintRemote manifest.
         let app_stage = app_offline.with_file_name("app_offline.stage");
         fs::create_dir_all(&app_stage).unwrap();
         fs::write(app_stage.join("dxgi.dll"), b"old").unwrap();
         fs::write(
             app_stage.join(name),
-            json!({ "by": "Rubylight", "proxy": "dxgi.dll", "files": { "dxgi.dll": placed() } })
+            json!({ "by": "MintRemote", "proxy": "dxgi.dll", "files": { "dxgi.dll": placed() } })
                 .to_string(),
         )
         .unwrap();
@@ -3704,7 +3704,7 @@ mod tests {
         fs::write(neural_stage.join("winmm.dll"), b"old").unwrap();
         fs::write(
             neural_stage.join(RECORDS[1].1),
-            json!({ "by": "Rubylight", "proxy": "winmm.dll", "files": { "winmm.dll": placed() } })
+            json!({ "by": "MintRemote", "proxy": "winmm.dll", "files": { "winmm.dll": placed() } })
                 .to_string(),
         )
         .unwrap();

@@ -1,7 +1,7 @@
 // Copyright (c) 2026 RamazanKara (https://github.com/RamazanKara/Rubylight)
 // SPDX-License-Identifier: MIT
 
-//! The private requests between the Rubylight host and its pad.
+//! The private requests between the MintRemote host and its pad.
 //!
 //! The host opens the pad's own interface ([`super::HOST_INTERFACE_GUID`]), plugs the pad in
 //! with [`IOCTL_PLUG`], and from then on submits states and asks for rumble. Before the plug no
@@ -21,7 +21,7 @@ pub const IOCTL_SUBMIT: u32 = ctl_code(UNKNOWN, READ | WRITE, 0x841);
 /// Nothing in, [`Feedback`] out.
 pub const IOCTL_FEEDBACK: u32 = ctl_code(UNKNOWN, READ | WRITE, 0x842);
 /// Nothing in, [`PadIdentity`] out. The one request of ours a reader may send, on the XInput
-/// interface: whose pad this is. A device that doesn't know it is not a Rubylight pad.
+/// interface: whose pad this is. A device that doesn't know it is not a MintRemote pad.
 pub const IOCTL_PAD_INFO: u32 = ctl_code(UNKNOWN, READ, 0x843);
 
 const HEADER_LEN: usize = 8;

@@ -10,7 +10,7 @@ README.md in this folder has the order of a release.
   python rust/release/signed_files.py others
 
 `take` works on any PC with `gh`, so also before the tag. It only reads. All of this must fit:
-  the build    main's green run of Rubylight Windows for exactly this commit, by a push or Run workflow
+  the build    main's green run of MintRemote Windows for exactly this commit, by a push or Run workflow
   the files    kept by a green Signing check of main for that build, whose number is in the artifact's name
   their bytes  the download has GitHub's own digest, and each file the checksum in SHA256SUMS
   the test     a green Driver update test of main, every part of it, on files with this SHA256SUMS; it

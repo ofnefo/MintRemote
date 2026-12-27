@@ -244,7 +244,7 @@ export type CrashStatus =
       captured_at: string;
       age_seconds: number;
       dismissed: boolean;
-      /** A process Rubylight started for one task crashed; the host went on. */
+      /** A process MintRemote started for one task crashed; the host went on. */
       helper: boolean;
       /** Where it crashed; null when the report can't be read. */
       place: {

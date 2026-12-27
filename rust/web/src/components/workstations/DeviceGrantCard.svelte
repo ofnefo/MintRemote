@@ -305,7 +305,7 @@
           </details>
 
           {#if diff.approval === 'unattended'}
-            <p class="review-note">{temporaryApproval ? 'After Rubylight restarts, this device can connect without approval when Work is available.' : 'When Work is available, this device can connect without approval at this PC.'}</p>
+            <p class="review-note">{temporaryApproval ? 'After MintRemote restarts, this device can connect without approval when Work is available.' : 'When Work is available, this device can connect without approval at this PC.'}</p>
           {:else if diff.approval === 'required'}
             <p class="review-note">Someone at this PC must approve each connection.</p>
           {/if}

@@ -1,7 +1,7 @@
-// Included by the crates' build scripts. Every binary Rubylight ships carries
+// Included by the crates' build scripts. Every binary MintRemote ships carries
 // a Windows VERSIONINFO resource: Explorer and Task Manager show its
 // description, and SignPath refuses to sign a release binary unless its
-// ProductName is "Rubylight" and its ProductVersion is the release version
+// ProductName is "MintRemote" and its ProductVersion is the release version
 // (see .signpath/ and docs/code-signing.md). The service (rust/service) is
 // the exception: it carries its own version, so its file stays the same from
 // release to release.
@@ -27,7 +27,7 @@ fn release_version() -> String {
 }
 
 /// A VERSIONINFO resource script for one binary at `version`. `file` is the
-/// name Rubylight ships it under (OriginalFilename; InternalName is that name
+/// name MintRemote ships it under (OriginalFilename; InternalName is that name
 /// without its extension), None for a resource several binaries share. `dll`
 /// sets the file type.
 fn version_resource(description: &str, file: Option<&str>, dll: bool, version: &str) -> String {
@@ -59,7 +59,7 @@ fn version_resource(description: &str, file: Option<&str>, dll: bool, version: &
         "BEGIN".to_owned(),
         "BLOCK \"040904B0\"".to_owned(),
         "BEGIN".to_owned(),
-        "VALUE \"CompanyName\", \"Rubylight\"".to_owned(),
+        "VALUE \"CompanyName\", \"MintRemote\"".to_owned(),
         format!("VALUE \"FileDescription\", \"{description}\""),
         format!("VALUE \"FileVersion\", \"{version}\""),
     ]
@@ -67,7 +67,7 @@ fn version_resource(description: &str, file: Option<&str>, dll: bool, version: &
     .chain(names)
     .chain([
         "VALUE \"LegalCopyright\", \"Copyright (c) Ramazan Kara and contributors\"".to_owned(),
-        "VALUE \"ProductName\", \"Rubylight\"".to_owned(),
+        "VALUE \"ProductName\", \"MintRemote\"".to_owned(),
         format!("VALUE \"ProductVersion\", \"{version}\""),
         "END".to_owned(),
         "END".to_owned(),

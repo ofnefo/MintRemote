@@ -235,7 +235,7 @@
 
   <section aria-label="Shared folders">
     {#if sharedFolders.length === 0}
-      <p class="quiet">No folder is shared. On the PC, open Rubylight, go to Work and share one.</p>
+      <p class="quiet">No folder is shared. On the PC, open MintRemote, go to Work and share one.</p>
       <div class="buttons"><WorkButton icon="refresh" onclick={onrefresh}>Look again</WorkButton></div>
     {:else}
       <div class="shares">

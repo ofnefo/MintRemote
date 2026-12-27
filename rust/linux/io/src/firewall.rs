@@ -203,7 +203,7 @@ fn firewalld_message(zones: &[String], default: &str, ports: &Ports) -> String {
             )
         })
         .collect();
-    format!("firewalld blocks Rubylight's ports. Run: {commands}sudo firewall-cmd --reload")
+    format!("firewalld blocks MintRemote's ports. Run: {commands}sudo firewall-cmd --reload")
 }
 
 /// Whether ufw's rules, as `user.rules` keeps them, let in the port every client asks first:
@@ -236,7 +236,7 @@ fn ufw_lets_in(rules: &str, ports: &Ports) -> bool {
 }
 
 /// Each reason the active firewall keeps clients out, as far as an unprivileged host can read
-/// it. Empty when no known firewall is active or it lets Rubylight in, an error when it can't
+/// it. Empty when no known firewall is active or it lets MintRemote in, an error when it can't
 /// tell.
 pub fn problems(_program: &Path, base_port: u16) -> Result<Vec<String>> {
     let ports = &Ports::from_base(base_port);
@@ -254,7 +254,7 @@ pub fn problems(_program: &Path, base_port: u16) -> Result<Vec<String>> {
         && !ufw_lets_in(&rules, ports)
     {
         problems.push(format!(
-            "ufw blocks Rubylight's ports. Run: sudo ufw allow {},{},{},{}/tcp && sudo ufw allow {}:{}/udp",
+            "ufw blocks MintRemote's ports. Run: sudo ufw allow {},{},{},{}/tcp && sudo ufw allow {}:{}/udp",
             ports.https, ports.http, ports.web, ports.rtsp, ports.video, ports.rtsp
         ));
     }
@@ -408,13 +408,13 @@ mod tests {
         assert_eq!(
             message(&["public"]),
             format!(
-                "firewalld blocks Rubylight's ports. Run: sudo firewall-cmd --permanent {open} --reload"
+                "firewalld blocks MintRemote's ports. Run: sudo firewall-cmd --permanent {open} --reload"
             )
         );
         assert_eq!(
             message(&["home", "public"]),
             format!(
-                "firewalld blocks Rubylight's ports. Run: sudo firewall-cmd --permanent --zone=home {open} --permanent {open} --reload"
+                "firewalld blocks MintRemote's ports. Run: sudo firewall-cmd --permanent --zone=home {open} --permanent {open} --reload"
             )
         );
     }

@@ -12,7 +12,7 @@ const play = await server.ssrLoadModule('/src/lib/webrtc/play.ts');
 const playMod = await server.ssrLoadModule('/src/play/Play.svelte');
 const Play = playMod.default;
 const { render } = await server.ssrLoadModule('svelte/server');
-// Rubylight 7.0: the play page's parts.
+// MintRemote 7.0: the play page's parts.
 const source = await server.ssrLoadModule('/src/play/play-input-source.ts');
 const statsLib = await server.ssrLoadModule('/src/lib/webrtc/stats.ts');
 const part = async (name) => (await server.ssrLoadModule(`/src/play/${name}.svelte`)).default;
@@ -246,7 +246,7 @@ test('the play build is its own: base /play/, its own entry, nothing of the cons
   assert.match(scripts.build, /vite build --config vite\.play\.config\.ts/);
 });
 
-// Rubylight 7.0: the play dock, the stats capsule, the glyph bar and the screens around them.
+// MintRemote 7.0: the play dock, the stats capsule, the glyph bar and the screens around them.
 
 test('a pad is drawn as its family, and the page follows the input last used', () => {
   assert.equal(source.padFamily('Xbox Wireless Controller (STANDARD GAMEPAD Vendor: 045e Product: 0b13)'), 'xbox');
@@ -445,7 +445,7 @@ test('the library names the game in focus and gives every game a tile a remote r
   assert.match(body, /data-cover-style="[a-z]+"[\s\S]*?>Forza Horizon 5</);
   body = render(Library, { props: { apps: [], covers: {}, loading: false, onstart() {} } }).body;
   assert.match(body, /No games yet/);
-  assert.match(body, /Add them in the Rubylight console/);
+  assert.match(body, /Add them in the MintRemote console/);
   body = render(Library, { props: { apps: [], covers: {}, loading: true, onstart() {} } }).body;
   assert.match(body, /Loading games…/);
 });

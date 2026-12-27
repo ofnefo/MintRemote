@@ -81,7 +81,7 @@ pub(super) struct Runner {
     /// The game's folder: walked again after a failed start
     /// (`super::super::elevation::forget`).
     pub(super) game_folder: Option<PathBuf>,
-    /// For Rubylight's own handler: the host's Nucleus folder and the
+    /// For MintRemote's own handler: the host's Nucleus folder and the
     /// game's .exe, kept there when the game refuses ProtoInput's hooks
     /// ([`files::refuse_inject`]).
     pub(super) own_game: Option<(PathBuf, String)>,

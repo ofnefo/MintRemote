@@ -150,7 +150,7 @@ pub struct Negotiated {
     #[serde(default)]
     pub ss_audio_codec_accept: Option<String>,
     /// True when Dolby AC-3 / E-AC-3 was negotiated via `x-ss-audio-codec-accept` and must be
-    /// transmitted as one unchunked syncframe per RTP datagram instead of Rubylight's chunked
+    /// transmitted as one unchunked syncframe per RTP datagram instead of MintRemote's chunked
     /// `ChunkHeader` framing.
     #[serde(default)]
     pub audio_unchunked: bool,

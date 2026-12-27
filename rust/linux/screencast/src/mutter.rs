@@ -1,5 +1,5 @@
 //! GNOME's Mutter screen cast interface. Window capture uses only the exact
-//! window reported by the explicitly enabled Rubylight Shell extension.
+//! window reported by the explicitly enabled MintRemote Shell extension.
 use crate::{Cast, Error, Options};
 use std::{collections::HashMap, sync::mpsc, time::Duration};
 use zbus::{

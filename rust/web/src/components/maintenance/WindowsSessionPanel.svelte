@@ -76,6 +76,6 @@
     <div class="notice danger" role="alert"><FailureText title="Could not check the Windows session." detail={error} /></div>
   {/if}
   {#if requested}
-    <p class="notice" role="status">Return requested. Windows may restart Rubylight while it switches sessions.</p>
+    <p class="notice" role="status">Return requested. Windows may restart MintRemote while it switches sessions.</p>
   {/if}
 </Topic>

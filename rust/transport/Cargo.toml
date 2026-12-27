@@ -4,7 +4,7 @@ version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
 license.workspace = true
-description = "Rubylight media datagrams, source-pinned replies and UDP batching"
+description = "MintRemote media datagrams, source-pinned replies and UDP batching"
 
 [dependencies]
 anyhow.workspace = true

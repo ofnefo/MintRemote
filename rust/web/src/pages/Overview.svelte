@@ -226,14 +226,14 @@
   const copy = $derived.by(() => {
     if (firstRun) {
       if (welcomed && !canLaunch) return 'This device can’t start games with its current permissions. Review its access in Devices.';
-      if (welcomed && metadata?.encoder_status.state === 'checking') return 'Rubylight is still checking the video encoder.';
+      if (welcomed && metadata?.encoder_status.state === 'checking') return 'MintRemote is still checking the video encoder.';
       if (pairedStep) return pairedStep.copy;
       if (welcomed && !apps) return appsError ? 'Check the Games library or retry below.' : 'Loading games…';
       return canLaunch && welcomed ? pairedCopy(welcomed.name, metadata?.host_name) : '';
     }
     if (lead === 'unavailable') return metadataError
-      ? 'Check that Rubylight is running on this PC and try again.'
-      : 'Rubylight couldn’t confirm what’s running. Retry to get the current session status.';
+      ? 'Check that MintRemote is running on this PC and try again.'
+      : 'MintRemote couldn’t confirm what’s running. Retry to get the current session status.';
     if (checking) return checkAccess ? 'Checking games and device permissions…' : 'Checking streaming, displays and audio…';
     if (nextStep) return nextStep.copy;
     if (heroProblem) return heroProblem.help || heroProblem.text;
@@ -288,7 +288,7 @@
       return {
         href: '/workstations',
         mode: workOverview.emergency === 'disconnecting' ? 'Disconnecting' : 'Disconnected at PC',
-        detail: 'New Work connections need local approval until Rubylight restarts.',
+        detail: 'New Work connections need local approval until MintRemote restarts.',
         tone: 'warn' as const,
       };
     }

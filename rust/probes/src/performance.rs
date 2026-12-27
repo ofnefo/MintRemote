@@ -34,7 +34,7 @@ fn main() -> anyhow::Result<()> {
     while let Some(key) = args.next() {
         if matches!(key.as_str(), "--help" | "-h") {
             println!(
-                "Rubylight encoder performance probe\n\
+                "MintRemote encoder performance probe\n\
 Repeat-frame throughput excludes capture, network, decoding and display latency.\n\
 --width 1920 --height 1080 --fps 120 --seconds 8 --bitrate 20000\n\
 --encoder auto|amf|nvenc|qsv (select the matching GPU with --config)\n\

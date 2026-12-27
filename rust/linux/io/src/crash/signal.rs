@@ -86,7 +86,7 @@ extern "C" fn crashed(signal: i32, _: *mut libc::siginfo_t, context: *mut libc::
             if fd >= 0 {
                 write(
                     fd,
-                    concat!("Rubylight ", env!("CARGO_PKG_VERSION"), " signal ").as_bytes(),
+                    concat!("MintRemote ", env!("CARGO_PKG_VERSION"), " signal ").as_bytes(),
                 );
                 write(
                     fd,

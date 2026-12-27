@@ -6,7 +6,7 @@
 
 use serde::{Deserialize, Serialize};
 
-/// Pinned `usbip-win2` version bundled with Rubylight (`rust/drivers/usbip/package.ps1`).
+/// Pinned `usbip-win2` version bundled with MintRemote (`rust/drivers/usbip/package.ps1`).
 pub const EXPECTED_VERSION: &str = "0.9.8.1";
 
 /// Legacy `usbip-win` v1 service and class-filter names known to conflict with `usbip-win2`.
@@ -217,7 +217,7 @@ pub fn diagnose(probe: &UsbipProbe) -> Diagnosis {
             detail: if probe.installer_bundle_present {
                 "Install usbip-win2 to enable USB device forwarding, Steam Deck controllers, and DualSense USB haptics.".into()
             } else {
-                "The bundled usbip-win2 installer is missing from this installation folder. Run the full Rubylight installer to add it.".into()
+                "The bundled usbip-win2 installer is missing from this installation folder. Run the full MintRemote installer to add it.".into()
             },
             fixable: probe.installer_bundle_present,
         });
@@ -243,7 +243,7 @@ pub fn diagnose(probe: &UsbipProbe) -> Diagnosis {
                 if probe.installer_bundle_present {
                     "Repair installs it again."
                 } else {
-                    "Run the complete Rubylight installer to restore the missing components."
+                    "Run the complete MintRemote installer to restore the missing components."
                 }
             ),
             fixable: probe.installer_bundle_present,
@@ -340,7 +340,7 @@ pub fn diagnose(probe: &UsbipProbe) -> Diagnosis {
                 severity: Severity::Warning,
                 title: format!("Older usbip-win2 version installed ({installed})"),
                 detail: format!(
-                    "Rubylight ships usbip-win2 {}. Repair updates the shared driver to the verified release.",
+                    "MintRemote ships usbip-win2 {}. Repair updates the shared driver to the verified release.",
                     probe.expected_version
                 ),
                 fixable: probe.installer_bundle_present,

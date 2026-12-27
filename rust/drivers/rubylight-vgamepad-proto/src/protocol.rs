@@ -4,7 +4,7 @@
 // Ported from Nonary/libvirtualgamepad include/libvirtualgamepad/protocol.h.
 // Adapted for Rubylight by RamazanKara (https://github.com/RamazanKara/Rubylight).
 
-//! Fixed-size `METHOD_BUFFERED` IOCTL ABI shared between the Rubylight host and
+//! Fixed-size `METHOD_BUFFERED` IOCTL ABI shared between the MintRemote host and
 //! the `rubylight_vgamepad` UMDF2 VHF source driver.
 
 /// Wire protocol version. Version 2 widened the feedback event payload to
@@ -22,10 +22,10 @@ pub const DEVICE_INTERFACE_GUID: u128 = 0xb8a3e710_4f2d_4c91_9a18_6e2f5b841a01;
 pub const CONTROLLER_CONTAINER_BASE: u128 = 0x9a2f1c74_6b83_4d51_a70e_351dc6840000;
 
 /// Root-enumerated PnP hardware ID installed by `rubylight_vgamepad.inf`.
-pub const ROOT_HARDWARE_ID: &str = "Root\\RubylightVirtualGamepad";
+pub const ROOT_HARDWARE_ID: &str = "Root\\MintRemoteVirtualGamepad";
 
-/// Prefix for per-slot child InstanceIDs (`RubylightGamepad<n>`).
-pub const INSTANCE_ID_PREFIX: &str = "RubylightGamepad";
+/// Prefix for per-slot child InstanceIDs (`MintRemoteGamepad<n>`).
+pub const INSTANCE_ID_PREFIX: &str = "MintRemoteGamepad";
 
 /// Maximum Steam Settings `(id, lo, hi)` triples carried in one feedback event.
 pub const STEAM_SETTINGS_TRIPLES_MAX: usize = 9;
@@ -434,7 +434,7 @@ pub use vhid_requests::{
     VhidTouchpadSubmitRequest, vhid_key_kind, vhid_mouse_flags, vhid_touchpad_flags,
 };
 
-/// Formats `RubylightGamepad<index>` as a null-terminated UTF-16 buffer for
+/// Formats `MintRemoteGamepad<index>` as a null-terminated UTF-16 buffer for
 /// `VHF_CONFIG.InstanceID` and returns the slice including its trailing NUL.
 pub fn format_instance_id_utf16(index: u32, out: &mut [u16; 32]) -> usize {
     *out = [0u16; 32];

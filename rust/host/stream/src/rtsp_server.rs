@@ -957,7 +957,7 @@ fn encryption_refusal(peer: SocketAddr) -> String {
         ("the internet", "Internet encryption")
     };
     format!(
-        "this PC requires encrypted streams on {network} and this device did not turn encryption on: update its Moonlight app, or set {setting} to Optional (when supported) in the Rubylight console"
+        "this PC requires encrypted streams on {network} and this device did not turn encryption on: update its Moonlight app, or set {setting} to Optional (when supported) in the MintRemote console"
     )
 }
 /// Whether `launch` was already replaced by a newer pending or live session of the same

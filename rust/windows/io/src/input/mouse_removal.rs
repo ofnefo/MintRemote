@@ -12,7 +12,7 @@ const MOUSE_CLASS: &str =
 const FIRMWARE: &str = r"HARDWARE\DESCRIPTION\System\BIOS";
 
 /// One text whatever was left out, under one code, so a stream says it once.
-const WARNING: &str = "VirtualBox Guest Additions on this PC crash Windows when a virtual mouse is removed. On Automatic, Rubylight therefore plugs in no virtual mouse, touchpad or Steam controller. Uninstall Oracle VirtualBox Guest Additions in Windows and restart the PC.";
+const WARNING: &str = "VirtualBox Guest Additions on this PC crash Windows when a virtual mouse is removed. On Automatic, MintRemote therefore plugs in no virtual mouse, touchpad or Steam controller. Uninstall Oracle VirtualBox Guest Additions in Windows and restart the PC.";
 
 fn mouse_filters() -> Vec<String> {
     crate::usbip_doctor::read_multi_sz(MOUSE_CLASS, "UpperFilters").unwrap_or_default()

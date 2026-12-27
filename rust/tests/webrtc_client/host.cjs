@@ -9,7 +9,7 @@ const path = require('node:path');
 const {spawn, execFileSync} = require('node:child_process');
 
 const REAL_SERVERINFO = 'http://127.0.0.1:47989/serverinfo';
-const REAL_LOG = 'C:\\ProgramData\\Butterpollo\\config\\logs\\butterpollo.log';
+const REAL_LOG = 'C:\\ProgramData\\MintRemote\\config\\logs\\butterpollo.log';
 
 function get(url, timeout = 3000) {
   return new Promise((resolve, reject) => {
@@ -54,7 +54,7 @@ const defaults = {
   package: process.env.BUTTERPOLLO_TEST_PACKAGE || 'C:\\src\\butterpollo-release\\dc\\pkg',
   // The console assets, when not the package's: a checkout's rust\web\dist for the console leg.
   assets: process.env.BUTTERPOLLO_TEST_ASSETS || '',
-  task: 'RubylightWebrtcE2eHost',
+  task: 'MintRemoteWebrtcE2eHost',
   port: 48140, webrtcPort: 48545, mediaPort: 48546,
 };
 

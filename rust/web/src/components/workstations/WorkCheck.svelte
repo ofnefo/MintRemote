@@ -1,5 +1,5 @@
 <script lang="ts">
-  // One PC check: what Rubylight found and, where it knows one, the repair.
+  // One PC check: what MintRemote found and, where it knows one, the repair.
   import { settingLink } from '../../lib/quick-switch';
   import { link } from '../../lib/router.svelte';
   import {

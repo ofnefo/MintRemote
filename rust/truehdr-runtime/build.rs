@@ -59,7 +59,7 @@ fn main() {
         "truehdr",
         Some("butterpollo_truehdr.dll"),
         "",
-        "Rubylight NVIDIA image enhancement adapter",
+        "MintRemote NVIDIA image enhancement adapter",
         true,
     );
     embed_resource::compile_for_cdylib(&rc, embed_resource::NONE)

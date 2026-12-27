@@ -111,10 +111,10 @@ impl CopyPriority {
         match self {
             Self::Normal | Self::Highest => None,
             Self::Lowered(Lowered::CardReset) => Some(
-                "The graphics card was reset, so Rubylight will copy pictures at normal priority until it restarts.",
+                "The graphics card was reset, so MintRemote will copy pictures at normal priority until it restarts.",
             ),
             Self::Lowered(Lowered::EncoderStopped) => Some(
-                "The encoder stopped answering, so pictures are copied at normal priority until Rubylight restarts.",
+                "The encoder stopped answering, so pictures are copied at normal priority until MintRemote restarts.",
             ),
         }
     }
@@ -156,16 +156,16 @@ impl Trouble {
     pub fn warning(self) -> &'static str {
         match self {
             Self::NoPicture => {
-                "The virtual display stayed black with D3D12, so it uses D3D11 until Rubylight restarts."
+                "The virtual display stayed black with D3D12, so it uses D3D11 until MintRemote restarts."
             }
             Self::CopyTimeout => {
-                "The virtual display stopped sending pictures with D3D12, so it uses D3D11 until Rubylight restarts."
+                "The virtual display stopped sending pictures with D3D12, so it uses D3D11 until MintRemote restarts."
             }
             Self::DeviceLost => {
-                "The graphics card was reset twice with D3D12, so the virtual display uses D3D11 until Rubylight restarts."
+                "The graphics card was reset twice with D3D12, so the virtual display uses D3D11 until MintRemote restarts."
             }
             Self::SlowCopies => {
-                "This graphics card copies the picture too slowly with D3D12, so the virtual display uses D3D11 until Rubylight restarts."
+                "This graphics card copies the picture too slowly with D3D12, so the virtual display uses D3D11 until MintRemote restarts."
             }
         }
     }
@@ -215,7 +215,7 @@ impl Decision {
             Why::NoCard => "The virtual display uses D3D11: Windows lists no graphics card.".into(),
             Why::OldWindows => "The virtual display uses D3D11: D3D12 needs Windows 11 24H2 or later here.".into(),
             Why::Driver => "The virtual display uses D3D11: the installed display driver does not offer D3D12 on this PC.".into(),
-            Why::OldDriver => "The virtual display uses D3D11: the installed display driver is from an older version of Rubylight.".into(),
+            Why::OldDriver => "The virtual display uses D3D11: the installed display driver is from an older version of MintRemote.".into(),
             Why::Trouble(trouble) => trouble.warning().into(),
         }
     }

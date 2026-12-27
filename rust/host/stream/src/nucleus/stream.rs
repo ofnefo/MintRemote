@@ -359,7 +359,7 @@ pub fn end_without_window(
         return None;
     }
     let end = End::Crashed(format!(
-        "Player {}'s game window did not come back within {} s, so Rubylight closed the game; start the stream again",
+        "Player {}'s game window did not come back within {} s, so MintRemote closed the game; start the stream again",
         seat.slot + 1,
         wait.as_secs()
     ));

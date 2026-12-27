@@ -24,7 +24,7 @@ update: installs one of the published versions in OLD quietly, saves settings, a
     goes back: the old installer refuses while the newer version is there and installs after it,
     with its own drivers, and input arrives through them.
 fresh: runs the portable package as a standard user and as an administrator, installs the
-    candidate on a PC that never had Rubylight, sets the sign-in with `--creds`, and uninstalls it
+    candidate on a PC that never had MintRemote, sets the sign-in with `--creds`, and uninstalls it
     with everything it brought.
 input: before a release, on a real PC that has the candidate installed: only the part that reads
     input back, with XInput, which GitHub's Windows lacks. It installs nothing. It presses F13,
@@ -51,7 +51,7 @@ What a runner cannot show, and this never claims:
 - A real power cut. Setup is killed and the service started again; Windows itself does not restart.
 
 INSTALLED_CHECKS run each time an installation should be whole: after installing, updating and
-repairing. A further check of an installed Rubylight is one more function there.
+repairing. A further check of an installed MintRemote is one more function there.
 """
 import argparse, contextlib, ctypes, hashlib, json, os, pathlib, queue, re, secrets, shutil, subprocess, sys, tempfile
 import threading, time, traceback, urllib.request, zipfile
@@ -74,13 +74,13 @@ OLD = {
 # The workflow's jobs. All of them have to pass.
 PARTS = {'fresh', *(f'update from {old}' for old in OLD)}
 PROFILE = pathlib.Path(os.environ.get('ProgramData', r'C:\ProgramData')) / 'Butterpollo' / 'config'
-INSTALL = pathlib.Path(os.environ.get('ProgramFiles', r'C:\Program Files')) / 'Rubylight'
-PORTABLE = pathlib.Path(r'C:\RubylightPortable')
+INSTALL = pathlib.Path(os.environ.get('ProgramFiles', r'C:\Program Files')) / 'MintRemote'
+PORTABLE = pathlib.Path(r'C:\MintRemotePortable')
 SYSTEM32 = pathlib.Path(os.environ.get('SystemRoot', r'C:\Windows')) / 'System32'
 SERVICE = 'ApolloService'
 PROBE = 'installed_driver_probe.exe'
 HTTP, HTTPS, WEB = 47989, 47984, 47990
-DEVICES = {'gamepad': r'Root\RubylightVirtualGamepad', 'display': r'Root\RubylightVDisplay'}
+DEVICES = {'gamepad': r'Root\MintRemoteVirtualGamepad', 'display': r'Root\MintRemoteVDisplay'}
 INFS = {'gamepad': r'drivers\rubylight-gamepad\rubylight_vgamepad.inf',
         'display': r'drivers\rubylight-display\rubylight_vdisplay.inf'}
 # Saved through the console before the update. vhf_xbox is a choice, not the default.
@@ -91,7 +91,7 @@ EXPECTED_HOST_LOG = (
     # Said only when Windows names no graphics card. 7.9.7 left Intel out of the sentence, so its log does not cover it.
     r'and Windows lists no graphics card with a working driver on this PC\.',
 )
-# 7.9.7's display driver bears the driver kit's version, 10.0.28000, above every Rubylight version.
+# 7.9.7's display driver bears the driver kit's version, 10.0.28000, above every MintRemote version.
 KIT_VERSION = {('7.9.7', 'display')}
 EXPECTED_SETUP_LOG = (
     # taskkill's own answer about a program that does not run.
@@ -140,7 +140,7 @@ def locked_version(text):
 
 
 def driver_publishers(text):
-    """Who signed each installed Rubylight driver package, from `pnputil /enum-drivers`."""
+    """Who signed each installed MintRemote driver package, from `pnputil /enum-drivers`."""
     found = {}
     for block in re.split(r'\n\s*\n', text):
         name = re.search(r'Original Name:\s*rubylight_v(gamepad|display)\.inf', block)
@@ -351,9 +351,9 @@ class StandardUser:
 
 
 def devices():
-    """Rubylight's driver devices: {'gamepad': {instance, status, problem, version}, ...}."""
+    """MintRemote's driver devices: {'gamepad': {instance, status, problem, version}, ...}."""
     found = json.loads(powershell(r'''
-        $all = @(Get-PnpDevice -PresentOnly | Where-Object { $_.HardwareID -like 'Root\Rubylight*' } | ForEach-Object {
+        $all = @(Get-PnpDevice -PresentOnly | Where-Object { $_.HardwareID -like 'Root\MintRemote*' } | ForEach-Object {
             $version = $_ | Get-PnpDeviceProperty -KeyName DEVPKEY_Device_DriverVersion
             [pscustomobject]@{ hardware = [string]@($_.HardwareID)[0]; instance = $_.InstanceId
                 status = [string]$_.Status; problem = [string]$_.Problem; version = [string]$version.Data } })
@@ -373,10 +373,10 @@ def driver_signers(folder, label):
     text = powershell(r'''
         foreach ($name in 'VirtualGamepad', 'VirtualDisplay') {
             "== $name"
-            Get-ItemProperty "HKLM:\SOFTWARE\Rubylight\$name" -ErrorAction SilentlyContinue |
+            Get-ItemProperty "HKLM:\SOFTWARE\MintRemote\$name" -ErrorAction SilentlyContinue |
                 Format-List Installed, LocalSigner, PublisherAdded, Problem | Out-String }
         Get-ChildItem Cert:\LocalMachine\TrustedPublisher, Cert:\LocalMachine\Root |
-            Where-Object { $_.Subject -match 'Rubylight|Kara' } | Format-List PSParentPath, Subject, Issuer, Thumbprint | Out-String''')
+            Where-Object { $_.Subject -match 'MintRemote|Kara' } | Format-List PSParentPath, Subject, Issuer, Thumbprint | Out-String''')
     # pnputil, not Win32_PnPSignedDriver, which still names the old version after an update.
     text += '\n\n'.join(block for block in run(['pnputil', '/enum-drivers']).stdout.split('\n\n') if 'rubylight_' in block)
     (folder / f'signers-{label}.txt').write_text(text, encoding='utf-8')
@@ -1164,7 +1164,7 @@ def fresh(test):
 RAW_INPUT_DEAD = (
     "Windows' gamepad filter may be the reason, not the driver: it gives a controller's reports only to the process "
     'whose number it keeps, and that can be one of a session that has closed. Then no virtual controller reaches Raw '
-    'Input on this PC, with older drivers neither, while XInput still works. Rubylight repairs that at its start and '
+    'Input on this PC, with older drivers neither, while XInput still works. MintRemote repairs that at its start and '
     'before each controller, so its log says whether it could. The check stays failed.')
 
 
@@ -1216,7 +1216,7 @@ def changed_since(base, commit):
 
 
 def passing(query):
-    """The commits of Rubylight Windows' newest runs that passed this test."""
+    """The commits of MintRemote Windows' newest runs that passed this test."""
     # A pull request brings its own workflow, whose jobs could have any name.
     runs = api(f'actions/workflows/rust-windows.yml/runs?status=success&{query}',
                '.workflow_runs[] | select(.event == "push" or .event == "workflow_dispatch") | {id, sha: .head_sha} | tojson')

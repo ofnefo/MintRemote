@@ -407,7 +407,7 @@ pub fn effective_config(h: &Shared, launch: &Launch) -> Result<Config> {
             ("steam-big-picture", "steam_big_picture"),
             ("privacy-curtain-mode", "privacy_curtain_mode"),
             ("privacy-curtain-image", "privacy_curtain_image"),
-            // Saved by Vibepollo and earlier Rubylight apps for RTX HDR;
+            // Saved by Vibepollo and earlier MintRemote apps for RTX HDR;
             // the peak is still what a virtual display reports.
             ("rtx-hdr-peak-brightness", "hdr_peak_brightness"),
             // The app's window in place of a display (app_window.rs).

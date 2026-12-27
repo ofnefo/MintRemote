@@ -195,7 +195,7 @@ fn a_network_share_or_windows_own_program_is_refused_before_it_opens() {
         let why = refused_path(share, windows).unwrap();
         assert!(
             why.ends_with(
-                "is on a network share: Rubylight starts only a game on this PC's own drives"
+                "is on a network share: MintRemote starts only a game on this PC's own drives"
             ),
             "{why}"
         );

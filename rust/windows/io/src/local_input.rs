@@ -58,7 +58,7 @@ use windows::{
 /// Queued re-dispatch of `WM_INPUT_DEVICE_CHANGE` (which Windows sends directly
 /// to the `WndProc` instead of posting to `GetMessageW`).
 const WM_DEVICE_CHANGE_QUEUED: u32 = WM_APP + 1;
-const LOCAL_INPUT_CLASS: PCWSTR = w!("RubylightLocalInput");
+const LOCAL_INPUT_CLASS: PCWSTR = w!("MintRemoteLocalInput");
 
 fn queue_device_change_message(
     hwnd: HWND,
@@ -103,7 +103,7 @@ pub enum RawInputPacket {
         /// True when `RAWINPUTHEADER::hDevice` is non-null/valid (not `SendInput`).
         has_device: bool,
         /// True when `hDevice` resolved to a local physical device (neither
-        /// `SendInput` nor one of Rubylight's own virtual HID devices).
+        /// `SendInput` nor one of MintRemote's own virtual HID devices).
         is_local_device: bool,
         button_flags: u16,
         last_x: i32,
@@ -114,7 +114,7 @@ pub enum RawInputPacket {
         /// True when `RAWINPUTHEADER::hDevice` is non-null/valid (not `SendInput`).
         has_device: bool,
         /// True when `hDevice` resolved to a local physical device (neither
-        /// `SendInput` nor one of Rubylight's own virtual HID devices).
+        /// `SendInput` nor one of MintRemote's own virtual HID devices).
         is_local_device: bool,
         vkey: u16,
         flags: u16,
@@ -123,7 +123,7 @@ pub enum RawInputPacket {
     /// A report of a touch screen or pen. What it says depends on the device.
     Digitizer {
         /// True when `hDevice` resolved to a local physical device (not one of
-        /// Rubylight's own virtual HID devices).
+        /// MintRemote's own virtual HID devices).
         is_local_device: bool,
     },
 }
@@ -751,7 +751,7 @@ fn start_windows_hub_runner(
             let window = CreateWindowExW(
                 WINDOW_EX_STYLE(0),
                 LOCAL_INPUT_CLASS,
-                w!("Rubylight local input"),
+                w!("MintRemote local input"),
                 WINDOW_STYLE(0),
                 0,
                 0,

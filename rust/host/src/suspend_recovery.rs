@@ -12,7 +12,7 @@ fn report(title: &str, recovery: &Recovery) {
     if !recovery.resumed.is_empty() {
         tracing::warn!(
             processes = recovery.resumed.join(", "),
-            "quick_suspend_recovered: Rubylight stopped while {game} was suspended; the game was resumed"
+            "quick_suspend_recovered: MintRemote stopped while {game} was suspended; the game was resumed"
         );
     }
     for (record, error) in &recovery.failed {
@@ -82,7 +82,7 @@ mod tests {
             "--quick-suspend-watch",
             "4100",
             "--config-dir",
-            r"C:\ProgramData\Butterpollo\config",
+            r"C:\ProgramData\MintRemote\config",
         ])
         .unwrap();
         assert_eq!(args.quick_suspend_watch, Some(4100));

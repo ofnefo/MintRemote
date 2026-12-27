@@ -4,7 +4,7 @@ use super::*;
 
 pub(super) fn stream_status() -> Result<String> {
     let log =
-        match std::fs::read_to_string(r"C:\ProgramData\Butterpollo\config\logs\butterpollo.log") {
+        match std::fs::read_to_string(r"C:\ProgramData\MintRemote\config\logs\butterpollo.log") {
             Ok(log) => log,
             Err(error) if error.kind() == std::io::ErrorKind::NotFound => {
                 return Ok("installed host log absent; stream activity unknown".into());

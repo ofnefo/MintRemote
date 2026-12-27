@@ -57,7 +57,7 @@ pub(super) fn input(p: &mut ControlPeer, event: &mut input::Input, negotiated: b
             let (scoped, bound) = p.ps_speaker.arrival(*id, *kind, *capabilities, negotiated);
             *capabilities = scoped;
             if bound {
-                // The controller plays speaker blocks: Rubylight's USB controller audio state
+                // The controller plays speaker blocks: MintRemote's USB controller audio state
                 // a client may have set for the slot no longer applies to it.
                 p.controller_audio[usize::from(*id)] = 0;
                 p.ps_speaker_status_at = None;
@@ -68,7 +68,7 @@ pub(super) fn input(p: &mut ControlPeer, event: &mut input::Input, negotiated: b
     }
 }
 
-/// Tells the virtual DualSense of each bound controller to play its speaker, as a Rubylight
+/// Tells the virtual DualSense of each bound controller to play its speaker, as a MintRemote
 /// client's 0x5535 status does, within the host's controller speaker policy.
 pub(super) fn offer_status(h: &Shared, p: &mut ControlPeer, s: &Session) {
     if !s.launch.client.allows(1 << 8) || !h.device_guests.admits(s, 1 << 8) {

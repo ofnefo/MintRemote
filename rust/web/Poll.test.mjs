@@ -13,7 +13,7 @@ test('polled requests say so, so a page left open does not keep the PC awake', a
   globalThis.document = { visibilityState: 'visible' };
   const seen = [];
   globalThis.fetch = async (path, init) => {
-    seen.push({ path, poll: init.headers['X-Rubylight-Poll'] ?? null });
+    seen.push({ path, poll: init.headers['X-MintRemote-Poll'] ?? null });
     return new Response('{"status":true}', { status: 200 });
   };
   try {

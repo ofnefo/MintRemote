@@ -185,7 +185,7 @@ fn startup_failure_restores_files_before_restarting_the_previous_host() -> Resul
 #[test]
 fn an_update_and_its_rollback_leave_rubylights_files_locked_beside_others() -> Result<()> {
     // Somebody installed straight into D:\Games, which every user may change: a file made there
-    // is open to all, and SYSTEM runs some of Rubylight's.
+    // is open to all, and SYSTEM runs some of MintRemote's.
     if !system::elevated() {
         return Ok(());
     }
@@ -540,11 +540,11 @@ fn an_update_that_stops_early_records_why_unless_a_backup_is_pending() -> Result
     let root = tempfile::tempdir()?;
     let result = root.path().join("update-result.json");
     let error = anyhow::anyhow!("D:\\Games must be owned by Administrators")
-        .context("Rubylight cannot be updated in D:\\Games\\Rubylight");
+        .context("MintRemote cannot be updated in D:\\Games\\MintRemote");
     let read =
         || -> Result<serde_json::Value> { Ok(serde_json::from_slice(&std::fs::read(&result)?)?) };
     let failed = json!({"version":env!("CARGO_PKG_VERSION"),"phase":"failed",
-        "error":"Rubylight cannot be updated in D:\\Games\\Rubylight: D:\\Games must be owned by Administrators"});
+        "error":"MintRemote cannot be updated in D:\\Games\\MintRemote: D:\\Games must be owned by Administrators"});
     // No record yet, and the one the host writes before it starts setup.
     refuse(&result, &error)?;
     assert_eq!(read()?, failed);
@@ -576,7 +576,7 @@ fn an_update_that_waited_leaves_a_finished_install_alone() -> Result<()> {
     let result = root.path().join("update-result.json");
     let hour = Duration::from_secs(3600);
     let started = std::time::SystemTime::now() - hour;
-    let error = anyhow::anyhow!("Another Rubylight setup is running on this PC.");
+    let error = anyhow::anyhow!("Another MintRemote setup is running on this PC.");
     assert!(!installed_meanwhile(root.path(), started), "no record");
     let version = env!("CARGO_PKG_VERSION");
     for (record, done) in [
@@ -711,7 +711,7 @@ fn a_pc_without_an_encoding_gpu_is_recorded_as_a_failed_update() -> Result<()> {
 fn a_complete_installation_replaces_the_record_of_a_failed_update() -> Result<()> {
     let root = tempfile::tempdir()?;
     let result = root.path().join("update-result.json");
-    let failed = json!({"version":"2.2.22","phase":"failed","error":"Rubylight cannot be updated"});
+    let failed = json!({"version":"2.2.22","phase":"failed","error":"MintRemote cannot be updated"});
     write_record(&result, &failed)?;
     {
         let _other = open_lock(root.path())?;

@@ -211,7 +211,7 @@ pub(super) struct Texture {
 pub(crate) struct Lease {
     pub(super) slot: usize,
     pub(super) back: Back,
-    /// The WGC helper hears of a returned slot through these. Rubylight's
+    /// The WGC helper hears of a returned slot through these. MintRemote's
     /// display driver needs no word: it finds the slot free by its mutex or
     /// its state word.
     pub(super) notify: Option<Notify>,
@@ -226,7 +226,7 @@ pub(super) enum Back {
 /// The helper's returned slots, and the capture worker's wake.
 type Notify = (Arc<Mutex<Vec<usize>>>, Arc<crate::timing::Signal>);
 impl Lease {
-    /// A fence-ring slot of Rubylight's display driver.
+    /// A fence-ring slot of MintRemote's display driver.
     pub(in crate::capture) fn fenced(slot: usize, lent: super::idd_push::Lent) -> Self {
         Self {
             slot,

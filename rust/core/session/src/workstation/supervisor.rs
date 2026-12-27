@@ -395,7 +395,7 @@ impl AccountKey {
     pub fn from_verified_pair(console: &str, worker: &str) -> Result<Self> {
         require(!console.trim().is_empty() && console == worker)?;
         Ok(Self::derive(
-            b"Rubylight.Workstation.WindowsAccount.v1\0",
+            b"MintRemote.Workstation.WindowsAccount.v1\0",
             console.as_bytes(),
             "native child session",
             r"WinSta0\Default",
@@ -406,7 +406,7 @@ impl AccountKey {
     pub fn from_unix_pair(console: u32, worker: u32) -> Result<Self> {
         require(console == worker && !matches!(console, 0 | u32::MAX))?;
         Ok(Self::derive(
-            b"Rubylight.Workstation.UnixAccount.v1\0",
+            b"MintRemote.Workstation.UnixAccount.v1\0",
             &console.to_be_bytes(),
             "Linux private session",
             "X11",

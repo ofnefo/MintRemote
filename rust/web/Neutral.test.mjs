@@ -47,10 +47,10 @@ test('no console text names the co-op helper’s project', () => {
 test('the host’s reasons read the same without the name', () => {
   const said = [
     ['Nucleus Co-op is running Portal 2: end that session first, then choose the folder', 'The co-op helper is running Portal 2: end that session first, then choose the folder'],
-    ['Rubylight doesn\'t run Nucleus Co-op from D:\\Downloads', 'Rubylight doesn\'t run the co-op helper from D:\\Downloads'],
+    ['MintRemote doesn\'t run Nucleus Co-op from D:\\Downloads', 'MintRemote doesn\'t run the co-op helper from D:\\Downloads'],
     [
-      'Nucleus Co-op sessions need the host to run as the Rubylight Windows service, which starts Nucleus Co-op as the signed-in user',
-      'Co-op sessions need the host to run as the Rubylight Windows service, which starts the co-op helper as the signed-in user',
+      'Nucleus Co-op sessions need the host to run as the MintRemote Windows service, which starts Nucleus Co-op as the signed-in user',
+      'Co-op sessions need the host to run as the MintRemote Windows service, which starts the co-op helper as the signed-in user',
     ],
     ['No Nucleus Co-op handler for other.exe: add one in Nucleus Co-op\'s handler hub', 'No co-op handler for other.exe: add one in the co-op helper\'s handler hub'],
     ['Saving the Nucleus Co-op folder failed: disk full', 'Saving the co-op helper folder failed: disk full'],

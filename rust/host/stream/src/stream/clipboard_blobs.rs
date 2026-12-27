@@ -1318,7 +1318,7 @@ mod tests {
             let path = windows::core::HSTRING::from(folder);
             let registration = CF_SYNC_REGISTRATION {
                 StructSize: size_of::<CF_SYNC_REGISTRATION>() as u32,
-                ProviderName: windows::core::w!("Rubylight test"),
+                ProviderName: windows::core::w!("MintRemote test"),
                 ProviderVersion: windows::core::w!("1"),
                 ProviderId: windows::core::GUID::from_u128(
                     0x5c1d_7c52_08d1_4a5c_9d3a_6a1f_7ce0_2b11,

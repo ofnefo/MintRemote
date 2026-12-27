@@ -119,7 +119,7 @@ pub fn rate_bps_following_client(
 
 /// Granted client UDP receive buffers at or above this size (1 MiB) fit full
 /// 4K60 keyframes without overflowing and receive zero throttling or added
-/// latency (Rubylight#144). Smaller buffers (`< 1024 KiB`, e.g. 256 KiB Android
+/// latency (MintRemote#144). Smaller buffers (`< 1024 KiB`, e.g. 256 KiB Android
 /// TV boxes in `nightjar#268`) remain shaped to avoid socket-queue drops.
 pub const SMALL_RECV_BUF_THRESHOLD_KIB: u32 = 1024;
 

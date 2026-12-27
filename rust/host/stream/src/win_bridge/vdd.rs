@@ -1,4 +1,4 @@
-//! The Rubylight display driver on Windows as its frame push capture sees it.
+//! The MintRemote display driver on Windows as its frame push capture sees it.
 use anyhow::Result;
 use butterpollo_media_policy::display_swap_chain;
 use butterpollo_win_display::display;

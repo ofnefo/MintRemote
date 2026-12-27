@@ -11,7 +11,7 @@ fn main() {
         "rubylight-mcp",
         Some("rubylight-mcp.exe"),
         "",
-        "Rubylight MCP server",
+        "MintRemote MCP server",
         false,
     );
     embed_resource::compile_for(&rc, ["rubylight-mcp"], embed_resource::NONE)

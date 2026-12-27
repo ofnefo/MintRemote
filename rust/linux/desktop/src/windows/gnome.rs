@@ -33,7 +33,7 @@ pub(super) fn read() -> Result<Vec<Window>> {
             "ListWindows",
             &(),
         )
-        .context("the Rubylight Windows extension is unavailable in GNOME Shell")?
+        .context("the MintRemote Windows extension is unavailable in GNOME Shell")?
         .body()
         .deserialize()?;
     rows.into_iter()

@@ -1,5 +1,5 @@
 //! One Xbox 360 pad for one Windows session: the controller of a background
-//! game. Rubylight's own driver keeps every other session's programs from
+//! game. MintRemote's own driver keeps every other session's programs from
 //! opening it, so a pad of any other driver can't take its place.
 
 use super::{gamepad_backend, xinput_pad};
@@ -265,7 +265,7 @@ mod tests {
             assert!(!ours(&path(foreign)), "{foreign}");
             assert_eq!(owner(&path(foreign)), Some(Owner::Foreign), "{foreign}");
         }
-        let own = r"\\?\SWD#RubylightXInput#Pad0#{ec87f1e3-c13b-4100-b5f7-8b84d54260cb}";
+        let own = r"\\?\SWD#MintRemoteXInput#Pad0#{ec87f1e3-c13b-4100-b5f7-8b84d54260cb}";
         assert!(ours(&path(own)));
         assert!(!ours(&path(own)[..60]), "not terminated");
     }

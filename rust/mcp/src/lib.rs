@@ -1,11 +1,11 @@
-//! Standalone dual-mode MCP server (`rubylight-mcp`) for Rubylight Host and
+//! Standalone dual-mode MCP server (`rubylight-mcp`) for MintRemote Host and
 //! Nightjar Desktop.
 //!
 //! Exposes Profile A (`computer-use`, 9 tools) by default and opts into
 //! Profile B (`diagnostics`, 8 additional `dev_*` tools) only when `--dev` is
 //! explicitly enabled. `--troubleshoot` serves the AI troubleshooting tools
 //! instead of either ([`troubleshoot`]). Communicates with the running Nightjar Desktop or
-//! Rubylight Host bridge over bounded localhost IPC using the shared
+//! MintRemote Host bridge over bounded localhost IPC using the shared
 //! [`rubylight_native_api::mcp_ipc`] wire protocol.
 
 pub mod http;
@@ -29,5 +29,5 @@ pub use process::{
     ISOLATED_PORT_MAX, ISOLATED_PORT_MIN, ManagedProcess, ProcessAction, ProcessIdentity,
     ProcessManager, RunManifest,
 };
-pub use tools::{RubylightMcpServer, poll_interval_for_rate_limit};
+pub use tools::{MintRemoteMcpServer, poll_interval_for_rate_limit};
 pub use troubleshoot::TroubleshootServer;

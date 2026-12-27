@@ -197,7 +197,7 @@ pub fn restore(layers: &mut dyn Layers, snapshot: &Snapshot) -> Result<usize> {
 /// The file in Nucleus' `folder` that keeps `user`'s values until they are
 /// restored.
 fn journal(folder: &Path, user: &str) -> PathBuf {
-    folder.join(format!("Rubylight-layers-{user}.json"))
+    folder.join(format!("MintRemote-layers-{user}.json"))
 }
 
 /// Write `snapshot` to `journal` whole: a temporary file, on the disk before
@@ -238,7 +238,7 @@ struct Locks {
 }
 
 impl Locks {
-    /// `%ProgramData%\Butterpollo\nucleus-locks`.
+    /// `%ProgramData%\MintRemote\nucleus-locks`.
     #[cfg(not(test))]
     fn installed() -> Self {
         Self::administrators(butterpollo_session::paths::data_root().join(LOCK_FOLDER))
@@ -301,14 +301,14 @@ impl Locks {
             .with_context(|| format!("reading {}", folder.display()))?;
         anyhow::ensure!(
             metadata.file_attributes() & REPARSE_POINT == 0,
-            "{} is a link to elsewhere, not Rubylight's folder, so Rubylight starts no co-op session: delete it",
+            "{} is a link to elsewhere, not MintRemote's folder, so MintRemote starts no co-op session: delete it",
             folder.display()
         );
         let owner = crate::process::open_file_owner(&open)
             .with_context(|| format!("reading the owner of {}", folder.display()))?;
         anyhow::ensure!(
             self.owners.contains(&owner),
-            "{} is owned by {owner}, not by SYSTEM or Administrators, so another program may hold or replace its locks; Rubylight starts no co-op session until it is deleted",
+            "{} is owned by {owner}, not by SYSTEM or Administrators, so another program may hold or replace its locks; MintRemote starts no co-op session until it is deleted",
             folder.display()
         );
         // Also repairs the permissions of a lock file there already on the first pass.
@@ -335,7 +335,7 @@ impl Locks {
             .with_context(|| format!("reading {}", path.display()))?;
         anyhow::ensure!(
             metadata.is_file() && metadata.file_attributes() & REPARSE_POINT == 0,
-            "{} is a link or not a file, not Rubylight's lock, so Rubylight starts no co-op session: delete it",
+            "{} is a link or not a file, not MintRemote's lock, so MintRemote starts no co-op session: delete it",
             path.display()
         );
         drop(open);
@@ -365,7 +365,7 @@ impl Lock {
     pub(super) fn take(journal: &Path, wait: Duration) -> Result<Self> {
         Self::acquire(&Locks::installed(), journal, wait)?.with_context(|| {
             format!(
-                "{} stays in use: a co-op session or the Rubylight service is putting back the settings it keeps. Start the stream again once that session ends",
+                "{} stays in use: a co-op session or the MintRemote service is putting back the settings it keeps. Start the stream again once that session ends",
                 journal.display()
             )
         })
@@ -624,7 +624,7 @@ fn leave_with(
     }
     if let Some(left) = waiting(folder)?.first() {
         anyhow::bail!(
-            "{} keeps the compatibility settings a co-op session changed for another Windows account: sign in to this PC as that account, so Rubylight puts them back, then choose the folder again",
+            "{} keeps the compatibility settings a co-op session changed for another Windows account: sign in to this PC as that account, so MintRemote puts them back, then choose the folder again",
             left.display()
         );
     }
@@ -641,7 +641,7 @@ fn waiting(folder: &Path) -> Result<Vec<PathBuf>> {
             .with_context(|| format!("listing {}", folder.display()))?
             .path();
         let name = path.file_name().unwrap_or_default().to_string_lossy();
-        if name.starts_with("Rubylight-layers-") && name.ends_with(".json") {
+        if name.starts_with("MintRemote-layers-") && name.ends_with(".json") {
             files.push(path);
         }
     }
@@ -682,7 +682,7 @@ mod lock_retry_tests {
             create: create_test_dir,
             restrict: count_restrict,
         };
-        let journal = dir.path().join("Rubylight-layers-S-1-5-21-7.json");
+        let journal = dir.path().join("MintRemote-layers-S-1-5-21-7.json");
         let held = locks.open(&journal, false).unwrap().unwrap();
         let releaser = std::thread::spawn(move || {
             std::thread::sleep(Duration::from_millis(130));

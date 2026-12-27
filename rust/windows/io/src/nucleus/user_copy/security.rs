@@ -39,7 +39,7 @@ pub(super) fn hold_with(
         })
         .with_context(|| {
             format!(
-                "{} is not a program file Rubylight starts the co-op helper from: start the stream again, which copies it again",
+                "{} is not a program file MintRemote starts the co-op helper from: start the stream again, which copies it again",
                 program.display()
             )
         })?;
@@ -171,7 +171,7 @@ pub(super) fn verdict(
 ) -> Result<()> {
     let refused = |why: String| {
         anyhow::anyhow!(
-            "{why}, so Rubylight doesn't use it for the co-op helper: an administrator of this PC can delete {}, then start the stream again",
+            "{why}, so MintRemote doesn't use it for the co-op helper: an administrator of this PC can delete {}, then start the stream again",
             path.display()
         )
     };

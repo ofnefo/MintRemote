@@ -256,7 +256,7 @@ pub fn allowed(codecs: u32, config: &butterpollo_config::config::Config) -> u32 
 pub fn turned_off_reason(codec: u8) -> String {
     let name = if codec == 2 { "AV1" } else { "HEVC" };
     format!(
-        "{name} is turned off for this device or game in the PC's settings. Set the device's codec to Automatic, or turn {name} on again in the Rubylight console."
+        "{name} is turned off for this device or game in the PC's settings. Set the device's codec to Automatic, or turn {name} on again in the MintRemote console."
     )
 }
 
@@ -363,7 +363,7 @@ pub fn explain_with_backend(
         Outcome::LeftOut => (
             Cause::Disabled,
             format!(
-                "{} is left out because the graphics driver crashed with it. Update the graphics driver, or choose Try again in the Rubylight console.",
+                "{} is left out because the graphics driver crashed with it. Update the graphics driver, or choose Try again in the MintRemote console.",
                 codec.label()
             ),
         ),

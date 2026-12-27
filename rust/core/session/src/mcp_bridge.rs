@@ -3,7 +3,7 @@
 //! Connects the localhost MCP wire protocol (`rubylight_native_api::mcp_ipc`) to an
 //! abstract [`HostMcpBackend`] so the exact same guardrail state machine, profile
 //! separation, audit redaction, panic kill-switch, and stuck-key release logic runs
-//! in Linux unit/E2E tests and inside the Windows Rubylight host runtime without
+//! in Linux unit/E2E tests and inside the Windows MintRemote host runtime without
 //! pulling in `rmcp` or transport dependencies.
 
 use std::collections::{BTreeMap, BTreeSet};

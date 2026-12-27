@@ -19,7 +19,7 @@ def patch(folder: Path) -> None:
     for original, changed in (
         # Library snapshots keep their default action and the filePlay flag.
         (b"# Best-effort extraction of primary play action",
-         b"# Rubylight 2026-12-26: distinguish Play from a fallback utility.\r\n  $filePlay = $false"),
+         b"# MintRemote 2026-12-26: distinguish Play from a fallback utility.\r\n  $filePlay = $false"),
         (b"if ($play.WorkingDir) { $workDir = $play.WorkingDir }",
          b"if ($play.WorkingDir) { $workDir = $play.WorkingDir }\r\n"
          b"        $filePlay = [bool]($play.IsPlayAction -and $play.Type -eq 'File')"),
@@ -54,7 +54,7 @@ def patch(folder: Path) -> None:
         if source.count(marker) != 1:
             raise ValueError("unexpected Playnite connector runspaces")
         source = source.replace(marker, marker + setter +
-                                b"('RubylightPlayActions', $global:RubylightPlayActions)")
+                                b"('MintRemotePlayActions', $global:MintRemotePlayActions)")
     if version.splitlines().count(b"Version: 0.4.14") != 1:
         raise ValueError("unexpected Playnite connector version")
     module.write_bytes(source)

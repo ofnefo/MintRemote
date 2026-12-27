@@ -405,7 +405,7 @@ fn apply_turns_wake_on_for_the_adapters_device_only_and_reports_each_failure() -
     Ok(())
 }
 
-/// A scratch key under HKCU\Software\Rubylight\Tests, deleted when dropped.
+/// A scratch key under HKCU\Software\MintRemote\Tests, deleted when dropped.
 struct Scratch(Key, Vec<u16>);
 
 impl Drop for Scratch {
@@ -422,7 +422,7 @@ fn scratch() -> Scratch {
         HKEY, HKEY_CURRENT_USER, KEY_ALL_ACCESS, REG_OPTION_VOLATILE, RegCreateKeyExW,
     };
     let path = to_wide(&format!(
-        r"Software\Rubylight\Tests\wake-{}",
+        r"Software\MintRemote\Tests\wake-{}",
         std::process::id()
     ));
     let mut key = HKEY::default();

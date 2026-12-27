@@ -70,7 +70,7 @@ fn identity(definition: &ProfileDefinition, slot: u32) -> (u16, &'static str, St
         Profile::SwitchJoyConLeft => "Joy-Con (L)",
         Profile::SwitchJoyConRight => "Joy-Con (R)",
         Profile::SteamController => "Valve Software Steam Controller",
-        _ => "Rubylight Controller",
+        _ => "MintRemote Controller",
     };
     // Joy-Cons only exist on Bluetooth.
     let bus = match definition.id {

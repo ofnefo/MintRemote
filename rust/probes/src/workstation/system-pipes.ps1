@@ -21,7 +21,7 @@ if ($PSCmdlet.ParameterSetName -eq 'Build') {
     $TestBinary = $bins[0]
     $Sha256 = (Get-FileHash -LiteralPath $TestBinary).Hash
 }
-$name = 'Rubylight-PipeTest-' + [guid]::NewGuid().ToString('N')
+$name = 'MintRemote-PipeTest-' + [guid]::NewGuid().ToString('N')
 $dir = Join-Path ([Environment]::GetFolderPath('ProgramFiles')) $name
 $exe = Join-Path $dir 'io-test.exe'
 $registered = $false

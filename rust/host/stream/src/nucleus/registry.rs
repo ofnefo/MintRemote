@@ -219,7 +219,7 @@ impl Registry {
         Install::of(configured, self.pc().installed(configured))
     }
 
-    /// What the console says while the copy an earlier Rubylight installed
+    /// What the console says while the copy an earlier MintRemote installed
     /// runs instead of the folder `configured` names ([`Pc::instead`]).
     pub fn notice(&self, configured: &str) -> Option<String> {
         self.pc().instead(configured).map(|(_, notice)| notice)
@@ -227,7 +227,7 @@ impl Registry {
 
     /// The Nucleus folder a launch runs: refused with the reason when none
     /// is set up, or the folder chosen is one Nucleus Co-op can't run from.
-    /// Rubylight installs nothing itself.
+    /// MintRemote installs nothing itself.
     fn folder(&self, pc: &dyn Pc, configured: &str) -> Result<PathBuf, Refusal> {
         match pc.installed(configured) {
             Ok(Some(folder)) => Ok(folder),
@@ -240,7 +240,7 @@ impl Registry {
 
     /// The console's Choose folder: `path` checked as a launch would check
     /// it, so a folder Nucleus Co-op can't run from is refused before it is
-    /// saved, as is one only the copy an earlier Rubylight installed would
+    /// saved, as is one only the copy an earlier MintRemote installed would
     /// stand in for ([`Pc::instead`]).
     pub fn check_folder(&self, path: &str) -> Result<Install, Refusal> {
         let pc = self.pc();
@@ -398,7 +398,7 @@ impl Registry {
     /// token, which hub handlers, co-op and games that need administrator
     /// rights run with, or why not: for the console, read again once
     /// [`OWN_STATUS_TTL`] passed, so its poll asks Windows once a minute.
-    /// None when Rubylight could not tell (nobody signed in yet), asked
+    /// None when MintRemote could not tell (nobody signed in yet), asked
     /// again at the next poll.
     pub fn account(&self) -> Option<Account> {
         let mut kept = self.account.lock().unwrap_or_else(PoisonError::into_inner);
@@ -555,7 +555,7 @@ impl Registry {
     }
 
     /// [`own_status`] for the console, read again once [`OWN_STATUS_TTL`]
-    /// passed or the .exe changed; one Rubylight could not tell is read
+    /// passed or the .exe changed; one MintRemote could not tell is read
     /// again at once. The path is checked before anything opens it, and
     /// nothing else waits while the answer is worked out.
     fn own_status(&self, app: &App) -> Result<Option<Run>, Missing> {

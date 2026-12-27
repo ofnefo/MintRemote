@@ -1,6 +1,6 @@
 include!("../assets/version_info.rs");
 
-// The Rubylight icon (rust/assets/butterpollo.ico) and version information
+// The MintRemote icon (rust/assets/butterpollo.ico) and version information
 // with the service's own version, not the release's (Cargo.toml). The link
 // leaves out the time stamp, so the same sources give the same file.
 fn main() {
@@ -22,7 +22,7 @@ fn main() {
         "butterpollo-service",
         Some("butterpollo-service.exe"),
         &icon,
-        "Rubylight service",
+        "MintRemote service",
         false,
         env!("CARGO_PKG_VERSION"),
     );

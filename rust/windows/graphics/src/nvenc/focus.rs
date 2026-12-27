@@ -6,7 +6,7 @@ pub(super) use butterpollo_media_policy::encoder_focus::feedback::probe_verdict;
 
 /// A map's mode belongs to the session's first configuration, as in OBS. With
 /// the mode switched on by a reconfigure, one PC's driver crashed around the
-/// first pictures with a map (Rubylight #340): likely the cause, not proven
+/// first pictures with a map (MintRemote #340): likely the cause, not proven
 /// (docs/nvenc.md, "Encoder focus").
 pub(super) const NO_MAP_SESSION: &str =
     "encoder focus: this NVENC session was opened without the QP delta map";

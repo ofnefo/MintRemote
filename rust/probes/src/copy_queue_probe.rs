@@ -2,7 +2,7 @@
 //! nothing else running and beside a heavy game? It compares a D3D12 copy, compute and 3D queue
 //! and D3D11, for the pictures of a 1440p, a 4K and a 4K HDR display at 120 a second.
 //!
-//! For a double click: it needs no administrator rights, no display driver and no Rubylight,
+//! For a double click: it needs no administrator rights, no display driver and no MintRemote,
 //! changes nothing on the PC, takes a minute and a half and says its result in plain
 //! words and in one line to paste. Issues #256 and #370 are why it exists. Not packaged.
 //!
@@ -382,7 +382,7 @@ mod windows_main {
     }
 
     fn test(options: &Options, step: &mut String, pc: &mut String) -> Result<Report> {
-        println!("Copy test for Rubylight's virtual display");
+        println!("Copy test for MintRemote's virtual display");
         println!("Please close games and videos. Your screen may stutter in the second half.");
         println!("The test changes nothing on this PC and sends nothing.\n");
         let cards = gpu::cards()?;

@@ -226,7 +226,7 @@
     const name = savedName || draft.app.name.trim() || 'this app';
     const ok = await confirm({
       title: `Discard changes to ${name}?`,
-      message: `Your unsaved edits to ${name} are lost. Rubylight keeps ${name} as it is saved now.`,
+      message: `Your unsaved edits to ${name} are lost. MintRemote keeps ${name} as it is saved now.`,
       confirm: 'Discard',
       danger: true,
     });
@@ -647,7 +647,7 @@
               {draft}
               key="exit-timeout"
               label="App shutdown timeout"
-              hint="Seconds the app gets to exit cleanly before Rubylight forces it closed (0 to 300; 0 closes immediately). Empty uses the default in Settings › Games › App behavior."
+              hint="Seconds the app gets to exit cleanly before MintRemote forces it closed (0 to 300; 0 closes immediately). Empty uses the default in Settings › Games › App behavior."
               placeholder="Default"
               unit="s"
             />

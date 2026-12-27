@@ -27,9 +27,9 @@ use windows::{
     core::{PCWSTR, w},
 };
 
-const NAMESPACE: PCWSTR = w!("RubylightSetup");
-const LOCK: PCWSTR = w!("RubylightSetup\\Lock");
-const EARLIER: PCWSTR = w!("Global\\RubylightSetup");
+const NAMESPACE: PCWSTR = w!("MintRemoteSetup");
+const LOCK: PCWSTR = w!("MintRemoteSetup\\Lock");
+const EARLIER: PCWSTR = w!("Global\\MintRemoteSetup");
 
 /// Whether `error` means another setup holds the setup-wide lock:
 /// `ERROR_SHARING_VIOLATION` (32) from [`try_setup_lock`], or
@@ -263,7 +263,7 @@ mod tests {
     #[test]
     fn another_object_with_the_earlier_name_does_not_stop_setup() -> anyhow::Result<()> {
         use windows::{Win32::System::Threading::CreateEventW, core::HSTRING};
-        let name = HSTRING::from(format!("Local\\RubylightSetupTest-{}", std::process::id()));
+        let name = HSTRING::from(format!("Local\\MintRemoteSetupTest-{}", std::process::id()));
         let name = PCWSTR(name.as_ptr());
         // SAFETY: the name is NUL-terminated and outlives the call.
         let _event = Mutex(unsafe { CreateEventW(None, false, false, name)? });
@@ -277,7 +277,7 @@ mod tests {
     #[test]
     fn one_of_the_two_locks_is_enough() -> anyhow::Result<()> {
         use windows::core::HSTRING;
-        let name = HSTRING::from(format!("Local\\RubylightSetupOne-{}", std::process::id()));
+        let name = HSTRING::from(format!("Local\\MintRemoteSetupOne-{}", std::process::id()));
         // SAFETY: the name is NUL-terminated and outlives the call.
         let hold = || Mutex(unsafe { CreateMutexW(None, false, &name)? }).hold();
         let error = Error::from_raw_os_error;

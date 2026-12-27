@@ -377,7 +377,7 @@ impl Policy {
             wgc if wgc == "wgcc" => "wgc".to_owned(),
             // Common Desktop Duplication alias ("Desktop Duplication API").
             dda if dda == "dda" => "ddx".to_owned(),
-            // `idd-push`: frames pushed by Rubylight's own virtual display driver.
+            // `idd-push`: frames pushed by MintRemote's own virtual display driver.
             // `amd`: AMD Direct Capture, the Radeon driver's presented surface.
             known
                 if matches!(

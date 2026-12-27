@@ -206,7 +206,7 @@ fn a_drive_swapped_under_the_same_letter_or_on_usb_is_refused() {
         assert!(
             error
                 .to_string()
-                .contains("isn't the one Rubylight first checked it on"),
+                .contains("isn't the one MintRemote first checked it on"),
             "{error}"
         );
         // The status the console shows says so too.
@@ -339,7 +339,7 @@ fn another_release_chosen_falls_back_to_the_earlier_install_with_a_notice() {
     assert!(notice.contains("isn't version 2.4.2"), "{notice}");
     assert!(
         notice.contains(&format!(
-            "Until then Rubylight runs the co-op helper 2.4.2 an earlier Rubylight installed, in {}",
+            "Until then MintRemote runs the co-op helper 2.4.2 an earlier MintRemote installed, in {}",
             pinned::folder(&data).display()
         )),
         "{notice}"

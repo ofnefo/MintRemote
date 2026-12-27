@@ -149,7 +149,7 @@ const LINES: &[(&str, &str)] = &[
     ),
     (
         "virtual_display_driver",
-        "2026-10-17T10:00:01.000000Z ERROR butterpollo::nvhttp: Moonlight session launch failed error=the Rubylight display driver speaks protocol 3, this host 4; reinstall Rubylight app_id=1 resume=false",
+        "2026-10-17T10:00:01.000000Z ERROR butterpollo::nvhttp: Moonlight session launch failed error=the MintRemote display driver speaks protocol 3, this host 4; reinstall MintRemote app_id=1 resume=false",
     ),
     (
         "virtual_display_mode",
@@ -177,11 +177,11 @@ const LINES: &[(&str, &str)] = &[
     ),
     (
         "virtual_gamepad_driver",
-        "2026-11-20T10:00:01.000000Z  WARN butterpollo_session::session::warnings: Rubylight Virtual Gamepad stopped (Code 43; Not data available (0x80070103)); Rubylight is restarting it while keyboard and mouse remain available. code=\"input_gamepad\"",
+        "2026-11-20T10:00:01.000000Z  WARN butterpollo_session::session::warnings: MintRemote Virtual Gamepad stopped (Code 43; Not data available (0x80070103)); MintRemote is restarting it while keyboard and mouse remain available. code=\"input_gamepad\"",
     ),
     (
         "virtual_gamepad_driver",
-        "2026-11-20T10:00:02.000000Z  WARN butterpollo_win_io::input::gamepad_backend::recovery: Rubylight virtual gamepad driver recovery did not complete error=Windows deferred virtual gamepad driver recovery until restart",
+        "2026-11-20T10:00:02.000000Z  WARN butterpollo_win_io::input::gamepad_backend::recovery: MintRemote virtual gamepad driver recovery did not complete error=Windows deferred virtual gamepad driver recovery until restart",
     ),
 ];
 

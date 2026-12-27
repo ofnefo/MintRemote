@@ -2,7 +2,7 @@
 //! every target checks whatever its floating-point library.
 //!
 //! Adapted from Punktfunk's `abr/sim/baseline.rs` (<https://github.com/punktfunk/punktfunk>,
-//! Copyright (c) 2026 unom - Enrico Bühler, used under the MIT license); modified for Rubylight
+//! Copyright (c) 2026 unom - Enrico Bühler, used under the MIT license); modified for MintRemote
 //! in 2026. The simulator is integer-only and seeded, so the comparison is equality, not a
 //! tolerance. A change that moves a cell re-blesses `baseline.tsv` in the same diff
 //! (`ABR_SIM_BLESS=1`) and the reviewer reads which rows moved and why.

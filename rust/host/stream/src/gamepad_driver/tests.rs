@@ -152,14 +152,14 @@ fn setups_answer_is_read_from_its_exit_code_and_its_words() {
     assert_eq!(read(Some(0), ""), (false, None));
     assert_eq!(read(Some(3010), ""), (true, None));
     assert_eq!(
-        read(Some(5), "Rubylight is streaming.\r\n"),
-        (false, Some("Rubylight is streaming.".into()))
+        read(Some(5), "MintRemote is streaming.\r\n"),
+        (false, Some("MintRemote is streaming.".into()))
     );
     // As setup puts it for its own window: the console needs only the reason.
     assert_eq!(
         read(
             Some(1),
-            "The virtual gamepad driver could not be set up: pnputil failed The Rubylight service tries again within a day, or run this."
+            "The virtual gamepad driver could not be set up: pnputil failed The MintRemote service tries again within a day, or run this."
         ),
         (false, Some("pnputil failed".into()))
     );
@@ -249,7 +249,7 @@ fn only_the_installed_host_sets_up_a_driver_or_speaks_of_it() {
     let f = Fixture::new();
     assert_eq!(
         repair(&f.host),
-        Err("Only the installed Rubylight can set up its drivers.".into())
+        Err("Only the installed MintRemote can set up its drivers.".into())
     );
     f.host.warnings.set(BROKEN, "gone");
     look(&f.host);

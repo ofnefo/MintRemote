@@ -628,7 +628,7 @@ mod tests {
             let systems = wmi.query("SELECT Caption FROM Win32_OperatingSystem", None)?;
             let caption = string(systems.first().context("no operating system")?, "Caption")?;
             let missing = wmi
-                .get("Win32_Service.Name='RubylightNoSuchService'")
+                .get("Win32_Service.Name='MintRemoteNoSuchService'")
                 .unwrap_err();
             Ok((caption, format!("{missing:#}")))
         })?;

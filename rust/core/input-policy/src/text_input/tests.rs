@@ -683,7 +683,7 @@ fn field_rect_goes_only_to_a_client_that_asked() {
 }
 
 /// Only a phone or a tablet asks for the field's place: a desktop's and a TV's Nightjar must not
-/// have the host question browsers or follow taps (Rubylight#338).
+/// have the host question browsers or follow taps (MintRemote#338).
 #[test]
 fn a_request_for_the_fields_place_is_a_touch_devices() {
     let inputs = TextInputs::default();
@@ -695,7 +695,7 @@ fn a_request_for_the_fields_place_is_a_touch_devices() {
     assert_eq!(watch(&request_rect(true), false), Some(Watch::Off));
 }
 
-/// The watcher looks for a moved field at a tap only (Rubylight#338): a finger that scrolls lifts
+/// The watcher looks for a moved field at a tap only (MintRemote#338): a finger that scrolls lifts
 /// over the field it started on, and one that drags the window ends where the field is not.
 #[test]
 fn a_tap_is_short_and_stays_in_place() {

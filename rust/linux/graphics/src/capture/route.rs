@@ -8,7 +8,7 @@ use std::sync::{Mutex, MutexGuard, PoisonError};
 pub(crate) enum Maker {
     /// The compositor, into a buffer of the capture.
     Capture,
-    /// The compositor or a game, for a Rubylight virtual display.
+    /// The compositor or a game, for a MintRemote virtual display.
     Display,
 }
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]

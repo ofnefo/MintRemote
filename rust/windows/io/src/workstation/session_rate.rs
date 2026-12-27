@@ -151,7 +151,7 @@ mod tests {
     impl Scratch {
         fn new(name: &str) -> Self {
             let key = HSTRING::from(format!(
-                r"Software\RubylightSessionRate-{name}-{}",
+                r"Software\MintRemoteSessionRate-{name}-{}",
                 std::process::id()
             ));
             let mut made = HKEY::default();

@@ -293,12 +293,12 @@ pub(super) const DRIVERS_MAY_BE_NEWER: &str = "The virtual display and gamepad d
 pub(super) fn check_recovery(profile: &std::path::Path) -> Result<Value> {
     let record =
         butterpollo_session::state::load_json(&profile.join("update-result.json"), Value::Null)
-            .context("The last update's record is unreadable. Run the Rubylight installer to repair this installation")?;
+            .context("The last update's record is unreadable. Run the MintRemote installer to repair this installation")?;
     if record["phase"] == "recovery_failed"
         || (record["phase"] == "installing" && record["backup"].is_string())
     {
         bail!(
-            "An earlier update could not be rolled back. Run the Rubylight installer to repair this installation; keep the backup the update record names until it has finished."
+            "An earlier update could not be rolled back. Run the MintRemote installer to repair this installation; keep the backup the update record names until it has finished."
         );
     }
     Ok(record)

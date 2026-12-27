@@ -11,7 +11,7 @@ use std::path::{Path, PathBuf};
 /// The service's name in a normal installation, as in
 /// rust/service/src/supervisor.rs.
 pub const NAME: &str = butterpollo_session::host_service::DEFAULT;
-/// The service this PC's Rubylight runs as, which setup recorded; a lost record
+/// The service this PC's MintRemote runs as, which setup recorded; a lost record
 /// does not hand the launcher the other host's service.
 pub fn name() -> &'static str {
     use butterpollo_session::host_service;
@@ -33,7 +33,7 @@ fn program(service: &str) -> Option<PathBuf> {
     )
     .map(|image| host_service::image_program(&image))
 }
-/// Whether the Rubylight in `package` is the installed one, which keeps its
+/// Whether the MintRemote in `package` is the installed one, which keeps its
 /// settings in the service's profile, and not a portable copy: Windows starts
 /// the service from there, or setup put its uninstaller there.
 pub fn installed_in(package: &Path) -> bool {
@@ -232,7 +232,7 @@ mod tests {
             std::fs::create_dir(&folder).unwrap();
             folder
         };
-        let (installed, portable) = (folder("Rubylight"), folder("Portable"));
+        let (installed, portable) = (folder("MintRemote"), folder("Portable"));
         let service = installed.join("butterpollo-service.exe");
         assert!(super::installed_with(&installed, Some(&service)));
         assert!(!super::installed_with(&portable, Some(&service)));
@@ -272,7 +272,7 @@ mod tests {
             std::fs::create_dir_all(&folder).unwrap();
             folder
         };
-        let (program_files, package) = (folder("Rubylight"), folder("package"));
+        let (program_files, package) = (folder("MintRemote"), folder("package"));
         let (installed, test) = (folder("data/config"), folder("test/config"));
         let service = program_files.join("butterpollo-service.exe");
         let decide = |folder: &Path, service: Option<&Path>, profile: &Path| {
@@ -314,7 +314,7 @@ mod tests {
                 forced: b"False".to_vec(),
             }];
             std::fs::write(
-                folder.join("Rubylight-settings.json"),
+                folder.join("MintRemote-settings.json"),
                 serde_json::to_vec(&forced).unwrap(),
             )
             .unwrap();
@@ -334,7 +334,7 @@ mod tests {
         left();
         assert_eq!(nucleus_settings_left(folder, || Ok(None)).unwrap(), Some(1));
         assert!(favourites().contains("ShowFavoriteOnly=True"));
-        assert!(!folder.join("Rubylight-settings.json").exists());
+        assert!(!folder.join("MintRemote-settings.json").exists());
         // A failed look at the processes is an error, not a restore.
         left();
         let error = nucleus_settings_left(folder, || anyhow::bail!("denied")).unwrap_err();

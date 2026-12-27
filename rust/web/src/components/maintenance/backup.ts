@@ -39,7 +39,7 @@ export function fileProblem(file: { name: string; size: number }): string {
 export function restoreNote(inspection: BackupInspection): string {
   const made = new Date(inspection.summary.created_unix * 1000);
   const when = Number.isNaN(made.getTime()) ? '' : ` from ${made.toLocaleString()}`;
-  const base = `Backup${when}, made by Rubylight ${inspection.summary.host_version}. Restoring saves the current settings first, then restarts Rubylight; streams end.`;
+  const base = `Backup${when}, made by MintRemote ${inspection.summary.host_version}. Restoring saves the current settings first, then restarts MintRemote; streams end.`;
   return inspection.summary.secrets
     ? `${base} It holds a pairing identity and sign-in: this PC takes them over, and devices paired since the backup must pair again.`
     : base;

@@ -39,15 +39,15 @@ pub struct Pc {
     /// The Steam app each started session's Nucleus got, in order.
     pub steam_apps: Mutex<Vec<Option<u32>>>,
     pub reads: AtomicUsize,
-    /// The game each app's .exe is for Rubylight's own handler, by app
+    /// The game each app's .exe is for MintRemote's own handler, by app
     /// name; an app not here starts its command's .exe, as on the PC.
     pub one_player: Mutex<BTreeMap<String, Setup>>,
-    /// Rubylight's own handlers written, the last one last.
+    /// MintRemote's own handlers written, the last one last.
     pub own: Mutex<Vec<Setup>>,
     pub write_error: Mutex<Option<String>>,
     /// What [`super::Pc::ready`] fails with.
     pub ready_error: Mutex<Option<String>>,
-    /// Rubylight's stale handler files removed, in order.
+    /// MintRemote's stale handler files removed, in order.
     pub removed: Mutex<Vec<String>>,
     /// What [`super::Pc::remove_own`] fails with.
     pub remove_error: Mutex<Option<String>>,
@@ -57,7 +57,7 @@ pub struct Pc {
     pub exe_paths: Mutex<Vec<String>>,
     /// What each started session tells the instances it finds, in order.
     pub instances: Mutex<Vec<Option<butterpollo_win_io::nucleus::session::Instances>>>,
-    /// How often an app's game was looked up for Rubylight's handler.
+    /// How often an app's game was looked up for MintRemote's handler.
     pub lookups: AtomicUsize,
     /// Whether the signed-in user has an elevated token, or why not.
     pub account: Mutex<Account>,
@@ -87,7 +87,7 @@ pub struct Pc {
     /// Nucleus Co-op ran then.
     pub copied_from: Mutex<Vec<PathBuf>>,
     pub copied_while: Mutex<Vec<Option<u32>>>,
-    /// The user's copy each removal of Rubylight's handler cleaned too.
+    /// The user's copy each removal of MintRemote's handler cleaned too.
     pub removed_in: Mutex<Vec<Option<PathBuf>>>,
     /// Why reading a game's needs fails.
     pub need_error: Mutex<Option<String>>,
@@ -313,7 +313,7 @@ impl super::Pc for Pc {
             .unwrap()
             .push(super::Pc::running(self)?);
         Ok(PathBuf::from(format!(
-            r"C:\ProgramData\Butterpollo\nucleus-user\{USER}\0123456789abcdef"
+            r"C:\ProgramData\MintRemote\nucleus-user\{USER}\0123456789abcdef"
         )))
     }
     fn write_own(&self, _folder: &Path, copy: Option<&Path>, setup: &Setup) -> Result<Handler> {

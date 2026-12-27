@@ -28,7 +28,7 @@ impl SessionEndWatch {
                 "Inhibit",
                 &(
                     "shutdown",
-                    "Rubylight",
+                    "MintRemote",
                     "Tell the connected clients and restore the displays",
                     "delay",
                 ),

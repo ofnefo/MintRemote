@@ -1,7 +1,7 @@
 //! Whether a session's Nucleus Co-op runs elevated, from the host's copy, or
 //! from the signed-in user's own copy with their standard rights.
 //!
-//! Only Rubylight's own one-player handler ever runs without administrator
+//! Only MintRemote's own one-player handler ever runs without administrator
 //! rights, and only for a game that asks Windows for none: a hub handler
 //! always runs elevated, whatever it says, and so does a game whose .exe
 //! needs administrator rights. On an account Windows gives no elevated
@@ -63,7 +63,7 @@ pub enum Run {
 pub enum Script {
     /// A hub or user handler: always elevated.
     Hub,
-    /// Rubylight's own one-player handler, and whether it needs Nucleus
+    /// MintRemote's own one-player handler, and whether it needs Nucleus
     /// Co-op elevated ([`super::handler::needs_admin`]).
     Own { needs_admin: bool },
 }
@@ -77,7 +77,7 @@ pub enum Account {
     /// No administrator rights: a standard account.
     Standard,
     /// An administrator whom Windows' Administrator protection elevates only
-    /// into a separate account after a Windows Hello prompt, which Rubylight
+    /// into a separate account after a Windows Hello prompt, which MintRemote
     /// never starts Nucleus Co-op as.
     Protected,
 }
@@ -108,7 +108,7 @@ impl Account {
 /// What a refusal for want of administrator rights keeps from starting.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Refused {
-    /// The game: it, its hub handler or Rubylight's own handler for it
+    /// The game: it, its hub handler or MintRemote's own handler for it
     /// needs them.
     Game,
     /// Open Nucleus Co-op on this PC.
@@ -119,15 +119,15 @@ pub enum Refused {
 pub const STANDARD: &str =
     "Windows doesn't give this account any: sign in to Windows on this PC as an administrator";
 /// Why an administrator under Windows' Administrator protection is refused.
-/// Rubylight never asks anyone to turn a Windows security feature off.
-pub const PROTECTED: &str = "Windows' Administrator protection keeps them from Rubylight";
-/// What still works under Windows' Administrator protection: Rubylight's own
+/// MintRemote never asks anyone to turn a Windows security feature off.
+pub const PROTECTED: &str = "Windows' Administrator protection keeps them from MintRemote";
+/// What still works under Windows' Administrator protection: MintRemote's own
 /// handler, as the user ([`Run::User`]).
 pub const STILL_RUNS: &str =
-    "games Rubylight adds itself still stream if they need no administrator rights";
+    "games MintRemote adds itself still stream if they need no administrator rights";
 
 /// How a session of `script` for a game that needs `game` runs for the
-/// signed-in `account`. Rubylight's own handler for a game that needs
+/// signed-in `account`. MintRemote's own handler for a game that needs
 /// nothing runs as the user even when they could elevate: least privilege.
 /// An `Err` is the refusal's text.
 pub fn choose(script: Script, game: Need, account: Account) -> Result<Run, String> {
@@ -147,7 +147,7 @@ pub fn choose(script: Script, game: Need, account: Account) -> Result<Run, Strin
             elevated("The co-op helper needs administrator rights for a hub handler".into())
         }
         (Script::Own { needs_admin: true }, _) => {
-            elevated("Rubylight's co-op handler for this game needs administrator rights".into())
+            elevated("MintRemote's co-op handler for this game needs administrator rights".into())
         }
         (Script::Own { .. }, Need::Administrator(why)) => elevated(format!(
             "The game needs administrator rights ({why}), so the co-op helper runs elevated"
@@ -287,13 +287,13 @@ mod tests {
         // What can't run, and what still works, in plain words.
         assert_eq!(
             choose(Script::Hub, Need::Nothing, Account::Protected).unwrap_err(),
-            "The co-op helper needs administrator rights for a hub handler, and Windows' Administrator protection keeps them from Rubylight, so the co-op helper can't run this game on this PC; games Rubylight adds itself still stream if they need no administrator rights"
+            "The co-op helper needs administrator rights for a hub handler, and Windows' Administrator protection keeps them from MintRemote, so the co-op helper can't run this game on this PC; games MintRemote adds itself still stream if they need no administrator rights"
         );
         // The same for a game that needs them itself.
         for (script, game) in [(OWN_ADMIN, Need::Nothing), (OWN, ADMIN)] {
             let refused = choose(script, game, Account::Protected).unwrap_err();
             assert!(
-                refused.ends_with(", and Windows' Administrator protection keeps them from Rubylight, so the co-op helper can't run this game on this PC; games Rubylight adds itself still stream if they need no administrator rights"),
+                refused.ends_with(", and Windows' Administrator protection keeps them from MintRemote, so the co-op helper can't run this game on this PC; games MintRemote adds itself still stream if they need no administrator rights"),
                 "{refused}"
             );
         }
@@ -309,7 +309,7 @@ mod tests {
         }
         assert_eq!(
             Account::Protected.no_elevation(Refused::Open),
-            "Windows' Administrator protection keeps them from Rubylight, so the co-op helper can't open on this PC; games Rubylight adds itself still stream if they need no administrator rights"
+            "Windows' Administrator protection keeps them from MintRemote, so the co-op helper can't open on this PC; games MintRemote adds itself still stream if they need no administrator rights"
         );
         // A game that needs nothing still runs as the user.
         assert_eq!(

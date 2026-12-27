@@ -2012,7 +2012,7 @@ pub fn reencode_at(
 
 /// Whether claims wait for the capture's learned phase, for the backend that
 /// opened. Only WGC's frames arrive on a composition beat the wait can align
-/// with: Rubylight's display driver pushes every composed frame, and a wait for
+/// with: MintRemote's display driver pushes every composed frame, and a wait for
 /// the next one under GPU load held claims up to 1.25 periods. Capture `auto`
 /// is planned as WGC before it opens, so the plan cannot decide this.
 /// `frame_pacing_source_phase` set either way wins.

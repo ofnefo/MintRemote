@@ -39,7 +39,7 @@ pub(crate) fn disconnect(host: &Shared) {
                     host.maintain_wake().notify_one();
                     tray::notify(
                         "Work disconnected",
-                        "New connections need approval at this PC until Rubylight restarts.",
+                        "New connections need approval at this PC until MintRemote restarts.",
                     );
                     break;
                 }
@@ -49,7 +49,7 @@ pub(crate) fn disconnect(host: &Shared) {
                 if !warned {
                     tray::notify(
                         "Work access blocked",
-                        "Rubylight is still trying to finish disconnecting.",
+                        "MintRemote is still trying to finish disconnecting.",
                     );
                     warned = true;
                 }
@@ -62,7 +62,7 @@ pub(crate) fn disconnect(host: &Shared) {
         // A lost ticket deliberately leaves the profile closed.
         tray::notify(
             "Work access blocked",
-            "Rubylight couldn’t disconnect everyone, so check Work on this PC.",
+            "MintRemote couldn’t disconnect everyone, so check Work on this PC.",
         );
     }
 }

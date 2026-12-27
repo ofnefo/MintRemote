@@ -17,15 +17,15 @@ pub(super) fn tooltip_text_with_work(
 ) -> String {
     let Some(work) = work else {
         return match summary {
-            Some(summary) => format!("Rubylight — {summary}"),
-            None => format!("Rubylight — {}", status::header(status, app)),
+            Some(summary) => format!("MintRemote — {summary}"),
+            None => format!("MintRemote — {}", status::header(status, app)),
         };
     };
     let work_line = status::work_header(work);
     match summary {
-        Some(summary) => format!("Rubylight — {summary} · {work_line}"),
-        None if status == Status::Idle => format!("Rubylight — {work_line}"),
-        None => format!("Rubylight — {} · {work_line}", status::header(status, app)),
+        Some(summary) => format!("MintRemote — {summary} · {work_line}"),
+        None if status == Status::Idle => format!("MintRemote — {work_line}"),
+        None => format!("MintRemote — {} · {work_line}", status::header(status, app)),
     }
 }
 
@@ -120,7 +120,7 @@ impl ShownState {
             return text;
         }
         match (&self.problem, &self.update) {
-            (Some(problem), _) if self.work.is_none() => format!("Rubylight — {problem}"),
+            (Some(problem), _) if self.work.is_none() => format!("MintRemote — {problem}"),
             (Some(problem), _) => format!("{text} · {problem}"),
             (None, Some(version)) => format!("{text} · version {version} is available"),
             (None, None) => text,

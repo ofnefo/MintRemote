@@ -108,7 +108,7 @@ impl Closed {
         match self {
             Self::InvalidMode => INVALID,
             Self::HelperCantRun => {
-                "The co-op helper can’t run on this PC. It needs Windows 10 version 1903 or later and an installed Rubylight, not the portable one."
+                "The co-op helper can’t run on this PC. It needs Windows 10 version 1903 or later and an installed MintRemote, not the portable one."
             }
             Self::NoHelper => {
                 "The co-op helper runs the background games of this PC, and it is not set up. Choose its folder under Settings › Games › Play together."
@@ -117,19 +117,19 @@ impl Closed {
                 "Windows Home can’t open the separate Windows session that Work needs for a background game. For supported games, choose Co-op helper under Settings › Games › Play together › Background game mode."
             }
             Self::NoWorkstation => {
-                "Work is not set up for background games on this PC. In Rubylight’s console, set up Work and turn on Games in the background. For supported games, you can also choose Co-op helper under Settings › Games › Play together › Background game mode."
+                "Work is not set up for background games on this PC. In MintRemote’s console, set up Work and turn on Games in the background. For supported games, you can also choose Co-op helper under Settings › Games › Play together › Background game mode."
             }
             Self::GamesOff => {
-                "To enable background games, turn on Games in the background and Isolated audio playback under Work › Edit setup › Picture and sound in Rubylight’s console."
+                "To enable background games, turn on Games in the background and Isolated audio playback under Work › Edit setup › Picture and sound in MintRemote’s console."
             }
             Self::NoDriver => {
-                "Rubylight’s gamepad driver on this PC is missing or too old to keep a device’s controller apart from the PC’s own. Run the setup of the current Rubylight with its gamepad driver."
+                "MintRemote’s gamepad driver on this PC is missing or too old to keep a device’s controller apart from the PC’s own. Run the setup of the current MintRemote with its gamepad driver."
             }
             Self::Checking => {
-                "Rubylight is still checking whether this PC can run games in the background. Try again in a minute."
+                "MintRemote is still checking whether this PC can run games in the background. Try again in a minute."
             }
             Self::NotReady => {
-                "Work did not pass its checks for background games on this PC. Open Work in Rubylight’s console, follow the instructions and restart Rubylight."
+                "Work did not pass its checks for background games on this PC. Open Work in MintRemote’s console, follow the instructions and restart MintRemote."
             }
         }
     }
@@ -140,7 +140,7 @@ impl Closed {
             Closed::ALL.map(|closed| {
                 let reason = closed.reason();
                 format!(
-                    "{reason} To stream as usual, turn off Stream in the background for this device or game in Rubylight’s console."
+                    "{reason} To stream as usual, turn off Stream in the background for this device or game in MintRemote’s console."
                 )
             })
         });

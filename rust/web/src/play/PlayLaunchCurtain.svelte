@@ -27,7 +27,7 @@
 
 {#if curtain}
   <div class="curtain">
-    <div class="art"><Cover name={title || 'Rubylight'} src={cover} /></div>
+    <div class="art"><Cover name={title || 'MintRemote'} src={cover} /></div>
     <h2>{title || 'Starting game'}</h2>
     <p class="status" role="status">
       <span class="pulse" aria-hidden="true"></span>

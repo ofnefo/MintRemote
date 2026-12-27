@@ -48,7 +48,7 @@ impl Panel {
     pub fn new(device: &str, source: &str) -> Self {
         let mut canvas = Canvas::panel(SIZE, 1.);
         widgets::gem(&mut canvas, [MARGIN, 32.], 36.);
-        canvas.text("Rubylight", Type::new(Bold, 27.), [88., 60.], INK);
+        canvas.text("MintRemote", Type::new(Bold, 27.), [88., 60.], INK);
         canvas.text(
             "Pair this device?",
             Type::new(Bold, 45.),

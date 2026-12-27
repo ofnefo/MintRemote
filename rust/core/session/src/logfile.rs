@@ -27,7 +27,7 @@ const DROP_NOTE: &str =
     "--- log lines dropped: {} bytes, the file could neither be rotated nor cut back ---";
 
 /// One event of the log as it is written: a line break inside it goes on indented. A line that
-/// begins with a time is therefore always one Rubylight wrote, whatever a USB device, a window or
+/// begins with a time is therefore always one MintRemote wrote, whatever a USB device, a window or
 /// a guest calls itself.
 pub fn one_event(event: &[u8]) -> Cow<'_, [u8]> {
     let (text, end) = match event.strip_suffix(b"\n") {

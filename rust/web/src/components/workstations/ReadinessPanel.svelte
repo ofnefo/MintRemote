@@ -113,13 +113,13 @@
     if (stale) return 'Check again to confirm this PC’s status and saved permissions.';
     if (setupMessage) return setupMessage;
     if (setupState === 'checking') {
-      return 'Rubylight is verifying session, display, input, audio and clipboard isolation on this PC.';
+      return 'MintRemote is verifying session, display, input, audio and clipboard isolation on this PC.';
     }
     if (setupState === 'starting') {
-      return 'Rubylight is starting the Work listener and preparing isolated sessions on this PC.';
+      return 'MintRemote is starting the Work listener and preparing isolated sessions on this PC.';
     }
     if (setupState === 'repairing') {
-      return 'Rubylight is applying the requested Work repair and re-verifying PC readiness.';
+      return 'MintRemote is applying the requested Work repair and re-verifying PC readiness.';
     }
     if (setupState === 'needs_sign_out') {
       return 'Save your open work, sign out of Windows and sign in again with your password, not a PIN, face or fingerprint. Then come back here.';
@@ -131,9 +131,9 @@
       return 'Resolve the blocked PC checks below, then save your approved apps and enable Work.';
     }
     if (setupState === 'ready' || (!linuxHost && enabled)) {
-      if (!checks.length) return 'PC checks will appear when Rubylight finishes starting.';
+      if (!checks.length) return 'PC checks will appear when MintRemote finishes starting.';
       if (linuxHost) return first ? 'Review this PC’s checks' : 'Review device access for a private desktop.';
-      if (first) return 'Rubylight hasn’t verified all the checks for an isolated Windows desktop yet.';
+      if (first) return 'MintRemote hasn’t verified all the checks for an isolated Windows desktop yet.';
       return 'Windows apps run in an isolated session beside local games. Choose which paired devices may view or control it.';
     }
     if (linuxHost) return 'Review device access for a private desktop.';

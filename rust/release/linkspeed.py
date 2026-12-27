@@ -1,4 +1,4 @@
-"""Rubylight against client link speeds: an isolated LAN host, a shaped Linux client on the NUC.
+"""MintRemote against client link speeds: an isolated LAN host, a shaped Linux client on the NUC.
 
 The host runs on this PC (isolated profile, bound to the LAN address). The client is nightjar-cli in
 a container on the NUC (`ssh nuc`, image rl-link-client, built from Nightjar's protocol/ workspace);

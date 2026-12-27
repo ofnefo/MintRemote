@@ -375,7 +375,7 @@ fn a_new_copys_settings_are_nucleus_own_with_the_sessions_values() {
 /// An entry as Nucleus 2.4.2 saves the first game it loads without a
 /// metaInfo.json (`GameMetaInfo.SaveGameMetaInfo`): every value false.
 const SAVED_FIRST: &str = r#"{
-  "Rubylight-sandfall_win64_shipping-049e4c28": {
+  "MintRemote-sandfall_win64_shipping-049e4c28": {
     "TotalPlayTime": null,
     "LastPlayedAt": null,
     "IconPath": null,
@@ -403,7 +403,7 @@ fn entry(text: &[u8], guid: &str) -> serde_json::Map<String, Value> {
 
 #[test]
 fn a_game_saved_with_pads_by_button_press_gets_them_by_index() {
-    let guid = "Rubylight-sandfall_win64_shipping-049e4c28";
+    let guid = "MintRemote-sandfall_win64_shipping-049e4c28";
     let text = meta_info_by_index(Some(SAVED_FIRST.as_bytes()), guid)
         .unwrap()
         .unwrap();

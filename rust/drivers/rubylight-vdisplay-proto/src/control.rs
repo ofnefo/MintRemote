@@ -37,7 +37,7 @@ pub const fn function_of(code: u32) -> u32 {
     (code >> 2) & 0xFFF
 }
 
-// Rubylight's own function space at 0xB00, apart from libvirtualdisplay's and punktfunk's,
+// MintRemote's own function space at 0xB00, apart from libvirtualdisplay's and punktfunk's,
 // which both start at 0x900.
 /// Version handshake. No input; output [`InfoReply`].
 pub const IOCTL_GET_INFO: u32 = ctl_code(0xB00);

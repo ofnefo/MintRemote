@@ -378,7 +378,7 @@ fn run_curtain_thread(
         let mut msg = MSG::default();
         let _ = PeekMessageW(&mut msg, None, 0, 0, PM_NOREMOVE);
 
-        let class_name = w!("RubylightPrivacyCurtain");
+        let class_name = w!("MintRemotePrivacyCurtain");
         let wc = WNDCLASSW {
             style: CS_HREDRAW | CS_VREDRAW,
             lpfnWndProc: Some(curtain_wnd_proc),
@@ -412,7 +412,7 @@ fn run_curtain_thread(
             let Ok(hwnd) = CreateWindowExW(
                 ex_style,
                 class_name,
-                w!("Rubylight Privacy Curtain"),
+                w!("MintRemote Privacy Curtain"),
                 WS_POPUP,
                 monitor.x,
                 monitor.y,
@@ -652,7 +652,7 @@ unsafe extern "system" fn curtain_wnd_proc(
                         let _ = SetBkMode(hdc, TRANSPARENT);
                         let _ = SetTextColor(hdc, COLORREF(0x00E6_E6E6));
                         let mut text: Vec<u16> =
-                            "Rubylight Privacy Curtain Active\r\n\r\nPress Ctrl+Alt+Esc to dismiss"
+                            "MintRemote Privacy Curtain Active\r\n\r\nPress Ctrl+Alt+Esc to dismiss"
                                 .encode_utf16()
                                 .collect();
                         let mut text_rect = RECT {

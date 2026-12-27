@@ -404,7 +404,7 @@ impl<R> Early<R> {
                     if self.waiting.wait(*identity, now) {
                         tracing::warn!(
                             pid = identity.pid,
-                            "the co-op instance has opened no sound Rubylight can see for {} s: Windows takes its device only once it does",
+                            "the co-op instance has opened no sound MintRemote can see for {} s: Windows takes its device only once it does",
                             SILENT_FOR.as_secs()
                         );
                     }

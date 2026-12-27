@@ -237,7 +237,7 @@ impl EditWindow {
                     CreateWindowExW(
                         WS_EX_NOACTIVATE,
                         class,
-                        w!("Rubylight text focus test"),
+                        w!("MintRemote text focus test"),
                         style,
                         x,
                         y,
@@ -344,7 +344,7 @@ fn watching(edit: isize, check: impl FnOnce(&mut Watcher, &Report<'_>, &dyn Fn()
 }
 
 /// Start's search box has the focus while only Start shows, and Windows calls it off the screen
-/// (Rubylight#338): a tap is on no field until the box shows.
+/// (MintRemote#338): a tap is on no field until the box shows.
 #[test]
 fn a_field_off_the_screen_is_none_until_it_shows() {
     let window = EditWindow::new(0);
@@ -407,7 +407,7 @@ fn a_field_without_a_place_is_reported_after_a_moment() {
     });
 }
 
-/// The Run window dragged off the keyboard (Rubylight#338): its field is reported again once
+/// The Run window dragged off the keyboard (MintRemote#338): its field is reported again once
 /// the window stands still, and one that only grows is not.
 #[test]
 fn a_field_is_reported_again_after_its_window_was_dragged() {
@@ -440,7 +440,7 @@ fn a_field_is_reported_again_after_its_window_was_dragged() {
     });
 }
 
-/// A tap on the field right after its window was dragged (Rubylight#338): the device forgets the
+/// A tap on the field right after its window was dragged (MintRemote#338): the device forgets the
 /// tap after half a second, so the new place can't wait until the window has stood still.
 #[test]
 fn a_tap_on_a_field_that_moved_tells_its_place_at_once() {
@@ -707,7 +707,7 @@ fn a_tap_elsewhere() -> Wakes {
     }
 }
 
-/// Chrome tells of the text fields in its pages only once a page was asked (Rubylight#338). Each
+/// Chrome tells of the text fields in its pages only once a page was asked (MintRemote#338). Each
 /// page is asked once, one that has no document yet again, other windows never, and none while no
 /// touch device wants the fields.
 #[test]

@@ -1,4 +1,4 @@
-//! Rubylight control extension handlers: Frame Warp, USB forwarding, display capabilities,
+//! MintRemote control extension handlers: Frame Warp, USB forwarding, display capabilities,
 //! stream reconfigure, rate changes, and server commands.
 
 use super::super::*;

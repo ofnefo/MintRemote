@@ -66,7 +66,7 @@
   <div class="intro">
     <!-- With the form, the fold around it already has this title. -->
     <h3 id="{uid}-title" class:visually-hidden={adding}>Custom settings</h3>
-    <p>Keys from Rubylight's settings file that have no control here. Values are saved as text without surrounding spaces; clear one to remove its key when you save.</p>
+    <p>Keys from MintRemote's settings file that have no control here. Values are saved as text without surrounding spaces; clear one to remove its key when you save.</p>
   </div>
 
   {#if keys.length}

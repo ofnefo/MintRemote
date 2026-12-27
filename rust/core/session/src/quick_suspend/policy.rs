@@ -335,10 +335,10 @@ pub fn message_for_device(refused: &Refused) -> String {
     match refused.reason {
         Reason::AntiCheatDetected => message(refused),
         Reason::NoOwnedProcess if refused.program.is_some() => {
-            "Only a launcher runs for this app, and Rubylight never pauses a launcher.".into()
+            "Only a launcher runs for this app, and MintRemote never pauses a launcher.".into()
         }
         Reason::DenylistedProcess => {
-            "The game's processes include one that Rubylight never pauses.".into()
+            "The game's processes include one that MintRemote never pauses.".into()
         }
         reason => message(&Refused {
             reason,
@@ -353,18 +353,18 @@ pub fn message(refused: &Refused) -> String {
         Reason::None => String::new(),
         Reason::DisabledForApp => "Pause games is off under App behavior on this PC.".into(),
         Reason::NoOwnedProcess => match &refused.program {
-            Some(launcher) => format!("Only {launcher} runs for this app, and Rubylight never pauses a launcher."),
-            None => "Only games started by Rubylight can be paused.".into(),
+            Some(launcher) => format!("Only {launcher} runs for this app, and MintRemote never pauses a launcher."),
+            None => "Only games started by MintRemote can be paused.".into(),
         },
         Reason::AntiCheatDetected => format!("Anti-cheat protection ({program}) runs on this PC, so no game is paused while it does."),
         Reason::ProtectedProcess => format!("Windows blocked pausing {program}, so the game was left running."),
-        Reason::DenylistedProcess => format!("The game's processes include {program}, which Rubylight never pauses."),
+        Reason::DenylistedProcess => format!("The game's processes include {program}, which MintRemote never pauses."),
         Reason::GuestsActive => "The game cannot be paused while guests are watching or playing.".into(),
         Reason::CoopSession => "Games cannot be paused during co-op sessions.".into(),
         Reason::NotOwner => "Only the device that started the game, or one with host control, can pause or resume it.".into(),
         Reason::SessionBusy => "A launch or a session end is under way; try again in a moment.".into(),
         Reason::NoSession => "No game is running.".into(),
-        Reason::IoOrOsError => format!("Windows could not pause or resume {program}. Rubylight resumes whatever it paused as soon as it can."),
+        Reason::IoOrOsError => format!("Windows could not pause or resume {program}. MintRemote resumes whatever it paused as soon as it can."),
     }
 }
 

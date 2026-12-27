@@ -1,6 +1,6 @@
 //! Windows per-user registry subtree export/import for per-device game settings (issue #223).
 //!
-//! When Rubylight runs as a SYSTEM service, the predefined `HKEY_CURRENT_USER` handle stays
+//! When MintRemote runs as a SYSTEM service, the predefined `HKEY_CURRENT_USER` handle stays
 //! mapped to SYSTEM's profile even while a thread impersonates the signed-in user. Every
 //! operation here therefore impersonates via [`crate::user_folder::as_user`] and opens the
 //! impersonated user's hive through `RegOpenCurrentUser`, closing every handle via RAII.
@@ -572,7 +572,7 @@ mod tests {
             let id = COUNTER.fetch_add(1, Ordering::Relaxed);
             let pid = std::process::id();
             Self(format!(
-                r"HKCU\Software\RubylightTest\RegSettings_{pid}_{id}"
+                r"HKCU\Software\MintRemoteTest\RegSettings_{pid}_{id}"
             ))
         }
     }

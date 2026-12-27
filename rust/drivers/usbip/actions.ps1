@@ -3,7 +3,7 @@
 function Install-UsbIpTransport([string]$Installer, [string]$Log, [switch]$Repair) {
     $state = Get-UsbIpState
     if ($state.Existing -and !$Repair) {
-        if (!$state.Ready) { throw 'An existing USB/IP installation is incomplete. Restart Windows or repair USBip separately; Rubylight has left it unchanged.' }
+        if (!$state.Ready) { throw 'An existing USB/IP installation is incomplete. Restart Windows or repair USBip separately; MintRemote has left it unchanged.' }
         Write-Host 'Reusing the existing shared USB/IP installation without changing it.'
         return 0
     }

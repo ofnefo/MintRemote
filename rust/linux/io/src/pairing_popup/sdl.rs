@@ -219,7 +219,7 @@ impl Screen {
 }
 
 pub(super) fn run(state: &mut PinPopupState) -> Result<PopupOutcome> {
-    let mut screen = Screen::open(c"Rubylight Pairing", SIZE)?;
+    let mut screen = Screen::open(c"MintRemote Pairing", SIZE)?;
     let mut panel = Panel::new(&state.device_name, &state.source);
     let mut pointer = Pointer::default();
     let mut pads = HashMap::<SDL_JoystickID, Pad>::new();

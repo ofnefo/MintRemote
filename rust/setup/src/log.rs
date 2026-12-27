@@ -78,7 +78,7 @@ pub fn open() -> Option<PathBuf> {
                 only_setup: false,
             });
             line(format!(
-                "Rubylight setup {} (unix time {seconds})",
+                "MintRemote setup {} (unix time {seconds})",
                 env!("CARGO_PKG_VERSION")
             ));
             return Some(path);
@@ -109,7 +109,7 @@ pub fn open_at(path: PathBuf, append: bool) -> Option<PathBuf> {
         only_setup: false,
     });
     line(format!(
-        "Rubylight setup {} (unix time {seconds})",
+        "MintRemote setup {} (unix time {seconds})",
         env!("CARGO_PKG_VERSION")
     ));
     Some(path)

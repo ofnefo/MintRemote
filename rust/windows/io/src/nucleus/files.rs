@@ -1,6 +1,6 @@
 //! The files a host session reads and writes in a Nucleus Co-op folder: the
 //! handlers and the user's added games, `Settings.ini`, and the game profile
-//! titled "Rubylight" that starts the session's players.
+//! titled "MintRemote" that starts the session's players.
 use super::layers::{LOCK_WAIT, Lock};
 use anyhow::{Context, Result, bail, ensure};
 use butterpollo_session::nucleus::generic::{self, Inject, Setup};
@@ -157,7 +157,7 @@ fn read_list(path: &Path) -> Result<Option<String>> {
     const REPARSE_POINT: u32 = 0x400;
     let refused = || {
         anyhow::anyhow!(
-            "{} is a folder, a link or a device, not the co-op helper's game list, so Rubylight does not read it: move it away, and the co-op helper makes a new one",
+            "{} is a folder, a link or a device, not the co-op helper's game list, so MintRemote does not read it: move it away, and the co-op helper makes a new one",
             path.display()
         )
     };
@@ -191,7 +191,7 @@ fn read_list(path: &Path) -> Result<Option<String>> {
         .with_context(|| format!("reading {}", path.display()))?;
     ensure!(
         bytes.len() as u64 <= LIST_CAP,
-        "{} is larger than {} MB, far more than the co-op helper's game list holds, so Rubylight does not read it: move it away, and the co-op helper makes a new one",
+        "{} is larger than {} MB, far more than the co-op helper's game list holds, so MintRemote does not read it: move it away, and the co-op helper makes a new one",
         path.display(),
         LIST_CAP / (1024 * 1024)
     );
@@ -210,23 +210,23 @@ fn read_existing(path: &Path) -> Result<Option<String>> {
 }
 
 /// Refuses `setup`'s handler file in the Nucleus Co-op at `folder` when one
-/// Rubylight did not write is there: it is never overwritten.
+/// MintRemote did not write is there: it is never overwritten.
 pub fn check_own(folder: &Path, setup: &Setup) -> Result<()> {
     let path = folder.join("handlers").join(setup.file());
     match read_existing(&path)? {
         Some(old) if !generic::owns(&old) => bail!(
-            "{} is not Rubylight's handler, so Rubylight leaves it as it is: move it out of the co-op helper's handlers folder",
+            "{} is not MintRemote's handler, so MintRemote leaves it as it is: move it out of the co-op helper's handlers folder",
             path.display()
         ),
         _ => Ok(()),
     }
 }
 
-/// Write Rubylight's one-player handler for `setup` into the Nucleus Co-op
+/// Write MintRemote's one-player handler for `setup` into the Nucleus Co-op
 /// at `folder` and add its game to its game list [`list`], with the host's
 /// rights: the folder is Administrators'. Call it only while Nucleus Co-op
 /// is not running: it would not read them, and its own save would drop the
-/// game. A handler file Rubylight did not write is never overwritten; one it
+/// game. A handler file MintRemote did not write is never overwritten; one it
 /// did is rewritten when the template changed. Returns the handler as
 /// Nucleus reads it.
 pub fn write_own(folder: &Path, setup: &Setup) -> Result<Handler> {
@@ -243,12 +243,12 @@ pub fn write_own(folder: &Path, setup: &Setup) -> Result<Handler> {
         Inject::Runtime => {}
         Inject::None => tracing::warn!(
             exe = setup.exe_path,
-            "Co-op helper: the game refused ProtoInput's input hooks every way, so Rubylight's handler injects none: a keyboard, mouse or pad on the PC can reach it too"
+            "Co-op helper: the game refused ProtoInput's input hooks every way, so MintRemote's handler injects none: a keyboard, mouse or pad on the PC can reach it too"
         ),
         way => tracing::info!(
             exe = setup.exe_path,
             way = way.name(),
-            "Co-op helper: the game refused ProtoInput's input hooks before, so Rubylight's handler injects them another way"
+            "Co-op helper: the game refused ProtoInput's input hooks before, so MintRemote's handler injects them another way"
         ),
     }
     let text = setup.handler_of(Some(&owner));
@@ -264,7 +264,7 @@ pub fn write_own(folder: &Path, setup: &Setup) -> Result<Handler> {
             tracing::info!(
                 file,
                 exe = setup.exe_path,
-                "Co-op helper: Rubylight's one-player handler written"
+                "Co-op helper: MintRemote's one-player handler written"
             );
         }
     }
@@ -480,7 +480,7 @@ pub(super) fn epic_game(exe: &str) -> bool {
     epic_arguments_under(&epic_program_data(), &EPIC_MANIFEST_COMPONENTS, exe).is_some()
 }
 
-/// What Rubylight's handler starts `setup`'s game with.
+/// What MintRemote's handler starts `setup`'s game with.
 fn start_arguments_under(setup: &Setup, base: &Path, components: &[&str]) -> String {
     let arguments = setup.windowed_arguments();
     match epic_arguments_under(base, components, &setup.exe_path) {
@@ -500,7 +500,7 @@ fn start_arguments(setup: &Setup, manifests: &Path) -> String {
     start_arguments_under(setup, manifests, &[])
 }
 
-/// How Rubylight's handler injects ProtoInput's input hooks into the games
+/// How MintRemote's handler injects ProtoInput's input hooks into the games
 /// that refused a way in a session of the Nucleus Co-op at `folder` (the
 /// host's, which only SYSTEM and Administrators change):
 /// `{"Games": {<.exe path in lower case>: <Inject::name>}}`. Named anew when
@@ -508,7 +508,7 @@ fn start_arguments(setup: &Setup, manifests: &Path) -> String {
 /// mostly those double starts, not refusals (#59), and a game kept there
 /// would never get its hooks back.
 fn injection(folder: &Path) -> PathBuf {
-    folder.join("Rubylight-injection-2.json")
+    folder.join("MintRemote-injection-2.json")
 }
 
 fn injections(folder: &Path) -> Result<BTreeMap<String, Inject>> {
@@ -533,7 +533,7 @@ fn game_key(exe: &str) -> String {
     exe.trim().replace('/', "\\").to_lowercase()
 }
 
-/// How Rubylight's handler for the game at `exe` injects ProtoInput's
+/// How MintRemote's handler for the game at `exe` injects ProtoInput's
 /// input hooks ([`Setup::inject`]): the first way, or the next after one it
 /// refused in a session of the Nucleus Co-op at `folder` ([`refuse_inject`]).
 pub fn inject_for(folder: &Path, exe: &str) -> Result<Inject> {
@@ -599,7 +599,7 @@ fn replace(root: &Path, path: &Path, text: &str) -> Result<()> {
 /// The game list of the Nucleus Co-op at `folder`, the one 2.4.2 reads
 /// (its GameManager's ALPHA branch is the released build). Nucleus Co-op
 /// never reads `%APPDATA%\Nucleus Coop\userprofile.json`, where earlier
-/// Rubylight builds added their games (#59).
+/// MintRemote builds added their games (#59).
 pub fn list(folder: &Path) -> PathBuf {
     folder.join("content").join("userprofile.json")
 }
@@ -610,7 +610,7 @@ fn appdata_list(appdata: &Path) -> PathBuf {
     appdata.join("Nucleus Coop").join("userprofile.json")
 }
 
-/// Refuses the game list of the Nucleus Co-op at `folder` when Rubylight
+/// Refuses the game list of the Nucleus Co-op at `folder` when MintRemote
 /// could not add `setup`'s game to it or remove the games of `remove` from
 /// it. Checked before a session closes the console's window, so a list
 /// Nucleus Co-op wrote in a way the host can't edit refuses the launch with
@@ -634,14 +634,14 @@ pub fn check_list(folder: &Path, setup: Option<&Setup>, remove: &[&str]) -> Resu
         .with_context(|| path.display().to_string())
 }
 
-/// Remove Rubylight's own handler `own`, one [`Catalog::stale`] names, and
+/// Remove MintRemote's own handler `own`, one [`Catalog::stale`] names, and
 /// its game from the game list of the Nucleus Co-op at `folder`. Like
 /// [`write_own`], only while Nucleus Co-op is not running. Only a handler
-/// Rubylight wrote, and only its game, ever go.
+/// MintRemote wrote, and only its game, ever go.
 pub fn remove_own(folder: &Path, own: &Handler) -> Result<()> {
     ensure!(
         own.own && own.guid.starts_with(generic::PREFIX),
-        "{} is not Rubylight's handler",
+        "{} is not MintRemote's handler",
         own.file
     );
     // The handler first: Nucleus Co-op drops a game whose handler is gone
@@ -650,7 +650,7 @@ pub fn remove_own(folder: &Path, own: &Handler) -> Result<()> {
     if let Some(text) = read_existing(&path)? {
         ensure!(
             generic::owns(&text),
-            "{} is not Rubylight's handler, so Rubylight leaves it as it is",
+            "{} is not MintRemote's handler, so MintRemote leaves it as it is",
             path.display()
         );
         super::unfollowed::remove(folder, &path)?;
@@ -658,19 +658,19 @@ pub fn remove_own(folder: &Path, own: &Handler) -> Result<()> {
     let list = list(folder);
     remove_game(folder, &own.guid).with_context(|| {
         format!(
-            "{} is removed, but {} still lists its game. The co-op helper leaves a game whose handler is gone out of the list as it loads it, and Rubylight's next handler for the game takes the entry over",
+            "{} is removed, but {} still lists its game. The co-op helper leaves a game whose handler is gone out of the list as it loads it, and MintRemote's next handler for the game takes the entry over",
             path.display(),
             list.display()
         )
     })?;
     tracing::info!(
         file = own.file,
-        "Co-op helper: Rubylight's handler removed, a hub handler replaces it or no game uses it"
+        "Co-op helper: MintRemote's handler removed, a hub handler replaces it or no game uses it"
     );
     Ok(())
 }
 
-/// Remove the games of Rubylight's handlers, and nothing else, from
+/// Remove the games of MintRemote's handlers, and nothing else, from
 /// `%APPDATA%\Nucleus Coop\userprofile.json` in the signed-in user's roaming
 /// folder `appdata`, as the user: earlier builds added them there, and
 /// Nucleus Co-op 2.4.2 never reads that list. Returns how many went; none
@@ -710,7 +710,7 @@ fn forget_games(appdata: &Path) -> Result<usize> {
         tracing::info!(
             forgotten,
             list = %path.display(),
-            "Co-op helper: Rubylight's games removed from a list the co-op helper does not read"
+            "Co-op helper: MintRemote's games removed from a list the co-op helper does not read"
         );
     }
     Ok(forgotten)

@@ -100,7 +100,7 @@
         <ul>{#each tipNumbers(tip) as line}<li>{line}</li>{/each}</ul>
         <p>Measured by this PC from what the device reported. Nothing was sent anywhere.</p>
         {#if !tip.missed}
-          <p>The change sets a bitrate limit for {tip.device} from the next stream. After a few more evenings, Rubylight checks whether it helped.</p>
+          <p>The change sets a bitrate limit for {tip.device} from the next stream. After a few more evenings, MintRemote checks whether it helped.</p>
         {/if}
       </div>
     {/if}

@@ -25,7 +25,7 @@ pub const POLICY_FILE: &str = "workstation.json";
 /// Default mTLS listener port for `rubylight-work/1` (outside the default host
 /// port span `47984..=48010`).
 pub const DEFAULT_WORK_PORT: u16 = 55421;
-/// Default Rubylight host base port (`Ports::from_base` reserves
+/// Default MintRemote host base port (`Ports::from_base` reserves
 /// `[base_port - 5, base_port + 21]`, i.e. `47984..=48010`).
 pub const DEFAULT_HOST_BASE_PORT: u16 = 47989;
 /// Hard upper bound on serialized `workstation-windows.json` size.

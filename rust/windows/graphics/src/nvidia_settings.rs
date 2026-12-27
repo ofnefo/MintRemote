@@ -229,7 +229,7 @@ fn choice(
             setting.state = State::ReadOnly;
             setting.writable = Writable::No;
             setting.notes.push(format!(
-                "set to {raw} outside these options (NVIDIA Profile Inspector or an older driver); Rubylight leaves it as it is"
+                "set to {raw} outside these options (NVIDIA Profile Inspector or an older driver); MintRemote leaves it as it is"
             ));
         }
     }

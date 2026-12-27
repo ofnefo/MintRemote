@@ -265,10 +265,10 @@ impl Discovery {
             None => (Unknown, "The Windows build could not be read.".to_owned()),
         };
         let (console, sign_in) = match self.console {
-            Some(true) => (Pass, "Rubylight is running in the active physical session."),
+            Some(true) => (Pass, "MintRemote is running in the active physical session."),
             Some(false) => (
                 Blocked,
-                "Sign in at the PC and open Rubylight in that session.",
+                "Sign in at the PC and open MintRemote in that session.",
             ),
             None => (
                 Unknown,
@@ -285,7 +285,7 @@ impl Discovery {
             }
             (Some(true), Some(true), _) => (
                 Blocked,
-                "A child session is already in use. Rubylight will leave it running.",
+                "A child session is already in use. MintRemote will leave it running.",
             ),
             (Some(true), Some(false), Some(true)) => (
                 Pass,
@@ -304,7 +304,7 @@ impl Discovery {
         let (playback, output) = match self.routes.playback {
             Ok(()) => (
                 Pending,
-                "Steam Streaming Speakers is available as a separate output. Rubylight checks the sound itself when Work starts.",
+                "Steam Streaming Speakers is available as a separate output. MintRemote checks the sound itself when Work starts.",
             ),
             Err(
                 PinRefusal::SharedEndpoint
@@ -321,7 +321,7 @@ impl Discovery {
             Err(PinRefusal::DefaultOutput) => (Blocked, default_output),
             Err(PinRefusal::RenderCandidate) => (
                 Blocked,
-                "Work plays its sound through Steam Streaming Speakers, and Windows lists no such device that Work could use. Install Steam and stream to a device once so Rubylight adds it, or turn off playback.",
+                "Work plays its sound through Steam Streaming Speakers, and Windows lists no such device that Work could use. Install Steam and stream to a device once so MintRemote adds it, or turn off playback.",
             ),
             Err(_) => (
                 Unknown,
@@ -335,11 +335,11 @@ impl Discovery {
             ),
             Exposure::OtherSession => (
                 Blocked,
-                "Windows lists a game controller assigned to a different session. Rubylight cannot confirm who receives its input.",
+                "Windows lists a game controller assigned to a different session. MintRemote cannot confirm who receives its input.",
             ),
             Exposure::UnmappedXinput => (
                 Blocked,
-                "Windows reports an Xbox-compatible controller. Rubylight cannot verify which session receives its input.",
+                "Windows reports an Xbox-compatible controller. MintRemote cannot verify which session receives its input.",
             ),
             Exposure::Changed => (
                 Blocked,
@@ -347,15 +347,15 @@ impl Discovery {
             ),
             Exposure::SessionScoped => (
                 Pending,
-                "Windows keeps the controllers of this PC to your own session. Rubylight checks this again for each background game.",
+                "Windows keeps the controllers of this PC to your own session. MintRemote checks this again for each background game.",
             ),
             Exposure::NoneVisible => (
                 Pending,
-                "Rubylight found no controller on this PC. It checks this again for each background game.",
+                "MintRemote found no controller on this PC. It checks this again for each background game.",
             ),
             Exposure::Unknown => (
                 Unknown,
-                "Rubylight could not check controller access on the local Windows desktop.",
+                "MintRemote could not check controller access on the local Windows desktop.",
             ),
         };
         let (gpu, codec) = match self.encoder {
@@ -386,13 +386,13 @@ impl Discovery {
             ),
             ClipboardPreflight::Clear => (
                 Pending,
-                "Clipboard history and sync across devices are off, as Work needs them. Rubylight checks this again when Work starts.",
+                "Clipboard history and sync across devices are off, as Work needs them. MintRemote checks this again when Work starts.",
             ),
             // No switch is offered: what keeps the settings from being read, such as nobody being
             // signed in at the PC, keeps them from being changed too.
             ClipboardPreflight::Unknown => (
                 Unknown,
-                "Rubylight could not read the clipboard settings of this Windows account. Clipboard history and sync across devices must be off. Rubylight checks this when Work starts.",
+                "MintRemote could not read the clipboard settings of this Windows account. Clipboard history and sync across devices must be off. MintRemote checks this when Work starts.",
             ),
         };
         vec![
@@ -417,7 +417,7 @@ impl Discovery {
                 "isolation",
                 Pending,
                 "Display and input isolation",
-                "Work gets a screen, keyboard and mouse of its own. Rubylight checks them when Work starts, before a device can connect.",
+                "Work gets a screen, keyboard and mouse of its own. MintRemote checks them when Work starts, before a device can connect.",
             ),
             Check::new(
                 "clipboard",
@@ -828,7 +828,7 @@ fn enrich(
                 {
                     row["state"] = json!("unknown");
                     row["detail"] = json!(
-                        "Rubylight could not read the saved setup, so it does not know whether Work uses this."
+                        "MintRemote could not read the saved setup, so it does not know whether Work uses this."
                     );
                     continue;
                 }
@@ -1901,7 +1901,7 @@ mod tests {
             (
                 false,
                 "blocked",
-                "A child session is already in use. Rubylight will leave it running.",
+                "A child session is already in use. MintRemote will leave it running.",
             ),
         ] {
             let d = Discovery {

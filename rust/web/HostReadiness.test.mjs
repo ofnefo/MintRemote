@@ -76,13 +76,13 @@ test('host readiness escapes driver errors', () => {
 test('host readiness names driver push and explains its display scope without claiming it is active', () => {
   const capture_status = { ...metadata.capture_status, configured_backend: 'idd-push', displays: [{ name: 'DISPLAY1' }] };
   const result = html({ capture_status });
-  assert.match(result, /Prefers Direct driver push on Rubylight virtual displays/);
+  assert.match(result, /Prefers Direct driver push on MintRemote virtual displays/);
   assert.match(result, /Windows capture as fallback/);
   assert.doesNotMatch(result, /Uses the configured capture method/);
 });
 
 test('host readiness writes notes in the text face and opens them only for problems', () => {
-  const reason = 'Only the Rubylight service may open the virtual display driver.';
+  const reason = 'Only the MintRemote service may open the virtual display driver.';
   const healthy = { warnings: [], encoder_status: { ...metadata.encoder_status, state: 'ready', h264: true } };
   const off = html({ ...healthy, virtual_display: { capable: false, ready: false, reason } });
   assert.match(off, new RegExp(`<p class="detail[^"]*">${reason}</p>`));
@@ -93,7 +93,7 @@ test('host readiness writes notes in the text face and opens them only for probl
     virtual_display: { capable: false, ready: false, reason },
     capture_status: { ...metadata.capture_status, virtual_display_configured: true },
   });
-  assert.match(broken, /<details open[^>]*>\s*<summary[^>]*>Details<\/summary>\s*<p class="detail[^"]*">Only the Rubylight/);
+  assert.match(broken, /<details open[^>]*>\s*<summary[^>]*>Details<\/summary>\s*<p class="detail[^"]*">Only the MintRemote/);
   assert.match(broken, /Turn on a monitor to stream it instead/);
 });
 
@@ -112,7 +112,7 @@ test('host readiness lists the host warnings with a way to dismiss each', () => 
   });
   assert.match(result, /Settings replaced/);
   assert.match(result, /Replaced settings from Apollo: &lt;encoder>\./);
-  assert.match(result, /Windows Firewall blocks Rubylight/);
+  assert.match(result, /Windows Firewall blocks MintRemote/);
   assert.equal(result.match(/>Dismiss</g)?.length, 2, 'the encoder warning stays with its check');
   assert.match(result, /Needs attention/);
   const quiet = html({ ...healthy, warnings: [] });
@@ -120,9 +120,9 @@ test('host readiness lists the host warnings with a way to dismiss each', () => 
 });
 
 test('a crash of an earlier run is named, leads to its report and can be dismissed', () => {
-  const crashed = { code: 'host_crashed', message: 'Rubylight crashed in nvwgf2umx.dll and was started again. If this comes back, download the support bundle under Help and report it.' };
+  const crashed = { code: 'host_crashed', message: 'MintRemote crashed in nvwgf2umx.dll and was started again. If this comes back, download the support bundle under Help and report it.' };
   const [found] = problems({ ...ready, warnings: [crashed] });
-  assert.equal(found.headline, 'Rubylight had crashed');
+  assert.equal(found.headline, 'MintRemote had crashed');
   assert.equal(found.href, '/troubleshoot#crashes');
   assert.equal(found.warning, 'host_crashed');
   assert.equal(found.fix, undefined);
@@ -160,7 +160,7 @@ test('a driver that stayed behind after an update has its own title, and Updates
     'The virtual gamepad driver is not set up for this version',
   ]);
   const panel = readFileSync(new URL('./src/components/maintenance/UpdatesPanel.svelte', import.meta.url), 'utf8');
-  const behind = panel.indexOf("{#if lastInstall.phase === 'installed' && driversFailed}Rubylight");
+  const behind = panel.indexOf("{#if lastInstall.phase === 'installed' && driversFailed}MintRemote");
   assert.ok(behind > 0 && behind < panel.indexOf('successfully.'));
   // Null or gone once every driver is repaired.
   assert.match(panel, /driversFailed = \$derived\(Boolean\(lastInstall\?\.drivers_failed\)\)/);
@@ -225,14 +225,14 @@ test('what stops every stream comes first, then what one click fixes, then the r
   assert.equal(found[0].blocking, true);
   assert.deepEqual(found[0].fix, { kind: 'settings', label: 'Use a virtual display', values: { virtual_display_mode: 'per_client' }, done: 'Streams use a virtual display.' });
   assert.deepEqual(found[1].fix, { kind: 'wake', label: 'Turn on', changes: ['Realtek: allow this device to wake the computer'], previous: 41 });
-  assert.equal(found[3].headline, 'Windows Firewall blocks Rubylight');
+  assert.equal(found[3].headline, 'Windows Firewall blocks MintRemote');
   // A dismissed warning is gone at once, until its text changes.
   assert.deepEqual(problems({ ...ready, warnings: [firewall] }, null, [`${firewall.code}\n${firewall.message}`]), []);
   assert.equal(problems({ ...ready, warnings: [{ ...firewall, message: 'Another rule blocks the host.' }] }, null, [`${firewall.code}\n${firewall.message}`]).length, 1);
 });
 
 test('what is left out after a driver crash can be tried again and not hidden', () => {
-  const codec = { code: 'encoder_crash_codec', message: 'The graphics driver crashed with AV1. Streams use another codec until you update the graphics driver or Rubylight.' };
+  const codec = { code: 'encoder_crash_codec', message: 'The graphics driver crashed with AV1. Streams use another codec until you update the graphics driver or MintRemote.' };
   const left = { ...ready, warnings: [codec] };
   const [found] = problems(left);
   assert.deepEqual(found.fix, { kind: 'retry', label: 'Try again', code: codec.code });

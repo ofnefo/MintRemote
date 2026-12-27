@@ -27,10 +27,10 @@ pub struct Handler {
     /// Play only after a person answers it, unless the profile plays by
     /// itself (`Core_Interface.GoToStep`).
     pub has_steps: bool,
-    /// Rubylight's own one-player handler ([`super::generic`]), which only
+    /// MintRemote's own one-player handler ([`super::generic`]), which only
     /// background streams use.
     pub own: bool,
-    /// The account (SID) one of Rubylight's own was written for; None in
+    /// The account (SID) one of MintRemote's own was written for; None in
     /// one an earlier build wrote.
     pub owner: Option<String>,
     /// The settings it uses that need Nucleus Co-op to run as administrator
@@ -67,7 +67,7 @@ const ADMIN_VALUES: [&str; 3] = ["SymlinkFiles", "XInputPlusDll", "FlawlessWides
 
 /// Whether `handler` needs Nucleus Co-op to run as administrator: without
 /// it Nucleus would refuse the game or ask for elevation mid-start. Exact
-/// only for the template Rubylight writes ([`super::generic`]), the only
+/// only for the template MintRemote writes ([`super::generic`]), the only
 /// handler that may ever run without administrator rights: a hub handler
 /// always runs elevated, whatever this says.
 pub fn needs_admin(handler: &Handler) -> bool {
@@ -186,7 +186,7 @@ fn literals(text: &str) -> Vec<(String, Literal)> {
     out
 }
 
-/// The account one of Rubylight's own handlers was written for: the SID
+/// The account one of MintRemote's own handlers was written for: the SID
 /// on the line after its marker. None in another handler, or one an earlier
 /// build wrote.
 fn owner(text: &str) -> Option<String> {
@@ -297,7 +297,7 @@ pub enum Missing {
         executable: String,
         anti_cheat: String,
     },
-    /// Rubylight's own handler never starts it, for `reason`: a game on a
+    /// MintRemote's own handler never starts it, for `reason`: a game on a
     /// network share, Windows' own program, a launcher, a missing .exe.
     Refused {
         reason: String,
@@ -326,7 +326,7 @@ impl std::fmt::Display for Missing {
                 anti_cheat,
             } => write!(
                 f,
-                "{executable} uses {anti_cheat}, and Rubylight never hooks a game with anti-cheat"
+                "{executable} uses {anti_cheat}, and MintRemote never hooks a game with anti-cheat"
             ),
             Self::Refused { reason } => f.write_str(reason),
         }
@@ -360,7 +360,7 @@ pub struct Catalog {
     pub user: Option<String>,
 }
 impl Catalog {
-    /// A hub or user handler: Rubylight's own are for background streams
+    /// A hub or user handler: MintRemote's own are for background streams
     /// alone, and never stand in for one.
     fn handler(&self, guid: &str) -> Option<&Handler> {
         self.handlers.iter().find(|h| h.guid == guid && !h.own)
@@ -368,7 +368,7 @@ impl Catalog {
 
     /// The Nucleus game for an app starting `exe` (a path or a file name).
     /// The user's added game with that exact path wins; otherwise the one
-    /// added game with that file name. Rubylight's own handlers do not
+    /// added game with that file name. MintRemote's own handlers do not
     /// count: without a hub handler the game has none.
     pub fn find(&self, app: &str, exe: Option<&str>) -> Result<Match, Missing> {
         let Some(exe) = exe.map(str::trim).filter(|e| !e.is_empty()) else {
@@ -427,7 +427,7 @@ impl Catalog {
             })
     }
 
-    /// Rubylight's own handlers a hub or user handler replaces, but
+    /// MintRemote's own handlers a hub or user handler replaces, but
     /// `current`, the GUID of the one a session is about to start with: one
     /// whose game the user has since added at the same path with a hub or
     /// user handler, and one for an .exe a hub or user handler is installed
@@ -451,7 +451,7 @@ impl Catalog {
             .collect()
     }
 
-    /// Rubylight's own handlers written for [`Self::user`], but `current`'s,
+    /// MintRemote's own handlers written for [`Self::user`], but `current`'s,
     /// that no game in their list uses: left by a removal or a write that
     /// failed halfway. They go. Another account's, or one without an owner,
     /// may be in a list only that account reads, and stays.

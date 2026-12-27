@@ -254,7 +254,7 @@ impl Webhooks {
             .dns_resolver(Arc::new(Resolver))
             .connect_timeout(policy.timeout)
             .timeout(policy.timeout)
-            .user_agent(concat!("Rubylight-Webhooks/", env!("CARGO_PKG_VERSION")))
+            .user_agent(concat!("MintRemote-Webhooks/", env!("CARGO_PKG_VERSION")))
             .build()?;
         Ok(Self {
             client,

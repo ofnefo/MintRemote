@@ -1,4 +1,4 @@
-//! Removing Rubylight. Settings and drivers (Rubylight's own display and
+//! Removing MintRemote. Settings and drivers (MintRemote's own display and
 //! gamepad drivers included) stay unless `--factory-reset` /
 //! `--remove-drivers` asks otherwise.
 mod files;
@@ -45,8 +45,8 @@ pub struct Removed {
 }
 /// The installation to remove: the one the service runs from first (as
 /// [`detect::Found::current`] resolves it), else the registered one, else
-/// the folder this program runs from when it holds a Rubylight package.
-/// Never a guess: run from Downloads on a PC without Rubylight, this is None.
+/// the folder this program runs from when it holds a MintRemote package.
+/// Never a guess: run from Downloads on a PC without MintRemote, this is None.
 pub fn install_location() -> Option<PathBuf> {
     let found = detect::scan();
     found
@@ -61,7 +61,7 @@ pub fn install_location() -> Option<PathBuf> {
         .map(|folder| crate::install::install_path(&folder).unwrap_or(folder))
 }
 
-/// Whether `folder` holds an installed Rubylight package.
+/// Whether `folder` holds an installed MintRemote package.
 fn is_package(folder: &Path) -> bool {
     payload::manifest(folder).is_ok_and(|entries| {
         entries
@@ -70,8 +70,8 @@ fn is_package(folder: &Path) -> bool {
     })
 }
 /// Why --remove-drivers leaves these drivers in a side-by-side installation.
-const SHARED_DRIVERS_KEPT: &str = "The earlier virtual gamepad driver and libvirtualdisplay stay installed, as another host on this PC may use them. Rubylight's own display and virtual gamepad drivers were removed.";
-/// Whether to stop and whether to delete the service named Rubylight's, whose
+const SHARED_DRIVERS_KEPT: &str = "The earlier virtual gamepad driver and libvirtualdisplay stay installed, as another host on this PC may use them. MintRemote's own display and virtual gamepad drivers were removed.";
+/// Whether to stop and whether to delete the service named MintRemote's, whose
 /// program this is: another host may hold the name, and then it is left alone.
 /// Ours is deleted wherever it runs from: resolved through the Apps entry
 /// alone, a service left registered to another folder would survive as a
@@ -132,14 +132,14 @@ fn put_back_session_rate(root: HKEY, key: &str, profile: &Path) {
         let _ = std::fs::remove_file(note);
     }
 }
-/// Remove Rubylight; the notes are problems the user must see, though the
+/// Remove MintRemote; the notes are problems the user must see, though the
 /// removal itself went through.
 pub fn uninstall(options: &Options, progress: &Progress) -> Result<Removed> {
     let Some(install) = install_location() else {
-        bail!("Rubylight is not installed on this PC");
+        bail!("MintRemote is not installed on this PC");
     };
     line(format!("uninstalling from {}", install.display()));
-    progress.set("Stopping Rubylight…");
+    progress.set("Stopping MintRemote…");
     let side_by_side = detect::side_by_side();
     let service = detect::service();
     let (stop, delete) = service_steps(system::service_program(service).as_deref(), &install);
@@ -193,7 +193,7 @@ pub fn uninstall(options: &Options, progress: &Progress) -> Result<Removed> {
     } else {
         false
     };
-    // A normal uninstall keeps every driver, Rubylight's own included (as
+    // A normal uninstall keeps every driver, MintRemote's own included (as
     // the dialog and the docs promise); `--remove-drivers` removes them.
     // Their certificates are trusted by the driver scripts' own uninstall.
     if !options.remove_drivers {
@@ -205,15 +205,15 @@ pub fn uninstall(options: &Options, progress: &Progress) -> Result<Removed> {
         for (script_rel, progress_label, name, device_id) in [
             (
                 crate::install::RUBYLIGHT_DISPLAY_SCRIPT,
-                "Removing the Rubylight display driver…",
-                "Rubylight display",
-                "Root\\RubylightVDisplay",
+                "Removing the MintRemote display driver…",
+                "MintRemote display",
+                "Root\\MintRemoteVDisplay",
             ),
             (
                 crate::install::RUBYLIGHT_GAMEPAD_SCRIPT,
-                "Removing the Rubylight virtual gamepad driver…",
-                "Rubylight virtual gamepad",
-                "Root\\RubylightVirtualGamepad",
+                "Removing the MintRemote virtual gamepad driver…",
+                "MintRemote virtual gamepad",
+                "Root\\MintRemoteVirtualGamepad",
             ),
         ] {
             let script = install.join(script_rel);
@@ -256,7 +256,7 @@ pub fn uninstall(options: &Options, progress: &Progress) -> Result<Removed> {
                     "virtual gamepad",
                     vec!["-InstallerBestEffort", "-RemoveDriverStorePackage:1"],
                 ),
-                // Left by an installation from before Rubylight's own driver.
+                // Left by an installation from before MintRemote's own driver.
                 (
                     "drivers\\display\\install.ps1",
                     "earlier virtual display",

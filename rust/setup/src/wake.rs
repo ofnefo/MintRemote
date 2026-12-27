@@ -94,7 +94,7 @@ pub fn question(adapters: &[String]) -> String {
 On each, where they are off, it turns on \"Allow this device to wake the computer\", \
 \"Wake on magic packet\" and \"Only allow a magic packet to wake the computer\". \
 An adapter restarts when its settings change, so the network drops for a few seconds.\n\n\
-Turning off Fast Startup, which can keep a shut-down PC from waking, is offered in the Rubylight console."
+Turning off Fast Startup, which can keep a shut-down PC from waking, is offered in the MintRemote console."
     )
 }
 

@@ -1,3 +1,9 @@
+> **MintRemote** — кастомный форк Rubylight для MintOS (GPL-3.0-only).
+> Исходники, брендинг и изменения: [MINTREMOTE.md](MINTREMOTE.md),
+> [OFNEFO/MintRemote](https://github.com/OFNEFO/MintRemote).
+> Верхняя часть ниже — оригинальный README upstream; ссылки и бейджи Rubylight
+> оставлены для атрибуции.
+
 <h1 align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/media/readme/wordmark-dark.png">

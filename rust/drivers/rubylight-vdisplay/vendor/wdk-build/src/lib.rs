@@ -833,7 +833,7 @@ impl Config {
 
     #[tracing::instrument(level = "trace")]
     fn iddcx_headers(&self) -> Result<Vec<String>, ConfigError> {
-        // IddCx (Indirect Display) is UMDF-only. Rubylight binds IddCx 1.11 (with runtime
+        // IddCx (Indirect Display) is UMDF-only. MintRemote binds IddCx 1.11 (with runtime
         // fallback to IddCx 1.10), which the installed 10.0.26100 kit does not have: its
         // headers come from RLVD_IDDCX_ROOT (fetch-iddcx.ps1, dot-sourced by driver-env.ps1).
         if !matches!(self.driver_config, DriverConfig::Umdf(_)) {
@@ -1248,7 +1248,7 @@ impl Config {
             println!("cargo::rustc-cdylib-link-arg=/OPT:REF,ICF");
 
             // Enable "Forced Integrity Checking" to prevent non-signed binaries from
-            // loading. Kernel drivers only (Rubylight patch): on a UMDF DLL it makes
+            // loading. Kernel drivers only (MintRemote patch): on a UMDF DLL it makes
             // WUDFHost check the signature in the kernel, which trusts only Microsoft's
             // roots, so a self-signed build fails with ERROR_INVALID_IMAGE_HASH although
             // its certificate is in LocalMachine\Root. The WDK's UMDF props leave it off.

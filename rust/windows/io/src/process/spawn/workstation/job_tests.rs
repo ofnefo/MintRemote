@@ -161,7 +161,7 @@ fn a_refused_start_and_a_refused_job_each_name_their_step() -> Result<()> {
     // SAFETY: the pseudo handle needs no closing, and `token` is a writable local that is owned
     // once below.
     unsafe { OpenProcessToken(GetCurrentProcess(), TOKEN_ALL_ACCESS, &mut token) }?;
-    let missing = std::env::temp_dir().join("no such program of Rubylight's tests.exe");
+    let missing = std::env::temp_dir().join("no such program of MintRemote's tests.exe");
     let env = environment_block(environment(None)?, &BTreeMap::new())?;
     let start = start(&owned(token), &missing, &[], &env, helper_flags(false));
     let start = start.err().context("a missing program was started")?;

@@ -70,7 +70,7 @@
       <Banner tone="danger" title={folderTitle(status.install.problem)} live>{sentence(status.install.error)}</Banner>
     {/if}
     {#if status.install.notice}
-      <Banner tone="warn" title="Rubylight runs the earlier copy">{sentence(status.install.notice)} {EARLIER_COPY_GAMES}</Banner>
+      <Banner tone="warn" title="MintRemote runs the earlier copy">{sentence(status.install.notice)} {EARLIER_COPY_GAMES}</Banner>
     {/if}
     {#if status.catalog_error}
       <Banner tone="danger" title="The co-op handlers didn’t load">{sentence(status.catalog_error)}</Banner>

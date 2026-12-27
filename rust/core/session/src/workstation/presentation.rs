@@ -63,7 +63,7 @@ pub struct Receiver {
 fn window_number(member: AttachmentId, instance: [u64; 3]) -> u64 {
     static SECRET: LazyLock<uuid::Uuid> = LazyLock::new(uuid::Uuid::new_v4);
     let mut hash = Sha256::new()
-        .chain_update(b"Rubylight.Workstation.WindowNumber.v1\0")
+        .chain_update(b"MintRemote.Workstation.WindowNumber.v1\0")
         .chain_update(SECRET.as_bytes())
         .chain_update(member.0.as_bytes());
     for part in instance {

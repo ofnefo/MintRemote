@@ -114,7 +114,7 @@ impl Codec {
 
     /// The AC3 or E-AC3 bitrate for `channels` and client-selected `high_quality`
     /// (`x-nv-audio.surround.AudioQuality`), accounting for Vibeshine PR #430's unchunked
-    /// `x-ss-audio` single-packet budget (`384k` / `192k` for 5.1 E-AC-3) vs Rubylight's chunked
+    /// `x-ss-audio` single-packet budget (`384k` / `192k` for 5.1 E-AC-3) vs MintRemote's chunked
     /// passthrough (`768k` / `384k` for 5.1 E-AC-3).
     pub fn bitrate_for_quality(
         self,
@@ -907,7 +907,7 @@ mod tests {
             Codec::Ac3.bitrate_for_quality(6, false, true),
             Some(384_000)
         );
-        // 5.1 E-AC3: 384k/192k unchunked (Vibeshine PR #430), 768k/384k chunked (Rubylight).
+        // 5.1 E-AC3: 384k/192k unchunked (Vibeshine PR #430), 768k/384k chunked (MintRemote).
         assert_eq!(
             Codec::Eac3.bitrate_for_quality(6, true, true),
             Some(384_000)
@@ -924,7 +924,7 @@ mod tests {
             Codec::Eac3.bitrate_for_quality(6, false, false),
             Some(384_000)
         );
-        // 7.1 E-AC3 only over Rubylight chunked transport.
+        // 7.1 E-AC3 only over MintRemote chunked transport.
         assert_eq!(
             Codec::Eac3.bitrate_for_quality(8, true, false),
             Some(1_024_000)

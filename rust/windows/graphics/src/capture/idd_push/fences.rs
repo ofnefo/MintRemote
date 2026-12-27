@@ -161,7 +161,7 @@ impl Fences {
             // Session retires this ring; a later signal must not make an unsafe slot reusable.
             if let Err(error) = signalled {
                 self.fail_ordering();
-                return Err(error).context("free a Rubylight frame ring slot");
+                return Err(error).context("free a MintRemote frame ring slot");
             }
             release
         };
@@ -172,7 +172,7 @@ impl Fences {
         }
         anyhow::ensure!(
             freed,
-            "Rubylight frame ring slot {slot} was not the host's to free"
+            "MintRemote frame ring slot {slot} was not the host's to free"
         );
         Ok(())
     }
@@ -367,7 +367,7 @@ impl Drop for Lent {
         let d3d11 = *self.d3d11.lock().unwrap();
         let compute = !d3d11 && self.reads.needs_signal(&self.fences.compute);
         if let Err(error) = self.fences.free(self.slot, self.seq, d3d11, compute) {
-            tracing::debug!(error = %format!("{error:#}"), slot = self.slot, "Rubylight frame ring slot retained after a GPU ordering error");
+            tracing::debug!(error = %format!("{error:#}"), slot = self.slot, "MintRemote frame ring slot retained after a GPU ordering error");
         }
     }
 }

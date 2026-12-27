@@ -1,8 +1,8 @@
-//! The contract between the Rubylight host and the Rubylight virtual display driver.
+//! The contract between the MintRemote host and the MintRemote virtual display driver.
 //!
 //! Based on punktfunk's `pf-driver-proto` by Enrico Bühler (unom), MIT OR Apache-2.0
 //! (<https://github.com/unom/punktfunk>). Identity, IOCTL numbering and the video transport
-//! are Rubylight's own, so this driver never answers punktfunk's or libvirtualdisplay's host.
+//! are MintRemote's own, so this driver never answers punktfunk's or libvirtualdisplay's host.
 //!
 //! Two planes:
 //! * [`control`]: `DeviceIoControl` on the driver's device interface. Create, remove and
@@ -66,7 +66,7 @@ pub const fn guid_fields(g: u128) -> (u32, u16, u16, [u8; 8]) {
 }
 
 /// The root-enumerated hardware ID the INF binds and `devcon install` creates.
-pub const HARDWARE_ID: &str = r"Root\RubylightVDisplay";
+pub const HARDWARE_ID: &str = r"Root\MintRemoteVDisplay";
 
 /// Bumped on any incompatible change to either plane. Host and driver ship together, so the
 /// host refuses a driver whose [`control::InfoReply::protocol_version`] differs.

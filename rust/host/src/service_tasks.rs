@@ -69,7 +69,7 @@ mod tests {
 
     #[test]
     fn a_host_the_service_runs_restores_what_nucleus_left_as_it_starts() {
-        let profile = Path::new(r"C:\ProgramData\Butterpollo\config");
+        let profile = Path::new(r"C:\ProgramData\MintRemote\config");
         let mut restored = Vec::new();
         super::restore_nucleus_at_start(true, profile, |path| {
             restored.push(path.to_owned());
@@ -93,7 +93,7 @@ mod tests {
             "butterpollo",
             "--restore-nucleus-at-console",
             "--config-dir",
-            r"C:\ProgramData\Butterpollo\config",
+            r"C:\ProgramData\MintRemote\config",
         ])
         .unwrap();
         assert!(args.restore_nucleus_at_console && !args.virtual_display_installed);

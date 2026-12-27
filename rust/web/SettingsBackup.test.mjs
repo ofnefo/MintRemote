@@ -29,7 +29,7 @@ test('only a non-empty .zip within the host limit is uploaded', () => {
 
 test('the restore note warns about a pairing identity only when the backup has one', () => {
   const plain = restoreNote(inspection(false));
-  assert.match(plain, /Rubylight 4\.1\.0/);
+  assert.match(plain, /MintRemote 4\.1\.0/);
   assert.match(plain, /saves the current settings first/);
   assert.doesNotMatch(plain, /pairing identity/);
   assert.match(restoreNote(inspection(true)), /pairing identity and sign-in: this PC takes them over/);

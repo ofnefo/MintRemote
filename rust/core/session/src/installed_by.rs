@@ -1,4 +1,4 @@
-//! Which package manager installed this copy, so Rubylight can name the command that updates it.
+//! Which package manager installed this copy, so MintRemote can name the command that updates it.
 //! winget and Chocolatey run setup with `--installed-by`, which setup records in HKLM; a Scoop
 //! copy is an unpacked archive, known by the files Scoop keeps beside it.
 //!
@@ -31,7 +31,7 @@ impl PackageManager {
     }
     pub fn update_command(self) -> &'static str {
         match self {
-            Self::Winget => "winget upgrade --id RamazanKara.Rubylight --exact",
+            Self::Winget => "winget upgrade --id RamazanKara.MintRemote --exact",
             Self::Chocolatey => "choco upgrade rubylight",
             Self::Scoop => "scoop update rubylight",
         }

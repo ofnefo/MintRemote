@@ -166,7 +166,7 @@ impl Report {
         if self.draws && !matches!(*self.now.lock().unwrap(), Some(Trouble::Drawing(_))) {
             tracing::warn!(reason, "Work's desktop on the graphics card broke");
             *self.offer.broke.lock().unwrap() = Some(format!(
-                "the desktop on the graphics card broke while Work was open ({reason}). Work tries the card again when Rubylight restarts"
+                "the desktop on the graphics card broke while Work was open ({reason}). Work tries the card again when MintRemote restarts"
             ));
         }
     }

@@ -39,7 +39,7 @@ pub fn status(h: &Shared) -> Diagnosis {
     diagnose(&probe)
 }
 
-/// As the host starts, before any stream: the installed service's host limits a driver Rubylight
+/// As the host starts, before any stream: the installed service's host limits a driver MintRemote
 /// installed. The log says how that went and which devices the driver attaches by itself.
 #[cfg(windows)]
 pub fn check_driver(h: &Shared) {

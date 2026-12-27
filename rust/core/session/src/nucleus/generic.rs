@@ -1,4 +1,4 @@
-//! Rubylight's own one-player Nucleus Co-op handler, for background streams
+//! MintRemote's own one-player Nucleus Co-op handler, for background streams
 //! of games no hub handler covers.
 //!
 //! When selected for background games, Nucleus Co-op starts each game
@@ -23,10 +23,10 @@ use checks::{anti_cheat_of, shared_folder, stub_name};
 pub use userprofile::{add_game, remove_game};
 
 /// The start of our handlers' GUIDs and file names.
-pub const PREFIX: &str = "Rubylight-";
-/// The first line of every handler Rubylight writes: the file is ours to
+pub const PREFIX: &str = "MintRemote-";
+/// The first line of every handler MintRemote writes: the file is ours to
 /// rewrite. A file without it is never touched.
-pub const MARKER: &str = "// Rubylight one-player handler";
+pub const MARKER: &str = "// MintRemote one-player handler";
 /// The line after [`MARKER`] that names the account that wrote the handler
 /// (its SID): only that account's sweep removes it.
 pub const OWNER: &str = "// Written for ";
@@ -34,7 +34,7 @@ pub const OWNER: &str = "// Written for ";
 /// rewritten.
 const VERSION: u32 = 3;
 
-/// Whether a handler's text is one Rubylight wrote.
+/// Whether a handler's text is one MintRemote wrote.
 pub fn owns(text: &str) -> bool {
     text.trim_start_matches('\u{feff}').starts_with(MARKER)
 }
@@ -261,7 +261,7 @@ impl Setup {
             &self.name
         };
         let mut head = vec![format!(
-            "{MARKER} v{VERSION}: Rubylight writes this file for background streams and rewrites it when it changes. A hub handler for this game takes its place."
+            "{MARKER} v{VERSION}: MintRemote writes this file for background streams and rewrites it when it changes. A hub handler for this game takes its place."
         )];
         if let Some(owner) = owner {
             head.push(format!("{OWNER}{owner}"));

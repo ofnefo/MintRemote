@@ -1,4 +1,4 @@
-//! The Rubylight `input` DataChannel extension: keyboard and mouse messages
+//! The MintRemote `input` DataChannel extension: keyboard and mouse messages
 //! from a WebRTC client, mapped to the [`Input`] events the Moonlight path
 //! produces, and the tracker that releases whatever a client still holds when
 //! its channel closes.

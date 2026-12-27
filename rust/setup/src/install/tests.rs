@@ -13,7 +13,7 @@ fn password_shortcut_only_requests_the_local_dialog() -> Result<()> {
 
     let temp = tempfile::tempdir()?;
     let link = temp.path().join(password_reset_link().file_name().unwrap());
-    assert_eq!(link.file_name().unwrap(), "Reset Rubylight password.lnk");
+    assert_eq!(link.file_name().unwrap(), "Reset MintRemote password.lnk");
     // Load the real shell link back without opening it or touching Start.
     password_shortcut(&link, &std::env::current_exe()?)?;
     let mut args = [0u16; 256];
@@ -211,12 +211,12 @@ fn side_by_side_stays_out_of_a_folder_a_host_knows_only_by_its_service() -> Resu
         other_service_folders: vec![("ApolloService", host.clone())],
         ..Default::default()
     };
-    for inside in [host.clone(), host.join("Rubylight")] {
+    for inside in [host.clone(), host.join("MintRemote")] {
         let refused = format!("{:#}", outside_other_hosts(&found, &inside).unwrap_err());
         assert!(refused.contains("ApolloService"), "{refused}");
         assert!(refused.contains("Nothing has been changed"), "{refused}");
     }
-    outside_other_hosts(&found, &dir.path().join("Rubylight"))?;
+    outside_other_hosts(&found, &dir.path().join("MintRemote"))?;
     // A service whose folder is gone holds nothing to overwrite.
     let gone = detect::Found {
         other_service_folders: vec![("ApolloService", dir.path().join("gone"))],
@@ -229,19 +229,19 @@ fn side_by_side_stays_out_of_a_folder_a_host_knows_only_by_its_service() -> Resu
 fn another_programs_rubylight_service_is_refused() {
     refuse_foreign_service(None).unwrap();
     refuse_foreign_service(Some(Path::new(
-        r"C:\Program Files\Rubylight\butterpollo-service.exe",
+        r"C:\Program Files\MintRemote\butterpollo-service.exe",
     )))
     .unwrap();
     let refused = format!(
         "{:#}",
         refuse_foreign_service(Some(Path::new(r"C:\Other\other.exe"))).unwrap_err()
     );
-    assert!(refused.contains("RubylightService"), "{refused}");
+    assert!(refused.contains("MintRemoteService"), "{refused}");
     assert!(refused.contains(r"C:\Other\other.exe"), "{refused}");
     assert!(refused.contains("Nothing has been changed"), "{refused}");
 }
 /// Setup's rollback must not start or stop the other host: it only ever
-/// acts on Rubylight's own service, whatever else runs.
+/// acts on MintRemote's own service, whatever else runs.
 #[test]
 fn a_failed_side_by_side_setup_leaves_the_other_hosts_services_alone() -> Result<()> {
     let mut stopped = Vec::new();
@@ -259,8 +259,8 @@ fn a_failed_side_by_side_setup_leaves_the_other_hosts_services_alone() -> Result
         },
     )?;
     drop(restart);
-    assert_eq!(stopped, ["RubylightService"]);
-    assert_eq!(started, ["RubylightService"]);
+    assert_eq!(stopped, ["MintRemoteService"]);
+    assert_eq!(started, ["MintRemoteService"]);
     Ok(())
 }
 #[test]
@@ -443,11 +443,11 @@ fn the_new_profile_has_its_own_ports_and_name() {
     use butterpollo_config::config::Config;
     let conf = side_by_side_conf(48589, Some("GAMING-PC"));
     let config = Config::parse(&conf).unwrap();
-    assert_eq!(config.get("sunshine_name", ""), "GAMING-PC (Rubylight)");
+    assert_eq!(config.get("sunshine_name", ""), "GAMING-PC (MintRemote)");
     assert_eq!(config.webrtc_port(), 48619);
     assert_eq!(config.webrtc_media_port(), 48620);
     let unnamed = Config::parse(&side_by_side_conf(48589, Some(" "))).unwrap();
-    assert_eq!(unnamed.get("sunshine_name", ""), "Rubylight");
+    assert_eq!(unnamed.get("sunshine_name", ""), "MintRemote");
 }
 #[test]
 fn a_side_by_side_profile_is_new_and_never_another_hosts() -> Result<()> {
@@ -518,7 +518,7 @@ fn a_side_by_side_profile_is_new_and_never_another_hosts() -> Result<()> {
     assert!(prepare_side_by_side_profile(&profile, false, None, |_| false, &mut moved).is_err());
     assert!(moved.is_none());
     assert!(profile.join("sunshine.conf").is_file());
-    // An installed side-by-side Rubylight keeps its profile as it is.
+    // An installed side-by-side MintRemote keeps its profile as it is.
     std::fs::write(profile.join("sunshine.conf"), "port = 50000\n")?;
     assert!(!prepare_side_by_side_profile(
         &profile,
@@ -531,7 +531,7 @@ fn a_side_by_side_profile_is_new_and_never_another_hosts() -> Result<()> {
     Ok(())
 }
 /// A failed first side-by-side setup leaves no profile to take for
-/// Rubylight's own on the next try.
+/// MintRemote's own on the next try.
 #[test]
 fn a_failed_first_install_removes_the_profile_it_made() -> Result<()> {
     let temp = tempfile::tempdir()?;
@@ -547,10 +547,10 @@ fn a_failed_first_install_removes_the_profile_it_made() -> Result<()> {
 fn the_result_gives_the_address_with_its_port() {
     let text = side_by_side_result(48590, "192.168.4.12", &["Vibepollo".to_owned()]);
     assert!(text.contains("beside Vibepollo"), "{text}");
-    assert!(text.contains("RubylightService"), "{text}");
+    assert!(text.contains("MintRemoteService"), "{text}");
     assert!(text.contains("add this PC as 192.168.4.12:48589"), "{text}");
     let alone = side_by_side_result(48590, "PC", &[]);
-    assert!(alone.contains("Rubylight runs as the"), "{alone}");
+    assert!(alone.contains("MintRemote runs as the"), "{alone}");
 }
 
 #[test]

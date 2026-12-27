@@ -1,4 +1,4 @@
-# Rubylight's Windows service, ApolloService. A workspace of its own with its
+# MintRemote's Windows service, ApolloService. A workspace of its own with its
 # own lock file and version, outside the host's: its executable stays the same,
 # byte for byte, from release to release until this folder (or the core files
 # it compiles, see src/main.rs) changes, so the reputation Windows and
@@ -11,7 +11,7 @@ version = "1.0.17"
 edition = "2024"
 rust-version = "1.88"
 license = "GPL-3.0-only"
-repository = "https://github.com/RamazanKara/Rubylight"
+repository = "https://github.com/OFNEFO/MintRemote"
 publish = false
 
 [[bin]]

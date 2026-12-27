@@ -1,5 +1,5 @@
 //! Fake-driver tests for 8-bit native 4:4:4 (AYUV) on D3D12 NVENC, D3D11 fallback,
-//! and keeping 10-bit 4:4:4 on D3D11 + CUDA (Rubylight #150).
+//! and keeping 10-bit 4:4:4 on D3D11 + CUDA (MintRemote #150).
 
 use super::*;
 

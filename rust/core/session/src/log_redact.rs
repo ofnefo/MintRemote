@@ -579,7 +579,7 @@ mod tests {
     #[test]
     fn addresses_names_paths_and_secrets_leave_and_diagnostics_stay() {
         let r = redactor();
-        let line = r#"2026-10-10T12:00:47.149150Z  INFO butterpollo::nvhttp: launch client="Alice's Galaxy Fold" peer=192.168.4.20:50123 app="Cyberpunk 2077" from fd00:1:2:3::9 via 203.0.113.9 mac=AA:BB:CC:DD:EE:FF adapter=aa-bb-cc-dd-ee-01 dir=C:\Users\alice\AppData\Local\Rubylight user=ALICE pc=gaming-pc pin=1234 token="abcdef123456" Authorization: Bearer abcdefghijklmnop mail=alice@example.com"#;
+        let line = r#"2026-10-10T12:00:47.149150Z  INFO butterpollo::nvhttp: launch client="Alice's Galaxy Fold" peer=192.168.4.20:50123 app="Cyberpunk 2077" from fd00:1:2:3::9 via 203.0.113.9 mac=AA:BB:CC:DD:EE:FF adapter=aa-bb-cc-dd-ee-01 dir=C:\Users\alice\AppData\Local\MintRemote user=ALICE pc=gaming-pc pin=1234 token="abcdef123456" Authorization: Bearer abcdefghijklmnop mail=alice@example.com"#;
         let out = r.line(line);
         for leaked in [
             "Galaxy",
@@ -606,7 +606,7 @@ mod tests {
             "app=\"[app-1]\"",
             "from [lan-ip] via [ip]",
             "mac=[mac] adapter=[mac]",
-            r"dir=C:\Users\[user]\AppData\Local\Rubylight",
+            r"dir=C:\Users\[user]\AppData\Local\MintRemote",
             "user=[user] pc=[pc] pin=[redacted] token=\"[redacted]\"",
             "Bearer [redacted]",
             "mail=[email]",
@@ -626,7 +626,7 @@ mod tests {
             "stream_id=9f986184-4b55-405e-8ead-be60f61e6943 loopback 127.0.0.1:47989 [::1]:47984 any 0.0.0.0 ::",
             "stream 00:01:23 chroma 4:4:4 Desktop capture via Desktop Duplication on display \\\\.\\DISPLAY1",
             "token expired; refresh token rotated; pairing PIN required in the web interface",
-            "2026-12-23T10:00:00.149150Z ERROR butterpollo_win_io::crash::earlier: an earlier Rubylight process crashed crashed_at=\"2026-12-17T20:15:03.123Z\" pid=4321 rubylight=\"v8.1.0.0\" code=\"0xC0000005\" module=\"overlay.dll\" module_version=\"v2.0.1.41\" offset=\"0x5c1d10\" callers=\"d3d11.dll+0x1a2b3, butterpollo.exe+0x8f0c20\"",
+            "2026-12-23T10:00:00.149150Z ERROR butterpollo_win_io::crash::earlier: an earlier MintRemote process crashed crashed_at=\"2026-12-17T20:15:03.123Z\" pid=4321 rubylight=\"v8.1.0.0\" code=\"0xC0000005\" module=\"overlay.dll\" module_version=\"v2.0.1.41\" offset=\"0x5c1d10\" callers=\"d3d11.dll+0x1a2b3, butterpollo.exe+0x8f0c20\"",
         ] {
             assert_eq!(r.line(line), line);
         }

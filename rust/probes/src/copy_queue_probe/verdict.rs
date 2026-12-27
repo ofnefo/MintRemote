@@ -273,7 +273,7 @@ impl Verdict {
         } else if !self.faster {
             "Result: on this graphics card the compute queue would not help. It is not clearly faster than the copy engine."
         } else if !self.no_slower_than_today {
-            "Result: mixed. The compute queue is faster than the copy engine, but slower than the 3D queue that Rubylight uses normally."
+            "Result: mixed. The compute queue is faster than the copy engine, but slower than the 3D queue that MintRemote uses normally."
         } else if !self.keeps_the_gain {
             "Result: mixed. The compute queue is faster with nothing else running, but it has to wait for a heavy game."
         } else {

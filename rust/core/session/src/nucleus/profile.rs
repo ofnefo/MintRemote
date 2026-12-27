@@ -8,7 +8,7 @@
 use super::window::Rect;
 use serde_json::{Value, json};
 
-pub const TITLE: &str = "Rubylight";
+pub const TITLE: &str = "MintRemote";
 
 /// A player's ideal processor when none is set, as Nucleus 2.4.2 writes it
 /// (`PlayerInfo.IdealProcessor`). `GenericGameHandler.Play` parses any
@@ -42,7 +42,7 @@ fn rect(r: Rect) -> Value {
 /// flag only after the start, so a paint during the start starts the game a
 /// second time. About half of Black Flag's starts did, and each of those
 /// looked like the game refusing the hooks or exiting by itself (#59). Without
-/// it, Rubylight presses Play, once.
+/// it, MintRemote presses Play, once.
 pub fn build(players: &[Player], screens: &[Rect], plays_itself: bool) -> Value {
     let screen_of = |bounds: Rect| {
         screens
@@ -93,7 +93,7 @@ pub fn build(players: &[Player], screens: &[Rect], plays_itself: bool) -> Value 
         .collect();
     json!({
         "Title": TITLE,
-        "Notes": "Written by Rubylight for streaming; it is rewritten each time.",
+        "Notes": "Written by MintRemote for streaming; it is rewritten each time.",
         "Player(s)": players.len(),
         "Controller(s)": players.len(),
         "Use XInput Index": true,

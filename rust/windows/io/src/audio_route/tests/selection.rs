@@ -181,7 +181,7 @@ fn verify_active_sink_detects_vanished_virtual_sink_and_tracks_default_fallback(
 
 #[test]
 fn redirects_to_virtual_sink_requires_live_non_capture_only_distinct_virtual_sink() {
-    let dir = Path::new("C:\\ProgramData\\Butterpollo\\config");
+    let dir = Path::new("C:\\ProgramData\\MintRemote\\config");
     let other_dir = Path::new("C:\\ProgramData\\Other\\config");
     let make = |directory: &Path, sink: &str, virtual_sink: bool, owns_journal: bool| Active {
         directory: directory.into(),
@@ -295,7 +295,7 @@ fn select_acquire_sink_ignores_virtual_sink_when_host_audio_enabled() -> Result<
 
 #[test]
 fn route_matches_request_detects_host_audio_and_sink_changes_for_resume() -> Result<()> {
-    let dir = Path::new("C:\\ProgramData\\Butterpollo\\config");
+    let dir = Path::new("C:\\ProgramData\\MintRemote\\config");
     let virtual_route = Route {
         sink: "{virt}".into(),
         directory: dir.into(),

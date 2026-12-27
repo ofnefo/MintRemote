@@ -36,7 +36,7 @@ test('a running check says which stream it tries and can be stopped', () => {
 });
 
 test('the whole report stands above the buttons that pass it on', () => {
-  const out = html({ ...idle, report: 'Rubylight graphics card check\n<b>card</b>\nlast line' });
+  const out = html({ ...idle, report: 'MintRemote graphics card check\n<b>card</b>\nlast line' });
   assert.match(out, /last line/);
   assert.doesNotMatch(out, /<b>card/);
   assert.ok(out.indexOf('last line') < out.indexOf('Copy report'));

@@ -222,13 +222,13 @@
   /** Playnite's line, with the plugin version: the details its own bar used to show. */
   const playniteState = $derived.by(() => {
     if (!playnite?.enabled) return 'Off';
-    if (!playnite.installed) return 'Needs the Rubylight plugin in Playnite';
+    if (!playnite.installed) return 'Needs the MintRemote plugin in Playnite';
     const plugin = playnite.installed_version ? ` · plugin ${playnite.installed_version}` : '';
     if (!playnite.active) return `Syncs while Playnite runs${plugin}`;
     return `${counted(playnite.game_count, 'game')}, kept in step while Playnite runs${plugin}`;
   });
 
-  // The Rubylight plugin is how Playnite hands over its games; its row installs and updates it.
+  // The MintRemote plugin is how Playnite hands over its games; its row installs and updates it.
   let installing = $state(false);
   async function installPlugin() {
     installing = true;

@@ -476,7 +476,7 @@ fn while_journal(
     if wanted(&journal) { set() } else { Ok(()) }
 }
 
-/// Wait, up to `bound`, until Windows lists no Rubylight virtual display, or
+/// Wait, up to `bound`, until Windows lists no MintRemote virtual display, or
 /// `abort` says to stop. Windows can move a scale again as one leaves.
 pub(super) fn wait_for_virtual_displays(bound: Duration, abort: impl Fn() -> bool) {
     let started = Instant::now();

@@ -200,7 +200,7 @@
   function openSwitcher(event: MouseEvent & { currentTarget: HTMLElement }) {
     menuOpen = pcOpen = false;
     // Touched, the field opens in the button's place: an iPhone that streams this PC opens its keyboard
-    // only for a field under the finger (Rubylight#338).
+    // only for a field under the finger (MintRemote#338).
     const touched = event instanceof PointerEvent && event.pointerType === 'touch';
     switcherOver = touched ? event.currentTarget.getBoundingClientRect() : undefined;
     switcherOpen = true;
@@ -278,7 +278,7 @@
 {#snippet cannotConnect()}
   <AuthLayout>
     <header>
-      <h1>Cannot connect to Rubylight</h1>
+      <h1>Cannot connect to MintRemote</h1>
     </header>
     <div class="notice danger" role="alert">
       <FailureText title="This page will keep trying to reach the PC." detail={session.unanswered ? undefined : session.error} />
@@ -306,7 +306,7 @@
 {#snippet brand()}
   <a class="brand" href="/" use:link onclick={returnToPage}>
     <BrandMark size={26} />
-    <span>Rubylight</span>
+    <span>MintRemote</span>
   </a>
 {/snippet}
 
@@ -326,7 +326,7 @@
 {/snippet}
 
 {#if session.state === 'checking'}
-  <div class="loading" aria-busy="true"><p role="status">Loading Rubylight…</p></div>
+  <div class="loading" aria-busy="true"><p role="status">Loading MintRemote…</p></div>
 {:else if session.state === 'unavailable'}
   {@render cannotConnect()}
 {:else if bare}

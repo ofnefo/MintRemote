@@ -191,7 +191,7 @@ impl Refusal {
             Self::BeforeGone => "The account from before is no longer in Steam's list on the PC.",
             Self::GameRuns => "Another game is running in Steam on the PC.",
             Self::GameUnknown => {
-                "Steam on the PC does not say whether a game is running. If none is, open Rubylight on the PC under Settings, Games, and choose Clear at Steam account."
+                "Steam on the PC does not say whether a game is running. If none is, open MintRemote on the PC under Settings, Games, and choose Clear at Steam account."
             }
             Self::Downloading => "Steam on the PC is downloading.",
             Self::InUse => "Someone is using Steam on the PC right now.",
@@ -236,7 +236,7 @@ impl Refusal {
                 "Steam does not say whether a game is running. If none is, close Steam on the PC, then try again."
             }
             Self::BeforeGone => {
-                "The account from before is no longer in Steam's list. Open Steam on the PC and sign in to the account to use there, or choose one for this device in Rubylight on the PC, then try again."
+                "The account from before is no longer in Steam's list. Open Steam on the PC and sign in to the account to use there, or choose one for this device in MintRemote on the PC, then try again."
             }
             Self::Stopped => "Try again in a moment.",
             Self::NotInstalled

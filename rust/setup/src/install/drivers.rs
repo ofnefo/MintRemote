@@ -25,9 +25,9 @@ pub(crate) fn install_drivers(
         // than the wait). Running the scripts anyway would recreate the concurrency the
         // lock exists to prevent; skip and let the service's repair try again later.
         notes.push(
-            "Driver setup skipped: another Rubylight setup is installing drivers right now, \
+            "Driver setup skipped: another MintRemote setup is installing drivers right now, \
              or the driver setup lock could not be taken (see the setup log). \
-             The Rubylight service tries again within a day, or run \
+             The MintRemote service tries again within a day, or run \
              \"butterpollo-setup.exe --repair-drivers --now\" in an administrator shell."
                 .into(),
         );
@@ -166,7 +166,7 @@ pub(super) fn run_drivers(
             set_up.restart |=
                 run_driver_script(install, &script, &[], notes, "USB audio and haptics");
         } else {
-            notes.push("The USB audio and haptics package is missing. Run the complete Rubylight installer to add it.".into());
+            notes.push("The USB audio and haptics package is missing. Run the complete MintRemote installer to add it.".into());
         }
     }
     // Also a driver an earlier setup installed, whatever was chosen this time.
@@ -215,7 +215,7 @@ pub(super) fn run_driver_steps(
     set_up
 }
 
-/// Limit who may use the USB driver, if Rubylight installed it ([`usb_driver`]).
+/// Limit who may use the USB driver, if MintRemote installed it ([`usb_driver`]).
 /// Only the log says when that didn't work. Returns whether the driver's device
 /// doesn't run until Windows restarts.
 pub(super) fn limit_usb_driver() -> bool {
@@ -272,8 +272,8 @@ impl DriverStepOutcome {
 /// What setup says of a device that is turned off in Device Manager.
 pub(super) fn turned_off_text(driver: Driver) -> String {
     let (device, place) = match driver {
-        Driver::Display => ("Rubylight Virtual Display", "Display adapters"),
-        Driver::Gamepad => ("Rubylight Virtual Gamepad", "System devices"),
+        Driver::Display => ("MintRemote Virtual Display", "Display adapters"),
+        Driver::Gamepad => ("MintRemote Virtual Gamepad", "System devices"),
     };
     format!(
         "The {} is turned off in Device Manager. It stays off, and its driver was not updated. To use it, enable {device} under {place} there, then run setup again.",
@@ -284,7 +284,7 @@ pub(super) fn turned_off_text(driver: Driver) -> String {
 fn state_key(driver: Driver) -> &'static str {
     match driver {
         Driver::Display => VIRTUAL_DISPLAY_STATE,
-        Driver::Gamepad => "SOFTWARE\\Rubylight\\VirtualGamepad",
+        Driver::Gamepad => "SOFTWARE\\MintRemote\\VirtualGamepad",
     }
 }
 /// Set in that key once a window of setup said that the device is turned off.
@@ -346,7 +346,7 @@ pub(super) fn without_told(notes: &[String], told: impl Fn(Driver) -> bool) -> V
         })
         .collect()
 }
-/// Rubylight is uninstalled, and its drivers may stay: the next installation
+/// MintRemote is uninstalled, and its drivers may stay: the next installation
 /// says again that a device is turned off. A key that held only that goes too.
 pub(crate) fn forget_turned_off_told() {
     for driver in Driver::ALL {
@@ -364,7 +364,7 @@ fn forget_told(driver: Driver) {
     );
 }
 
-/// Rubylight's virtual gamepad driver, then the removal of the earlier virtual
+/// MintRemote's virtual gamepad driver, then the removal of the earlier virtual
 /// gamepad driver it replaces.
 pub(super) fn gamepad_step_outcome(
     install: &Path,
@@ -395,7 +395,7 @@ pub(super) fn gamepad_step_outcome(
     // Also after a failed script, which leaves an earlier driver running.
     let settle_outcome = limit_gamepad_device(settle_outcome);
     restart_needed |= settle_outcome == SettleOutcome::RestartRequired;
-    // Rubylight's own driver uses Root\RubylightVirtualGamepad cleanly alongside
+    // MintRemote's own driver uses Root\MintRemoteVirtualGamepad cleanly alongside
     // another host. Remove the legacy virtual gamepad driver only when not
     // installing side by side and the new driver settled as Ready without reboot.
     if should_remove_legacy_gamepad(detect::side_by_side(), gamepad_notes > 0, settle_outcome) {
@@ -404,7 +404,7 @@ pub(super) fn gamepad_step_outcome(
     script.step(restart_needed, gamepad_notes)
 }
 
-/// Tri-state outcome of settling `Root\RubylightVirtualGamepad` after running its
+/// Tri-state outcome of settling `Root\MintRemoteVirtualGamepad` after running its
 /// install script (#269).
 /// In order: of several devices, the last one counts.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
@@ -417,7 +417,7 @@ pub(super) enum SettleOutcome {
     RestartRequired,
 }
 
-/// Whether Rubylight's virtual gamepad driver is confirmed ready to replace the
+/// Whether MintRemote's virtual gamepad driver is confirmed ready to replace the
 /// legacy virtual gamepad driver: not side by side, no error notes, and the
 /// post-install settle check returned [`SettleOutcome::Ready`].
 pub(super) fn should_remove_legacy_gamepad(
@@ -428,18 +428,18 @@ pub(super) fn should_remove_legacy_gamepad(
     !side_by_side && !noted && settle_outcome == SettleOutcome::Ready
 }
 
-/// Hardware ID of Rubylight's first-party virtual gamepad/VHF input driver.
-const RUBYLIGHT_GAMEPAD_HWID: &str = r"Root\RubylightVirtualGamepad";
-/// Hardware ID of Rubylight's virtual display driver
+/// Hardware ID of MintRemote's first-party virtual gamepad/VHF input driver.
+const RUBYLIGHT_GAMEPAD_HWID: &str = r"Root\MintRemoteVirtualGamepad";
+/// Hardware ID of MintRemote's virtual display driver
 /// (`rubylight_vdisplay_proto::HARDWARE_ID`).
-const RUBYLIGHT_DISPLAY_HWID: &str = r"Root\RubylightVDisplay";
+const RUBYLIGHT_DISPLAY_HWID: &str = r"Root\MintRemoteVDisplay";
 /// Device interface GUID registered by `rubylight-vgamepad` once started.
 pub(super) const RUBYLIGHT_GAMEPAD_INTERFACE: windows::core::GUID =
     windows::core::GUID::from_u128(0xb8a3e710_4f2d_4c91_9a18_6e2f5b841a01);
 const GAMEPAD_SETTLE_TIMEOUT: Duration = Duration::from_secs(30);
 const GAMEPAD_SETTLE_POLL: Duration = Duration::from_millis(500);
 
-/// PnP snapshot of `Root\RubylightVirtualGamepad` before/after running its install script.
+/// PnP snapshot of `Root\MintRemoteVirtualGamepad` before/after running its install script.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub(super) struct GamepadDeviceSnapshot {
     pub(super) instance_id: String,
@@ -451,8 +451,8 @@ pub(super) struct GamepadDeviceSnapshot {
     pub(super) interface_present: bool,
 }
 
-/// Post-install action needed to ensure `Root\RubylightVirtualGamepad` is settled before
-/// setup starts the Rubylight service (#269).
+/// Post-install action needed to ensure `Root\MintRemoteVirtualGamepad` is settled before
+/// setup starts the MintRemote service (#269).
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub(super) enum GamepadPostInstallAction {
     Ready,
@@ -826,7 +826,7 @@ fn inspect_device(hardware_id: &str) -> Option<GamepadDeviceSnapshot> {
     None
 }
 
-/// The installer of Rubylight's own virtual gamepad driver in a package.
+/// The installer of MintRemote's own virtual gamepad driver in a package.
 pub(crate) const RUBYLIGHT_GAMEPAD_SCRIPT: &str = "drivers\\rubylight-gamepad\\install-local.ps1";
 const RUBYLIGHT_GAMEPAD_INF: &str = "drivers\\rubylight-gamepad\\rubylight_vgamepad.inf";
 /// The earlier gamepad driver's name in notes about removal.
@@ -839,7 +839,7 @@ pub(super) fn rubylight_gamepad_driver(
 ) -> ScriptRun {
     let script = install.join(RUBYLIGHT_GAMEPAD_SCRIPT);
     if !script.is_file() {
-        notes.push("The virtual gamepad driver is missing from this package. Run the complete Rubylight installer to add it.".into());
+        notes.push("The virtual gamepad driver is missing from this package. Run the complete MintRemote installer to add it.".into());
         return ScriptRun::default();
     }
     progress.set("Installing the virtual gamepad driver…");
@@ -859,7 +859,7 @@ pub(super) fn remove_libvirtualgamepad(progress: &Progress, notes: &mut Vec<Stri
     removal.restart
 }
 
-/// Rubylight's display driver, then the removal of libvirtualdisplay it
+/// MintRemote's display driver, then the removal of libvirtualdisplay it
 /// replaces, whose notes come after the driver's own.
 pub(super) fn display_step_outcome(
     install: &Path,
@@ -898,7 +898,7 @@ pub(super) fn display_step_for_build_outcome(
     let script = rubylight_display_driver_for_build_outcome(install, progress, notes, build);
     let mut restart_needed = script.restart;
     let display_notes = notes.len() - before;
-    // Rubylight's own driver replaced libvirtualdisplay. The old one goes
+    // MintRemote's own driver replaced libvirtualdisplay. The old one goes
     // once the new device runs; where Windows refused the new driver or
     // its install failed, nothing uses the old one and it stays. A host kept
     // side by side may still use it, in any run: install, update or repair.
@@ -909,12 +909,12 @@ pub(super) fn display_step_for_build_outcome(
 }
 /// The registry key whose `Problem` value the host shows in the console when
 /// the virtual display driver cannot open (`driver.rs` in the display crate).
-pub(super) const VIRTUAL_DISPLAY_STATE: &str = "SOFTWARE\\Rubylight\\VirtualDisplay";
+pub(super) const VIRTUAL_DISPLAY_STATE: &str = "SOFTWARE\\MintRemote\\VirtualDisplay";
 /// Why there is no virtual display driver on this Windows, in the words the
 /// driver's install script uses for its `DRIVER_UNSUPPORTED` line.
 pub(super) fn unsupported_display_text(build: Option<u32>) -> String {
     format!(
-        "Rubylight's virtual display driver requires Windows 11 23H2 or later (IddCx 1.10, build {}; this PC is on build {}), so streams use a physical display.",
+        "MintRemote's virtual display driver requires Windows 11 23H2 or later (IddCx 1.10, build {}; this PC is on build {}), so streams use a physical display.",
         system::IDDCX_1_10_BUILD,
         build.unwrap_or_default()
     )
@@ -960,12 +960,12 @@ pub(super) fn unsupported_display_step(
         still_running: false,
     }
 }
-/// The installer of Rubylight's own display driver in a package.
+/// The installer of MintRemote's own display driver in a package.
 pub(crate) const RUBYLIGHT_DISPLAY_SCRIPT: &str = "drivers\\rubylight-display\\install-local.ps1";
 const RUBYLIGHT_DISPLAY_INF: &str = "drivers\\rubylight-display\\rubylight_vdisplay.inf";
 /// The driver's name in notes about that removal.
 pub(crate) const LIBVIRTUALDISPLAY: &str = "old libvirtualdisplay";
-/// Set up Rubylight's display driver (again, which also updates it) when `build`
+/// Set up MintRemote's display driver (again, which also updates it) when `build`
 /// supports IddCx 1.10. Returns whether Windows needs a restart.
 #[cfg(test)]
 pub(super) fn rubylight_display_driver_for_build(
@@ -989,7 +989,7 @@ fn rubylight_display_driver_for_build_outcome(
     }
     let script = install.join(RUBYLIGHT_DISPLAY_SCRIPT);
     if !script.is_file() {
-        notes.push("The virtual display driver is missing from this package. Run the complete Rubylight installer to add it.".into());
+        notes.push("The virtual display driver is missing from this package. Run the complete MintRemote installer to add it.".into());
         return ScriptRun::default();
     }
     progress.set("Installing the virtual display driver…");
@@ -1001,7 +1001,7 @@ fn rubylight_display_driver_for_build_outcome(
         "virtual display",
     )
 }
-/// Whether Rubylight's display driver step left a running device: no note
+/// Whether MintRemote's display driver step left a running device: no note
 /// (a refusing policy, a failed install, a missing package) and no restart
 /// still pending before the device starts. Side by side it replaces nothing.
 pub(super) fn libvirtualdisplay_replaced(
@@ -1158,7 +1158,7 @@ pub(super) fn driver_result(code: i32, output: &str, notes: &mut Vec<String>, na
         } else {
             // The service looks for the display and gamepad drivers every
             // minute.
-            "The Rubylight service tries again within a day, or run \"butterpollo-setup.exe --repair-drivers --now\" in an administrator shell; the setup log has the details."
+            "The MintRemote service tries again within a day, or run \"butterpollo-setup.exe --repair-drivers --now\" in an administrator shell; the setup log has the details."
         };
         notes.push(match reason {
             Some(reason) => format!("The {name} driver could not be set up: {reason} {retry}"),

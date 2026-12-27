@@ -204,7 +204,7 @@ pub(crate) fn snapshot() -> Snapshot {
         radeon: Some(RadeonPage {
             gpu: 0,
             name: "AMD Radeon RX 7900 XT".into(),
-            profile: Some("Rubylight".into()),
+            profile: Some("MintRemote".into()),
             settings: vec![
                 Setting {
                     needs_host_control: true,
@@ -588,7 +588,7 @@ fn couch_menu_model_back_and_close() {
     run.nav(Nav::Down);
     run.nav(Nav::Accept);
     assert_eq!(run.view().title, "Radeon settings");
-    assert_eq!(run.view().info, "Profile: Rubylight");
+    assert_eq!(run.view().info, "Profile: MintRemote");
     assert_eq!(run.nav(Nav::Back), None);
     assert_eq!(run.view().title, "Couch menu");
     assert!(run.focused().starts_with("Radeon settings"));

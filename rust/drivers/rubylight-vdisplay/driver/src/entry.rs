@@ -241,7 +241,7 @@ extern "C" fn driver_add(_driver: WDFDRIVER, mut init: PWDFDEVICE_INIT) -> NTSTA
         return status;
     }
 
-    // Rubylight's own control interface: the host opens this GUID and sends the
+    // MintRemote's own control interface: the host opens this GUID and sends the
     // rubylight-vdisplay-proto IOCTLs, which arrive in EvtIddCxDeviceIoControl.
     let (d1, d2, d3, d4) = rubylight_vdisplay_proto::interface_guid_fields();
     let guid = GUID {

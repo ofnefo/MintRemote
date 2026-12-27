@@ -111,7 +111,7 @@ impl std::fmt::Display for Refused {
                 "This device was removed from the {title} co-op session; it can join the next one"
             ),
             Self::NotPermitted => f.write_str(
-                "This device may not join co-op games: turn on “Can join co-op games” for it in the Rubylight console",
+                "This device may not join co-op games: turn on “Can join co-op games” for it in the MintRemote console",
             ),
         }
     }

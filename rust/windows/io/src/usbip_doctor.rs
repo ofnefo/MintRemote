@@ -4,7 +4,7 @@
 //! `usbip2_filter`), present `ROOT\USBIP_WIN2\UDE` PnP devnodes via `butterpollo_win_pnp`,
 //! and stale legacy `usbip-win` v1 services and USB class filters.
 //!
-//! Repair reuses Rubylight's bounded PnP restart (`butterpollo_win_pnp::restart_verified_devnode`)
+//! Repair reuses MintRemote's bounded PnP restart (`butterpollo_win_pnp::restart_verified_devnode`)
 //! and the existing Authenticode + SHA-256 verified `drivers\usbip\install.ps1` offline package.
 
 use anyhow::{Context, Result, bail};
@@ -482,7 +482,7 @@ pub fn repair(install_dir: &Path, diagnosis: &Diagnosis, installed: bool) -> Res
     Ok(outcome)
 }
 
-/// Limits who may use the driver, if Rubylight installed it (`butterpollo_win_pnp::usb_driver`).
+/// Limits who may use the driver, if MintRemote installed it (`butterpollo_win_pnp::usb_driver`).
 /// Needs administrator rights. Restarts a device that has another access list.
 fn limit_access() -> Result<Limited> {
     let warn = |error: &anyhow::Error| {
@@ -512,7 +512,7 @@ fn limit_if(installed: bool, limit: impl FnOnce() -> Result<Limited>) -> Result<
     }
 }
 
-/// Limits a copy Rubylight installed, if this is the `installed` service's host
+/// Limits a copy MintRemote installed, if this is the `installed` service's host
 /// ([`crate::service::is_installed_host`]). Only the log says how that went, as a driver that isn't
 /// limited yet works all the same. Returns whether it doesn't run until Windows restarts.
 pub fn settle_access(installed: bool) -> bool {
@@ -531,7 +531,7 @@ pub fn settle_access(installed: bool) -> bool {
     }
 }
 
-/// Logs the devices the driver attaches by itself each time Windows starts. Rubylight saves none.
+/// Logs the devices the driver attaches by itself each time Windows starts. MintRemote saves none.
 pub fn log_saved_devices() {
     match crate::input::UsbipDriver::find().map(|driver| driver.saved()) {
         Some(Ok(listed)) => {
@@ -955,7 +955,7 @@ fn run_bundled_installer(install_dir: &Path) -> Result<bool> {
     let script = usbip_dir.join("install.ps1");
     if !script.is_file() {
         bail!(
-            "Bundled USB/IP installer script is missing ({}). Run the complete Rubylight installer to add it.",
+            "Bundled USB/IP installer script is missing ({}). Run the complete MintRemote installer to add it.",
             script.display()
         );
     }

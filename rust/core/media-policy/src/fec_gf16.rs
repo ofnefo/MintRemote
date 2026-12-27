@@ -13,7 +13,7 @@
 //! the bits-per-pixel rate follows Punktfunk's `pyrowave::kbps_for`; both Copyright (c) 2026
 //! unom - Enrico Bühler, used under MIT (<https://github.com/punktfunk/punktfunk>).
 //! Modified 2026-12-21 for the shared encoder in RamazanKara's
-//! Rubylight (<https://github.com/RamazanKara/Rubylight>).
+//! MintRemote (<https://github.com/RamazanKara/Rubylight>).
 use anyhow::{Context, Result, anyhow, bail, ensure};
 use rubylight_wire::fec::Gf16Encoder;
 use std::cell::RefCell;

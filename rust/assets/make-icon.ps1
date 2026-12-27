@@ -1,7 +1,7 @@
-# Renders butterpollo.ico, Rubylight's mark and the console favicon (a white
-# "R" on a rounded ruby square, #c41242), at the sizes Windows asks for in
-# Explorer, Start, the taskbar and the notification area. The file keeps its
-# old name so build scripts and upgrades find it.
+# Renders butterpollo.ico and the console mark: a white routed "M" on a rounded
+# mint square (#087f70), at the sizes Windows asks for in Explorer, Start, the
+# taskbar and the notification area. The file keeps its historical name so
+# upstream build scripts and upgrades still find it.
 #   pwsh -File rust/assets/make-icon.ps1
 Add-Type -AssemblyName System.Drawing
 $sizes = 16, 20, 24, 32, 40, 48, 64, 96, 128, 256
@@ -20,13 +20,15 @@ $frames = foreach ($size in $sizes) {
     $shape.AddArc($size - 2 * $radius, $size - 2 * $radius, 2 * $radius, 2 * $radius, 0, 90)
     $shape.AddArc(0, $size - 2 * $radius, 2 * $radius, 2 * $radius, 90, 90)
     $shape.CloseFigure()
-    $g.FillPath([Drawing.SolidBrush]::new([Drawing.Color]::FromArgb(0xc4, 0x12, 0x42)), $shape)
-    $font = [Drawing.Font]::new('Segoe UI', [float](22 * $scale), [Drawing.FontStyle]::Bold, [Drawing.GraphicsUnit]::Pixel)
+    $g.FillPath([Drawing.SolidBrush]::new([Drawing.Color]::FromArgb(0x08, 0x7f, 0x70)), $shape)
+    $font = [Drawing.Font]::new('Segoe UI', [float](21 * $scale), [Drawing.FontStyle]::Bold, [Drawing.GraphicsUnit]::Pixel)
     $format = [Drawing.StringFormat]::new()
     $format.Alignment = 'Center'
     $format.LineAlignment = 'Center'
-    $box = [Drawing.RectangleF]::new(0, [float](0.5 * $scale), $size, $size)
-    $g.DrawString('R', $font, [Drawing.Brushes]::White, $box, $format)
+    $box = [Drawing.RectangleF]::new(0, [float](0.7 * $scale), $size, $size)
+    $g.DrawString('M', $font, [Drawing.Brushes]::White, $box, $format)
+    $dot = 3.4 * $scale
+    $g.FillEllipse([Drawing.Brushes]::White, [float]($size - 8.2 * $scale), [float](5.2 * $scale), [float]$dot, [float]$dot)
     $g.Dispose()
     $stream = [IO.MemoryStream]::new()
     $bitmap.Save($stream, [Drawing.Imaging.ImageFormat]::Png)

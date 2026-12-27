@@ -28,7 +28,7 @@
 
 {#if items !== undefined}
   <WorkSection title="Recent activity" meta={count ? `${count} ${count === 1 ? 'event' : 'events'}` : 'No events'}>
-    <p class="intro">Rubylight keeps the latest 32 connection requests and permission changes in memory until it restarts.</p>
+    <p class="intro">MintRemote keeps the latest 32 connection requests and permission changes in memory until it restarts.</p>
     {#if hasMore}
       <div class="more">
         <span class="count">Showing {visibleItems.length} of {count} events.</span>
@@ -45,7 +45,7 @@
     {/if}
 
     {#if count === 0}
-      <p class="empty">No Work activity since Rubylight started.</p>
+      <p class="empty">No Work activity since MintRemote started.</p>
     {:else}
       <ol id={listId} class="activity-list" aria-label="Recent Work activity">
         {#each visibleItems as event, index (`${index}-${event.at_ms}-${event.kind}`)}

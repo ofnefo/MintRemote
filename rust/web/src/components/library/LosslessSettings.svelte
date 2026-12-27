@@ -158,7 +158,7 @@
         bind:value={() => draft.tristate('lossless-scaling-legacy-auto-detect'), (value) => draft.setTristate('lossless-scaling-legacy-auto-detect', value)}
       >
         <p class="hint" id="{uid}-auto-detect-hint">
-          Lets Lossless Scaling trigger automatically instead of Rubylight pressing its hotkey (keeps its window open).
+          Lets Lossless Scaling trigger automatically instead of MintRemote pressing its hotkey (keeps its window open).
           Try On if scaling fails to activate. Host setting:
           <a href="/settings/games#lossless-scaling" use:link>Settings › Games</a>.
         </p>

@@ -164,7 +164,7 @@
 
   {#if unsaved}
     <p class="hint unsaved" role="status">
-      Save your changes (and restart Rubylight if prompted) so the local MCP bridge starts listening.
+      Save your changes (and restart MintRemote if prompted) so the local MCP bridge starts listening.
     </p>
   {:else if loadError}
     <div class="hint warn" role="status"><FailureText title="Could not check live bridge status." detail={loadError} /></div>

@@ -1,5 +1,5 @@
 # Sets a package up on a throw-away Windows machine and checks who may open the devices of the
-# drivers it brings: SYSTEM, which the Rubylight service runs as, and administrators. A standard
+# drivers it brings: SYSTEM, which the MintRemote service runs as, and administrators. A standard
 # account signed in at the PC may not. The host has to answer, and a repair has to leave the devices
 # the same. The settings of an earlier version stay, and the launcher finds the port.
 # rust-windows.yml runs it after the package is built. It installs drivers, trusts the certificate
@@ -151,13 +151,13 @@ $work = Join-Path $env:RUNNER_TEMP 'check-installed'
 New-Item -ItemType Directory -Force $work | Out-Null
 
 $devices = @(
-    @{ Name = 'virtual input device'; Hardware = 'Root\RubylightVirtualGamepad'; Interface = [guid]'b8a3e710-4f2d-4c91-9a18-6e2f5b841a01' }
+    @{ Name = 'virtual input device'; Hardware = 'Root\MintRemoteVirtualGamepad'; Interface = [guid]'b8a3e710-4f2d-4c91-9a18-6e2f5b841a01' }
     @{ Name = 'USB driver'; Hardware = 'ROOT\USBIP_WIN2\UDE'; Interface = [guid]'b4030c06-dc5f-4fcc-87eb-e5515a0935c0' }
 )
 $usbEntry = 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\{199505b0-b93d-4521-a8c7-897818e0205a}_is1'
 $usbClient = Join-Path $env:ProgramFiles 'USBip\usbip.exe'
 
-$install = Join-Path $env:ProgramFiles 'Rubylight'
+$install = Join-Path $env:ProgramFiles 'MintRemote'
 $settings = Join-Path $env:ProgramData 'Butterpollo\config\sunshine.conf'
 $portFile = Join-Path $env:ProgramData 'Butterpollo\config\port.conf'
 $setting = 'sunshine_name = check-installed'
@@ -175,15 +175,15 @@ function Invoke-Setup([string] $exe, [string[]] $arguments, [int[]] $ok) {
         ForEach-Object { Get-Content -LiteralPath $_.FullName -Tail 120 }
     throw "$(Split-Path -Leaf $exe) $($arguments -join ' ') failed"
 }
-function Get-RubylightService {
-    $name = (Get-ItemProperty 'HKLM:\SOFTWARE\Rubylight' -Name ServiceName -ErrorAction SilentlyContinue).ServiceName
-    if ($name -ne 'RubylightService') { $name = 'ApolloService' }
+function Get-MintRemoteService {
+    $name = (Get-ItemProperty 'HKLM:\SOFTWARE\MintRemote' -Name ServiceName -ErrorAction SilentlyContinue).ServiceName
+    if ($name -ne 'MintRemoteService') { $name = 'ApolloService' }
     Get-CimInstance Win32_Service -Filter "Name='$name'"
 }
 # Puts the package of a setup in place, as the service that is there or a new one, and has its own
 # setup repair the installation.
 function Install-Package([string] $exe) {
-    $service = Get-RubylightService
+    $service = Get-MintRemoteService
     if ($service) { Stop-Service $service.Name -Force }
     Invoke-Setup $exe @('--extract', "`"$install`"") @(0)
     if (-not $service) { & (Join-Path $install 'service.ps1') -Action Install }
@@ -200,7 +200,7 @@ function Assert-HostAnswers {
         if ($info -match '<RustHostVersion>([^<]+)</RustHostVersion>') { "the host answers: $($Matches[1])"; return }
         Start-Sleep -Seconds 2
     } until ((Get-Date) -gt $deadline)
-    throw "the host does not answer; its service is $((Get-RubylightService).State)"
+    throw "the host does not answer; its service is $((Get-MintRemoteService).State)"
 }
 function Get-Paths($device) {
     $deadline = (Get-Date).AddSeconds(30)
@@ -218,7 +218,7 @@ function Invoke-AsSystem([string[]] $opens = @(), [object[]] $runs = @()) {
     $results = Join-Path $work 'system-results.json'
     Remove-Item $results -ErrorAction SilentlyContinue
     ConvertTo-Json @{ Opens = @($opens); Runs = @($runs) } -Depth 4 | Set-Content -LiteralPath $list -Encoding utf8
-    $task = 'RubylightCheckInstalled'
+    $task = 'MintRemoteCheckInstalled'
     $command = "powershell.exe -NoProfile -ExecutionPolicy Bypass -File $PSCommandPath -AsSystem $list -Out $results"
     if ($command.Length -gt 261 -or "$PSCommandPath$list" -match '\s') { throw "the task's command line does not fit: $command" }
     schtasks /Create /TN $task /TR $command /SC ONCE /ST 23:59 /RU SYSTEM /RL HIGHEST /F | Out-Null
@@ -339,7 +339,7 @@ function Grant-Standard($device) {
 
 # The refusals above count only if the same account does open a device that names it. That is also
 # the device a repair has to put right.
-$service = Get-RubylightService
+$service = Get-MintRemoteService
 Stop-Service $service.Name -Force
 foreach ($device in $devices) { Grant-Standard $device }
 

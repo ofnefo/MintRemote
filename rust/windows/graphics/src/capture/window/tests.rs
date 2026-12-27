@@ -14,7 +14,7 @@ fn hidden_window(style: WINDOW_STYLE) -> windows::core::Result<HWND> {
         CreateWindowExW(
             WINDOW_EX_STYLE(0),
             windows::core::w!("STATIC"),
-            windows::core::w!("Rubylight capture test"),
+            windows::core::w!("MintRemote capture test"),
             style,
             0,
             0,

@@ -177,7 +177,7 @@ mod probe {
             let window = Window(CreateWindowExW(
                 WS_EX_NOACTIVATE | WS_EX_TOOLWINDOW,
                 w!("ButterpolloLookProbe"),
-                w!("Rubylight test look"),
+                w!("MintRemote test look"),
                 WS_POPUP | WS_VISIBLE,
                 display.x,
                 display.y,

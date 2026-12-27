@@ -917,7 +917,7 @@ fn a_reset_leaves_nothing_of_the_displays_to_restore() -> Result<()> {
 fn an_absent_virtual_entry_expires_on_its_second_absence_and_a_physical_one_after_the_grace() {
     let grace_ms = u64::try_from(ABSENT_EXPIRY_GRACE.as_millis()).unwrap();
     let now = 100 * grace_ms;
-    // Rubylight virtual: the first absence only stamps the entry (a
+    // MintRemote virtual: the first absence only stamps the entry (a
     // transient enumeration miss is kept); the second consecutive one —
     // stamp present — expires it, however soon it follows the first.
     assert!(!expired_absent(true, None, now));

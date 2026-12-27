@@ -10,7 +10,7 @@ fn ayuv_output_layout_uses_r8g8b8a8_uint_uav_and_never_ayuv_view() {
         &[DXGI_FORMAT_R8G8B8A8_UINT]
     );
     // Creating a UAV with view format DXGI_FORMAT_AYUV removes the D3D12 device
-    // (DXGI_ERROR_INVALID_CALL, Rubylight #150).
+    // (DXGI_ERROR_INVALID_CALL, MintRemote #150).
     assert!(!OutputLayout::Ayuv.uav_formats().contains(&DXGI_FORMAT_AYUV));
     assert_eq!(OutputLayout::Ayuv.uav_count(), 1);
     assert_eq!(OutputLayout::Ayuv.shader_entry(), b"yuv444_ayuv_cs\0");

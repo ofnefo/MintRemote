@@ -8,7 +8,7 @@ fn upgrades_repair_legacy_profile_ownership_and_preserve_settings() -> Result<()
     }
     let temp = tempfile::tempdir_in(system::program_data())?;
     system::restrict(temp.path(), true)?;
-    let root = temp.path().join("Butterpollo");
+    let root = temp.path().join("MintRemote");
     let profile = root.join("config");
     std::fs::create_dir_all(profile.join("credentials"))?;
     let settings = profile.join("sunshine.conf");
@@ -103,7 +103,7 @@ fn upgrades_repair_legacy_profile_ownership_and_preserve_settings() -> Result<()
 fn private_folders_and_files_are_restricted_directly_without_resetting_to_users_read() -> Result<()>
 {
     let temp = tempfile::tempdir()?;
-    let profile = temp.path().join("Butterpollo").join("config");
+    let profile = temp.path().join("MintRemote").join("config");
     let state = profile.join("sunshine_state.json");
     let previous = profile.with_file_name("config.previous-1766361600-0");
     std::fs::create_dir_all(&profile)?;
@@ -138,7 +138,7 @@ fn private_folders_and_files_are_restricted_directly_without_resetting_to_users_
     assert_eq!(
         *restricted.borrow(),
         [
-            (temp.path().join("Butterpollo"), true),
+            (temp.path().join("MintRemote"), true),
             (profile.clone(), true),
             (profile.join("credentials"), false),
             (profile.join("backups"), false),
@@ -155,7 +155,7 @@ fn private_folders_and_files_are_restricted_directly_without_resetting_to_users_
             profile.join("crashes"),
             previous,
             profile.clone(),
-            temp.path().join("Butterpollo"),
+            temp.path().join("MintRemote"),
         ]
     );
     Ok(())
@@ -163,7 +163,7 @@ fn private_folders_and_files_are_restricted_directly_without_resetting_to_users_
 #[test]
 fn a_failed_step_leaves_no_later_one_out_but_a_link_does() -> Result<()> {
     let temp = tempfile::tempdir()?;
-    let profile = temp.path().join("Butterpollo").join("config");
+    let profile = temp.path().join("MintRemote").join("config");
     let root = profile.parent().unwrap();
     let steps = std::cell::RefCell::new(Vec::new());
     let error = secure_profile_with(
@@ -210,7 +210,7 @@ const DELETED: &str = "S-1-5-21-1111111111-2222222222-3333333333-1001";
 #[test]
 fn what_cannot_be_restricted_does_not_keep_the_rest_from_it() -> Result<()> {
     let temp = tempfile::tempdir()?;
-    let root = temp.path().join("Butterpollo");
+    let root = temp.path().join("MintRemote");
     let profile = root.join("config");
     let previous = profile.with_file_name("config.previous-1766361600-0");
     std::fs::create_dir_all(&profile)?;
@@ -316,7 +316,7 @@ fn a_folder_only_somebody_else_may_open_does_not_keep_the_rest_from_its_rights()
 #[test]
 fn a_private_file_the_running_host_saves_meanwhile_keeps_its_rights() -> Result<()> {
     let temp = tempfile::tempdir()?;
-    let profile = temp.path().join("Butterpollo").join("config");
+    let profile = temp.path().join("MintRemote").join("config");
     std::fs::create_dir_all(profile.join("credentials"))?;
     std::fs::write(profile.join("apps.json"), b"{}")?;
     let state = profile.join("sunshine_state.json");
@@ -347,7 +347,7 @@ fn a_private_file_the_running_host_saves_meanwhile_keeps_its_rights() -> Result<
 #[test]
 fn private_files_with_names_of_their_own_never_take_the_profiles_rights() -> Result<()> {
     let temp = tempfile::tempdir()?;
-    let root = temp.path().join("Butterpollo");
+    let root = temp.path().join("MintRemote");
     let profile = root.join("config");
     for folder in [profile.join("keys/old"), root.join("more")] {
         std::fs::create_dir_all(folder)?;
@@ -414,7 +414,7 @@ fn private_files_with_names_of_their_own_never_take_the_profiles_rights() -> Res
 #[test]
 fn an_import_is_for_administrators_until_its_private_files_are() -> Result<()> {
     let temp = tempfile::tempdir()?;
-    let root = temp.path().join("Butterpollo");
+    let root = temp.path().join("MintRemote");
     let profile = root.join("config");
     let steps = std::cell::RefCell::new(Vec::new());
     let run = |import: &dyn Fn() -> Result<()>| {
@@ -459,7 +459,7 @@ fn an_import_is_for_administrators_until_its_private_files_are() -> Result<()> {
 #[test]
 fn an_import_goes_on_with_permissions_that_cannot_be_changed() -> Result<()> {
     let temp = tempfile::tempdir()?;
-    let profile = temp.path().join("Butterpollo").join("config");
+    let profile = temp.path().join("MintRemote").join("config");
     let mut tried = Vec::new();
     import_privately_with(
         &profile,
@@ -482,13 +482,13 @@ fn an_import_goes_on_with_permissions_that_cannot_be_changed() -> Result<()> {
 }
 #[test]
 fn an_installed_profile_is_repaired_where_it_is_whoever_may_change_it() -> Result<()> {
-    // #331: an update stopped, or offered to move Rubylight away.
+    // #331: an update stopped, or offered to move MintRemote away.
     if !system::elevated() {
         return Ok(());
     }
     let temp = tempfile::tempdir_in(system::program_data())?;
     let data = temp.path().join("ProgramData");
-    let root = data.join("Butterpollo");
+    let root = data.join("MintRemote");
     let profile = root.join("config");
     std::fs::create_dir_all(profile.join("credentials"))?;
     let settings = profile.join("sunshine.conf");
@@ -503,7 +503,7 @@ fn an_installed_profile_is_repaired_where_it_is_whoever_may_change_it() -> Resul
     assert_eq!(std::fs::read(&settings)?, b"port=48123\n");
     assert_eq!(std::fs::read_dir(&data)?.count(), 1, "nothing set aside");
     system::trusted_tree(&root, &[])?;
-    // The folder above isn't Rubylight's.
+    // The folder above isn't MintRemote's.
     assert_eq!(acl(&data)?, above);
     // Nor does it stop a first installation.
     let first = data.join("Another").join("config");
@@ -527,7 +527,7 @@ fn only_an_administrators_links_in_the_profile_are_followed() -> Result<()> {
             &["/grant", "*S-1-5-32-545:(OI)(CI)(M)"],
         )?;
     }
-    let root = temp.path().join("Butterpollo");
+    let root = temp.path().join("MintRemote");
     let profile = root.join("config");
     std::fs::create_dir_all(profile.join("media"))?;
     std::fs::write(profile.join("media/theirs"), b"")?;
@@ -543,7 +543,7 @@ fn only_an_administrators_links_in_the_profile_are_followed() -> Result<()> {
     let before = [acl(&drive.join("Clips"))?, acl(&drive.join("Clips/file"))?];
     assert_eq!(prepare_profile(&profile, true)?, None);
     system::trusted_folder(&profile.join("media/theirs"))?;
-    // The keys are Rubylight's wherever they are, the clips' folder is the user's.
+    // The keys are MintRemote's wherever they are, the clips' folder is the user's.
     system::trusted_tree(&drive.join("Keys"), &[])?;
     assert!(!names(&drive.join("Keys"), "*S-1-5-32-545")?);
     assert_eq!(
@@ -551,8 +551,8 @@ fn only_an_administrators_links_in_the_profile_are_followed() -> Result<()> {
         before
     );
     // The whole folder behind an administrator's link is used where it is.
-    std::fs::rename(&root, drive.join("Butterpollo"))?;
-    system::junction(&root, &drive.join("Butterpollo"), "S-1-5-32-544")?;
+    std::fs::rename(&root, drive.join("MintRemote"))?;
+    system::junction(&root, &drive.join("MintRemote"), "S-1-5-32-544")?;
     for installed in [true, false] {
         assert_eq!(prepare_profile(&profile, installed)?, None);
     }
@@ -695,7 +695,7 @@ fn reinstalls_leave_the_users_nucleus_copies_as_the_host_made_them() -> Result<(
     }
     let temp = tempfile::tempdir_in(system::program_data())?;
     system::restrict(temp.path(), true)?;
-    let root = temp.path().join("Butterpollo");
+    let root = temp.path().join("MintRemote");
     let profile = root.join("config");
     system::create_restricted(&root, true)?;
     std::fs::create_dir_all(profile.join("credentials"))?;
@@ -752,7 +752,7 @@ fn a_legacy_repair_that_failed_partway_is_finished_by_the_next_run() -> Result<(
     }
     let temp = tempfile::tempdir_in(system::program_data())?;
     system::restrict(temp.path(), true)?;
-    let root = temp.path().join("Butterpollo");
+    let root = temp.path().join("MintRemote");
     let profile = root.join("config");
     std::fs::create_dir_all(profile.join("credentials"))?;
     let library = profile.join("apps.json");
@@ -795,10 +795,10 @@ fn a_legacy_repair_that_failed_partway_is_finished_by_the_next_run() -> Result<(
 fn an_interrupted_import_is_wiped_only_when_no_rubylight_exists_yet() -> Result<()> {
     // A setup that died mid-import left a partial profile that used to
     // refuse every later setup. With the journal present, the previous
-    // host still there and no Rubylight service or entry yet, the retry
+    // host still there and no MintRemote service or entry yet, the retry
     // wipes the partial profile and imports again.
     let temp = tempfile::tempdir()?;
-    let root = temp.path().join("Butterpollo");
+    let root = temp.path().join("MintRemote");
     let profile = root.join("config");
     std::fs::create_dir_all(&profile)?;
     let host = temp.path().join("Vibepollo");
@@ -828,8 +828,8 @@ fn an_interrupted_import_is_wiped_only_when_no_rubylight_exists_yet() -> Result<
         "partial profile kept"
     );
     assert!(!import_marker_path(&profile).exists(), "journal kept");
-    // The conservative half: once a Rubylight service exists, the same
-    // journal must never wipe what may be Rubylight's own settings.
+    // The conservative half: once a MintRemote service exists, the same
+    // journal must never wipe what may be MintRemote's own settings.
     std::fs::create_dir_all(&profile)?;
     std::fs::write(profile.join("sunshine.conf"), b"partial")?;
     begin_import(&profile, &source)?;
@@ -856,7 +856,7 @@ fn an_installed_profile_gone_after_setup_looked_is_an_error() -> Result<()> {
     // The repair found nothing to check and went on; the update then
     // made the profile with the permissions ProgramData gives everyone.
     let temp = tempfile::tempdir()?;
-    let root = temp.path().join("Butterpollo");
+    let root = temp.path().join("MintRemote");
     let error = repair_profile(&root.join("config")).unwrap_err();
     assert!(
         format!("{error:#}").starts_with(&format!("checking {}", root.display())),
@@ -878,7 +878,7 @@ fn an_empty_settings_folder_is_replaced_not_set_aside() -> Result<()> {
     std::fs::create_dir_all(&settings)?;
     icacls(&settings, &["/grant", "*S-1-5-32-545:(OI)(CI)(M)"])?;
     icacls(&settings, &["/setowner", "*S-1-5-32-545"])?;
-    let root = temp.path().join("Butterpollo");
+    let root = temp.path().join("MintRemote");
     system::junction(&root, &settings, "S-1-5-32-544")?;
     assert_eq!(prepare_profile(&root.join("config"), false)?, None);
     system::trusted_tree(&settings, &[])?;
@@ -894,13 +894,13 @@ fn an_empty_settings_folder_is_replaced_not_set_aside() -> Result<()> {
 #[test]
 fn fresh_installs_move_an_untrusted_profile_aside_unchanged() -> Result<()> {
     // #61: a ProgramData\Butterpollo that the user owned, with no
-    // Rubylight installed, stopped every fresh install.
+    // MintRemote installed, stopped every fresh install.
     if !system::elevated() {
         return Ok(());
     }
     let temp = tempfile::tempdir_in(system::program_data())?;
     system::restrict(temp.path(), true)?;
-    let root = temp.path().join("Butterpollo");
+    let root = temp.path().join("MintRemote");
     let profile = root.join("config");
     std::fs::create_dir_all(&profile)?;
     std::fs::write(profile.join("sunshine.conf"), b"planted")?;

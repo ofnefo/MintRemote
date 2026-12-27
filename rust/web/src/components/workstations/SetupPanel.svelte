@@ -285,7 +285,7 @@
         title: 'Checking isolation…',
         body:
           setupMessage ||
-          'Rubylight is verifying session, display, input, audio and clipboard isolation before opening the listener.',
+          'MintRemote is verifying session, display, input, audio and clipboard isolation before opening the listener.',
       };
     }
     if (setupState === 'starting') {
@@ -294,7 +294,7 @@
         title: 'Starting Work…',
         body:
           setupMessage ||
-          'Rubylight is starting the Work listener and confirming readiness.',
+          'MintRemote is starting the Work listener and confirming readiness.',
       };
     }
     if (setupState === 'repairing') {
@@ -303,7 +303,7 @@
         title: 'Applying repair…',
         body:
           setupMessage ||
-          'Rubylight is applying the repair and re-checking Work readiness.',
+          'MintRemote is applying the repair and re-checking Work readiness.',
       };
     }
     if (setupState === 'needs_sign_out') {
@@ -630,10 +630,10 @@
       {/if}
 
       <section class="step" aria-labelledby="{uid}-step-1">
-        {@render stepHead(1, 'PC checks', linuxHost ? 'Choose Leave to keep apps running. When Work or Rubylight closes, only ~/Documents is kept as Work Documents.' : 'What an isolated desktop needs from Windows, the encoder, the sound and the clipboard.', checksDone, dueChecks ? `${checkSummary.pass} of ${dueChecks} passed` : '')}
+        {@render stepHead(1, 'PC checks', linuxHost ? 'Choose Leave to keep apps running. When Work or MintRemote closes, only ~/Documents is kept as Work Documents.' : 'What an isolated desktop needs from Windows, the encoder, the sound and the clipboard.', checksDone, dueChecks ? `${checkSummary.pass} of ${dueChecks} passed` : '')}
         <div class="step-body">
           {#if orderedChecks.length === 0}
-            <p class="empty-note">PC checks will appear when Rubylight finishes starting.</p>
+            <p class="empty-note">PC checks will appear when MintRemote finishes starting.</p>
           {:else}
             <ul class="rows">
               {#each orderedChecks as check (check.id)}
@@ -930,7 +930,7 @@
               <div class="option-copy">
                 <label for="{uid}-background-games">Games in the background</label>
                 <p id="{uid}-background-games-hint">
-                  A device can play a game in a Windows session of its own while you use this PC. It needs Isolated audio playback and Rubylight’s gamepad driver.
+                  A device can play a game in a Windows session of its own while you use this PC. It needs Isolated audio playback and MintRemote’s gamepad driver.
                 </p>
                 <p id="{uid}-background-games-limits">
                   One device at a time, with one controller and stereo sound, and not while Work is in use. The game stays closed while a controller is connected to this PC or used in another stream. Connecting one later ends the game. So does a change of this PC’s speakers, which an ordinary stream to another device usually makes when it starts and ends. Progress the game has not saved is lost.
@@ -1030,7 +1030,7 @@
   bind:open={turnOffDialogOpen}
   title={activeSessionRunning ? 'End active Work session first' : 'Turn off Work?'}
   description={activeSessionRunning
-    ? 'A Work session is currently running or detached. Rubylight refuses to retire Work until the active session is ended.'
+    ? 'A Work session is currently running or detached. MintRemote refuses to retire Work until the active session is ended.'
     : 'Turning off Work uses your currently saved configuration and discards unsaved edits in this form.'}
   dismissible={!saving && !endingSession}
 >

@@ -1,7 +1,7 @@
-//! Which Windows service this PC's Rubylight runs as. A normal installation
+//! Which Windows service this PC's MintRemote runs as. A normal installation
 //! keeps `ApolloService`, the name Apollo gave it, so upgrades stay in place.
 //! One installed beside another host, which may own that name, runs as
-//! `RubylightService`. Setup records that in HKLM, and everything that names
+//! `MintRemoteService`. Setup records that in HKLM, and everything that names
 //! the service reads the record: setup, the launcher and the scripts
 //! (rust/service.ps1, rust/release/elevated.ps1, rust/tests/collect_environment.ps1).
 //! The service executable itself names nobody: for an own-process service
@@ -13,30 +13,30 @@
 use std::path::{Path, PathBuf};
 
 /// The registry key under HKLM that holds the record.
-pub const KEY: &str = "SOFTWARE\\Rubylight";
+pub const KEY: &str = "SOFTWARE\\MintRemote";
 /// The record's value. Absent in a normal installation.
 pub const VALUE: &str = "ServiceName";
 /// Under HKLM and only in memory, so that it goes with the restart it asks for: setup writes it when
 /// Windows must restart to finish the drivers, and the host tells it until then.
-pub const RESTART_KEY: &str = "SOFTWARE\\Rubylight\\RestartPending";
-/// The Rubylight version whose drivers asked for it.
+pub const RESTART_KEY: &str = "SOFTWARE\\MintRemote\\RestartPending";
+/// The MintRemote version whose drivers asked for it.
 pub const RESTART_VALUE: &str = "Version";
 /// The service of a normal installation.
 pub const DEFAULT: &str = "ApolloService";
 /// The service of a side-by-side installation.
-pub const SIDE_BY_SIDE: &str = "RubylightService";
+pub const SIDE_BY_SIDE: &str = "MintRemoteService";
 /// The value of a service's key ([`service_key`]) that says what it runs.
 pub const IMAGE_PATH: &str = "ImagePath";
 
 /// The service a record names: anything setup would not have written counts
-/// as no record, so nothing else can be named as Rubylight's.
+/// as no record, so nothing else can be named as MintRemote's.
 pub fn from_record(recorded: Option<&str>) -> &'static str {
     match recorded {
         Some(name) if name.trim().eq_ignore_ascii_case(SIDE_BY_SIDE) => SIDE_BY_SIDE,
         _ => DEFAULT,
     }
 }
-/// The service this PC's Rubylight runs as; `program` says what a service
+/// The service this PC's MintRemote runs as; `program` says what a service
 /// runs. A lost record must not turn a side-by-side installation into one that
 /// removes the host it was installed beside, or that asks for that host's
 /// service: its own service still says what it is.
@@ -49,8 +49,8 @@ pub fn service_named(
         named => named,
     }
 }
-/// Whether a service runs Rubylight's program. Another host may hold the name
-/// `ApolloService`; only this says it is Rubylight's to stop, change or delete.
+/// Whether a service runs MintRemote's program. Another host may hold the name
+/// `ApolloService`; only this says it is MintRemote's to stop, change or delete.
 pub fn our_service(program: &Path) -> bool {
     program
         .to_string_lossy()
@@ -80,17 +80,17 @@ mod tests {
         assert_eq!(from_record(None), DEFAULT);
         assert_eq!(from_record(Some("")), DEFAULT);
         assert_eq!(from_record(Some("SunshineService")), DEFAULT);
-        assert_eq!(from_record(Some("RubylightService")), SIDE_BY_SIDE);
+        assert_eq!(from_record(Some("MintRemoteService")), SIDE_BY_SIDE);
         assert_eq!(from_record(Some(" rubylightservice ")), SIDE_BY_SIDE);
     }
     #[test]
     fn the_record_or_rubylights_own_service_names_the_service() {
         let none = |_: &str| None;
         assert_eq!(service_named(None, none), DEFAULT);
-        assert_eq!(service_named(Some("RubylightService"), none), SIDE_BY_SIDE);
-        // The record lost or malformed: Rubylight's service still says.
+        assert_eq!(service_named(Some("MintRemoteService"), none), SIDE_BY_SIDE);
+        // The record lost or malformed: MintRemote's service still says.
         let side = |name: &str| {
-            (name == SIDE_BY_SIDE).then(|| PathBuf::from(r"C:\Rubylight\butterpollo-service.exe"))
+            (name == SIDE_BY_SIDE).then(|| PathBuf::from(r"C:\MintRemote\butterpollo-service.exe"))
         };
         assert_eq!(service_named(None, side), SIDE_BY_SIDE);
         assert_eq!(service_named(Some("rubbish"), side), SIDE_BY_SIDE);
@@ -101,9 +101,9 @@ mod tests {
     #[test]
     fn a_service_is_ours_by_the_program_its_image_path_names() {
         for image in [
-            r#""C:\Program Files\Rubylight\butterpollo-service.exe""#,
-            r#""C:\Program Files\Rubylight\Butterpollo-Service.EXE" --flag"#,
-            r"C:\Rubylight\butterpollo-service.exe -x",
+            r#""C:\Program Files\MintRemote\butterpollo-service.exe""#,
+            r#""C:\Program Files\MintRemote\Butterpollo-Service.EXE" --flag"#,
+            r"C:\MintRemote\butterpollo-service.exe -x",
         ] {
             assert!(our_service(&image_program(image)), "{image}");
         }

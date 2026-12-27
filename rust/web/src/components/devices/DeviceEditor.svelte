@@ -301,7 +301,7 @@
     const name = saved.name.trim() || client.name || 'this device';
     const ok = await confirm({
       title: `Discard changes to ${name}?`,
-      message: `Your unsaved edits to ${name} are lost. Rubylight keeps ${name} as it is saved now.`,
+      message: `Your unsaved edits to ${name} are lost. MintRemote keeps ${name} as it is saved now.`,
       confirm: 'Discard',
       danger: true,
     });
@@ -462,7 +462,7 @@
         label="Virtual controller type"
         id="{uid}-gamepad"
         hint={draft.gamepad === 'xinput_x360'
-          ? 'Keeps working while another window is in front. Every open XInput game on this PC receives its input. Only XInput games see it. Requires the current gamepad driver; re-run Rubylight setup if unavailable.'
+          ? 'Keeps working while another window is in front. Every open XInput game on this PC receives its input. Only XInput games see it. Requires the current gamepad driver; re-run MintRemote setup if unavailable.'
           : 'Controller model shown to games for this device. Choose Switch Pro for clients that do not report a controller type (such as Moonlight on Nintendo Switch).'}
         error={gamepadUnknown ? `“${draft.gamepad}” is not a controller type, so the host ignores it. Choose one.` : undefined}
       >

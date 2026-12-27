@@ -55,7 +55,7 @@ pub fn battlenet_uninstall(command: &str) -> Option<(String, String)> {
     let product = argument("--productcode=").unwrap_or_default();
     (!uid.is_empty() || !product.is_empty()).then_some((uid, product))
 }
-/// The Battle.net products Rubylight can start: the product code `--exec="launch <code>"`
+/// The Battle.net products MintRemote can start: the product code `--exec="launch <code>"`
 /// takes, the name, and the uids the Agent may record it under besides the code. Current
 /// Battle.net writes long uids such as `fenris` beside the code `fen`. All match in any case.
 const BATTLENET_PRODUCTS: &[(&str, &str, &[&str])] = &[
@@ -143,7 +143,7 @@ pub fn battlenet_entries(
 }
 /// The Battle.net product with this uid and product code (either may be empty), looked up
 /// by the uid first, then by the code. Its id is the uid in lower case (the code without
-/// one), the key `Battle.net.config` keeps its play history under. A product Rubylight does
+/// one), the key `Battle.net.config` keeps its play history under. A product MintRemote does
 /// not know is named after its install folder and listed as unavailable; the Battle.net app
 /// itself is skipped.
 pub fn battlenet(uid: &str, product: &str, folder: &Path, launcher: Option<&Path>) -> Option<Game> {

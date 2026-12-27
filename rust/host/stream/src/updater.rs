@@ -259,7 +259,7 @@ pub fn busy(h: &Shared) -> bool {
 
 /// Queue the latest release. `immediately` is the user's "Install now": it does not
 /// wait for the host to be idle and ends a running stream, which the client
-/// can start again once Rubylight is back. Automatic updates always wait.
+/// can start again once MintRemote is back. Automatic updates always wait.
 /// `by` is the device whose Install now this is (`None` for the console):
 /// it ends only that device's stream and waits while another device streams
 /// ([`held_for_others`]). Whether this queued the update or made it install

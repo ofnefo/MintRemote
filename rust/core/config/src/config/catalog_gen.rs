@@ -800,7 +800,7 @@ impl Config {
     pub fn file_transfer(&self) -> bool {
         self.boolean("file_transfer", false)
     }
-    /// The folder transfers use; `None` (empty) is the signed-in user's `Downloads\Rubylight`.
+    /// The folder transfers use; `None` (empty) is the signed-in user's `Downloads\MintRemote`.
     pub fn file_transfer_dir(&self) -> Option<PathBuf> {
         let value = unquote(self.get("file_transfer_dir", "").trim()).trim();
         (!value.is_empty()).then(|| PathBuf::from(value))
@@ -1010,7 +1010,7 @@ impl Config {
             0
         }
     }
-    /// The Nucleus Co-op folder: `nucleus_path`, or None for an earlier Rubylight's install, if any.
+    /// The Nucleus Co-op folder: `nucleus_path`, or None for an earlier MintRemote's install, if any.
     pub fn nucleus_path(&self) -> Option<PathBuf> {
         let value = unquote(self.get("nucleus_path", "").trim()).trim();
         (!value.is_empty()).then(|| PathBuf::from(value))

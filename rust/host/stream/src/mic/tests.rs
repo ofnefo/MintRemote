@@ -283,10 +283,10 @@ fn a_host_that_cannot_find_its_executable_fails_loudly() {
     assert!(format!("{bare:#}").contains("has no folder"), "{bare:#}");
     assert_eq!(
         exe_directory(Ok(PathBuf::from(
-            "C:/Program Files/Rubylight/butterpollo.exe"
+            "C:/Program Files/MintRemote/butterpollo.exe"
         )))
         .unwrap(),
-        PathBuf::from("C:/Program Files/Rubylight")
+        PathBuf::from("C:/Program Files/MintRemote")
     );
 }
 

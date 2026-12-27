@@ -103,7 +103,7 @@
   // Each time it opens: an empty field, the first result marked, and fresh games and devices.
   // Keep `aria-activedescendant` unset until arrow navigation moves the highlight, so Chromium's
   // UI Automation fires FocusChanged on `<input role="combobox">` instead of `<div role="option">`
-  // (Rubylight#308).
+  // (MintRemote#308).
   let navigated = $state(false);
   $effect(() => {
     if (!open) return;
@@ -204,8 +204,8 @@
         failed('Restart failed', error);
         return;
       }
-      notify('Rubylight is restarting.');
-      if (!(await backAfterRestart())) notify('Rubylight is taking longer than usual to restart. Refresh if it does not come back.', 'danger');
+      notify('MintRemote is restarting.');
+      if (!(await backAfterRestart())) notify('MintRemote is taking longer than usual to restart. Refresh if it does not come back.', 'danger');
     } else if (action === 'sync') {
       await sync();
     } else if (action === 'stop') {

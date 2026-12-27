@@ -233,9 +233,9 @@ const NOTICE_NAME_CHARS: usize = 40;
 /// notice (Windows keeps 255 UTF-16 units) nor pass for it.
 pub fn pairing_notice(name: &str, address: std::net::IpAddr) -> (String, String) {
     let text = if pairing_from_internet(address) {
-        "wants to pair from the internet. Enter its PIN in the Rubylight console only if you expect it."
+        "wants to pair from the internet. Enter its PIN in the MintRemote console only if you expect it."
     } else {
-        "wants to pair. Enter the PIN it shows in the Rubylight console."
+        "wants to pair. Enter the PIN it shows in the MintRemote console."
     };
     (
         format!("Pairing request from {}", pairing_source(address)),
@@ -391,7 +391,7 @@ pub fn pairing_ended_notice(address: std::net::IpAddr) -> (String, String) {
     (
         "Pairing ended".into(),
         format!(
-            "Three wrong PINs from {}. Other devices can't approve it for now; the Rubylight console still can.",
+            "Three wrong PINs from {}. Other devices can't approve it for now; the MintRemote console still can.",
             pairing_source(address)
         ),
     )

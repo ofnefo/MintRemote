@@ -165,7 +165,7 @@ test('a cover search leaves out the trademark marks of a launcher\'s name', asyn
   }
 });
 
-test('the pictures Rubylight brings are no cover of an app\'s own', () => {
+test('the pictures MintRemote brings are no cover of an app\'s own', () => {
   const { coverPath } = appMod;
   for (const brought of ['desktop.png', 'desktop-alt.png', 'steam.png', 'box.png', './assets/steam.png']) {
     assert.equal(coverPath({ 'image-path': brought }), '', brought);

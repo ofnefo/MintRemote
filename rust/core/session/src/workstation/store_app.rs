@@ -246,7 +246,7 @@ pub enum Refusal {
     /// Its package is not installed for the PC's user, or no longer has this program.
     Missing,
     Unsupported(Unsupported),
-    /// Windows does not let Rubylight start it, or not beside a copy that is open at the PC.
+    /// Windows does not let MintRemote start it, or not beside a copy that is open at the PC.
     NotStarted,
 }
 

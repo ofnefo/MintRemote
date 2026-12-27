@@ -236,7 +236,7 @@ impl Device {
         )
     }
     /// Capture's device for the named display on the GPU with `luid`, as
-    /// `idd-push` opens it on the GPU that renders Rubylight's virtual display
+    /// `idd-push` opens it on the GPU that renders MintRemote's virtual display
     /// whichever adapter Windows lists the display under.
     pub fn for_display_on(name: &str, luid: (u32, i32)) -> Result<Self> {
         let choices = displays()?;
@@ -590,7 +590,7 @@ impl GpuMismatch {
 /// Desktop Duplication duplicates a display only on the GPU that renders it.
 /// A device on the selected GPU is replaced by one on that GPU: the encoder
 /// follows the captured frames, so the stream encodes there and says so
-/// instead of ending without a picture. Rubylight encodes on AMD, NVIDIA and
+/// instead of ending without a picture. MintRemote encodes on AMD, NVIDIA and
 /// Intel, so a display driven by an unsupported vendor's GPU fails with the
 /// refusal, which suggests WGC capture, instead of moving there.
 pub(super) fn duplication_device<D>(

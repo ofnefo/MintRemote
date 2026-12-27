@@ -214,7 +214,7 @@ fn prepare_screen_image(
 
 /// Dual-mode MCP server handler wrapping a shared localhost IPC client.
 #[derive(Clone)]
-pub struct RubylightMcpServer {
+pub struct MintRemoteMcpServer {
     ipc: Arc<McpIpcClient>,
     dev_enabled: bool,
     last_frame: Arc<Mutex<LastFrame>>,
@@ -224,7 +224,7 @@ pub struct RubylightMcpServer {
     tool_router: ToolRouter<Self>,
 }
 
-impl RubylightMcpServer {
+impl MintRemoteMcpServer {
     /// Creates a new MCP server handler with an empty (manifest-less) process manager.
     ///
     /// When `dev_enabled` is `false`, ONLY the 9 Computer Use tools are added
@@ -844,7 +844,7 @@ pub struct DevAssertFrameParams {
 }
 
 #[tool_router(router = computer_use_router)]
-impl RubylightMcpServer {
+impl MintRemoteMcpServer {
     /// Inspects active session mode, virtual display dimensions, DPI scale,
     /// agent control state, human-override cooldown, and held inputs.
     #[tool(
@@ -1427,7 +1427,7 @@ impl RubylightMcpServer {
 }
 
 #[tool_router(router = dev_router)]
-impl RubylightMcpServer {
+impl MintRemoteMcpServer {
     /// Manages allowlisted, ownership-verified `butterpollo` / `nightjar` processes only (no shell).
     #[tool(
         name = "dev_process",
@@ -1777,12 +1777,12 @@ impl RubylightMcpServer {
 }
 
 #[tool_handler(router = self.tool_router)]
-impl ServerHandler for RubylightMcpServer {
+impl ServerHandler for MintRemoteMcpServer {
     fn get_info(&self) -> ServerConfig {
         let instructions = if self.dev_enabled {
-            "Rubylight dual-mode MCP server (computer-use + dev diagnostics enabled). Call agent_control(action=\"request_control\") before screen_capture or input actions; control actions require explicit opt-in and human approval; human input always preempts."
+            "MintRemote dual-mode MCP server (computer-use + dev diagnostics enabled). Call agent_control(action=\"request_control\") before screen_capture or input actions; control actions require explicit opt-in and human approval; human input always preempts."
         } else {
-            "Rubylight computer-use MCP server. Call agent_control(action=\"request_control\") before screen_capture or input actions; control actions require explicit opt-in and human approval; human input always preempts."
+            "MintRemote computer-use MCP server. Call agent_control(action=\"request_control\") before screen_capture or input actions; control actions require explicit opt-in and human approval; human input always preempts."
         };
         ServerConfig::new(ServerCapabilities::builder().enable_tools().build())
             .with_server_info(Implementation::new(
@@ -2029,7 +2029,7 @@ mod tests {
         });
         {
             let ipc = McpIpcClient::new(crate::ipc::IpcTargetMode::Host, Some(path));
-            let server = RubylightMcpServer::new(Arc::new(ipc), false);
+            let server = MintRemoteMcpServer::new(Arc::new(ipc), false);
             let mut params = WaitForVisualChangeParams::default();
             if limit_first_poll {
                 let initial = server
@@ -2269,7 +2269,7 @@ mod tests {
     #[test]
     fn server_info_advertises_rubylight_mcp_and_mouse_action_accepts_action_alias() {
         let ipc = Arc::new(McpIpcClient::new(crate::ipc::IpcTargetMode::Auto, None));
-        let server = RubylightMcpServer::new(ipc, false);
+        let server = MintRemoteMcpServer::new(ipc, false);
         let info = server.get_info();
         assert_eq!(info.server_info.name, "rubylight-mcp");
         assert_eq!(info.server_info.version, env!("CARGO_PKG_VERSION"));

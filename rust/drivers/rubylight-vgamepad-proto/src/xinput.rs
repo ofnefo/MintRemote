@@ -1,7 +1,7 @@
 // Copyright (c) 2026 RamazanKara (https://github.com/RamazanKara/Rubylight)
 // SPDX-License-Identifier: MIT
 //
-// Written for Rubylight. The interface class, its control codes and the byte layouts are facts
+// Written for MintRemote. The interface class, its control codes and the byte layouts are facts
 // documented by HIDMaestro (docs/INTERNALS.md, driver/companion.c), Punktfunk (pf-xusb),
 // Musa.Veil (Veil.System.Device.Xusb.h) and XInputHooker (XUSB.h), all MIT; see NOTICE.
 
@@ -11,7 +11,7 @@
 //! `XInputGetState` and its relatives look for devices of one interface class and send them
 //! fixed control codes. This module is everything about answering them that is not Windows:
 //! [`wire`] has the codes and bytes games send and get, [`host`] the private requests the
-//! Rubylight host feeds the pad with, and [`pad`] the state machine that decides who may ask
+//! MintRemote host feeds the pad with, and [`pad`] the state machine that decides who may ask
 //! what. The driver's `xinput.rs` only moves requests in and out of it.
 
 pub mod host;
@@ -21,7 +21,7 @@ mod tests;
 pub mod wire;
 
 /// Hardware ID of a pad's software device, matched by `rubylight_vgamepad.inf`.
-pub const HARDWARE_ID: &str = "Rubylight\\XInputPad";
+pub const HARDWARE_ID: &str = "MintRemote\\XInputPad";
 
 /// The private interface the host opens to feed a pad. Only SYSTEM and administrators get in.
 pub const HOST_INTERFACE_GUID: u128 = 0x5d0f7c36_8a1e_4b7d_9c52_c4b1e07a2f64;

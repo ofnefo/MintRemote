@@ -157,7 +157,7 @@ fn hdr_chroma_is_filtered_in_light_on_every_path() -> Result<()> {
     let _com = ComGuard::new()?;
     let gpu = Device::new("")?;
     let compute = crate::compute::Compute::for_device(&gpu.device)?;
-    // Rubylight #130: Segoe UI's "ill" as ClearType draws it, black on white, on an HDR desktop
+    // MintRemote #130: Segoe UI's "ill" as ClearType draws it, black on white, on an HDR desktop
     // with SDR content at 200 nits (scRGB 2.5). Averaging these fringes' codes tinted it magenta.
     let (w, y, m, c) = (
         [255.; 3],

@@ -43,7 +43,7 @@ pub(super) fn write(root: &Path, path: &Path, bytes: &[u8]) -> Result<()> {
     if let Some(target) = existing(folder, name, path)? {
         ensure!(
             !target.folder,
-            "{} is a folder, so Rubylight doesn't write it: move it away",
+            "{} is a folder, so MintRemote doesn't write it: move it away",
             path.display()
         );
     }
@@ -242,7 +242,7 @@ fn remove_in(folder: &Folder, name: &OsStr, shown: &Path) -> Result<bool> {
     };
     ensure!(
         !existing.folder,
-        "{} is a folder, so Rubylight leaves it: move it away",
+        "{} is a folder, so MintRemote leaves it: move it away",
         shown.display()
     );
     crate::user_folder::delete_on_close(&existing.file)
@@ -258,7 +258,7 @@ fn in_place(file: &File, at: &Path, shown: &Path) -> Result<()> {
         .with_context(|| format!("reading the path of {}", shown.display()))?;
     if !crate::user_folder::same_name(&resolved, at.as_os_str()) {
         bail!(
-            "{} leads to {} through a link, so Rubylight doesn't write there: move the link away",
+            "{} leads to {} through a link, so MintRemote doesn't write there: move the link away",
             shown.display(),
             Path::new(&resolved).display()
         );
@@ -269,12 +269,12 @@ fn in_place(file: &File, at: &Path, shown: &Path) -> Result<()> {
 fn linked(link: &Path, path: &Path) -> String {
     if link == path {
         format!(
-            "{} is a link to elsewhere, so Rubylight doesn't write through it: move it away",
+            "{} is a link to elsewhere, so MintRemote doesn't write through it: move it away",
             link.display()
         )
     } else {
         format!(
-            "{} is a link to elsewhere, so Rubylight doesn't write {} through it: move it away",
+            "{} is a link to elsewhere, so MintRemote doesn't write {} through it: move it away",
             link.display(),
             path.display()
         )

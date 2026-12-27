@@ -374,7 +374,7 @@ fn a_focus_map_rides_on_inter_frames_of_a_session_opened_for_it() -> Result<()> 
 }
 #[test]
 fn every_codecs_map_reaches_a_driver_that_reads_all_of_it() -> Result<()> {
-    // The picture of Rubylight #340: 2992 is no multiple of a block's 32 or 64.
+    // The picture of MintRemote #340: 2992 is no multiple of a block's 32 or 64.
     for codec in 0..3 {
         for hdr in [false, true] {
             let stream = Negotiated {

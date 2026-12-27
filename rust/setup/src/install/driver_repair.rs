@@ -26,7 +26,7 @@ use std::{path::Path, time::Duration};
 pub(super) const REPAIR_RECORD: &str = "driver-repair.json";
 const RESTART: &str = "Windows must restart to finish.";
 /// What the log tells a person when the service's repair was held back.
-pub(super) const REPAIR_BY_HAND: &str = "To try again now, run \"butterpollo-setup.exe --repair-drivers --now\" from the Rubylight folder in an administrator shell.";
+pub(super) const REPAIR_BY_HAND: &str = "To try again now, run \"butterpollo-setup.exe --repair-drivers --now\" from the MintRemote folder in an administrator shell.";
 
 /// A driver setup sets up again, as the service names it (`--driver`).
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -76,7 +76,7 @@ pub enum RepairRun {
     /// `--repair-drivers --now`: a person asks for these drivers, so neither
     /// the daily limit nor the choice made at install applies.
     ByHand,
-    /// `--repair`: a person repairs Rubylight. No daily limit, but a driver
+    /// `--repair`: a person repairs MintRemote. No daily limit, but a driver
     /// left out at install stays out.
     Repair,
 }
@@ -291,11 +291,11 @@ pub(crate) fn repair_drivers_in(
     // (including install\drivers) before reading or writing state or executing
     // driver scripts as SYSTEM.
     super::prepare_profile(&profile, true)
-        .context("checking the Rubylight settings folder before repairing drivers")?;
+        .context("checking the MintRemote settings folder before repairing drivers")?;
     super::prepare_install(install)
-        .context("checking the Rubylight installation folder before repairing drivers")?;
+        .context("checking the MintRemote installation folder before repairing drivers")?;
     verify_drivers_tree(install)
-        .context("checking the Rubylight driver scripts before repairing drivers")?;
+        .context("checking the MintRemote driver scripts before repairing drivers")?;
     let path = profile.join(REPAIR_RECORD);
     let now = std::time::SystemTime::now()
         .duration_since(std::time::UNIX_EPOCH)?

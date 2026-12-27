@@ -62,7 +62,7 @@ fn show(text: &str, icon: MESSAGEBOX_STYLE) {
     let text = to_wide(text);
     // SAFETY: `text` is NUL-terminated and outlives the modal call.
     unsafe {
-        MessageBoxW(None, PCWSTR(text.as_ptr()), w!("Rubylight"), MB_OK | icon);
+        MessageBoxW(None, PCWSTR(text.as_ptr()), w!("MintRemote"), MB_OK | icon);
     }
 }
 fn status(port: u16) -> Option<String> {
@@ -111,8 +111,8 @@ fn service_need(
     }
 }
 /// The mutex every setup run holds until it ends (`rust/setup/src/system/setup_lock.rs`).
-const SETUP_MUTEX: PCWSTR = w!("Global\\RubylightSetup");
-/// Whether setup is updating, repairing or installing Rubylight, or its window is open.
+const SETUP_MUTEX: PCWSTR = w!("Global\\MintRemoteSetup");
+/// Whether setup is updating, repairing or installing MintRemote, or its window is open.
 fn setup_runs() -> bool {
     mutex_exists(SETUP_MUTEX)
 }
@@ -129,13 +129,13 @@ fn mutex_exists(name: PCWSTR) -> bool {
         Err(error) => error.code() == ERROR_ACCESS_DENIED.to_hresult(),
     }
 }
-/// Setup is at work, so Rubylight can't open now. No fault, and nothing to start.
+/// Setup is at work, so MintRemote can't open now. No fault, and nothing to start.
 #[derive(Debug)]
 struct SetupRuns;
 impl std::fmt::Display for SetupRuns {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         f.write_str(
-            "Rubylight is being updated or repaired, so it can't open yet.\n\nWait a few minutes, then open Rubylight again. If a Rubylight setup window is open, finish or close it first.",
+            "MintRemote is being updated or repaired, so it can't open yet.\n\nWait a few minutes, then open MintRemote again. If a MintRemote setup window is open, finish or close it first.",
         )
     }
 }
@@ -155,9 +155,9 @@ fn ask_to_start() -> bool {
         MessageBoxW(
             None,
             w!(
-                "The Rubylight service is stopped.\n\nStart it now? Windows will ask for permission."
+                "The MintRemote service is stopped.\n\nStart it now? Windows will ask for permission."
             ),
-            w!("Rubylight"),
+            w!("MintRemote"),
             MB_YESNO | MB_ICONQUESTION,
         )
     };
@@ -236,9 +236,9 @@ fn service_profile() -> Result<Option<PathBuf>> {
         let stopped = || {
             // Windows refuses to start a disabled service.
             anyhow::anyhow!(if config.start_type == ServiceStartType::Disabled {
-                "The Rubylight service is disabled. In Windows Services, open Rubylight, set its startup type to Automatic, choose Apply, then Start. Then open Rubylight again."
+                "The MintRemote service is disabled. In Windows Services, open MintRemote, set its startup type to Automatic, choose Apply, then Start. Then open MintRemote again."
             } else {
-                "The Rubylight service is stopped. Start Rubylight in Windows Services, then open Rubylight again."
+                "The MintRemote service is stopped. Start MintRemote in Windows Services, then open MintRemote again."
             })
         };
         match service_need(
@@ -268,7 +268,7 @@ fn service_profile() -> Result<Option<PathBuf>> {
                         ServiceState::Running => break,
                         ServiceState::Stopped => {
                             return Err(not_running(anyhow::anyhow!(
-                                "The Rubylight service stopped again. Check logs\\service.log in {}.",
+                                "The MintRemote service stopped again. Check logs\\service.log in {}.",
                                 butterpollo_session::paths::installed_profile().display()
                             )));
                         }
@@ -321,7 +321,7 @@ fn installed_config(
         }
         if Instant::now() >= deadline {
             return Err(error.context(format!(
-                "The Rubylight service is still starting. Open Rubylight again in a moment, or check logs\\service.log in {}",
+                "The MintRemote service is still starting. Open MintRemote again in a moment, or check logs\\service.log in {}",
                 profile.display()
             )));
         }
@@ -379,9 +379,9 @@ fn launch() -> Result<()> {
             MessageBoxW(
                 None,
                 w!(
-                    "Bring your existing Vibepollo or Apollo settings, paired devices and library?\n\nYes: choose your old config folder and copy it into a new Rubylight profile.\nNo: start with a new profile.\n\nThe original profile is kept."
+                    "Bring your existing Vibepollo or Apollo settings, paired devices and library?\n\nYes: choose your old config folder and copy it into a new MintRemote profile.\nNo: start with a new profile.\n\nThe original profile is kept."
                 ),
-                w!("Welcome to Rubylight"),
+                w!("Welcome to MintRemote"),
                 MB_YESNOCANCEL | MB_ICONQUESTION,
             )
         };
@@ -420,7 +420,7 @@ fn launch() -> Result<()> {
     match launch_plan(service_owned, status(ports.http).as_deref(), &marker) {
         Launch::Open => return crate::tray::open_web(ports.web),
         Launch::Conflict => bail!(
-            "Another streaming host is using port {}. Close Vibepollo or Apollo before starting Rubylight, or choose a different base port in sunshine.conf. Your settings have been preserved.",
+            "Another streaming host is using port {}. Close Vibepollo or Apollo before starting MintRemote, or choose a different base port in sunshine.conf. Your settings have been preserved.",
             ports.http
         ),
         Launch::WaitForService => {
@@ -436,7 +436,7 @@ fn launch() -> Result<()> {
                 std::thread::sleep(Duration::from_millis(250));
             }
             return Err(not_running(anyhow::anyhow!(
-                "The Rubylight service is still starting. Open https://localhost:{} after startup, or check logs\\service.log in {}.",
+                "The MintRemote service is still starting. Open https://localhost:{} after startup, or check logs\\service.log in {}.",
                 ports.web,
                 directory.display()
             )));
@@ -449,7 +449,7 @@ fn launch() -> Result<()> {
         .join("butterpollo.exe");
     let assets = executable.parent().unwrap().join("assets/web");
     if !executable.is_file() || !assets.is_dir() {
-        bail!("Extract the whole Rubylight package before opening Start Rubylight.exe.");
+        bail!("Extract the whole MintRemote package before opening Start MintRemote.exe.");
     }
     let mut child = Command::new(&executable)
         .arg("--config-dir")
@@ -459,7 +459,7 @@ fn launch() -> Result<()> {
         .current_dir(executable.parent().unwrap())
         .creation_flags(0x08000000)
         .spawn()
-        .context("starting Rubylight")?;
+        .context("starting MintRemote")?;
     let deadline = Instant::now() + Duration::from_secs(30);
     loop {
         if let Some(response) = status(ports.http)
@@ -469,7 +469,7 @@ fn launch() -> Result<()> {
         }
         if let Some(code) = child.try_wait()? {
             bail!(
-                "Rubylight could not start ({code}). Check {} for the startup error.",
+                "MintRemote could not start ({code}). Check {} for the startup error.",
                 config
                     .path("log_path", &directory, "logs/butterpollo.log")
                     .display()
@@ -477,7 +477,7 @@ fn launch() -> Result<()> {
         }
         if Instant::now() >= deadline {
             bail!(
-                "Rubylight is still starting. Open https://localhost:{} after startup, or check {}.",
+                "MintRemote is still starting. Open https://localhost:{} after startup, or check {}.",
                 ports.web,
                 directory.display()
             );
@@ -561,11 +561,11 @@ mod tests {
         }
         let text = SetupRuns.to_string();
         assert!(text.contains("being updated"), "{text}");
-        assert!(text.contains("open Rubylight again"), "{text}");
+        assert!(text.contains("open MintRemote again"), "{text}");
     }
     #[test]
     fn a_running_setup_is_known_by_the_mutex_it_holds() {
-        const NAME: PCWSTR = w!("Local\\RubylightLauncherTestMutex");
+        const NAME: PCWSTR = w!("Local\\MintRemoteLauncherTestMutex");
         assert!(!mutex_exists(NAME));
         // SAFETY: the name is a static literal; the handle is closed once below.
         let held = unsafe { CreateMutexW(None, false, NAME) }.unwrap();

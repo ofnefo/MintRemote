@@ -17,7 +17,7 @@ const PAGE = 'https://github.com/SplitScreen-Me/splitscreenme-nucleus/releases/t
 const release = { version: '2.4.2', page: PAGE };
 const status = (overrides) => ({
   mode: { setting: '', mode: 'nucleus', label: 'Background streaming (Nucleus Co-op)', reason: 'Nucleus Co-op runs background streams' },
-  install: { state: 'installed', path: 'C:\\ProgramData\\Butterpollo\\nucleus\\2.4.2', chosen: '', version: '2.4.2', problem: null, error: null, release },
+  install: { state: 'installed', path: 'C:\\ProgramData\\MintRemote\\nucleus\\2.4.2', chosen: '', version: '2.4.2', problem: null, error: null, release },
   available: true,
   reason: null,
   games: [],
@@ -32,7 +32,7 @@ test('Troubleshoot shows where co-op runs from and links to the folder’s one h
   const { schema } = await server.ssrLoadModule('/src/lib/settings-schema.ts');
   const out = html(status({}));
   assert.match(out, /Co-op helper/);
-  // An earlier Rubylight's install keeps working.
+  // An earlier MintRemote's install keeps working.
   assert.match(out, /Earlier install/);
   assert.match(out, /2\.4\.2/);
   assert.match(out, /nucleus\\2\.4\.2/);
@@ -44,7 +44,7 @@ test('Troubleshoot shows where co-op runs from and links to the folder’s one h
   assert.ok(out.includes(`href="${link}"`), out);
   assert.match(out, /Choose folder/);
   // Something runs, so no download link; no sentences explain what the host says for itself.
-  assert.doesNotMatch(out, /Download the co-op helper|Rubylight downloads nothing|handler hub|build 20348/);
+  assert.doesNotMatch(out, /Download the co-op helper|MintRemote downloads nothing|handler hub|build 20348/);
   assert.doesNotMatch(out, /SHA-256|Try again|Downloading/);
   // Live games are on Home, and nothing here says Experimental or names child sessions.
   assert.doesNotMatch(out, /End session|>Remove<|No session runs/);
@@ -62,7 +62,7 @@ test('the panel loads with a skeleton', () => {
 });
 
 test('a PC that can’t run co-op, a folder it can’t run from and handlers that didn’t load say why, loudly', () => {
-  const why = 'Rubylight doesn\'t run Nucleus Co-op from D:\\Nucleus: it runs elevated, so only administrators may change its folder';
+  const why = 'MintRemote doesn\'t run Nucleus Co-op from D:\\Nucleus: it runs elevated, so only administrators may change its folder';
   const out = html(
     status({
       available: false,
@@ -76,7 +76,7 @@ test('a PC that can’t run co-op, a folder it can’t run from and handlers tha
   assert.match(out, /the host does not run as the service\./);
   assert.match(out, /AppData folder failed\./);
   assert.doesNotMatch(out, /its folder\.\./);
-  assert.match(out, /Rubylight won’t run the co-op helper from the folder chosen/);
+  assert.match(out, /MintRemote won’t run the co-op helper from the folder chosen/);
   assert.match(out, /Folder refused/);
   assert.match(out, /only administrators may change its folder/);
   assert.match(out, /Folder chosen[\s\S]*D:\\Nucleus/);
@@ -107,17 +107,17 @@ test('every install state is spelled out: found, wrong version and missing apart
 });
 
 test('Troubleshoot says when the earlier copy runs instead of the folder kept, and where the folder changes', () => {
-  const notice = 'The NucleusCoop.exe in D:\\Old isn\'t Nucleus Co-op 2.4.2\'s. Until then Rubylight runs the Nucleus Co-op 2.4.2 an earlier Rubylight installed';
+  const notice = 'The NucleusCoop.exe in D:\\Old isn\'t Nucleus Co-op 2.4.2\'s. Until then MintRemote runs the Nucleus Co-op 2.4.2 an earlier MintRemote installed';
   const out = html(status({ install: { state: 'configured', path: 'C:\\Nucleus', chosen: 'D:\\Old', version: '2.4.2', problem: null, error: null, notice, release } }));
-  assert.match(out, /Rubylight runs the earlier copy/);
-  assert.match(out, /an earlier Rubylight installed\./);
+  assert.match(out, /MintRemote runs the earlier copy/);
+  assert.match(out, /an earlier MintRemote installed\./);
   assert.match(out, /Games added in the earlier copy stay in it; this folder starts without them\./);
   assert.match(out, /Runs from[\s\S]*C:\\Nucleus/);
   assert.match(out, /Folder chosen[\s\S]*D:\\Old/);
   assert.match(out, /Change folder/);
   // An earlier install with no folder kept: no other copy to speak of.
   const earlier = html(status({}));
-  assert.doesNotMatch(earlier, /Rubylight runs the earlier copy|Folder chosen/);
+  assert.doesNotMatch(earlier, /MintRemote runs the earlier copy|Folder chosen/);
 });
 
 test('Troubleshoot shows the co-op panel, Help no longer does, and neither has the sessions panel', async () => {

@@ -273,7 +273,7 @@ fn every_codec_sets_the_d3d12_max_encode_extent() -> Result<()> {
     // NVIDIA's sample sets both maximums to the encode extent
     // (`Samples/NvCodec/NvEncoder/NvEncoder.cpp`, `CreateDefaultEncoderParams`).
     // Left at 0, the D3D12 interface refused H.264 with
-    // `NV_ENC_ERR_INVALID_PARAM` and the stream fell back to D3D11 (Rubylight #190).
+    // `NV_ENC_ERR_INVALID_PARAM` and the stream fell back to D3D11 (MintRemote #190).
     for codec in [0u8, 1, 2] {
         reset();
         let stream = Negotiated {

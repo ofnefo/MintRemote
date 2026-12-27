@@ -694,7 +694,7 @@ fn wireless_unknown_link_ceiling_caps_without_exceeding_route() {
 
 #[test]
 fn sub_500us_high_bitrate_batches_keep_full_pace_across_500us_timer_wakes() {
-    // Regression test for Rubylight #211: on 2.5GbE PyroWave (2.375 Gbps pace),
+    // Regression test for MintRemote #211: on 2.5GbE PyroWave (2.375 Gbps pace),
     // a 7x8 KiB segmented batch (~57.6 KiB payload) has a ~194 µs wire interval.
     // Windows high-res waitable timers wake on a ~500 µs floor, so clamping slack
     // to interval/2 pushed `due` into the future on every batch and capped wire
@@ -734,7 +734,7 @@ fn small_recv_buf_shapes_pacing_burst_and_keyframe_cap_while_large_buffers_stay_
     let needed_bps = 52_000_000;
     let wired_base = 800_000_000;
 
-    // Healthy clients (>= 1 MiB, including Shield TV Pro 1024 KiB, Rubylight#144) and
+    // Healthy clients (>= 1 MiB, including Shield TV Pro 1024 KiB, MintRemote#144) and
     // unknown (0) receive zero throttling.
     for healthy_kib in [0, SMALL_RECV_BUF_THRESHOLD_KIB, 1024, 2048, 2816, 4096] {
         assert_eq!(

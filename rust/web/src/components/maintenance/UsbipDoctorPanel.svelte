@@ -58,7 +58,7 @@
     const ok = await confirm({
       title: `${actionLabel}?`,
       message:
-        'Rubylight removes what older USB drivers left behind, then installs or restarts the one it comes with (usbip-win2). Stop every stream first.',
+        'MintRemote removes what older USB drivers left behind, then installs or restarts the one it comes with (usbip-win2). Stop every stream first.',
       confirm: diagnosis.status === 'not_installed' ? 'Install' : 'Repair',
     });
     if (!ok) return;

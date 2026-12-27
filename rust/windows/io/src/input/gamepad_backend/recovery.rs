@@ -1,5 +1,5 @@
-//! Bounded PnP inspection and recovery for Rubylight's virtual gamepad driver
-//! (`Root\RubylightVirtualGamepad`). A transport error alone never authorizes
+//! Bounded PnP inspection and recovery for MintRemote's virtual gamepad driver
+//! (`Root\MintRemoteVirtualGamepad`). A transport error alone never authorizes
 //! restarting a device: PnP must identify our exact stopped, failed devnode.
 
 use anyhow::{Result, bail};
@@ -23,7 +23,7 @@ const HARDWARE_ID: &str = rubylight_vgamepad_proto::protocol::ROOT_HARDWARE_ID;
 /// driver, with `WUDFRd` as the upper filter for `rubylight_vgamepad.dll`.
 const SERVICE: &str = "vhf";
 
-/// What Windows Plug and Play currently reports for `Root\RubylightVirtualGamepad`.
+/// What Windows Plug and Play currently reports for `Root\MintRemoteVirtualGamepad`.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub(crate) enum DevnodeState {
     Missing,
@@ -132,14 +132,14 @@ impl Recovery {
                     Ok(()) if outcome.attempted => {
                         self.settle_until = Some(now + SETTLE_WINDOW);
                         tracing::info!(
-                            "requested recovery of failed Rubylight virtual gamepad driver"
+                            "requested recovery of failed MintRemote virtual gamepad driver"
                         );
                     }
                     Err(error) => {
                         self.settle_until = None;
                         tracing::warn!(
                             %error,
-                            "Rubylight virtual gamepad driver recovery did not complete"
+                            "MintRemote virtual gamepad driver recovery did not complete"
                         );
                     }
                     _ => {}
@@ -152,7 +152,7 @@ impl Recovery {
                 self.settle_until = None;
                 self.budget.attempted(now, false);
                 tracing::warn!(
-                    "Rubylight virtual gamepad driver recovery worker stopped unexpectedly"
+                    "MintRemote virtual gamepad driver recovery worker stopped unexpectedly"
                 );
             }
         }
@@ -321,35 +321,35 @@ pub(crate) fn diagnosis(
     }
     if let DevnodeState::Disabled(code) = devnode {
         return format!(
-            "Rubylight Virtual Gamepad is disabled in Windows (Code {code}; {error:#}); {IGNORED}. Re-enable Rubylight Virtual Gamepad under System devices in Device Manager to restore controllers."
+            "MintRemote Virtual Gamepad is disabled in Windows (Code {code}; {error:#}); {IGNORED}. Re-enable MintRemote Virtual Gamepad under System devices in Device Manager to restore controllers."
         );
     }
     if devnode == DevnodeState::RestartRequired || recovery == RecoveryState::RestartRequired {
         return format!(
-            "Rubylight Virtual Gamepad needs a Windows restart to recover ({error:#}); {IGNORED}. Restart Windows to restore virtual controllers."
+            "MintRemote Virtual Gamepad needs a Windows restart to recover ({error:#}); {IGNORED}. Restart Windows to restore virtual controllers."
         );
     }
     match (devnode, recovery) {
         (DevnodeState::Failed(code), RecoveryState::InProgress) => format!(
-            "Rubylight Virtual Gamepad stopped (Code {code}; {error:#}); Rubylight is restarting it while keyboard and mouse remain available. Controllers will reconnect automatically once Windows restarts the driver."
+            "MintRemote Virtual Gamepad stopped (Code {code}; {error:#}); MintRemote is restarting it while keyboard and mouse remain available. Controllers will reconnect automatically once Windows restarts the driver."
         ),
         (DevnodeState::Failed(code), RecoveryState::Exhausted) => format!(
-            "Rubylight Virtual Gamepad stopped (Code {code}; {error:#}) and did not recover after automatic restarts; {IGNORED}. Disable and re-enable Rubylight Virtual Gamepad under System devices in Device Manager, run Rubylight setup again, or restart Windows."
+            "MintRemote Virtual Gamepad stopped (Code {code}; {error:#}) and did not recover after automatic restarts; {IGNORED}. Disable and re-enable MintRemote Virtual Gamepad under System devices in Device Manager, run MintRemote setup again, or restart Windows."
         ),
         (DevnodeState::Failed(code), RecoveryState::Idle) => format!(
-            "Rubylight Virtual Gamepad stopped (Code {code}; {error:#}); {IGNORED}. Disable and re-enable Rubylight Virtual Gamepad under System devices in Device Manager, run Rubylight setup again, or restart Windows."
+            "MintRemote Virtual Gamepad stopped (Code {code}; {error:#}); {IGNORED}. Disable and re-enable MintRemote Virtual Gamepad under System devices in Device Manager, run MintRemote setup again, or restart Windows."
         ),
         (DevnodeState::OtherProblem(code), _) if code == CM_PROB_FAILED_INSTALL.0 => format!(
-            "Rubylight Virtual Gamepad driver failed to install (Code {code}; {error:#}); {IGNORED}. Reinstall it as Administrator with `butterpollo-setup.exe --repair-drivers --driver gamepad --now` or run Rubylight setup again."
+            "MintRemote Virtual Gamepad driver failed to install (Code {code}; {error:#}); {IGNORED}. Reinstall it as Administrator with `butterpollo-setup.exe --repair-drivers --driver gamepad --now` or run MintRemote setup again."
         ),
         (DevnodeState::OtherProblem(code), _) => format!(
-            "Rubylight Virtual Gamepad reported a Windows device problem (Code {code}; {error:#}); {IGNORED}. Check Rubylight Virtual Gamepad under System devices in Device Manager or run Rubylight setup again."
+            "MintRemote Virtual Gamepad reported a Windows device problem (Code {code}; {error:#}); {IGNORED}. Check MintRemote Virtual Gamepad under System devices in Device Manager or run MintRemote setup again."
         ),
         (_, RecoveryState::InProgress) => format!(
-            "Virtual gamepad driver unavailable ({error:#}); Rubylight is restarting it while keyboard and mouse remain available."
+            "Virtual gamepad driver unavailable ({error:#}); MintRemote is restarting it while keyboard and mouse remain available."
         ),
         _ => format!(
-            "Virtual gamepad driver unavailable ({error:#}); {IGNORED}. Run Rubylight setup again with the gamepad driver selected to restore it."
+            "Virtual gamepad driver unavailable ({error:#}); {IGNORED}. Run MintRemote setup again with the gamepad driver selected to restore it."
         ),
     }
 }
@@ -360,7 +360,7 @@ fn enumerate_root_candidates() -> Result<(pnp::DeviceSet, Vec<SP_DEVINFO_DATA>, 
     pnp::enumerate_present_candidates(EnumScope::Enumerator(w!("ROOT")), 4096, HARDWARE_ID)
 }
 
-/// Read-only inspection of `Root\RubylightVirtualGamepad` in Windows PnP.
+/// Read-only inspection of `Root\MintRemoteVirtualGamepad` in Windows PnP.
 /// Only called on VHF open errors, never on the healthy input path.
 pub(crate) fn inspect() -> DevnodeState {
     let Ok((set, candidates, complete)) = enumerate_root_candidates() else {
@@ -401,13 +401,13 @@ fn read_failed(
         .unwrap_or_default();
     let (status, problem) = pnp::devnode_status(device.DevInst).map_err(|code| {
         anyhow::anyhow!(
-            "cannot inspect Rubylight virtual gamepad driver state ({})",
+            "cannot inspect MintRemote virtual gamepad driver state ({})",
             code.0
         )
     })?;
     if status.contains(DN_HAS_PROBLEM) && problem == CM_PROB_NEED_RESTART {
         *restart_required = true;
-        bail!("Rubylight virtual gamepad driver requires a Windows restart");
+        bail!("MintRemote virtual gamepad driver requires a Windows restart");
     }
     Ok(eligible(&ids, &service, status, problem))
 }
@@ -427,7 +427,7 @@ fn restart_failed_driver(attempted: &mut bool, restart_required: &mut bool) -> R
         RestartOutcome::NotEligible | RestartOutcome::Restarted => Ok(()),
         RestartOutcome::RequiresSetupOrReboot => {
             *restart_required = true;
-            bail!("Rubylight virtual gamepad driver requires setup or a Windows restart")
+            bail!("MintRemote virtual gamepad driver requires setup or a Windows restart")
         }
         RestartOutcome::DeferredUntilReboot => {
             *restart_required = true;
@@ -597,7 +597,7 @@ mod tests {
             "{disabled}"
         );
         assert!(
-            disabled.contains("Re-enable Rubylight Virtual Gamepad"),
+            disabled.contains("Re-enable MintRemote Virtual Gamepad"),
             "{disabled}"
         );
 
@@ -617,7 +617,7 @@ mod tests {
         );
         assert!(recovering.contains("Code 43"), "{recovering}");
         assert!(
-            recovering.contains("Rubylight is restarting it"),
+            recovering.contains("MintRemote is restarting it"),
             "{recovering}"
         );
 
@@ -635,7 +635,7 @@ mod tests {
 
         let missing = diagnosis(&err, None, DevnodeState::Missing, RecoveryState::Idle);
         assert!(missing.contains("0x80070103"), "{missing}");
-        assert!(missing.contains("Rubylight setup"), "{missing}");
+        assert!(missing.contains("MintRemote setup"), "{missing}");
     }
 
     #[test]

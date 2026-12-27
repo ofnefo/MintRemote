@@ -457,7 +457,7 @@ fn a_client_holding_each_frame_for_several_refreshes_locks_at_the_stream_period(
 
 #[test]
 fn fps_limit_below_screen_refresh_is_not_overridden_by_phase_lock() {
-    // Regression for Rubylight #176: Balanced with FPS limit requests (screen_hz - 1), e.g.
+    // Regression for MintRemote #176: Balanced with FPS limit requests (screen_hz - 1), e.g.
     // 89 fps on 90 Hz, 239 on 240 Hz, or 479 on 480 Hz. PhaseSync must leave those streams
     // at their requested rate while still locking fractional broadcast rates (0.1% off,
     // within the 0.2% / 2000 ppm tolerance).

@@ -49,7 +49,7 @@ pub fn backend(setting: &str, vendor: u32, adapter: &str) -> Result<&'static str
         "qsv"
     } else {
         bail!(
-            "{adapter} is not an AMD, NVIDIA or Intel graphics card, and Rubylight encodes only on those"
+            "{adapter} is not an AMD, NVIDIA or Intel graphics card, and MintRemote encodes only on those"
         )
     };
     match setting {
@@ -129,7 +129,7 @@ pub fn probe_option(value: &str) -> Result<()> {
     match value {
         "amf" | "nvenc" | "qsv" | "auto" => Ok(()),
         other => {
-            bail!("--encoder {other} is not available: Rubylight encodes with AMF, NVENC or QSV")
+            bail!("--encoder {other} is not available: MintRemote encodes with AMF, NVENC or QSV")
         }
     }
 }

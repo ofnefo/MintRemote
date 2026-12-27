@@ -807,7 +807,7 @@ test('ActivityPanel renders truthful empty state, all event variants, paths and 
   const emptyHtml = render(ActivityPanel, { props: { activity: [] } }).body;
   assert.match(emptyHtml, /Recent activity/);
   assert.match(emptyHtml, /No events/);
-  assert.match(emptyHtml, /No Work activity since Rubylight started\./);
+  assert.match(emptyHtml, /No Work activity since MintRemote started\./);
   assert.doesNotMatch(emptyHtml, /<ol\b/);
 
   const baseMs = Date.UTC(2026, 11, 16, 14, 30, 0);
@@ -955,7 +955,7 @@ test('ProfilePanel supports Custom profile and only renders provider-supported G
   assert.match(withoutGpu, /Bandwidth ceiling/);
   assert.match(withoutGpu, /Maximum frame rate/);
   assert.match(withoutGpu, /GPU cap unavailable/);
-  assert.match(withoutGpu, /Leave a field empty to let Rubylight decide\./);
+  assert.match(withoutGpu, /Leave a field empty to let MintRemote decide\./);
   assert.doesNotMatch(withoutGpu, /Work GPU budget/);
 
   const withGpu = render(ProfilePanel, {
@@ -1077,7 +1077,7 @@ test('IdlePolicyPanel defaults to preserve indefinitely and renders timeout and 
 
 test('ProcessesPanel renders workstation-scoped PID + start time and enforces verified termination payload', async (t) => {
   const processes = workstations.normalizeProcesses([
-    { pid: 4120, start_time_ms: 1734400001000, name: 'code.exe', title: 'Rubylight — VS Code', cpu_percent: 4.2, memory_mib: 612 },
+    { pid: 4120, start_time_ms: 1734400001000, name: 'code.exe', title: 'MintRemote — VS Code', cpu_percent: 4.2, memory_mib: 612 },
     { pid: 4001, start_time_ms: 1734400000000, name: 'workstation-worker.exe', protected: true },
     // Missing start_time_ms must be dropped so unverified PIDs can never be rendered/terminated.
     { pid: 9999, name: 'unverified.exe' },
@@ -1193,7 +1193,7 @@ test('ReadinessPanel renders optional owned repair action with elevation/restart
       repair: {
         id: 'restore-virtual-audio',
         label: 'Restore virtual speaker route',
-        summary: 'Reverts only Rubylight-owned speaker changes.',
+        summary: 'Reverts only MintRemote-owned speaker changes.',
         requires_elevation: true,
         requires_restart: true,
       },
@@ -1256,7 +1256,7 @@ test('guided setup validation enforces port span, local .exe paths, non-root sha
   assert.equal(emptyEnabled.valid, false);
   assert.match(emptyEnabled.applicationsBanner, /at least one approved application/i);
 
-  // Port span 47984..=48010 collides with Rubylight game streaming ports.
+  // Port span 47984..=48010 collides with MintRemote game streaming ports.
   for (const colliding of [47984, 47989, 47991, 48010]) {
     const res = workstations.validateProvisioning({
       ...workstations.DEFAULT_WORKSTATION_PROVISIONING,
@@ -1818,7 +1818,7 @@ test('Wave 19B-Fix M2, L1, L2, L3: optional checks do not block ready host, Togg
   assert.equal(rdpGuidance.actionLabel, 'Re-check PC');
   assert.match(rdpGuidance.note, /Remote Desktop/i);
 
-  // Rubylight ships no playback device of its own, so the guidance names the one Work accepts.
+  // MintRemote ships no playback device of its own, so the guidance names the one Work accepts.
   const audioGuidance = workstations.manualRepairGuidance({
     id: 'configure_virtual_audio',
     label: 'Configure isolated virtual audio',
@@ -1826,7 +1826,7 @@ test('Wave 19B-Fix M2, L1, L2, L3: optional checks do not block ready host, Togg
     automated: false,
   });
   assert.match(audioGuidance.note, /Steam Streaming Speakers/);
-  assert.doesNotMatch(audioGuidance.note, /Rubylight’s virtual audio/);
+  assert.doesNotMatch(audioGuidance.note, /MintRemote’s virtual audio/);
 });
 
 test('Wave 19B-Fix2 H12, M1, M2, L2: monotonic module-level ID floor, custom host_base_port + reserved_ports collisions, bounded poll backoff, and composer previews', async (t) => {

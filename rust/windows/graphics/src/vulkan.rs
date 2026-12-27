@@ -268,7 +268,7 @@ mod tests {
         fn new() -> Self {
             static NEXT: std::sync::atomic::AtomicUsize = std::sync::atomic::AtomicUsize::new(0);
             Self(format!(
-                "Software\\RubylightTests\\Vulkan-{}-{}",
+                "Software\\MintRemoteTests\\Vulkan-{}-{}",
                 std::process::id(),
                 NEXT.fetch_add(1, std::sync::atomic::Ordering::Relaxed)
             ))
@@ -324,9 +324,9 @@ mod tests {
     #[test]
     fn manifest_uses_windows_separators_for_loader_relative_dll_resolution() {
         for directory in [
-            r"C:\Program Files\Rubylight",
-            r"\\?\C:\Games\Rubylight",
-            r"\\server\share\Rubylight",
+            r"C:\Program Files\MintRemote",
+            r"\\?\C:\Games\MintRemote",
+            r"\\server\share\MintRemote",
         ] {
             let path = manifest_in(Path::new(directory));
             assert_eq!(
@@ -351,10 +351,10 @@ mod tests {
     #[test]
     fn registration_replaces_the_broken_duplicate_and_preserves_other_layers() {
         let registry = RegistryFixture::new();
-        let path = manifest_in(Path::new(r"C:\Program Files\Rubylight"));
+        let path = manifest_in(Path::new(r"C:\Program Files\MintRemote"));
         let legacy = legacy_manifest(&path).unwrap();
         let other =
-            legacy_manifest(&manifest_in(Path::new(r"C:\Program Files\Rubylight2"))).unwrap();
+            legacy_manifest(&manifest_in(Path::new(r"C:\Program Files\MintRemote2"))).unwrap();
         registry.set(&legacy, 0);
         registry.set(&other, 0);
         registry.set(
@@ -377,7 +377,7 @@ mod tests {
     #[test]
     fn disabling_an_older_registration_does_not_leave_it_enabled() {
         let registry = RegistryFixture::new();
-        let path = manifest_in(Path::new(r"C:\Rubylight"));
+        let path = manifest_in(Path::new(r"C:\MintRemote"));
         let legacy = legacy_manifest(&path).unwrap();
         registry.set(&legacy, 0);
         registry.write(&path, false);
@@ -392,7 +392,7 @@ mod tests {
     #[test]
     fn verbatim_registration_is_not_deleted_as_its_own_legacy_path() {
         let registry = RegistryFixture::new();
-        let path = manifest_in(Path::new(r"\\?\C:\Program Files\Rubylight"));
+        let path = manifest_in(Path::new(r"\\?\C:\Program Files\MintRemote"));
         registry.write(&path, true);
         assert_eq!(registry.get(&path), Some(0));
         registry.write(&path, false);

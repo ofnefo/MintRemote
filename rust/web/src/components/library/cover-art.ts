@@ -28,7 +28,7 @@ export function coverVersion(path: string): string {
   return hash.toString(36);
 }
 
-/** The pictures Rubylight brings for Desktop, Steam Big Picture and apps without a cover. */
+/** The pictures MintRemote brings for Desktop, Steam Big Picture and apps without a cover. */
 const BROUGHT = /^(\.\/assets\/)?(box|desktop|desktop-alt|steam)\.png$/i;
 
 /** What Desktop and Steam Big Picture go back to without a cover, for the clients that show it; '' for a game. */

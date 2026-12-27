@@ -1,7 +1,7 @@
 //! Hardware-cursor control IOCTL payloads (`IOCTL_SET_HARDWARE_CURSOR`,
 //! `IOCTL_CLEAR_HARDWARE_CURSOR`).
 //!
-//! Part of Rubylight's virtual display control plane, based on punktfunk's `pf-driver-proto`
+//! Part of MintRemote's virtual display control plane, based on punktfunk's `pf-driver-proto`
 //! by Enrico Bühler (unom), MIT OR Apache-2.0 (<https://github.com/unom/punktfunk>).
 
 use super::{Reader, WireError, Writer};

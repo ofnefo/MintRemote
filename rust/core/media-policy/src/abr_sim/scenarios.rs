@@ -2,8 +2,8 @@
 //! reading or field note named beside it.
 //!
 //! Adapted from Punktfunk's `abr/sim/scenarios.rs` (<https://github.com/punktfunk/punktfunk>,
-//! Copyright (c) 2026 unom - Enrico Bühler, used under the MIT license); modified for Rubylight
-//! in 2026: Rubylight's stream shapes and the link cases its own controller notes describe.
+//! Copyright (c) 2026 unom - Enrico Bühler, used under the MIT license); modified for MintRemote
+//! in 2026: MintRemote's stream shapes and the link cases its own controller notes describe.
 
 use super::link::LinkCfg;
 use super::{ContentPhase, Scenario, StreamCfg};

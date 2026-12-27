@@ -1,4 +1,4 @@
-//! Rubylight host binary: CLI subcommands, service supervisor hooks, and server assembly.
+//! MintRemote host binary: CLI subcommands, service supervisor hooks, and server assembly.
 pub mod cli;
 mod server;
 mod service_tasks;

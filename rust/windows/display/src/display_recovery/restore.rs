@@ -26,7 +26,7 @@ pub(super) fn restored<T>(pending: &mut Option<T>, result: Result<()>) -> Result
 pub(super) const ABSENT_EXPIRY_GRACE: Duration = Duration::from_secs(30 * 24 * 60 * 60);
 
 /// Whether an entry for a display absent from all available targets has
-/// expired. A Rubylight virtual display expires on its second consecutive
+/// expired. A MintRemote virtual display expires on its second consecutive
 /// absence (the first-seen stamp records the first; a single absence may
 /// be a transient enumeration miss, and once the stamp exists the host
 /// that owned the device is gone, so no time grace applies). A physical

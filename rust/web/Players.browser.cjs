@@ -1,5 +1,5 @@
 // The browser player (/play) and the guest page (/guest) in a real browser, against the pretend host of
-// scripts/fake-stream.cjs: no Rubylight process, no network, no stream.
+// scripts/fake-stream.cjs: no MintRemote process, no network, no stream.
 const assert = require('node:assert/strict');
 const { before, after, test } = require('node:test');
 const { startViteServer, warmUp } = require('./browser-warmup.cjs');

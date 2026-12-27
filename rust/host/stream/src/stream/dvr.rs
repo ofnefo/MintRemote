@@ -835,7 +835,7 @@ pub fn reason_text(reason: Reason) -> &'static str {
         // A stop with no recording running is refused with no other reason.
         Reason::None => "No recording is running.",
         Reason::Disabled => {
-            "Instant replay is turned off on this PC. Turn on Instant replay in Rubylight's settings to save clips."
+            "Instant replay is turned off on this PC. Turn on Instant replay in MintRemote's settings to save clips."
         }
         Reason::Pyrowave => {
             "Clips cannot be saved while streaming with PyroWave. Switch to H.264, HEVC or AV1 to save clips."
@@ -852,7 +852,7 @@ pub fn reason_text(reason: Reason) -> &'static str {
             "Clips need Opus sound. Switch the device's audio from passthrough to Opus to save clips."
         }
         Reason::IoError => {
-            "The clips folder could not be written. Check the folder in Rubylight's settings."
+            "The clips folder could not be written. Check the folder in MintRemote's settings."
         }
         Reason::NotStreaming => "Nothing is streaming right now.",
         Reason::Unknown => "The clip could not be saved.",

@@ -1,4 +1,4 @@
-//! The XInput pad with the real driver, read as a game reads it. Both tests need Rubylight's
+//! The XInput pad with the real driver, read as a game reads it. Both tests need MintRemote's
 //! gamepad driver on this PC, administrator rights and no other controller, so they run on a PC
 //! that is thrown away afterwards (the driver's README has the commands). No automatic check runs
 //! them, so somebody has to before a release. They don't show that a pad works without focus:

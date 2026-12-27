@@ -37,7 +37,7 @@
   async function clear() {
     const ok = await confirm({
       title: 'Clear what is left?',
-      message: 'Check which account Steam is in first. Rubylight then treats it as the PC\'s own and no longer brings an earlier one back. Do this only while no game runs.',
+      message: 'Check which account Steam is in first. MintRemote then treats it as the PC\'s own and no longer brings an earlier one back. Do this only while no game runs.',
       confirm: 'Clear',
     });
     if (!ok) return;

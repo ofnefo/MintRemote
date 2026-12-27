@@ -1,4 +1,4 @@
-//! Links on the way to Rubylight's folders: junctions, symbolic links and drives mounted into a
+//! Links on the way to MintRemote's folders: junctions, symbolic links and drives mounted into a
 //! folder. Setup follows an administrator's, once, and works on the resolved path from then on.
 //! Anyone else could turn theirs while setup writes, so those stop it.
 use super::{Untrusted, security::stranger, win32_path};
@@ -18,7 +18,7 @@ pub struct Link {
 }
 impl std::fmt::Display for Link {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        // Never "delete it": an installed Rubylight or its settings may be behind it.
+        // Never "delete it": an installed MintRemote or its settings may be behind it.
         let way_out = if self.stranger.is_some() {
             "Make the link again from a command prompt run as administrator, and try again."
         } else {
@@ -187,11 +187,11 @@ mod tests {
         let second = temp.join("second");
         junction(&second, &first, ADMINISTRATORS)?;
         for link in [&first, &second] {
-            // Also when Rubylight's folder in it is still to be made.
-            let real = followed(&link.join("Rubylight/assets"))?;
-            assert_eq!(real, games.join("Rubylight/assets"));
+            // Also when MintRemote's folder in it is still to be made.
+            let real = followed(&link.join("MintRemote/assets"))?;
+            assert_eq!(real, games.join("MintRemote/assets"));
             no_reparse_ancestors(&real)?;
-            assert!(no_reparse_ancestors(&link.join("Rubylight")).is_err());
+            assert!(no_reparse_ancestors(&link.join("MintRemote")).is_err());
         }
         // Somebody else's, on its own and as one of a chain.
         let theirs = temp.join("theirs");
@@ -199,7 +199,7 @@ mod tests {
         let through = temp.join("through");
         junction(&through, &theirs, ADMINISTRATORS)?;
         for link in [&theirs, &through] {
-            let error = followed(&link.join("Rubylight")).unwrap_err();
+            let error = followed(&link.join("MintRemote")).unwrap_err();
             assert!(matches!(error.downcast_ref(), Some(Untrusted::Link(_))));
             let said = error.to_string();
             let named = format!("{} is a link to {}", theirs.display(), games.display());

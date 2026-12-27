@@ -13,7 +13,7 @@ fn main() {
         "butterpollo-video-packet-performance",
     ] {
         let file = format!("{bin}.exe");
-        let rc = write_resource(bin, Some(&file), "", "Rubylight diagnostic tool", false);
+        let rc = write_resource(bin, Some(&file), "", "MintRemote diagnostic tool", false);
         embed_resource::compile_for(&rc, [bin], embed_resource::NONE)
             .manifest_optional()
             .unwrap();
@@ -38,7 +38,7 @@ fn main() {
             "webrtc_tone",
         ]);
     }
-    let rc = write_resource("probes", None, "", "Rubylight diagnostic tool", false);
+    let rc = write_resource("probes", None, "", "MintRemote diagnostic tool", false);
     embed_resource::compile_for(&rc, bins, embed_resource::NONE)
         .manifest_optional()
         .unwrap();

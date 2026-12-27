@@ -4,19 +4,19 @@ mod files;
 use super::*;
 #[test]
 fn only_rubylights_own_service_is_stopped_or_deleted() {
-    let install = Path::new(r"C:\Program Files\Rubylight");
+    let install = Path::new(r"C:\Program Files\MintRemote");
     let ours = install.join("butterpollo-service.exe");
     assert_eq!(service_steps(Some(&ours), install), (true, true));
     // The same folder as the service or the Apps entry spells it.
     let spelled = Path::new(r"c:\PROGRAM FILES\rubylight\butterpollo-service.exe");
     assert_eq!(service_steps(Some(spelled), install), (true, true));
     assert_eq!(
-        service_steps(Some(&ours), Path::new(r"C:\Program Files\Rubylight\")),
+        service_steps(Some(&ours), Path::new(r"C:\Program Files\MintRemote\")),
         (true, true)
     );
-    let beside = Path::new(r"C:\Program Files\Rubylight 2\butterpollo-service.exe");
+    let beside = Path::new(r"C:\Program Files\MintRemote 2\butterpollo-service.exe");
     assert_eq!(service_steps(Some(beside), install), (true, true));
-    // Rubylight's program in another folder than the Apps entry's is
+    // MintRemote's program in another folder than the Apps entry's is
     // stopped and deleted all the same: leaving it registered would keep
     // a zombie service pointing at the removed folder.
     let elsewhere = Path::new(r"D:\Other\butterpollo-service.exe");
@@ -43,7 +43,7 @@ fn a_drawing_rate_that_a_crash_left_goes_and_somebody_elses_stays() {
     );
     assert!(key.ends_with("WinStations"));
     let profile = tempfile::tempdir().unwrap();
-    let scratch = format!("Software\\RubylightUninstallRate-{}", std::process::id());
+    let scratch = format!("Software\\MintRemoteUninstallRate-{}", std::process::id());
     let root = windows::Win32::System::Registry::HKEY_CURRENT_USER;
     let normal = "{\"before\":null}\n";
     let fast = "{\"before\":null,\"interval_ms\":8}\n";
@@ -83,7 +83,7 @@ fn side_by_side_removing_drivers_keeps_what_another_host_may_use() {
     assert!(code.contains(
         "} else if options.remove_drivers {\n        progress.set(\"Removing the virtual drivers…\");"
     ));
-    // Rubylight's own drivers go only when removal was asked for (and the
+    // MintRemote's own drivers go only when removal was asked for (and the
     // install folder passed trust verification), as the dialog and the docs
     // promise ("drivers stay" by default).
     assert!(code.contains(
@@ -95,7 +95,7 @@ fn side_by_side_removing_drivers_keeps_what_another_host_may_use() {
     assert!(code.contains("detect::forget_service();"));
     assert!(code.contains("detect::forget_installed_by();"));
     // So does what setup's window said once about a device that is turned off:
-    // whoever installs Rubylight again has not read it.
+    // whoever installs MintRemote again has not read it.
     assert!(code.contains("crate::install::forget_turned_off_told();"));
 }
 #[test]
@@ -157,11 +157,11 @@ fn a_factory_reset_removes_the_profile_or_reports_leftovers() {
 }
 #[test]
 fn failed_driver_removals_become_notes() {
-    let warning = "WARNING: [RubylightVirtualDisplay] DRIVER_WARNING: Rubylight display driver setup did not complete.\nWARNING: [RubylightVirtualDisplay] Installer best-effort driver action failed: pnputil /delete-driver oem9.inf /uninstall /force failed with exit code 5\n";
-    let left = "Its device (Root\\RubylightVDisplay) or driver package may still be installed";
+    let warning = "WARNING: [MintRemoteVirtualDisplay] DRIVER_WARNING: MintRemote display driver setup did not complete.\nWARNING: [MintRemoteVirtualDisplay] Installer best-effort driver action failed: pnputil /delete-driver oem9.inf /uninstall /force failed with exit code 5\n";
+    let left = "Its device (Root\\MintRemoteVDisplay) or driver package may still be installed";
     assert_eq!(
-        removal_note("Rubylight display", left, Ok((0, warning.into()))).unwrap(),
-        "The Rubylight display driver could not be removed: pnputil /delete-driver oem9.inf /uninstall /force failed with exit code 5. Its device (Root\\RubylightVDisplay) or driver package may still be installed: remove it in Device Manager; the setup log has the details."
+        removal_note("MintRemote display", left, Ok((0, warning.into()))).unwrap(),
+        "The MintRemote display driver could not be removed: pnputil /delete-driver oem9.inf /uninstall /force failed with exit code 5. Its device (Root\\MintRemoteVDisplay) or driver package may still be installed: remove it in Device Manager; the setup log has the details."
     );
     let note = removal_note(
         "virtual gamepad",
@@ -195,7 +195,7 @@ fn failed_driver_removals_become_notes() {
     // is reported so setup exits 3010 instead of 0.
     assert_eq!(
         removal_outcome(
-            "Rubylight display",
+            "MintRemote display",
             "It may still be installed",
             Ok((3010, "RESTART_REQUIRED\n".into())),
         ),
@@ -203,7 +203,7 @@ fn failed_driver_removals_become_notes() {
     );
     assert_eq!(
         removal_outcome(
-            "Rubylight display",
+            "MintRemote display",
             "It may still be installed",
             Ok((0, "RESTART_REQUIRED\n".into())),
         ),
@@ -211,7 +211,7 @@ fn failed_driver_removals_become_notes() {
     );
     assert_eq!(
         removal_outcome(
-            "Rubylight display",
+            "MintRemote display",
             "It may still be installed",
             Ok((0, "done\n".into())),
         ),
@@ -277,6 +277,6 @@ fn the_uninstaller_goes_once_it_ended_and_a_new_installation_keeps_its_own() {
     }
     // Only when nobody reads any more: the tries end after a minute.
     let main = include_str!("../main.rs");
-    let window = main.find("\"Rubylight was removed\",").unwrap();
+    let window = main.find("\"MintRemote was removed\",").unwrap();
     assert!(window < main.find("itself.remove();").unwrap());
 }

@@ -114,8 +114,8 @@ test('every hit target token is at least 44 px', () => {
 
 test('the palette is the one the other host surfaces mirror', () => {
   // The scriptless console, the couch menu, the tray and setup copy these values (DESIGN.md, "Surfaces").
-  assert.deepEqual([dark['--bg'], dark['--panel'], dark['--accent'], dark['--ink']], ['#0b0a0e', '#131217', '#ce1e49', '#f6f5f8']);
-  assert.deepEqual([light['--bg'], light['--panel'], light['--accent'], light['--ink']], ['#f5f4f7', '#ffffff', '#c81942', '#18161d']);
+  assert.deepEqual([dark['--bg'], dark['--panel'], dark['--accent'], dark['--ink']], ['#0b0a0e', '#131217', '#24c8ae', '#f6f5f8']);
+  assert.deepEqual([light['--bg'], light['--panel'], light['--accent'], light['--ink']], ['#f5f4f7', '#ffffff', '#087f70', '#18161d']);
   assert.deepEqual([light['--brand'], light['--media-bg'], light['--media-ok'], light['--media-warn'], light['--media-danger']],
-    ['#c41242', '#0b0a0e', '#52db9c', '#f1bf4e', '#fb8763']);
+    ['#087f70', '#0b0a0e', '#52db9c', '#f1bf4e', '#fb8763']);
 });

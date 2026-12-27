@@ -989,7 +989,7 @@ mod strict_enumeration_tests {
                             let (path, friendly) = match (header.adapterId.LowPart, header.id) {
                                 (0x100, 258) => (
                                     r"\\?\DISPLAY#RBY0001#1&28a6823a&0&UID258#{e6f07b5f-ee97-4a90-b076-33f57bf4eaa7}",
-                                    "Rubylight Virtual",
+                                    "MintRemote Virtual",
                                 ),
                                 (0x200, 1) => (
                                     r"\\?\DISPLAY#DEL408A#5&1234&0&UID1#{e6f07b5f-ee97-4a90-b076-33f57bf4eaa7}",

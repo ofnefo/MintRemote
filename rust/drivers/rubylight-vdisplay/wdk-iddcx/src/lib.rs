@@ -3,7 +3,7 @@
 //! argument), the same model wdk-sys uses for WDF.
 //!
 //! From punktfunk's `wdk-iddcx` by Enrico Bühler (unom), MIT OR Apache-2.0, trimmed to the
-//! DDIs the Rubylight driver calls (no remote-session adapter).
+//! DDIs the MintRemote driver calls (no remote-session adapter).
 //!
 //! Each DDI pins its `(_IDDFUNCENUM index, PFN_* type)` pair in exactly one macro invocation:
 //! a wrong pairing is the only way the table dispatch can be undefined behaviour, so it is

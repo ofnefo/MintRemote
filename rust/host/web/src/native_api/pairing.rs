@@ -100,7 +100,7 @@ fn send_pin(
         return Err(Failure::new(
             ErrorCode::PairingEnded,
             format!(
-                "Three wrong PINs from {address}. Pair {device} in the Rubylight console on the PC."
+                "Three wrong PINs from {address}. Pair {device} in the MintRemote console on the PC."
             ),
         ));
     }

@@ -20,7 +20,7 @@ fn webview2_keeps_its_data_in_the_users_own_folder() {
     assert_eq!(environment.len(), 1);
     assert_eq!(
         environment["WEBVIEW2_USER_DATA_FOLDER"],
-        r"C:\Users\Player\AppData\Local\Butterpollo\nucleus-webview"
+        r"C:\Users\Player\AppData\Local\MintRemote\nucleus-webview"
     );
 }
 
@@ -40,7 +40,7 @@ fn split_screen_keeps_game_settings_and_uses_the_console_users_webview_folder() 
         .unwrap();
     assert_eq!(
         Path::new(&env["WEBVIEW2_USER_DATA_FOLDER"]),
-        local.join("Butterpollo").join("nucleus-webview")
+        local.join("MintRemote").join("nucleus-webview")
     );
     assert_eq!(env["SDL_JOYSTICK_RAWINPUT"], "0");
 }
@@ -82,29 +82,29 @@ fn the_log_says_what_rights_nucleus_really_has() {
 fn the_users_own_copy_starts_as_them_with_the_elevated_ones_environment() {
     let local = Path::new(r"C:\Users\Player\AppData\Local");
     let environment = webview_environment(local, &steam_environment(Some(400)));
-    let copy = Path::new(r"C:\ProgramData\Butterpollo\nucleus-user\S-1-5-21-7\0123456789abcdef");
-    let user = launch_of(copy, "Rubylight-game", &environment, Run::User);
+    let copy = Path::new(r"C:\ProgramData\MintRemote\nucleus-user\S-1-5-21-7\0123456789abcdef");
+    let user = launch_of(copy, "MintRemote-game", &environment, Run::User);
     assert_eq!(
         user,
         Launch {
             program: copy.join("NucleusCoop.exe"),
             folder: copy.to_path_buf(),
-            arguments: vec!["Rubylight-game".into()],
+            arguments: vec!["MintRemote-game".into()],
             elevated: false,
             environment: BTreeMap::from([
                 ("SteamAppId".to_string(), "400".to_string()),
                 ("SteamGameId".to_string(), "400".to_string()),
                 (
                     "WEBVIEW2_USER_DATA_FOLDER".to_string(),
-                    r"C:\Users\Player\AppData\Local\Butterpollo\nucleus-webview".to_string()
+                    r"C:\Users\Player\AppData\Local\MintRemote\nucleus-webview".to_string()
                 ),
             ]),
         }
     );
     // Nothing lowers the game's rights behind its back (__COMPAT_LAYER):
     // the same environment as elevated, only the token differs.
-    let host = Path::new(r"C:\ProgramData\Butterpollo\nucleus\2.4.2");
-    let elevated = launch_of(host, "Rubylight-game", &environment, Run::Elevated);
+    let host = Path::new(r"C:\ProgramData\MintRemote\nucleus\2.4.2");
+    let elevated = launch_of(host, "MintRemote-game", &environment, Run::Elevated);
     assert!(elevated.elevated);
     assert_eq!(elevated.environment, user.environment);
 }
@@ -133,7 +133,7 @@ fn an_account_without_administrator_rights_is_refused_before_nucleus_starts() {
     );
     assert_eq!(
         open,
-        "The co-op helper needs administrator rights, and Windows' Administrator protection keeps them from Rubylight, so the co-op helper can't open on this PC; games Rubylight adds itself still stream if they need no administrator rights"
+        "The co-op helper needs administrator rights, and Windows' Administrator protection keeps them from MintRemote, so the co-op helper can't open on this PC; games MintRemote adds itself still stream if they need no administrator rights"
     );
     // The console's words before the button is pressed.
     assert_eq!(open, needs_administrator(Account::Protected));
@@ -143,7 +143,7 @@ fn an_account_without_administrator_rights_is_refused_before_nucleus_starts() {
     );
     assert_eq!(
         game,
-        "The co-op helper needs administrator rights, and Windows' Administrator protection keeps them from Rubylight, so the co-op helper can't run this game on this PC; games Rubylight adds itself still stream if they need no administrator rights"
+        "The co-op helper needs administrator rights, and Windows' Administrator protection keeps them from MintRemote, so the co-op helper can't run this game on this PC; games MintRemote adds itself still stream if they need no administrator rights"
     );
 }
 
@@ -403,7 +403,7 @@ fn label(screen: &Screen) {
         .push((NUCLEUS, TITLE.into(), 7));
 }
 
-const HINT: &str = "open the co-op helper and load the profile Rubylight once";
+const HINT: &str = "open the co-op helper and load the profile MintRemote once";
 
 /// What a session told about its instances; whether Nucleus had stopped
 /// them when it told they stop.

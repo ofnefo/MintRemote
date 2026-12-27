@@ -1,6 +1,6 @@
 //! Pure Windows folder ACL and reparse-point trust verdicts shared by host
 //! components (RTSS trust checks, NVIDIA component verification, Nucleus Co-op,
-//! and Rubylight setup).
+//! and MintRemote setup).
 
 /// TrustedInstaller's service SID.
 pub const TRUSTED_INSTALLER: &str =

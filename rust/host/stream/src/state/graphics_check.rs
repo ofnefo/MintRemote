@@ -72,13 +72,13 @@ impl Host {
         }
         if self.probing_codecs.load(Ordering::Acquire) {
             return Err(
-                "Rubylight is still looking for this PC's encoders. Try again in a minute.",
+                "MintRemote is still looking for this PC's encoders. Try again in a minute.",
             );
         }
         let cases = cases(self.codecs.load(Ordering::Acquire) & STANDARD_AND_444);
         if cases.is_empty() {
             return Err(
-                "Rubylight found no video encoder on this PC, so there is nothing to check.",
+                "MintRemote found no video encoder on this PC, so there is nothing to check.",
             );
         }
         {
@@ -122,7 +122,7 @@ impl Host {
             Err(TryLockError::WouldBlock) => {
                 report.left_out = cases.len();
                 report.ended_early =
-                    Some("Rubylight was checking this PC's encoders. Start it again.".into());
+                    Some("MintRemote was checking this PC's encoders. Start it again.".into());
                 return self.clean_report(&report);
             }
         };

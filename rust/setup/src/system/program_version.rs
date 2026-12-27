@@ -75,12 +75,12 @@ mod tests {
         let words = |text: &str| text.encode_utf16().collect::<Vec<u16>>();
         for (information, version) in [
             (
-                "FileVersion\0\x008.1.3\0\0ProductName\0Rubylight\0",
+                "FileVersion\0\x008.1.3\0\0ProductName\0MintRemote\0",
                 Some("8.1.3"),
             ),
             ("x\0FileVersion\x002.4.0-rc.1\0", Some("2.4.0-rc.1")),
             ("FileVersion\0\0", None),
-            ("FileVersion\0\0ProductName\0Rubylight\0", None),
+            ("FileVersion\0\0ProductName\0MintRemote\0", None),
             ("ProductVersion\x008.1.3\0", None),
         ] {
             assert_eq!(

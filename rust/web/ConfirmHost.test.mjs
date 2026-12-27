@@ -4,7 +4,7 @@ import { test } from 'node:test';
 import { compileModule } from 'svelte/compiler';
 import ts from 'typescript';
 
-// Regression test for Rubylight #204: Svelte 5's client runtime wraps plain objects
+// Regression test for MintRemote #204: Svelte 5's client runtime wraps plain objects
 // stored in `$state(...)` in a reactive Proxy, so `dialog.current === entry` evaluated
 // to `false` in real browsers (while SSR tests missed it). Compile `feedback.svelte.ts`
 // with Svelte's *client* compiler so `$state` / `$state.raw` behave identically to browsers.

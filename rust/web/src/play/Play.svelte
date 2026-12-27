@@ -3,7 +3,7 @@
   // the guest port, for TV, console and car browsers. It pairs once with a PIN the PC's console
   // confirms, lists the PC's games for a remote, the arrow keys or a pad, and plays one full
   // screen. Holding Back, Escape or the pad's Select for a second opens the play dock, and so does
-  // the handle at the top edge. Rubylight 7.0: the pairing card, the library, the dock, the stats
+  // the handle at the top edge. MintRemote 7.0: the pairing card, the library, the dock, the stats
   // capsule and the glyph bar are components of their own beside this file.
   import { onDestroy, onMount, tick } from 'svelte';
   import BrandMark from '../components/BrandMark.svelte';
@@ -321,7 +321,7 @@
   /** Says why the page cannot play; a refused socket asks the page's own address why. */
   async function failed(error: unknown, title = 'This browser could not start the stream.') {
     if (gone) return;
-    console.error('Rubylight:', error);
+    console.error('MintRemote:', error);
     let text = title;
     if (error instanceof RefusedError) {
       const answer = await fetch(location.pathname, { method: 'HEAD', cache: 'no-store' }).then(
@@ -1153,7 +1153,7 @@
   {#if !live}
     <header class="top">
       <BrandMark size={40} />
-      <span class="host">{host || 'Rubylight'}</span>
+      <span class="host">{host || 'MintRemote'}</span>
       {#if phase === 'library' && choice}
         {#if codecs.length > 1}
           <button class="chip" data-nav onclick={nextPicture} aria-label="Picture: {codecName(choice.codec)}, {choice.width} × {choice.height}, {choice.fps} fps. Press for the next codec.">

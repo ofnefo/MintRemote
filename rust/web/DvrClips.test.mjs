@@ -26,7 +26,7 @@ const retry = async () => {};
 const status = (changes = {}) => ({
   state: 'armed', reason: 'none', ring_buffered_secs: 42, ring_capacity_secs: 60, recording: false,
   recording_elapsed_secs: 0, quota_used_bytes: 4.2 * GB, quota_limit_bytes: 20 * GB, clips_dir_available: true,
-  container: 'mp4', enabled: true, clips_dir: 'C:\\ProgramData\\Butterpollo\\config\\clips', ...changes,
+  container: 'mp4', enabled: true, clips_dir: 'C:\\ProgramData\\MintRemote\\config\\clips', ...changes,
 });
 const clip = (changes = {}) => ({
   id: 'clip_0001abcd', app_title: 'Portal 2', created_unix_ms: 1_790_000_000_000, duration_ms: 60_000, width: 2560,
@@ -41,7 +41,7 @@ const clipsPanel = (props) =>
 const button = (html, label) => html.match(new RegExp(`<button[^>]*>(?:(?!</button>)[\\s\\S])*${label}`))?.[0] ?? '';
 
 test('each refusal reads as the plain sentence the design gives, the same as the host locale', () => {
-  assert.equal(view.reasonText('disabled'), 'Instant Replay is turned off on this PC. Enable “Instant replay & clips” in Rubylight settings to save clips.');
+  assert.equal(view.reasonText('disabled'), 'Instant Replay is turned off on this PC. Enable “Instant replay & clips” in MintRemote settings to save clips.');
   assert.equal(view.reasonText('pyrowave'), 'Clips cannot be saved while streaming with PyroWave. Switch to H.264, HEVC, or AV1 to use “Instant replay & clips”.');
   assert.equal(view.reasonText('disk_full'), 'Not enough free disk space on the host PC to save this clip. Free up space or delete older clips.');
   assert.equal(view.reasonText('quota_exceeded'), view.reasonText('disk_full'));
@@ -265,7 +265,7 @@ test('saved clips: newest first with game, kind, codec, HDR, size and the row ac
   assert.ok(out.indexOf('Saved in') > out.indexOf('Hades II'));
   assert.match(out, /Recovered clips were kept from a recording this PC could not finish/);
   assert.match(out, /Show older clips/);
-  assert.match(out, /C:\\ProgramData\\Butterpollo\\config\\clips/);
+  assert.match(out, /C:\\ProgramData\\MintRemote\\config\\clips/);
   assert.doesNotMatch(out, /almost fill/);
 });
 

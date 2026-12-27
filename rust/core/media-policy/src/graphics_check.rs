@@ -246,11 +246,11 @@ impl Report {
     /// The report as its reader sees it, and as it is saved or copied: there is no other form.
     /// `clean` takes out of each value what names a person, a device or an address.
     pub fn text(&self, clean: Clean) -> String {
-        let mut out = String::from("Rubylight graphics card check\n");
+        let mut out = String::from("MintRemote graphics card check\n");
         let mut line = |name: &str, value: &str| {
             let _ = writeln!(out, "{name}: {}", one_line(value, clean));
         };
-        line("Rubylight", &self.version);
+        line("MintRemote", &self.version);
         line("Windows", self.windows.as_deref().unwrap_or("unknown"));
         for card in &self.cards {
             line("Graphics card", card);

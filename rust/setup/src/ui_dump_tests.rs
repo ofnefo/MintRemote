@@ -143,8 +143,8 @@ fn setup_dialog_dump() {
     let folder = std::path::PathBuf::from(folder);
     std::fs::create_dir_all(&folder).unwrap();
     crate::ui_theme::per_monitor_dpi();
-    let summary = "Pair a device and add apps at https://localhost:47990.\nInstalled in C:\\Program Files\\Rubylight.";
-    let heading = format!("Install Rubylight {}", env!("CARGO_PKG_VERSION"));
+    let summary = "Pair a device and add apps at https://localhost:47990.\nInstalled in C:\\Program Files\\MintRemote.";
+    let heading = format!("Install MintRemote {}", env!("CARGO_PKG_VERSION"));
     for (theme, dark) in [("light", false), ("dark", true)] {
         *DUMP_HOOK.lock().unwrap() = Some((dark, capture as fn(isize)));
         let shot = |name: &str| {
@@ -154,14 +154,14 @@ fn setup_dialog_dump() {
         ask(
             crate::TITLE,
             &heading,
-            "Rubylight installs in C:\\Program Files\\Rubylight and replaces Vibepollo, keeping its settings and paired devices.",
-            "Install Rubylight",
+            "MintRemote installs in C:\\Program Files\\MintRemote and replaces Vibepollo, keeping its settings and paired devices.",
+            "Install MintRemote",
             Some("Change folder…"),
             Some(("Install the virtual gamepad driver for controllers", true)),
         );
         shot("progress");
-        progress(crate::TITLE, "Installing Rubylight", false, |p| {
-            p.set("Installing Rubylight's virtual gamepad driver…");
+        progress(crate::TITLE, "Installing MintRemote", false, |p| {
+            p.set("Installing MintRemote's virtual gamepad driver…");
             std::thread::sleep(std::time::Duration::from_millis(1200));
         });
         shot("finish");
@@ -185,7 +185,7 @@ fn setup_dialog_dump() {
             crate::TITLE,
             crate::finish_qr::NOT_READY,
             &format!(
-                "Windows could not start Rubylight: The service did not respond in time.\n\nRestart Windows, then open Rubylight from the Start menu.\n\n{summary}\n\nSetup log: C:\\Users\\you\\AppData\\Local\\Temp\\rubylight-setup.log"
+                "Windows could not start MintRemote: The service did not respond in time.\n\nRestart Windows, then open MintRemote from the Start menu.\n\n{summary}\n\nSetup log: C:\\Users\\you\\AppData\\Local\\Temp\\rubylight-setup.log"
             ),
             false,
             Some(OPEN_LOG),
@@ -193,8 +193,8 @@ fn setup_dialog_dump() {
         shot("error");
         finished(
             crate::TITLE,
-            "Rubylight could not be installed",
-            "The Rubylight service did not start.\n\nSetup log: C:\\Users\\you\\AppData\\Local\\Temp\\rubylight-setup.log",
+            "MintRemote could not be installed",
+            "The MintRemote service did not start.\n\nSetup log: C:\\Users\\you\\AppData\\Local\\Temp\\rubylight-setup.log",
             false,
             Some(OPEN_LOG),
         );

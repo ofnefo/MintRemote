@@ -69,10 +69,10 @@
       <Disclosure variant="inline" title="Forgot password?">
         {#if program}
           {#if program.toLowerCase().endsWith('.exe')}
-            <p>On this PC, open the Windows Start menu and choose <strong>Reset Rubylight password</strong>. Approve the administrator prompt, then set a new password.</p>
-            <p>Using the portable version? Hold Shift while opening <strong>Start Rubylight.exe</strong>.</p>
+            <p>On this PC, open the Windows Start menu and choose <strong>Reset MintRemote password</strong>. Approve the administrator prompt, then set a new password.</p>
+            <p>Using the portable version? Hold Shift while opening <strong>Start MintRemote.exe</strong>.</p>
           {:else}
-            <p>On Linux, run <code>rubylight --help</code> as the user who runs Rubylight to see the local sign-in options.</p>
+            <p>On Linux, run <code>rubylight --help</code> as the user who runs MintRemote to see the local sign-in options.</p>
           {/if}
           <p>A profile imported from another host keeps the sign-in it had there.</p>
         {:else}

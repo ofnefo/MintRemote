@@ -3,7 +3,7 @@
 //! Nucleus Co-op stands (the folder chosen, or why it can't run from it, and
 //! the release page the console links to), each app's co-op status and every
 //! session the host has; `GET /api/coop/sessions` the sessions alone, which
-//! Home polls. Rubylight downloads nothing: the user unpacks the
+//! Home polls. MintRemote downloads nothing: the user unpacks the
 //! release and `POST /api/coop/folder` checks the folder they chose and keeps
 //! it as `nucleus_path`. `POST /api/coop/open` opens Nucleus Co-op's
 //! window on the PC for adding a handler; `POST /api/coop/close` closes that
@@ -123,7 +123,7 @@ fn configured(h: &Shared) -> String {
 
 /// The console's Choose folder: `path` checked as a launch checks it, then
 /// kept as `nucleus_path`; a refused folder saves nothing. An empty `path`
-/// forgets the folder, unchecked: an earlier Rubylight's install runs again,
+/// forgets the folder, unchecked: an earlier MintRemote's install runs again,
 /// if any. What sessions left in the Nucleus Co-op left behind is put back
 /// first ([`butterpollo_stream::nucleus::Registry::change_folder`]). A settings save that
 /// changes `nucleus_path` comes here too.
@@ -132,7 +132,7 @@ pub(super) fn validate_choice(h: &Shared, path: &str) -> Result<Option<Install>,
     if path.contains('#') {
         return Err(Refusal {
             status: 400,
-            message: "Rubylight can't keep a folder with # in its path: rename the folder, or unpack the release into another one".into(),
+            message: "MintRemote can't keep a folder with # in its path: rename the folder, or unpack the release into another one".into(),
         });
     }
     Ok(if path.is_empty() {
@@ -171,11 +171,11 @@ pub(super) fn choose(h: &Shared, path: &str) -> Result<Value, Refusal> {
 
 /// Where Nucleus Co-op stands, as the panels show it: `chosen` is
 /// `nucleus_path`, for the folder field, and `notice` why the copy an
-/// earlier Rubylight installed runs instead of it.
+/// earlier MintRemote installed runs instead of it.
 fn install_json(install: &Install, chosen: &str, notice: Option<String>) -> Value {
     let (state, path, version, problem, install_error) = match install {
         Install::Missing => ("missing", None, None, None, None),
-        // An earlier Rubylight's install, which still runs.
+        // An earlier MintRemote's install, which still runs.
         Install::Installed(path) => ("installed", Some(path), Some(VERSION), None, None),
         Install::Configured(path) => ("configured", Some(path), Some(VERSION), None, None),
         Install::Failed { problem, error } => (
@@ -194,7 +194,7 @@ fn install_json(install: &Install, chosen: &str, notice: Option<String>) -> Valu
         "problem": problem,
         "error": install_error,
         "notice": notice,
-        // Where the user downloads it: Rubylight downloads nothing.
+        // Where the user downloads it: MintRemote downloads nothing.
         "release": {"version": VERSION, "page": RELEASE_PAGE},
     })
 }
@@ -207,7 +207,7 @@ fn refused(refusal: &Refusal) -> Response {
     )
 }
 
-/// Prefill a normal app for review. Its command goes through Rubylight's
+/// Prefill a normal app for review. Its command goes through MintRemote's
 /// variable expansion and cmd.exe. Quote both words and decline anything
 /// that could expand, end the argument or select a different profile path.
 fn split_screen(install: &Install, guid: &str) -> Option<Value> {
@@ -252,7 +252,7 @@ fn status(h: &Shared) -> Value {
         .clone();
     let unavailable = h.nucleus.unavailable();
     // Whether the account signed in on this PC elevates, or why not: None on
-    // a host that runs no sessions, or when Rubylight could not tell.
+    // a host that runs no sessions, or when MintRemote could not tell.
     let account = unavailable.is_none().then(|| h.nucleus.account()).flatten();
     let refused_account = account.filter(|account| !account.elevates());
     // A hub handler (background streams and co-op) needs an elevated token:
@@ -277,7 +277,7 @@ fn status(h: &Shared) -> Value {
                 Missing::AntiCheat { .. } => "anti_cheat",
                 Missing::Refused { .. } => "refused",
             };
-            // How a background stream of it runs Rubylight's own handler.
+            // How a background stream of it runs MintRemote's own handler.
             let runs = match &status {
                 Some(GameStatus::Own { run, .. }) => Some(match run {
                     Run::User => "user",

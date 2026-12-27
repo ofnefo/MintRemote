@@ -44,7 +44,7 @@ const TITLES: Record<string, string> = {
   '/tokens': 'API tokens',
   '/webhooks': 'Webhooks',
   '/login': 'Sign in',
-  '/setup': 'Set up Rubylight',
+  '/setup': 'Set up MintRemote',
 };
 
 /** The tab title for a path: the page's name, so history and bookmarks read as pages, not one title. */
@@ -52,7 +52,7 @@ export function titleFor(path: string): string {
   const clean = canonical(path).split(/[?#]/)[0] ?? path;
   // A game and a settings category have addresses of their own, under their page's name.
   const label = TITLES[clean] ?? TITLES[/^\/(?:library|settings)(?=\/)/.exec(clean)?.[0] ?? ''];
-  return label ? `${label} · Rubylight` : 'Rubylight';
+  return label ? `${label} · MintRemote` : 'MintRemote';
 }
 
 function applyTitle(path: string) {

@@ -16,7 +16,7 @@ const finding = {
   title: 'The AMD encoder stopped answering',
   explanation: 'An AMF call took seconds.',
   fix: 'Update the AMD driver.',
-  link: 'https://github.com/RamazanKara/Rubylight/blob/main/docs/troubleshooting.md#a-driver-is-missing-or-out-of-date',
+  link: 'https://github.com/OFNEFO/MintRemote/blob/main/docs/troubleshooting.md#a-driver-is-missing-or-out-of-date',
   count: 3,
   first_seen: '2026-10-06T17:52:03.632096Z',
   last_seen: '2026-10-07T09:00:00.000000Z',
@@ -33,7 +33,7 @@ test('log analysis lists each finding with its count, fix and guide link', () =>
   assert.match(html, /Update the AMD driver\./);
   assert.match(html, /Encoder/);
   assert.match(html, /Network/);
-  assert.match(html, /href="https:\/\/github\.com\/RamazanKara\/Rubylight\/blob\/main\/docs\/troubleshooting\.md#a-driver-is-missing-or-out-of-date"/);
+  assert.match(html, /href="https:\/\/github\.com\/OFNEFO\/MintRemote\/blob\/main\/docs\/troubleshooting\.md#a-driver-is-missing-or-out-of-date"/);
   assert.match(html, /target="_blank" rel="noreferrer"/);
   assert.match(html, /elapsed_ms=34787/);
 });
@@ -73,9 +73,9 @@ test('the device list names the client and warns only about listed builds', () =
   assert.doesNotMatch(agent({}), /App:/);
   const warned = agent({
     client_agent: 'Nightjar/3.1.2 <b>',
-    client_warning: { problem: 'freezes after a keyframe request', link: 'https://github.com/RamazanKara/Rubylight/issues/1' },
+    client_warning: { problem: 'freezes after a keyframe request', link: 'https://github.com/OFNEFO/MintRemote/issues/1' },
   });
   assert.match(warned, /known problem: freezes after a keyframe request\. It can still connect\./);
-  assert.match(warned, /href="https:\/\/github\.com\/RamazanKara\/Rubylight\/issues\/1"/);
+  assert.match(warned, /href="https:\/\/github\.com\/OFNEFO\/MintRemote\/issues\/1"/);
   assert.match(warned, /Nightjar\/3\.1\.2 &lt;b>/);
 });

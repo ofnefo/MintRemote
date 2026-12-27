@@ -1415,7 +1415,7 @@ export function describeWorkEnding(code: string, rawMessage?: string): WorkEndin
         code,
         message: cleaned || 'Requested — disconnected locally (awaiting host confirmation).',
         recoverable: true,
-        recoveryStep: 'Check Rubylight Work on the PC to confirm the current session state before reconnecting.',
+        recoveryStep: 'Check MintRemote Work on the PC to confirm the current session state before reconnecting.',
         workstationPreserved: true,
         unconfirmed: true,
       };
@@ -1424,7 +1424,7 @@ export function describeWorkEnding(code: string, rawMessage?: string): WorkEndin
         code,
         message: cleaned || 'Work access was revoked by the PC owner.',
         recoverable: false,
-        recoveryStep: 'Ask the PC owner to grant Work access again in Rubylight Work.',
+        recoveryStep: 'Ask the PC owner to grant Work access again in MintRemote Work.',
         workstationPreserved: true,
       };
     default:

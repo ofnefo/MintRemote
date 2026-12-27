@@ -112,7 +112,7 @@ impl Encoder {
         if let Some(compute) = &self.compute {
             compute.compute().retire();
         }
-        self.warnings.set("pyrowave_gpu_quarantine", "PyroWave stopped after GPU work could not be confirmed complete. Its resources are retained to protect capture; restart Rubylight before using PyroWave on this adapter again, or use HEVC/AV1.");
+        self.warnings.set("pyrowave_gpu_quarantine", "PyroWave stopped after GPU work could not be confirmed complete. Its resources are retained to protect capture; restart MintRemote before using PyroWave on this adapter again, or use HEVC/AV1.");
     }
     /// The frames done by now, oldest first; with `block`, every frame in
     /// flight, waiting for each.

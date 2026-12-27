@@ -52,7 +52,7 @@ static CLIENT: LazyLock<Result<reqwest::Client, String>> = LazyLock::new(|| {
         .timeout(Duration::from_secs(15))
         // Versionless, as the updater's requests are: the exact host version is
         // nobody's business on a cover lookup.
-        .user_agent("Rubylight")
+        .user_agent("MintRemote")
         .build()
         .map_err(|error| error.to_string())
 });

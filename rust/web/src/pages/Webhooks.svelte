@@ -217,7 +217,7 @@
                     Last: {hook.last.event} · {when(hook.last.time_unix_ms / 1000)} · {describe(hook.last)}
                   </p>
                 {:else}
-                  <p class="muted">Nothing sent since Rubylight started.</p>
+                  <p class="muted">Nothing sent since MintRemote started.</p>
                 {/if}
               </div>
               <div class="actions">
@@ -232,7 +232,7 @@
         {#if full}<p class="footnote">The maximum of {list.max} webhooks is reached. Delete one to add another.</p>{/if}
       {/if}
       <p class="footnote usage">
-        Each event is a signed JSON POST. Check the <code class="name">X-Rubylight-Signature</code> header, an HMAC-SHA256 of the body with the hook's secret, and refuse deliveries older than 5 minutes.
+        Each event is a signed JSON POST. Check the <code class="name">X-MintRemote-Signature</code> header, an HMAC-SHA256 of the body with the hook's secret, and refuse deliveries older than 5 minutes.
       </p>
     </Panel>
 

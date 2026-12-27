@@ -80,7 +80,7 @@ fn priority(vendor: u32, hags: Option<bool>, realtime_hags: bool, amd_realtime: 
 ///
 /// `capture` is the `capture_gpu_priority` setting for the device a capture runs on, which also
 /// does the D3D11 colour conversion and RTX Video. It is on by default, so that device has the
-/// highest priority on every GPU make, NVIDIA included. Rubylight 8.0.0 said it had limited this
+/// highest priority on every GPU make, NVIDIA included. MintRemote 8.0.0 said it had limited this
 /// to AMD, but only [`raise_new_device`] did (#315). Whether the priority causes the idle load
 /// and flicker reported there is not known, so the default stays and the setting turns it off.
 ///

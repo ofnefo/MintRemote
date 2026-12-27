@@ -86,7 +86,7 @@ pub(super) fn api_fallback_warning(
         format!("The stream continues, but {}.", lost.join(", and "))
     };
     format!(
-        "The NVIDIA driver rejected a newer NVENC API ({}) and Rubylight opened {}.{}. {lost} Update the NVIDIA driver if HDR looks wrong or encoding is slower than expected.",
+        "The NVIDIA driver rejected a newer NVENC API ({}) and MintRemote opened {}.{}. {lost} Update the NVIDIA driver if HDR looks wrong or encoding is slower than expected.",
         failures.join("; "),
         api.0,
         api.1

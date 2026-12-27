@@ -1,5 +1,5 @@
 //! Removes the earlier virtual gamepad driver (`Root\VibeshineVirtualGamepad` and
-//! `VibeshineVhfGamepad.cat`) once Rubylight's own virtual gamepad driver is running, or
+//! `VibeshineVhfGamepad.cat`) once MintRemote's own virtual gamepad driver is running, or
 //! when uninstalling without keeping shared drivers. With nothing left it changes nothing.
 //! Elevated.
 

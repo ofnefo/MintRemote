@@ -62,7 +62,7 @@ use impersonation::{
 };
 
 /// The subfolder of the user's Downloads folder transfers use by default.
-pub const DEFAULT_SUBFOLDER: &str = "Rubylight";
+pub const DEFAULT_SUBFOLDER: &str = "MintRemote";
 /// How many numbered names an upload tries before it gives up.
 const MAX_COLLISIONS: u32 = 9999;
 /// Marks this host's `.part` files until they are renamed, so a later open
@@ -103,7 +103,7 @@ impl std::fmt::Display for UserFolderError {
                 f.write_str("the signed-in Windows user changed during the file operation")
             }
             Self::NoUserShell => f.write_str(
-                "file transfer cannot act as the Windows user: the host runs with administrator rights and the Windows desktop shell is not running. Start Rubylight without administrator rights, or use the installed Windows service",
+                "file transfer cannot act as the Windows user: the host runs with administrator rights and the Windows desktop shell is not running. Start MintRemote without administrator rights, or use the installed Windows service",
             ),
             Self::InvalidName(error) => error.fmt(f),
             Self::NotPlainFile => f.write_str("not a plain file"),
@@ -153,7 +153,7 @@ pub struct UserFolder {
 }
 impl UserFolder {
     /// The transfer folder, created if missing: `custom` when the host's
-    /// settings name one, otherwise the user's `Downloads\Rubylight`. Open
+    /// settings name one, otherwise the user's `Downloads\MintRemote`. Open
     /// it for each transfer, since the signed-in user can change.
     pub fn open(custom: Option<&Path>) -> Result<Self, UserFolderError> {
         Self::open_as(custom, user_token)

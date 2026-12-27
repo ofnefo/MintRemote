@@ -795,8 +795,8 @@ fn live_monitor_candidates(
 }
 
 /// Captures the unique stable DisplayConfig hardware/driver identity for the
-/// owned Rubylight virtual display at `display_id`. Rejects physical,
-/// non-driver-owned (including unrelated Rubylight virtual displays reassigned
+/// owned MintRemote virtual display at `display_id`. Rejects physical,
+/// non-driver-owned (including unrelated MintRemote virtual displays reassigned
 /// the same OS display name), missing, incomplete, or ambiguous monitor entries.
 #[cfg(any(windows, test))]
 fn extract_spectator_identity(
@@ -850,7 +850,7 @@ fn extract_spectator_identity(
 /// Evaluates strict active-route topology enumeration for spectator display
 /// acquisition or recovery: fails closed if strict route enumeration returned
 /// `Err`, if `Arrangement::Isolated` does not match, if `Retained`'s target
-/// drifted during verification, or if no uniquely driver-owned Rubylight
+/// drifted during verification, or if no uniquely driver-owned MintRemote
 /// monitor matches `display_id`.
 #[cfg(any(windows, test))]
 fn evaluate_spectator_acquisition(
@@ -905,7 +905,7 @@ fn retained_target_matches_state(
 }
 
 /// Verifies that the live Windows DisplayConfig topology STILL maps
-/// `expected_display_id` to the exact owned Rubylight virtual display hardware
+/// `expected_display_id` to the exact owned MintRemote virtual display hardware
 /// identity (`device_id`, `monitor_device_path`, `adapter_luid`, `target_id`),
 /// that `Retained::capture_target()` has not drifted before recovery, and that
 /// `Arrangement::Isolated` still matches current topology. Never falls back to
@@ -968,7 +968,7 @@ fn match_spectator_monitor(
     }
     if !candidate.is_rubylight || candidate.is_known_physical {
         return Err(format!(
-            "display {expected_display_id} now resolves to a non-Rubylight/physical monitor ({}); refusing to access physical display",
+            "display {expected_display_id} now resolves to a non-MintRemote/physical monitor ({}); refusing to access physical display",
             candidate.monitor_device_path
         ));
     }
@@ -4609,7 +4609,7 @@ pub mod windows_pipe {
     use rubylight_native_api::mcp_ipc::{MAX_IPC_REQUEST_BYTES, McpIpcResponse};
 
     /// Dedicated legacy prefix retained for compatibility probes.
-    pub const MCP_PIPE_PREFIX: &str = r"\\.\pipe\Rubylight.Mcp.";
+    pub const MCP_PIPE_PREFIX: &str = r"\\.\pipe\MintRemote.Mcp.";
 
     const INVALID_HANDLE_VALUE: *mut c_void = -1isize as *mut c_void;
     const PIPE_ACCESS_DUPLEX: u32 = 0x0000_0003;
@@ -5239,7 +5239,7 @@ mod windows_hotkey {
 
     /// Distinct from privacy curtain's `0x524C` hotkey identifier.
     const MCP_PANIC_HOTKEY_ID: i32 = 0x524D;
-    const MCP_HOTKEY_WATCHER_CLASS: PCWSTR = w!("RubylightMcpPanicHotkey");
+    const MCP_HOTKEY_WATCHER_CLASS: PCWSTR = w!("MintRemoteMcpPanicHotkey");
     const STARTUP_TIMEOUT: Duration = Duration::from_secs(5);
 
     unsafe extern "system" fn hotkey_watcher_wnd_proc(
@@ -5368,7 +5368,7 @@ mod windows_hotkey {
                         let hwnd = match CreateWindowExW(
                             WINDOW_EX_STYLE(0),
                             MCP_HOTKEY_WATCHER_CLASS,
-                            w!("Rubylight MCP panic hotkey"),
+                            w!("MintRemote MCP panic hotkey"),
                             WINDOW_STYLE(0),
                             0,
                             0,
@@ -7179,13 +7179,13 @@ mod tests {
             dpi_scale_pct: 100,
         };
 
-        // 1. Capture stable identity succeeds ONLY for the unique Rubylight virtual monitor.
+        // 1. Capture stable identity succeeds ONLY for the unique MintRemote virtual monitor.
         let expected_id = extract_spectator_identity(
             &[physical_primary.clone(), owned_vdd.clone()],
             r"\\.\DISPLAY9",
             4,
         )
-        .expect("owned Rubylight virtual monitor identity");
+        .expect("owned MintRemote virtual monitor identity");
         assert!(
             extract_spectator_identity(std::slice::from_ref(&physical_primary), r"\\.\DISPLAY1", 4)
                 .is_none(),
@@ -7347,7 +7347,7 @@ mod tests {
             rect: Some(rect),
             dpi_scale_pct: 100,
         };
-        // A DIFFERENT Rubylight (`RBY`) virtual display (e.g. another session's
+        // A DIFFERENT MintRemote (`RBY`) virtual display (e.g. another session's
         // VDD) that Windows reassigned the same OS display name (`\\.\DISPLAY9`).
         // `is_rubylight == true` and `is_known_physical == false`, but driver
         // ownership (`Retained::owns_monitor`) is `false`!

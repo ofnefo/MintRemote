@@ -1,5 +1,5 @@
 //! The platform seams for virtual displays the host creates itself and the frames their
-//! drivers push to it. Windows implements them with Rubylight's IddCx driver
+//! drivers push to it. Windows implements them with MintRemote's IddCx driver
 //! (`rubylight-vdisplay`, whose frame ring is `idd-push`); nothing here names a
 //! Windows type, so another platform's virtual output can plug into the same places.
 

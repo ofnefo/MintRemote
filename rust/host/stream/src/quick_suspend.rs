@@ -691,7 +691,7 @@ fn settle(h: &Host, journal: &Journal, recovery: &Recovery, why: &str) -> bool {
     }
     h.warnings.event(
         "quick_suspend_resume",
-        "A paused game could not be resumed completely; Rubylight tries again when it starts.",
+        "A paused game could not be resumed completely; MintRemote tries again when it starts.",
         std::time::Duration::from_secs(600),
     );
     false

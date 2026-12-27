@@ -2,7 +2,7 @@
 //! reads from the answers and how long it waits after a refusal. The host's
 //! `steamgriddb` module makes the requests and saves the covers.
 //!
-//! Written for Rubylight from SteamGridDB's public API v2 description
+//! Written for MintRemote from SteamGridDB's public API v2 description
 //! (<https://www.steamgriddb.com/api/v2>): `Authorization: Bearer <key>` on every API request,
 //! `/grids/steam/{appid}` and `/grids/game/{id}` for grids, `/search/autocomplete/{term}` for a
 //! game by name.

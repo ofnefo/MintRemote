@@ -85,7 +85,7 @@ pub fn classify(element: &FocusedElement) -> Option<Field> {
     let editable = match element.control_type {
         control_type::EDIT => true,
         // Chromium calls the value of a closed `<select>` editable, as the choice can change
-        // (Rubylight#338): on a web page only a combo box with text is one to type in.
+        // (MintRemote#338): on a web page only a combo box with text is one to type in.
         control_type::COMBO_BOX => {
             element.text_pattern || (element.read_only == Some(false) && role.is_empty())
         }

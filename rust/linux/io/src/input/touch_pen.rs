@@ -190,7 +190,7 @@ impl Touch {
 
     fn create() -> Result<Device> {
         Device::create(Description {
-            name: "Rubylight Touch",
+            name: "MintRemote Touch",
             id: None,
             phys: None,
             keys: &mut std::iter::once(BTN_TOUCH),
@@ -269,7 +269,7 @@ impl Pen {
             ..Default::default()
         };
         Device::create(Description {
-            name: "Rubylight Pen",
+            name: "MintRemote Pen",
             id: None,
             phys: None,
             keys: &mut [
@@ -358,7 +358,7 @@ impl Touchpad {
             ..Default::default()
         };
         let device = Device::create(Description {
-            name: "Rubylight Touchpad",
+            name: "MintRemote Touchpad",
             id: None,
             phys: None,
             keys: &mut [

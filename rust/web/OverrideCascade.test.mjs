@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { after, before, test } from 'node:test';
 import { createTestServer } from './test-server.mjs';
 
-// Rubylight 7.0's override cascade (#140): override-cascade.ts resolves, OverrideCascadeCards draws,
+// MintRemote 7.0's override cascade (#140): override-cascade.ts resolves, OverrideCascadeCards draws,
 // the game page and the device page write their own layer. Also the game page's cover-lit header.
 globalThis.location = new URL('http://localhost/');
 globalThis.window = new EventTarget();

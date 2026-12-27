@@ -1,4 +1,4 @@
-//! The host side of Rubylight's own virtual display driver (rust/drivers/rubylight-vdisplay):
+//! The host side of MintRemote's own virtual display driver (rust/drivers/rubylight-vdisplay):
 //! its control IOCTLs, the WUDFHost the frame ring's handles are duplicated into, and the
 //! monitors this process created on it.
 //!
@@ -165,7 +165,7 @@ impl Control {
         let handle = crate::desktop::open_interface(GUID::from_u128(
             rubylight_vdisplay_proto::INTERFACE_GUID_U128,
         ))
-        .context("the Rubylight virtual display driver is not installed")?;
+        .context("the MintRemote virtual display driver is not installed")?;
         let mut control = Self {
             handle,
             info: InfoReply {
@@ -180,10 +180,10 @@ impl Control {
         };
         let info =
             InfoReply::decode(&control.ioctl(proto::IOCTL_GET_INFO, &[], InfoReply::SIZE)?)
-                .map_err(|e| anyhow::anyhow!("Rubylight display driver info: {e}"))?;
+                .map_err(|e| anyhow::anyhow!("MintRemote display driver info: {e}"))?;
         anyhow::ensure!(
             info.compatible(),
-            "the Rubylight display driver speaks protocol {}, this host {}; reinstall Rubylight",
+            "the MintRemote display driver speaks protocol {}, this host {}; reinstall MintRemote",
             info.protocol_version,
             rubylight_vdisplay_proto::PROTOCOL_VERSION
         );
@@ -291,7 +291,7 @@ impl Control {
             unsafe { GetOverlappedResult(self.handle, &*overlapped, &mut bytes, false)? };
         }
         if bytes as usize > size {
-            bail!("invalid Rubylight display driver response length");
+            bail!("invalid MintRemote display driver response length");
         }
         output.truncate(bytes as usize);
         Ok(output)
@@ -444,7 +444,7 @@ impl Control {
             MonitorStatus::SIZE,
         )?;
         MonitorStatus::decode(&reply)
-            .map_err(|e| anyhow::anyhow!("Rubylight display status reply: {e}"))
+            .map_err(|e| anyhow::anyhow!("MintRemote display status reply: {e}"))
     }
 
     /// Forward the driver's queued log lines to the host log.
@@ -516,7 +516,7 @@ impl Drop for Control {
     }
 }
 
-/// Whether the installed Rubylight virtual display driver advertises `CAP_HARDWARE_CURSOR`.
+/// Whether the installed MintRemote virtual display driver advertises `CAP_HARDWARE_CURSOR`.
 pub fn hardware_cursor_supported() -> bool {
     Control::open().is_ok_and(|control| control.supports_hardware_cursor())
 }
@@ -659,7 +659,7 @@ impl Drop for Remote {
     }
 }
 
-/// A monitor this process created on the Rubylight driver.
+/// A monitor this process created on the MintRemote driver.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct Owned {
     pub session_id: u64,
@@ -762,7 +762,7 @@ fn owned_among(all: &[Owned], monitors: &[Monitor], name: &str) -> Option<Owned>
         .find_map(|m| find(all, (m.adapter.LowPart, m.adapter.HighPart), m.target))
 }
 
-/// The Rubylight monitor behind the GDI display `name`, if this process created it.
+/// The MintRemote monitor behind the GDI display `name`, if this process created it.
 pub fn owned_display(name: &str) -> Result<Option<Owned>> {
     let listed = basic_monitors()?;
     let all = crate::lock_unpoisoned(&OWNED);

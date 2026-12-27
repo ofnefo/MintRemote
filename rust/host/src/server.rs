@@ -291,7 +291,7 @@ fn surface_service_restart_limit(h: &state::Shared) {
     );
     h.warnings.set(
         SERVICE_RESTART_LIMIT,
-        "Rubylight had stopped after several failures in a short time. It runs again now. If this comes back, download the support bundle under Help and report it.",
+        "MintRemote had stopped after several failures in a short time. It runs again now. If this comes back, download the support bundle under Help and report it.",
     );
     delete_restart_limit_marker(&marker);
 }
@@ -305,7 +305,7 @@ pub(crate) async fn run(args: crate::cli::Args, assets: PathBuf) -> Result<()> {
     #[cfg(target_os = "linux")]
     anyhow::ensure!(
         !butterpollo_win_io::process::elevated()?,
-        "Start Rubylight as your desktop user. The host cannot run as root."
+        "Start MintRemote as your desktop user. The host cannot run as root."
     );
     let supervised = args.service_stop_source.is_some();
     let stop_signal =
@@ -619,7 +619,7 @@ async fn run_logged(
     steamgriddb::migrate_key(&h);
     let ports = h.config.read().unwrap().ports()?;
     if installed && let Err(error) = butterpollo_session::port_file::write(&h.directory, &ports) {
-        tracing::warn!(error = %format!("{error:#}"), "the port could not be saved for Start Rubylight");
+        tracing::warn!(error = %format!("{error:#}"), "the port could not be saved for Start MintRemote");
     }
     if let Err(error) = butterpollo_win_graphics::vulkan::reconcile(
         h.config.read().unwrap().boolean("vulkan_hdr_layer", true),

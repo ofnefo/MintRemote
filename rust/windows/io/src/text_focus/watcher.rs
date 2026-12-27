@@ -191,7 +191,7 @@ impl Watcher {
                         self.registered = true;
                     }
                     // A desktop's Nightjar follows the focus too, but must not cost its PC's
-                    // browsers anything (Rubylight#338).
+                    // browsers anything (MintRemote#338).
                     if !touch {
                         self.listening = None;
                     } else if self.listening.is_none() {
@@ -373,7 +373,7 @@ impl Watcher {
 
     /// A device tapped at `point`. When the focused field is there by now, its new place goes out
     /// at once: the device keeps the tap for half a second, and the place it knows is the one
-    /// before the window was dragged or the page scrolled (Rubylight#338). A tap anywhere else
+    /// before the window was dragged or the page scrolled (MintRemote#338). A tap anywhere else
     /// changes nothing, so that a field which only moved never opens a keyboard.
     ///
     /// No event told of the field of a program that opened without coming to the front, and a tap
@@ -456,7 +456,7 @@ impl Watcher {
         // SAFETY: on the watcher's thread, with COM initialized.
         unsafe {
             // Start's search box has the focus while only Start shows, so that typing searches
-            // (Rubylight#338). Nobody tapped it: without a place, any tap would seem to be on it.
+            // (MintRemote#338). Nobody tapped it: without a place, any tap would seem to be on it.
             if let Some((element, _, None)) = &self.field
                 && (self.off_screen)(element)
             {

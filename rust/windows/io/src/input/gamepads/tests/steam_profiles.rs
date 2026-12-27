@@ -429,7 +429,7 @@ fn steam_controls_say_why_they_got_no_steam_controller() {
     );
     assert!(
         old_driver.contains(if cfg!(windows) {
-            "Run Rubylight setup again"
+            "Run MintRemote setup again"
         } else {
             "/dev/uhid"
         }),

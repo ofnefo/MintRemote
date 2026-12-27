@@ -1,4 +1,4 @@
-//! Rubylight USB controller audio, negotiated independently of Nonary's actuator PCM.
+//! MintRemote USB controller audio, negotiated independently of Nonary's actuator PCM.
 use crate::haptics;
 use std::{collections::VecDeque, time::Instant};
 

@@ -244,7 +244,7 @@ function Expand-VibepolloDrivers([string]$Version, [string]$Hash) {
     $drivers
 }
 if ($FetchDependencies -and !$DriverRoot -and $runBuild) {
-    # nefconc.exe and the Playnite plugin from Vibepollo 2.0.0. Rubylight's own
+    # nefconc.exe and the Playnite plugin from Vibepollo 2.0.0. MintRemote's own
     # virtual display and virtual gamepad drivers are built from source below.
     $DriverRoot = Expand-VibepolloDrivers '2.0.0' '7b3500ec0c774644ce5a435a48f61c046c48494d0f18b67afa0b3561931794b7'
 }
@@ -390,7 +390,7 @@ try {
         if ($env:BUTTERPOLLO_RELEASES_JSON) { $previousService += '--releases', $env:BUTTERPOLLO_RELEASES_JSON }
         & python @previousService
         Assert-NativeExit 'Previous release service'
-        Copy-Item -LiteralPath (Join-Path $output 'butterpollo-start.exe') -Destination (Join-Path $distribution 'Start Rubylight.exe')
+        Copy-Item -LiteralPath (Join-Path $output 'butterpollo-start.exe') -Destination (Join-Path $distribution 'Start MintRemote.exe')
         Copy-Item -LiteralPath (Join-Path $PyrowaveRoot 'share\pyrowave-shared\build-info.txt') -Destination "$distribution\licenses\pyrowave-build-info.txt"
         foreach ($dll in $runtimeDlls) { Copy-Item -LiteralPath (Join-Path $output $dll) -Destination $distribution }
         New-Item -ItemType Directory -Path "$distribution\vulkan-layer" -Force | Out-Null
@@ -426,7 +426,7 @@ try {
         # The package has these two pages, but not what they link to: there, those links lead to GitHub.
         foreach ($page in 'RELEASE_NOTES.md', 'PERFORMANCE.md') {
             $text = [IO.File]::ReadAllText((Join-Path $repo "rust\$page"))
-            $text = $text -replace '\]\((?!https?:|#|(?:RELEASE_NOTES|PERFORMANCE)\.md)', '](https://github.com/RamazanKara/Rubylight/blob/main/rust/'
+            $text = $text -replace '\]\((?!https?:|#|(?:RELEASE_NOTES|PERFORMANCE)\.md)', '](https://github.com/OFNEFO/MintRemote/blob/main/rust/'
             [IO.File]::WriteAllText((Join-Path $distribution $page), $text)
         }
         Copy-Item -LiteralPath (Join-Path $repo 'docs\features.md') -Destination $distribution
@@ -462,11 +462,11 @@ try {
                 if ($LASTEXITCODE) { throw 'Could not mark Playnite play actions' }
             }
             @(
-                'Playnite plugin (plugins\playnite): Sunshine Playnite Connector by Nonary, Vibepollo 2.0.0 (GPL-3.0). Modified by https://github.com/RamazanKara/Rubylight on 2026-12-26 to mark file play actions and on 2026-12-27 to report the selected action on game start and reconnect.',
+                'Playnite plugin (plugins\playnite): Sunshine Playnite Connector by Nonary, Vibepollo 2.0.0 (GPL-3.0). Modified by https://github.com/OFNEFO/MintRemote on 2026-12-26 to mark file play actions and on 2026-12-27 to report the selected action on game start and reconnect.',
                 'nefconc.exe: https://github.com/nefarius/nefcon by Nefarius Software Solutions.'
             ) | Set-Content -LiteralPath "$distribution\licenses\drivers.txt" -Encoding utf8
         }
-        # Rubylight's own display and virtual gamepad drivers, unsigned: setup
+        # MintRemote's own display and virtual gamepad drivers, unsigned: setup
         # installs each with its install-local.ps1 (signing the catalog on the
         # user's PC), and removes earlier drivers once each new device runs. A
         # signed release replaces both catalogs with SignPath's / Certum's

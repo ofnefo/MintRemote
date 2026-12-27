@@ -175,7 +175,7 @@ impl NotifierItem {
     }
     #[zbus(property)]
     fn title(&self) -> &str {
-        "Rubylight"
+        "MintRemote"
     }
     #[zbus(property)]
     fn status(&self) -> &str {

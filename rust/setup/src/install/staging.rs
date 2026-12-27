@@ -127,7 +127,7 @@ pub(super) fn unpack(
     created: bool,
     progress: &Progress,
 ) -> Result<(Staging, Vec<payload::Entry>)> {
-    progress.set("Unpacking Rubylight…");
+    progress.set("Unpacking MintRemote…");
     let staging = prepare_staging(install, created)?;
     payload.extract(staging.path())?;
     let entries = payload::verify(staging.path())?;
@@ -138,7 +138,7 @@ pub(super) fn unpack(
 /// never followed.
 pub(crate) fn remove_legacy_staging(program_data: &Path) -> Result<()> {
     use std::os::windows::fs::MetadataExt;
-    let root = program_data.join("Butterpollo");
+    let root = program_data.join("MintRemote");
     match std::fs::symlink_metadata(&root) {
         Err(error) if error.kind() == std::io::ErrorKind::NotFound => return Ok(()),
         Err(error) => {
@@ -289,7 +289,7 @@ pub(super) fn remove_legacy(product: &crate::detect::Product) -> Result<()> {
 /// The command that removes a legacy host, and the uninstaller it runs in
 /// place. An NSIS uninstaller (Apollo, Sunshine, Vibepollo 1) copies itself
 /// to %TEMP%, starts the copy and exits at once: setup went on while the
-/// copy still had to stop and delete ApolloService, the service Rubylight
+/// copy still had to stop and delete ApolloService, the service MintRemote
 /// reuses, and remove drivers. With "_?=<folder>", always last and
 /// unquoted, it runs in place and setup waits for it.
 pub(super) fn legacy_uninstall(
@@ -332,7 +332,7 @@ pub(super) fn quiet_uninstall(uninstaller: &str, by_package_manager: bool) -> St
     };
     format!("\"{uninstaller}\" --uninstall --quiet{drivers}")
 }
-/// Lists the Rubylight in `install` in Apps, with the version of its own program: a newer setup's
+/// Lists the MintRemote in `install` in Apps, with the version of its own program: a newer setup's
 /// `--repair` brings no new files, and Apps, winget and the next setup go by what is listed.
 pub(crate) fn register(install: &Path, entries: &[payload::Entry]) -> Result<()> {
     // The updater uses canonical paths for file identity and backups. Do not
@@ -357,16 +357,16 @@ pub(crate) fn register(install: &Path, entries: &[payload::Entry]) -> Result<()>
         HKEY_LOCAL_MACHINE,
         &format!("{UNINSTALL}\\Butterpollo"),
         &[
-            ("DisplayName", Value::Text("Rubylight")),
+            ("DisplayName", Value::Text("MintRemote")),
             ("DisplayVersion", Value::Text(&version)),
-            ("Publisher", Value::Text("Rubylight")),
+            ("Publisher", Value::Text("MintRemote")),
             ("InstallLocation", Value::Text(&location)),
             ("DisplayIcon", Value::Text(&icon)),
             ("UninstallString", Value::Text(&uninstall)),
             ("QuietUninstallString", Value::Text(&quiet)),
             (
                 "URLInfoAbout",
-                Value::Text("https://github.com/RamazanKara/Rubylight"),
+                Value::Text("https://github.com/OFNEFO/MintRemote"),
             ),
             ("NoModify", Value::Number(1)),
             ("NoRepair", Value::Number(1)),
@@ -378,14 +378,14 @@ pub(crate) fn register(install: &Path, entries: &[payload::Entry]) -> Result<()>
     )
 }
 /// The service runs as SYSTEM from the install folder. Program Files lets
-/// only administrators change it; a folder elsewhere (D:\Rubylight) would
+/// only administrators change it; a folder elsewhere (D:\MintRemote) would
 /// let any user replace its programs, so it gets the same rights. Of a folder
-/// that also holds other files, only Rubylight's own get them.
+/// that also holds other files, only MintRemote's own get them.
 pub(crate) fn secure_install(install: &Path) -> Result<()> {
     let own = own_entries(install);
     if own.first().map(PathBuf::as_path) != Some(install) {
         line(format!(
-            "note: {} also holds other files, so only Rubylight's own in it are restricted",
+            "note: {} also holds other files, so only MintRemote's own in it are restricted",
             install.display()
         ));
     }
@@ -417,10 +417,10 @@ pub(crate) fn unlinked_names(install: &Path, entries: &[payload::Entry]) -> Resu
         .iter()
         .try_for_each(|name| system::unlinked(&install.join(name)))
 }
-/// What is Rubylight's of its installation folder: the folder itself, or, in
+/// What is MintRemote's of its installation folder: the folder itself, or, in
 /// one that also holds other files (somebody installed straight into
 /// D:\Games), only its own files and folders directly in it. Setup checks and
-/// restricts nothing else there. A folder named Rubylight is always its own:
+/// restricts nothing else there. A folder named MintRemote is always its own:
 /// one more file in it must not leave the programs SYSTEM runs open.
 pub(crate) fn own_entries(install: &Path) -> Vec<PathBuf> {
     let whole = || vec![install.to_path_buf()];

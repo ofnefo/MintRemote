@@ -1,6 +1,6 @@
 //! Nonary's controller speaker PCM (0x5602) in the control pass: negotiation read from a real
 //! ANNOUNCE, and a bound controller's speaker frames going out as 0x5602 alone, never also as
-//! Rubylight's 0x5533 or with its 0x5535 state.
+//! MintRemote's 0x5533 or with its 0x5535 state.
 use super::super::*;
 use butterpollo_input_policy::ps_speaker::{self, PS_SPEAKER_PCM_MESSAGE_TYPE, Speakers};
 use rubylight_protocol::ps_speaker_pcm::{Binding, CTYPE_PS, SpeakerBlock};

@@ -1,4 +1,4 @@
-//! Rubylight streams with an AMD GPU and its AMF encoder, an NVIDIA GPU and
+//! MintRemote streams with an AMD GPU and its AMF encoder, an NVIDIA GPU and
 //! its NVENC encoder or an Intel GPU and its Quick Sync encoder, so setup checks
 //! for one of them before it installs or updates anything. The decision and its
 //! wording are `butterpollo-core`'s `encoder_gpu`; this reads the PC. Intel's
@@ -494,7 +494,7 @@ fn runtimes() -> Runtimes {
     }
 }
 
-/// Why this PC cannot run Rubylight, in words for the person at it.
+/// Why this PC cannot run MintRemote, in words for the person at it.
 pub fn refusal() -> Option<Refusal> {
     let adapters = installed_adapters();
     let rt = runtimes();
@@ -625,7 +625,7 @@ mod tests {
             SetupApiDevice {
                 name: "Virtual Indirect Display".into(),
                 service: "WUDFRd".into(),
-                hardware_ids: vec!["ROOT\\RubylightVirtualDisplay".into()],
+                hardware_ids: vec!["ROOT\\MintRemoteVirtualDisplay".into()],
             },
             SetupApiDevice {
                 name: "NVIDIA GeForce GTX 1660 Ti".into(),

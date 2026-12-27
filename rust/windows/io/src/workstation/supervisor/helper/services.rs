@@ -61,7 +61,7 @@ fn measure(worker: &PrivateWorker, factory: &mut impl WindowFactory) -> Result<(
         let own = CheckWindow(CreateWindowExW(
             WS_EX_NOACTIVATE,
             w!("STATIC"),
-            w!("Rubylight Work"),
+            w!("MintRemote Work"),
             WS_POPUP | WS_VISIBLE,
             0,
             0,

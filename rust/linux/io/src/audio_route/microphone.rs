@@ -13,8 +13,8 @@ pub(super) fn in_use() -> bool {
 pub fn steam_microphone(_endpoints: &[Endpoint]) -> Option<&'static Endpoint> {
     static OWN: std::sync::LazyLock<Endpoint> = std::sync::LazyLock::new(|| Endpoint {
         id: MICROPHONE.into(),
-        name: "Rubylight Microphone".into(),
-        description: "Rubylight Microphone".into(),
+        name: "MintRemote Microphone".into(),
+        description: "MintRemote Microphone".into(),
         adapter: String::new(),
         default: false,
         virtual_sink: true,

@@ -302,7 +302,7 @@ fn only_this_releases_own_assets_are_taken() {
     for (release, why) in [
         (
             listed(elsewhere, &digest, 10),
-            "Rubylight release repository",
+            "MintRemote release repository",
         ),
         (listed(good.clone(), "", 10), "SHA-256 digest"),
         (listed(good.clone(), "sha1:abc", 10), "SHA-256 digest"),
@@ -483,7 +483,7 @@ fn a_link_above_the_data_root_is_refused() {
     std::fs::create_dir_all(elsewhere.join("Butterpollo/nvidia/4.5.0-0123456789abcdef")).unwrap();
     let linked = h.directory.join("linked");
     junction(&linked, &elsewhere);
-    let data_root = linked.join("Butterpollo");
+    let data_root = linked.join("MintRemote");
     let folder = data_root.join("nvidia/4.5.0-0123456789abcdef");
     let error = trusted_with(&folder, &data_root, true, |path, _| {
         assert!(path.starts_with(&data_root), "held {}", path.display());

@@ -64,7 +64,7 @@ const ENCODER_FPS: u32 = 30;
 const ENCODER_BITRATE_KBPS: u32 = 4_000;
 const MARKER_TOLERANCE: u8 = 32;
 const MARKER_CHANGE_CHANNEL: u8 = 64;
-const PATTERN_CLASS: PCWSTR = w!("RubylightWorkstationPatternProbe");
+const PATTERN_CLASS: PCWSTR = w!("MintRemoteWorkstationPatternProbe");
 
 /// The two synthetic phases. Both halves contain a pure primary color and the
 /// phases swap red and blue, so the marker colors visibly change between

@@ -589,7 +589,7 @@ mod tests {
         crypto::verify_pairing_certificate(&webos.certificate).unwrap();
         run_full_handshake(&webos).unwrap();
 
-        // Sunshine / Rubylight (X.509 v3, CN=Sunshine).
+        // Sunshine / MintRemote (X.509 v3, CN=Sunshine).
         let sunshine = test_host();
         crypto::verify_pairing_certificate(&sunshine.certificate).unwrap();
         run_full_handshake(&sunshine).unwrap();

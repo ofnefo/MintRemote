@@ -97,7 +97,7 @@ fn tree() -> Tree {
     }
 }
 
-/// `tree`'s release copied to an earlier Rubylight's install below `data`.
+/// `tree`'s release copied to an earlier MintRemote's install below `data`.
 fn earlier(tree: &Tree) -> PathBuf {
     let data = tree.top.join("data");
     let folder = pinned::folder(&data);
@@ -388,8 +388,8 @@ fn settings_are_never_put_back_from_a_file_others_can_change() {
     let configured = tree.folder.to_string_lossy().into_owned();
     // A journal others could have written: its values would go to the hive.
     for name in [
-        "Rubylight-settings.json",
-        "Rubylight-layers-S-1-5-21-7.json",
+        "MintRemote-settings.json",
+        "MintRemote-layers-S-1-5-21-7.json",
         "Settings.ini",
         "Settings.ini.rubylight",
     ] {
@@ -405,7 +405,7 @@ fn settings_are_never_put_back_from_a_file_others_can_change() {
         std::fs::remove_file(&file).unwrap();
     }
     // Nucleus' own files there are no matter: a restore never reads them.
-    let other = tree.folder.join("Rubylight-notes.txt");
+    let other = tree.folder.join("MintRemote-notes.txt");
     std::fs::write(&other, b"").unwrap();
     crate::process::restrict(&other, &sddl("(A;;0x1301bf;;;AU)")).unwrap();
     assert_eq!(left(&data, &configured, &checks), [Ok(tree.folder.clone())]);

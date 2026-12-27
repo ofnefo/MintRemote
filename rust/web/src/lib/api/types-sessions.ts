@@ -324,7 +324,7 @@ export interface DisplayDevice {
   refresh?: number;
   /** Windows' scale in percent. */
   scale?: number;
-  /** A Rubylight virtual display. */
+  /** A MintRemote virtual display. */
   virtual?: boolean;
 }
 
@@ -401,7 +401,7 @@ export interface CoopSession {
  * One app's co-op on the host: `unknown` before Nucleus Co-op is set up (or while its handlers don't load),
  * `ready` with a handler and the added game, `launcher` for an app a launcher's link starts (no handler can
  * match it), `taken` when another app already lists under its co-op entry's name, `anti_cheat` for a game that
- * ships anti-cheat (Rubylight never hooks it), `refused` for one Rubylight's own handler never starts (a game on
+ * ships anti-cheat (MintRemote never hooks it), `refused` for one MintRemote's own handler never starts (a game on
  * a network share, Windows' own program, a missing .exe, a game that needs administrator rights on an account
  * Windows doesn't elevate), otherwise why not, in the host's words (`reason`).
  */
@@ -428,7 +428,7 @@ export interface CoopGame {
   /** The most players a session seats when ready. */
   players: number | null;
   /**
-   * How a background stream of it runs Nucleus Co-op with Rubylight's own handler: as the signed-in user
+   * How a background stream of it runs Nucleus Co-op with MintRemote's own handler: as the signed-in user
    * or elevated. Null when the hub handler runs it (always elevated) or the game is checked at launch;
    * older hosts leave it out.
    */
@@ -450,8 +450,8 @@ export interface GameSettingsStatus {
   folder: string;
 }
 /**
- * Where Nucleus Co-op stands: `installed` is an earlier Rubylight's own install, `configured` the folder the user
- * chose. Rubylight downloads nothing; the user unpacks the release from its page and chooses its folder.
+ * Where Nucleus Co-op stands: `installed` is an earlier MintRemote's own install, `configured` the folder the user
+ * chose. MintRemote downloads nothing; the user unpacks the release from its page and chooses its folder.
  */
 export interface CoopInstall {
   state: 'installed' | 'missing' | 'configured' | 'failed';
@@ -466,7 +466,7 @@ export interface CoopInstall {
   problem?: 'missing' | 'version' | 'untrusted' | 'blocked' | null;
   error: string | null;
   /**
-   * Why the copy an earlier Rubylight installed runs instead of the chosen folder (it isn't the pinned release);
+   * Why the copy an earlier MintRemote installed runs instead of the chosen folder (it isn't the pinned release);
    * null when it doesn't, and older hosts leave it out.
    */
   notice?: string | null;
@@ -493,7 +493,7 @@ export interface CoopStatus {
    */
   elevates?: boolean | null;
   /**
-   * An administrator whom Windows' Administrator protection gives no elevated token Rubylight can use (older
+   * An administrator whom Windows' Administrator protection gives no elevated token MintRemote can use (older
    * hosts leave it out).
    */
   admin_protection?: boolean;

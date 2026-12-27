@@ -116,7 +116,7 @@ fn monitor_instance(path: &str) -> Result<String> {
 /// An adapter and target id a display can be listed under.
 pub(in super::super) type Route = (LUID, u32);
 /// Whether a monitor device path, `\\?\DISPLAY#RBY0001#1&28a6823a&0&UID258#{guid}`,
-/// belongs to a Rubylight virtual display that IddCx gave target id `target`:
+/// belongs to a MintRemote virtual display that IddCx gave target id `target`:
 /// the maker code is RBY and the instance ends in the target id as its UID.
 pub(in super::super) fn is_virtual_monitor(path: &str, target: u32) -> bool {
     let Some((hardware, instance)) = path_parts(path) else {
@@ -129,7 +129,7 @@ pub(in super::super) fn is_virtual_monitor(path: &str, target: u32) -> bool {
             .to_ascii_lowercase()
             .ends_with(&format!("&uid{target}"))
 }
-/// Whether a monitor device path names a Rubylight virtual display (maker RBY).
+/// Whether a monitor device path names a MintRemote virtual display (maker RBY).
 pub(in super::super) fn is_rubylight_monitor(path: &str) -> bool {
     path_parts(path)
         .and_then(|(hardware, _)| hardware.get(..3))

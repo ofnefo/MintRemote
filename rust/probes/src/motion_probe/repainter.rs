@@ -259,7 +259,7 @@ pub(crate) fn paint(x: i32, y: i32, schedule: Paint, stop: Arc<AtomicBool>) -> R
         let window = Window(CreateWindowExW(
             style,
             w!("ButterpolloMotionRepainted"),
-            w!("Rubylight test repaints"),
+            w!("MintRemote test repaints"),
             WS_POPUP | WS_VISIBLE,
             x + 64,
             y + 64,

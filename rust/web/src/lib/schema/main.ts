@@ -131,10 +131,10 @@ export function streamDisplay(
   let description: string;
   if (!os && !linuxHost) {
     description =
-      'Streams use a physical monitor because this Windows version cannot run Rubylight’s virtual display driver (requires Windows 11 23H2 or later).';
+      'Streams use a physical monitor because this Windows version cannot run MintRemote’s virtual display driver (requires Windows 11 23H2 or later).';
   } else if (driver && !driver.capable) {
     description =
-      'Streams use a physical monitor because Rubylight’s virtual display driver is not available on this PC. Check Home for details.';
+      'Streams use a physical monitor because MintRemote’s virtual display driver is not available on this PC. Check Home for details.';
   } else if (driver && !driver.ready) {
     description =
       'Streams will use a virtual display once the driver is ready; until then, they use a physical monitor. Check Home for status.';

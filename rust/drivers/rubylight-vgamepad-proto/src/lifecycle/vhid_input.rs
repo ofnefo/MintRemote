@@ -1,7 +1,7 @@
 // Copyright (c) 2026 RamazanKara (https://github.com/RamazanKara/Rubylight)
 // SPDX-License-Identifier: MIT
 
-//! Portable `#![no_std]` VHF state machines for Rubylight's first-party virtual
+//! Portable `#![no_std]` VHF state machines for MintRemote's first-party virtual
 //! keyboard, relative/absolute mouse, and Windows Precision Touchpad endpoints.
 
 use super::{DriverStatus, OwnerToken, SlotState, VhfHandleToken};

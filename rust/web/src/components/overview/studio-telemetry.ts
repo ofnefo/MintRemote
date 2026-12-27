@@ -322,7 +322,7 @@ export function diagnosticsText(stream: StreamSession, game: string | null): str
   const perf = stream.performance;
   const measured = perf.sample_frames > 0;
   const lines = [
-    `Rubylight stream${game ? `: ${game}` : ''}`,
+    `MintRemote stream${game ? `: ${game}` : ''}`,
     `Picture: ${specPills(stream).join(', ')}`,
     `Bitrate: ${(stream.encoder_bitrate_kbps / 1000).toFixed(1)} Mbps set${measured ? `, ${perf.bitrate_mbps.toFixed(1)} Mbps sent` : ''}`,
   ];

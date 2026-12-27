@@ -69,7 +69,7 @@ test('defaults of properties, small words and the shared tables are texts too', 
 });
 
 test('names, identifiers, paths and what a person typed are no texts', () => {
-  assert.deepEqual(step('<h2>{game.name}</h2><code>Rubylight MCP</code>').keys, []);
+  assert.deepEqual(step('<h2>{game.name}</h2><code>MintRemote MCP</code>').keys, []);
   assert.deepEqual(step("export const a = [event.key === 'Enter', state === 'RUNNING', 'C:\\\\Games', 'calc(100% - 2px)', '/api/apps', new Set(['idle'])];", 'lib/sample.ts').keys, []);
   // A key goes to the PC by its code; only the button's own word is a text.
   const typed = step("<button onclick={() => queue.key('Enter')}>Enter</button>", 'play/PlayTypeText.svelte');
@@ -364,7 +364,7 @@ test('why a game keeps another Steam account or stays closed is said in the lang
     inEnglish();
   }
   // The refusal names the button as the settings page shows it, in every language.
-  const why = 'Steam on the PC does not say whether a game is running. If none is, open Rubylight on the PC under Settings, Games, and choose Clear at Steam account.';
+  const why = 'Steam on the PC does not say whether a game is running. If none is, open MintRemote on the PC under Settings, Games, and choose Clear at Steam account.';
   for (const language of LANGUAGES) {
     const texts = readLocale(language);
     for (const name of ['Clear##tidy', 'Steam account']) assert.ok(texts[why].includes(texts[name]), `${language}: ${texts[name]}`);
@@ -419,8 +419,8 @@ test('a warning put together from parts is shown whole in the language', () => {
         'Das Audiogerät des PCs hat stereo statt 7.1 übernommen; du hörst stereo. Nimm ein Gerät oder einen Treiber für 7.1 oder wähle stereo.',
       "The PC's audio device took stereo instead of 5.1; the client hears stereo. Pick a device or driver that takes 5.1.":
         'Das Audiogerät des PCs hat stereo statt 5.1 übernommen; du hörst stereo. Nimm ein Gerät oder einen Treiber für 5.1.',
-      'The gamepad driver has no Switch Pro profile, so the Nintendo controller plays as a DualSense, which keeps its gyro. Run Rubylight setup again to update the gamepad driver, then reconnect.':
-        'Der Gamepad-Treiber hat kein Profil für den Switch Pro, der Nintendo-Controller spielt deshalb als DualSense (mit Gyroskop). Führe das Setup von Rubylight erneut aus, um den Gamepad-Treiber zu aktualisieren, und verbinde dich dann neu.',
+      'The gamepad driver has no Switch Pro profile, so the Nintendo controller plays as a DualSense, which keeps its gyro. Run MintRemote setup again to update the gamepad driver, then reconnect.':
+        'Der Gamepad-Treiber hat kein Profil für den Switch Pro, der Nintendo-Controller spielt deshalb als DualSense (mit Gyroskop). Führe das Setup von MintRemote erneut aus, um den Gamepad-Treiber zu aktualisieren, und verbinde dich dann neu.',
       'The host stopped during a session ("Streaming"). The session was cleared; a game it started may still be running.':
         'Der Host wurde während einer Sitzung beendet ("Streaming"). Die Sitzung wurde aufgeräumt; ein von ihr gestartetes Spiel läuft vielleicht noch.',
       'The host stopped during a session of Portal 2 ("Streaming"). The session was cleared; a game it started may still be running.':

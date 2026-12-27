@@ -104,7 +104,7 @@ struct Entry {
     /// as `profile_stale`.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     position_stale: Option<bool>,
-    /// Recorded for a Rubylight virtual display: the driver removes it with
+    /// Recorded for a MintRemote virtual display: the driver removes it with
     /// its host, so an absent virtual entry expires on its second
     /// consecutive absence instead of being kept for a display that will
     /// never return as-is.
@@ -452,7 +452,7 @@ fn forget_changed(e: &mut Entry, found: &Pending, left: &Pending) {
     }
 }
 
-/// Mark `id` as a Rubylight virtual display, so recovery expires its entry
+/// Mark `id` as a MintRemote virtual display, so recovery expires its entry
 /// at once when the device is absent instead of keeping a driver-owned
 /// display that departed with its host. Call alongside the change that
 /// makes the entry pending (the retain in `change_journal` keeps it then).

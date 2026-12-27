@@ -75,7 +75,7 @@ pub fn add_game(json: Option<&str>, guid: &str, exe_path: &str) -> Result<Option
 }
 
 /// `json` (Nucleus' `userprofile.json`) without the games of `guid`, which
-/// only Rubylight's own handler uses. Every other byte stays. None when
+/// only MintRemote's own handler uses. Every other byte stays. None when
 /// there is none.
 pub fn remove_game(json: &str, guid: &str) -> Result<Option<String>, String> {
     let Some((open, close)) = games_array(json) else {

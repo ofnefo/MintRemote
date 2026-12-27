@@ -1,10 +1,10 @@
-# Rubylight's UMDF2 VHF virtual gamepad driver, as its own cargo workspace.
+# MintRemote's UMDF2 VHF virtual gamepad driver, as its own cargo workspace.
 #
 # Separate from the main workspace (which excludes this directory) because a UMDF driver is
 # a cdylib built for x86_64-pc-windows-msvc with the static CRT, against the Windows Driver
 # Kit, by windows-drivers-rs (wdk-build / wdk-sys). The main cargo build never sees it;
 # build-package.ps1 builds, packages and (with -TestSign) test-signs it, and rust/build.ps1
-# runs that for every Rubylight package.
+# runs that for every MintRemote package.
 #
 # Protocol logic and HID/PID controller profiles come from Nonary/libvirtualgamepad by
 # Chase Payne (MIT), shared with the host via rubylight-vgamepad-proto.

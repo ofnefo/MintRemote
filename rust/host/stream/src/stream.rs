@@ -143,7 +143,7 @@ fn reopen_on(
 /// again after an ordinary reopen such as the secure desktop's, or Desktop
 /// Duplication for the rest of the session once the fullscreen fallback moved
 /// a frozen picture there. A backend that fell back for a while, as an
-/// unavailable Rubylight display push does to Windows Graphics Capture, is
+/// unavailable MintRemote display push does to Windows Graphics Capture, is
 /// therefore tried again on the next reopen.
 /// Keeps `"wgc"` when AMD Direct Capture already rejected the surface format on
 /// `candidate_output` (matched against the actual active output where rejection occurred,

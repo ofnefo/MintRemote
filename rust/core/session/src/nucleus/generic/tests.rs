@@ -1,4 +1,4 @@
-//! Tests for Rubylight's generic one-player Nucleus Co-op handler and userprofile.json editing.
+//! Tests for MintRemote's generic one-player Nucleus Co-op handler and userprofile.json editing.
 mod checks;
 
 use super::super::handler::{self, user_games};
@@ -118,7 +118,7 @@ fn the_handler_reads_back_as_a_one_player_controller_handler_of_ours() {
     assert!(owns(&text));
     let h = handler::parse(&setup.file(), &text).unwrap();
     assert_eq!(h.guid, setup.guid());
-    assert!(h.guid.starts_with("Rubylight-ac4bfsp-"), "{}", h.guid);
+    assert!(h.guid.starts_with("MintRemote-ac4bfsp-"), "{}", h.guid);
     assert_eq!(setup.file(), format!("{}.js", h.guid));
     assert_eq!(h.name, "Assassin's Creed \"IV\"");
     assert_eq!(h.executable, "AC4BFSP.exe");
@@ -173,7 +173,7 @@ fn a_game_that_refused_the_hooks_gets_the_next_way_down_to_none() {
     // (NieR:Automata), so the handlers earlier versions wrote are
     // rewritten.
     let runtime_v3 = [
-        "// Rubylight one-player handler v3: Rubylight writes this file for background streams and rewrites it when it changes. A hub handler for this game takes its place.",
+        "// MintRemote one-player handler v3: MintRemote writes this file for background streams and rewrites it when it changes. A hub handler for this game takes its place.",
         "// Written for S-1-5-21-1-2-3-1001",
         format!("Game.GUID = \"{}\";", hooked.guid()).as_str(),
         "Game.GameName = \"Assassin's Creed \\\"IV\\\"\";",
@@ -431,8 +431,8 @@ fn the_guid_is_stable_for_a_path_and_differs_between_copies() {
     let copy = Setup::new(r"E:\Puzzle\Puzzle Game.exe", "Puzzle", None);
     assert_eq!(a.guid(), again.guid());
     assert_ne!(a.guid(), copy.guid());
-    assert!(a.guid().starts_with("Rubylight-puzzle_game-"));
-    assert_eq!(a.guid().len(), "Rubylight-puzzle_game-".len() + 8);
+    assert!(a.guid().starts_with("MintRemote-puzzle_game-"));
+    assert_eq!(a.guid().len(), "MintRemote-puzzle_game-".len() + 8);
     assert!(!a.guid().contains(' '));
 }
 
@@ -494,7 +494,7 @@ const PROFILE: &str = "\u{feff}{\r\n  \"Games\": [\r\n    {\r\n      \"GameGuid\
 
 #[test]
 fn the_game_is_added_after_the_users_games_which_stay_as_they_are() {
-    let added = add_game(Some(PROFILE), "Rubylight-Ice-12345678", r"D:\Ice\Ice.exe")
+    let added = add_game(Some(PROFILE), "MintRemote-Ice-12345678", r"D:\Ice\Ice.exe")
         .unwrap()
         .unwrap();
     // Every byte of the user's file is still there, ours goes last.
@@ -503,14 +503,14 @@ fn the_game_is_added_after_the_users_games_which_stay_as_they_are() {
     assert!(added.ends_with(&PROFILE[cut..]));
     assert_eq!(
         &added[cut..added.len() - (PROFILE.len() - cut)],
-        ",\r\n    {\r\n      \"GameGuid\": \"Rubylight-Ice-12345678\",\r\n      \"ExePath\": \"D:\\\\ice\\\\ice.exe\"\r\n    }"
+        ",\r\n    {\r\n      \"GameGuid\": \"MintRemote-Ice-12345678\",\r\n      \"ExePath\": \"D:\\\\ice\\\\ice.exe\"\r\n    }"
     );
     let games = user_games(&added).unwrap();
     assert_eq!(games.len(), 2);
     assert_eq!(games[1].exe_path, r"D:\ice\ice.exe");
     // Added once: the second time changes nothing.
     assert_eq!(
-        add_game(Some(&added), "Rubylight-Ice-12345678", r"D:\Ice\Ice.exe"),
+        add_game(Some(&added), "MintRemote-Ice-12345678", r"D:\Ice\Ice.exe"),
         Ok(None)
     );
 }
@@ -524,12 +524,12 @@ fn a_new_or_empty_profile_gets_a_game_list() {
         Some("{\"Games\":null}"),
         Some("{\"Games\": []}"),
     ] {
-        let added = add_game(json, "Rubylight-A-00000000", r"C:\A\a.exe")
+        let added = add_game(json, "MintRemote-A-00000000", r"C:\A\a.exe")
             .unwrap()
             .unwrap();
         let games = user_games(&added).unwrap();
         assert_eq!(games.len(), 1, "{added}");
-        assert_eq!(games[0].guid, "Rubylight-A-00000000");
+        assert_eq!(games[0].guid, "MintRemote-A-00000000");
     }
     // A file Nucleus could not read either is left alone.
     assert!(
@@ -563,17 +563,17 @@ fn a_template_change_keeps_the_guid_and_the_added_game() {
         Ok(None)
     );
     // A handler someone else wrote is never ours, even with our name.
-    assert!(!owns("// Rubylight's handler\nGame.GUID = 'Rubylight-x';"));
+    assert!(!owns("// MintRemote's handler\nGame.GUID = 'MintRemote-x';"));
 }
 
 #[test]
 fn our_game_leaves_the_list_and_every_other_byte_stays() {
-    let json = "{\r\n  \"Games\": [\r\n    {\r\n      \"GameGuid\": \"Portal 2\",\r\n      \"ExePath\": \"C:\\\\Games\\\\Portal 2\\\\portal2.exe\"\r\n    },\r\n    {\r\n      \"GameGuid\": \"Rubylight-ice\",\r\n      \"ExePath\": \"C:\\\\Ice\\\\Ice.exe\"\r\n    },\r\n    {\r\n      \"GameGuid\": \"Racer\",\r\n      \"ExePath\": \"D:\\\\Racer.exe\"\r\n    }\r\n  ],\r\n  \"Theme\": \"[x]\"\r\n}";
-    let removed = remove_game(json, "Rubylight-ice").unwrap().unwrap();
+    let json = "{\r\n  \"Games\": [\r\n    {\r\n      \"GameGuid\": \"Portal 2\",\r\n      \"ExePath\": \"C:\\\\Games\\\\Portal 2\\\\portal2.exe\"\r\n    },\r\n    {\r\n      \"GameGuid\": \"MintRemote-ice\",\r\n      \"ExePath\": \"C:\\\\Ice\\\\Ice.exe\"\r\n    },\r\n    {\r\n      \"GameGuid\": \"Racer\",\r\n      \"ExePath\": \"D:\\\\Racer.exe\"\r\n    }\r\n  ],\r\n  \"Theme\": \"[x]\"\r\n}";
+    let removed = remove_game(json, "MintRemote-ice").unwrap().unwrap();
     assert_eq!(
         removed,
         json.replace(
-            "    {\r\n      \"GameGuid\": \"Rubylight-ice\",\r\n      \"ExePath\": \"C:\\\\Ice\\\\Ice.exe\"\r\n    },\r\n",
+            "    {\r\n      \"GameGuid\": \"MintRemote-ice\",\r\n      \"ExePath\": \"C:\\\\Ice\\\\Ice.exe\"\r\n    },\r\n",
             ""
         )
     );
@@ -592,6 +592,6 @@ fn our_game_leaves_the_list_and_every_other_byte_stays() {
         "{alone}"
     );
     // Not there: nothing to write.
-    assert_eq!(remove_game(json, "Rubylight-other").unwrap(), None);
-    assert_eq!(remove_game("{}", "Rubylight-ice").unwrap(), None);
+    assert_eq!(remove_game(json, "MintRemote-other").unwrap(), None);
+    assert_eq!(remove_game("{}", "MintRemote-ice").unwrap(), None);
 }

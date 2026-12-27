@@ -110,7 +110,7 @@ impl ModeReportState {
                 }
                 PrimaryStop::KeptTaking => "Windows kept taking the main screen back",
             };
-            self.warnings.set("display_primary_kept", format!("{what}, so Rubylight leaves it where Windows puts it for the rest of the stream. Games open on your monitor instead of the stream; choose Exclusive for this device, or keep the virtual display as the main screen in Windows display settings."));
+            self.warnings.set("display_primary_kept", format!("{what}, so MintRemote leaves it where Windows puts it for the rest of the stream. Games open on your monitor instead of the stream; choose Exclusive for this device, or keep the virtual display as the main screen in Windows display settings."));
         } else {
             self.warnings.clear("display_primary_kept");
         }

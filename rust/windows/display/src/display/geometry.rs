@@ -26,7 +26,7 @@ pub struct Placed<'a> {
     /// Left out when Windows cannot report the display's mode, as while it comes or goes.
     #[serde(flatten)]
     pub geometry: Option<Geometry>,
-    /// A Rubylight virtual display rather than a physical one.
+    /// A MintRemote virtual display rather than a physical one.
     #[serde(rename = "virtual")]
     pub is_virtual: bool,
 }

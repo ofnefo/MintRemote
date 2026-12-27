@@ -171,7 +171,7 @@ impl Form {
             // SAFETY: windows and messages of this thread alone, all with live locals.
             unsafe {
                 let instance = GetModuleHandleW(None).unwrap().into();
-                let class = w!("RubylightFormTest");
+                let class = w!("MintRemoteFormTest");
                 RegisterClassW(&WNDCLASSW {
                     lpfnWndProc: Some(answer),
                     // What `DefDlgProcW` needs for itself.

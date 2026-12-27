@@ -241,7 +241,7 @@ pub(super) fn handle(h: &Shared, method: &str, path: &str, data: &Value) -> anyh
         ("POST", "/api/apps/launch") => {
             let _transition = h.launch_transition.lock().unwrap();
             if butterpollo_stream::updater::installing(h) {
-                anyhow::bail!("Rubylight is installing an update");
+                anyhow::bail!("MintRemote is installing an update");
             }
             let uuid = text("uuid");
             let app = h

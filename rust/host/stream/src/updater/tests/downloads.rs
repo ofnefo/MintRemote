@@ -52,7 +52,7 @@ fn an_unresolved_rollback_cannot_be_overwritten_by_another_update() -> Result<()
     }
     std::fs::write(&path, b"{")?;
     let error = check_recovery(&f.directory).unwrap_err().to_string();
-    assert!(error.contains("Run the Rubylight installer"), "{error}");
+    assert!(error.contains("Run the MintRemote installer"), "{error}");
     Ok(())
 }
 #[test]
@@ -129,14 +129,14 @@ fn a_driver_that_was_not_updated_is_told_once_and_until_it_is_repaired() -> Resu
     };
     assert_eq!((&**display, &**gamepad), (DISPLAY_DRIVER, GAMEPAD_DRIVER));
     assert!(first.contains(
-        "could not be updated for Rubylight 8.1.0. Streams go on with the older driver."
+        "could not be updated for MintRemote 8.1.0. Streams go on with the older driver."
     ));
     assert!(second.contains(
-        "could not be set up for Rubylight 8.1.0. Until it works, controllers may not work"
+        "could not be set up for MintRemote 8.1.0. Until it works, controllers may not work"
     ));
     // An older installer, all that someone who updates in the console has, would refuse.
     assert!(told.iter().all(|(_, text)| {
-        text.contains("Run the Rubylight 8.1.0 installer from the release page on this PC")
+        text.contains("Run the MintRemote 8.1.0 installer from the release page on this PC")
     }));
     let record_shown = status(&f.host)["last_install"].clone();
     assert_eq!(
@@ -193,7 +193,7 @@ fn a_restart_the_drivers_need_is_told_until_windows_restarted() -> Result<()> {
     let told = || crate::host_warnings::problem(&f.directory, &f.host.warnings).map(|p| p.text);
     let text = restart_warning("8.1.5");
     assert!(
-        text.starts_with("Restart Windows to finish setting up the drivers of Rubylight 8.1.5.")
+        text.starts_with("Restart Windows to finish setting up the drivers of MintRemote 8.1.5.")
     );
     tell_restart(&f.host, Some(text.clone()));
     assert_eq!(
@@ -302,7 +302,7 @@ fn a_failed_automatic_install_warns_once_also_after_setup_restarted_the_host() -
     assert_eq!(
         shown(),
         [
-            "The automatic update to Rubylight 9.9.9 could not be installed: Update failed; the previous version was restored. The service did not start. This PC keeps the version it has; install the update under Settings, This PC, Updates when nobody is playing."
+            "The automatic update to MintRemote 9.9.9 could not be installed: Update failed; the previous version was restored. The service did not start. This PC keeps the version it has; install the update under Settings, This PC, Updates when nobody is playing."
         ]
     );
     assert!(f.host.aliases.lock().unwrap()["root"][AUTOMATIC_ATTEMPT].is_null());
@@ -340,9 +340,9 @@ fn a_setup_that_stops_early_reports_its_recorded_reason() -> Result<()> {
     let error = setup_failure(&f.directory, exited()).to_string();
     assert_eq!(
         error,
-        "The installer stopped before it replaced Rubylight (exit code 1). Try again, or run the installer from the release page on this PC."
+        "The installer stopped before it replaced MintRemote (exit code 1). Try again, or run the installer from the release page on this PC."
     );
-    let reason = "Rubylight cannot be updated in D:\\Games\\Rubylight: D:\\Games must be owned by Administrators, SYSTEM or TrustedInstaller.";
+    let reason = "MintRemote cannot be updated in D:\\Games\\MintRemote: D:\\Games must be owned by Administrators, SYSTEM or TrustedInstaller.";
     butterpollo_session::state::write_json(
         &path,
         &json!({"version":"2.2.22","phase":"failed","error":reason}),
@@ -393,8 +393,8 @@ fn only_exact_release_assets_with_digests_can_be_installed() {
 #[test]
 fn installers_from_before_and_after_the_rename_are_accepted() {
     for (repository, name) in [
-        ("Rubylight", "rubylight-setup-2.0.0-rc.7.exe"),
-        ("Rubylight", "butterpollo-setup-2.0.0-rc.7.exe"),
+        ("MintRemote", "rubylight-setup-2.0.0-rc.7.exe"),
+        ("MintRemote", "butterpollo-setup-2.0.0-rc.7.exe"),
         ("Butterpollo", "rubylight-setup-2.0.0-rc.7.exe"),
         ("Butterpollo", "butterpollo-setup-2.0.0-rc.7.exe"),
     ] {
@@ -423,7 +423,7 @@ fn installers_from_before_and_after_the_rename_are_accepted() {
     // Another repository's copy is refused.
     let mut foreign = release();
     foreign["assets"][0]["browser_download_url"] = json!(
-        "https://github.com/someone/Rubylight/releases/download/2.0.0-rc.7/butterpollo-setup-2.0.0-rc.7.exe"
+        "https://github.com/someone/MintRemote/releases/download/2.0.0-rc.7/butterpollo-setup-2.0.0-rc.7.exe"
     );
     assert!(installer(&foreign).is_err());
 }
@@ -582,7 +582,7 @@ impl Drop for Temporary {
 fn elevated() -> bool {
     butterpollo_win_io::process::elevated().unwrap_or(false)
 }
-/// The host downloaded setup.exe into ProgramData\Butterpollo\config\
+/// The host downloaded setup.exe into ProgramData\MintRemote\config\
 /// updates and ran it elevated from there, which Defender scores as
 /// malware. It downloads into the installation folder's staging folder,
 /// admin-only from the start, and removes earlier downloads first.
@@ -592,7 +592,7 @@ fn the_installer_is_downloaded_into_the_installation_folder() -> Result<()> {
         return Ok(());
     }
     let temporary = Temporary::new();
-    let install = temporary.0.join("Rubylight");
+    let install = temporary.0.join("MintRemote");
     std::fs::create_dir(&install)?;
     let staging = install.join(".staging");
     let earlier = staging.join(format!("download-{}", uuid::Uuid::new_v4()));
@@ -626,7 +626,7 @@ fn a_link_at_or_in_the_staging_folder_is_refused_not_followed() -> Result<()> {
         return Ok(());
     }
     let temporary = Temporary::new();
-    let install = temporary.0.join("Rubylight");
+    let install = temporary.0.join("MintRemote");
     std::fs::create_dir(&install)?;
     let outside = temporary.0.join("outside");
     let planted = outside.join(format!("download-{}", uuid::Uuid::new_v4()));
@@ -725,7 +725,7 @@ fn downloads_left_in_the_profile_are_removed() -> Result<()> {
 #[test]
 fn an_update_the_host_started_but_setup_never_took_over_ends_as_failed() -> Result<()> {
     let f = Fixture::new();
-    let install = f.directory.join("Rubylight");
+    let install = f.directory.join("MintRemote");
     std::fs::create_dir_all(&install)?;
     let path = f.directory.join("update-result.json");
     // While the spawned setup process is still alive (even before taking update.lock),

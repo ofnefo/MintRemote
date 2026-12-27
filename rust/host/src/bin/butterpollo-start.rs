@@ -1,5 +1,5 @@
 #![windows_subsystem = "windows"]
-//! Windowed launcher entrypoint that starts the Rubylight host and reports startup errors.
+//! Windowed launcher entrypoint that starts the MintRemote host and reports startup errors.
 fn main() {
     #[cfg(windows)]
     let result = butterpollo_win_io::launcher::run(

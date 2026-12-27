@@ -2,7 +2,7 @@
 //! behind one `(width, height, refresh)`, monitor ids and container GUIDs.
 //!
 //! Adapted from punktfunk's `pf_driver_proto::vdisplay` (Enrico Bühler (unom), MIT OR
-//! Apache-2.0). Refresh rates are millihertz here, as the Rubylight host keeps them, so a
+//! Apache-2.0). Refresh rates are millihertz here, as the MintRemote host keeps them, so a
 //! 59.94 Hz client gets a 59.94 Hz mode instead of a rounded one.
 
 use alloc::vec;

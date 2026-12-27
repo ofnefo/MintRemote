@@ -55,7 +55,7 @@ function baseStatus(overrides = {}) {
     },
     checks: [
       { id: 'windows', state: 'pass', title: 'Windows Pro/Enterprise', detail: 'Windows 11 Pro, build 26100.' },
-      { id: 'console', state: 'pass', title: 'Local sign-in', detail: 'Rubylight is running in the active physical session.' },
+      { id: 'console', state: 'pass', title: 'Local sign-in', detail: 'MintRemote is running in the active physical session.' },
       {
         id: 'provider',
         state: 'blocked',
@@ -284,7 +284,7 @@ test('Guided Workstation Setup walks through checks, repair confirmation, PathPi
   assert.equal(await portInput.isVisible(), false);
   await setupSection.locator('summary', { hasText: 'Connection details' }).click();
   await portInput.fill('47991');
-  await setupSection.getByRole('alert').filter({ hasText: /collides with Rubylight’s game streaming ports \(47984–48010\)/ }).waitFor();
+  await setupSection.getByRole('alert').filter({ hasText: /collides with MintRemote’s game streaming ports \(47984–48010\)/ }).waitFor();
   const enableBtn = setupSection.getByRole('button', { name: 'Enable & verify Work' });
   assert.equal(await enableBtn.isDisabled(), true);
 
@@ -324,7 +324,7 @@ test('Checks that wait for Work say so until it is turned on, and a start that f
     setup_message: 'Work is off. Choose approved applications and turn on Work in Setup.',
     checks: [
       { id: 'windows', state: 'pass', title: 'Windows build', detail: 'Windows Pro, build 26100.' },
-      waits('controllers', 'Background game controllers', 'Rubylight found no controller on this PC.'),
+      waits('controllers', 'Background game controllers', 'MintRemote found no controller on this PC.'),
       waits('isolation', 'Display and input isolation', 'Work gets a screen, keyboard and mouse of its own.'),
       waits('clipboard', 'Clipboard privacy', 'Clipboard history and sync across devices are off, as Work needs them.'),
     ],
@@ -528,7 +528,7 @@ test('Wave 19B-Fix Console Workstations: H10 unsupported mic honesty, M2 checkin
   const setupSection = main.locator('#workstation-setup');
   await setupSection.waitFor();
 
-  // L3: Manual repair for configure_applications offers 'Open Rubylight Setup' (never 'Windows Settings').
+  // L3: Manual repair for configure_applications offers 'Open MintRemote Setup' (never 'Windows Settings').
   await setupSection.getByRole('button', { name: 'Configure approved applications' }).click();
   const dialog = page.getByRole('dialog');
   await dialog.getByText(/in the setup on this page/).waitFor();

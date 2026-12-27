@@ -19,8 +19,8 @@
       ? ''
       : fresh
         ? crash.available && crash.helper
-          ? 'A helper of Rubylight crashed. Rubylight itself kept running.'
-          : 'Rubylight crashed. The support bundle holds the report.'
+          ? 'A helper of MintRemote crashed. MintRemote itself kept running.'
+          : 'MintRemote crashed. The support bundle holds the report.'
         : crash.available
           ? `No new crash reports. You dismissed the last one, from ${localTime(crash.captured_at)}.`
           : 'No crash reports from the last 7 days.',
@@ -90,7 +90,7 @@
   {#if crash?.available}
     <Toggle
       label="Include the crash memory dump"
-      hint="A memory dump can hold anything Rubylight had in memory, such as names, addresses and passwords. Include it only when asked, and share it privately."
+      hint="A memory dump can hold anything MintRemote had in memory, such as names, addresses and passwords. Include it only when asked, and share it privately."
       bind:checked={includeDump}
     />
   {/if}

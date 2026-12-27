@@ -95,7 +95,7 @@ impl CouchMirror {
             Open {
                 kind: Kind::Play,
                 target: Some(&endpoint.id),
-                name: "Rubylight couch audio",
+                name: "MintRemote couch audio",
                 rate: 48_000,
                 positions: &pw::positions(2),
                 latency_frames: 240,

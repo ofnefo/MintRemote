@@ -85,7 +85,7 @@ test('every kind of call has its line, the log as the last of many too', () => {
   const activity = calls.map((call, index) => ({ call, ok: call !== 'propose', seconds_ago: index * 60, times: 3 }));
   const html = card({ grant: grant(), activity });
   assert.match(html, /Watched the running stream \(3 times\)/);
-  assert.match(html, /Read the log, without the names and addresses Rubylight knows \(3 times\)/);
+  assert.match(html, /Read the log, without the names and addresses MintRemote knows \(3 times\)/);
   assert.match(html, /Suggested a settings change \(3 times\), refused/);
   assert.equal(lib.callText('live'), 'Watched the running stream');
   assert.equal(lib.callText('from_a_newer_host'), 'from_a_newer_host');

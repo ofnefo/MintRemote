@@ -186,9 +186,9 @@ pub fn crashed(
         .and_then(|place| place.module.as_deref());
     let message = match module {
         Some(module) => format!(
-            "Rubylight crashed in {module} and was started again. If this comes back, download the support bundle under Help and report it."
+            "MintRemote crashed in {module} and was started again. If this comes back, download the support bundle under Help and report it."
         ),
-        None => "Rubylight crashed and was started again. If this comes back, download the support bundle under Help and report it.".into(),
+        None => "MintRemote crashed and was started again. If this comes back, download the support bundle under Help and report it.".into(),
     };
     notice(directory, warnings, CRASHED, &message);
 }
@@ -237,7 +237,7 @@ fn show_automatic_gpu(
         Some(gpu) => warnings.set(
             AUTOMATIC_GPU,
             format!(
-                "Graphics card is on Automatic, so Rubylight streams from {gpu} rather than the GPU Windows lists first, unless the streamed display is connected to another AMD, NVIDIA or Intel GPU. To stream on another GPU, choose it under Graphics card in Settings."
+                "Graphics card is on Automatic, so MintRemote streams from {gpu} rather than the GPU Windows lists first, unless the streamed display is connected to another AMD, NVIDIA or Intel GPU. To stream on another GPU, choose it under Graphics card in Settings."
             ),
         ),
         None => warnings.clear(AUTOMATIC_GPU),
@@ -248,11 +248,11 @@ fn show_automatic_gpu(
 /// graphics driver can hold them ([`Policy::uncapped`]), and takes it back once a stream has a
 /// limiter. A plain warning: dismissed once, it never shows again.
 pub fn games_uncapped(warnings: &Warnings, policy: &Policy) {
-    // On Linux Rubylight brings its own limiter, and the Troubleshoot page says if it is gone.
+    // On Linux MintRemote brings its own limiter, and the Troubleshoot page says if it is gone.
     if policy.uncapped && cfg!(windows) {
         warnings.set(
             GAMES_UNCAPPED,
-            "This PC has no frame limiter Rubylight can use, so games on the virtual display may draw more pictures than the stream shows. That can make motion less even. Install RivaTuner Statistics Server (RTSS), or set a frame limit in the game.",
+            "This PC has no frame limiter MintRemote can use, so games on the virtual display may draw more pictures than the stream shows. That can make motion less even. Install RivaTuner Statistics Server (RTSS), or set a frame limit in the game.",
         );
     } else if policy.enabled {
         warnings.clear(GAMES_UNCAPPED);
@@ -286,7 +286,7 @@ pub fn visible(directory: &Path, warnings: &Warnings) -> Vec<Warning> {
         .collect()
 }
 
-/// Warnings that report a change Rubylight made or what the graphics card can do. The console
+/// Warnings that report a change MintRemote made or what the graphics card can do. The console
 /// lists them; with nothing broken, the tray stays "Ready".
 const FOR_INFORMATION: [&str; 10] = [
     CRASHED,
@@ -321,7 +321,7 @@ pub fn problem(directory: &Path, warnings: &Warnings) -> Option<Problem> {
     };
     // As the console titles them (`host-readiness.ts`).
     let title = match only.code.as_str() {
-        FIREWALL => "Windows Firewall blocks Rubylight",
+        FIREWALL => "Windows Firewall blocks MintRemote",
         crate::updater::UPDATE_FAILED => "the automatic update failed",
         crate::updater::DISPLAY_DRIVER => {
             "the virtual display driver is not set up for this version"
@@ -336,7 +336,7 @@ pub fn problem(directory: &Path, warnings: &Warnings) -> Option<Problem> {
         "video_encoder" => "the video encoder can't start",
         "webrtc_server" => "browser streaming can't start",
         GUEST_PORT => "guest links don't work",
-        "service_restart_limit" => "Rubylight had stopped",
+        "service_restart_limit" => "MintRemote had stopped",
         _ => "",
     };
     Some(Problem {
@@ -533,11 +533,11 @@ mod tests {
             Ok(shown.into_iter().next().map(|warning| warning.message))
         };
         let driver = said(crash(now - DAY, Some(("nvwgf2umx.dll", false))))?.unwrap();
-        assert!(driver.starts_with("Rubylight crashed in nvwgf2umx.dll and was started again."));
+        assert!(driver.starts_with("MintRemote crashed in nvwgf2umx.dll and was started again."));
         for own in [Some(("butterpollo.exe", true)), None] {
             let text = said(crash(now - DAY, own))?.unwrap();
             assert!(
-                text.starts_with("Rubylight crashed and was started again."),
+                text.starts_with("MintRemote crashed and was started again."),
                 "{text}"
             );
         }
@@ -643,7 +643,7 @@ mod tests {
         assert_eq!(
             now(),
             Some((
-                "Needs a look: Windows Firewall blocks Rubylight".into(),
+                "Needs a look: Windows Firewall blocks MintRemote".into(),
                 PAGE_HOME
             ))
         );
@@ -748,7 +748,7 @@ mod tests {
         let rule =
             "Windows Firewall rule \"butterpollo.exe\" blocks incoming connections to the host"
                 .to_string();
-        let other = "Windows Firewall rule \"Rubylight\" blocks incoming connections to the host"
+        let other = "Windows Firewall rule \"MintRemote\" blocks incoming connections to the host"
             .to_string();
         let warning = firewall(&[rule.clone(), rule.clone(), other.clone(), rule]).unwrap();
         assert_eq!(
@@ -757,7 +757,7 @@ mod tests {
             "{warning}"
         );
         assert_eq!(
-            warning.matches("\"Rubylight\" blocks").count(),
+            warning.matches("\"MintRemote\" blocks").count(),
             1,
             "{warning}"
         );

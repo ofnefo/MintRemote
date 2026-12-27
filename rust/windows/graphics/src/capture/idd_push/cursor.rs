@@ -282,7 +282,7 @@ impl CursorChannel {
             .map_err(|e| anyhow::anyhow!("hardware cursor request: {e}"))?;
         control
             .set_hardware_cursor(&request)
-            .context("the Rubylight display driver refused hardware cursor separation")?;
+            .context("the MintRemote display driver refused hardware cursor separation")?;
         delivery.adopted = true;
 
         Ok(Self {
@@ -342,7 +342,7 @@ impl CursorChannel {
             {
                 tracing::warn!(
                     status = format_args!("{status:#010x}"),
-                    "Rubylight virtual display hardware cursor failed; keeping the OS cursor in video"
+                    "MintRemote virtual display hardware cursor failed; keeping the OS cursor in video"
                 );
             }
             let changed = self.last_state != before;

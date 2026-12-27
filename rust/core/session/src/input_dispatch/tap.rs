@@ -1,4 +1,4 @@
-//! Reports the desktop position of a tap to the text field watcher (Rubylight#338).
+//! Reports the desktop position of a tap to the text field watcher (MintRemote#338).
 use super::*;
 
 impl<T: Target> Dispatch<T> {

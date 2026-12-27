@@ -197,7 +197,7 @@ fn announce(h: &Shared, version: &str) -> bool {
         *aliases = next;
     }
     drop(aliases);
-    tracing::info!(version, "a newer Rubylight is available");
+    tracing::info!(version, "a newer MintRemote is available");
     true
 }
 fn now() -> u64 {

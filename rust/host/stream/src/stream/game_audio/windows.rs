@@ -47,16 +47,16 @@ fn place(found: &OnThePc, windows: &std::collections::BTreeSet<Identity>) -> Opt
     found.pids.first().map(|&pid| Elsewhere::Windows(pid))
 }
 #[cfg(windows)]
-const OPENED_EARLY: &str = "Game sound also plays on the PC: the game opened its sound before Rubylight moved it to the virtual playback device. Windows keeps that choice, so it moves when the game starts again, unless the game picks its own output device in its settings: set it to the default device there.";
+const OPENED_EARLY: &str = "Game sound also plays on the PC: the game opened its sound before MintRemote moved it to the virtual playback device. Windows keeps that choice, so it moves when the game starts again, unless the game picks its own output device in its settings: set it to the default device there.";
 /// The PC's communications device is also where it plays the game: a
 /// session there may be the game's voice chat, which stays on it, so the
 /// warning names both.
 #[cfg(windows)]
-const OPENED_EARLY_OR_VOICE: &str = "Sound of the game plays on the PC, on its communications device: either the game's voice chat, which stays there, or game sound the game opened before Rubylight moved it to the virtual playback device, which moves when the game starts again.";
+const OPENED_EARLY_OR_VOICE: &str = "Sound of the game plays on the PC, on its communications device: either the game's voice chat, which stays there, or game sound the game opened before MintRemote moved it to the virtual playback device, which moves when the game starts again.";
 /// A process of the game has gone [`instance_audio::SILENT_FOR`] without
-/// sound Rubylight sees, and nothing of the game is moved.
+/// sound MintRemote sees, and nothing of the game is moved.
 #[cfg(windows)]
-const UNSEEN: &str = "Game sound may also play on the PC: Rubylight sees no sound of the game yet, so it can't move it to the virtual playback device. It does once the game plays sound.";
+const UNSEEN: &str = "Game sound may also play on the PC: MintRemote sees no sound of the game yet, so it can't move it to the virtual playback device. It does once the game plays sound.";
 /// Seconds between the checks of where the game's sound plays.
 #[cfg(windows)]
 const PLACE_CHECK: u32 = 5;
@@ -85,7 +85,7 @@ impl Routes {
                     if self.waiting.wait(*identity, now) {
                         tracing::warn!(
                             pid = identity.pid,
-                            "the game's process has opened no sound Rubylight can see for {} s: Windows takes its device only once it does",
+                            "the game's process has opened no sound MintRemote can see for {} s: Windows takes its device only once it does",
                             instance_audio::SILENT_FOR.as_secs()
                         );
                     }
@@ -145,7 +145,7 @@ impl Routes {
         // sound: maybe the host can't see the game's sound at all.
         let unseen = self.waiting.said() && self.routed.values().flatten().next().is_none();
         match (&self.failed, elsewhere) {
-            (Some(error), _) => s.launch.warnings.set("audio_game_host", format!("Game sound also plays on the PC: Rubylight could not move the game to a virtual playback device ({error}).")),
+            (Some(error), _) => s.launch.warnings.set("audio_game_host", format!("Game sound also plays on the PC: MintRemote could not move the game to a virtual playback device ({error}).")),
             (None, _) if unseen => s.launch.warnings.set("audio_game_host", UNSEEN),
             (None, Some(Elsewhere::Opened { voice: false })) => s.launch.warnings.set("audio_game_host", OPENED_EARLY),
             (None, Some(Elsewhere::Opened { voice: true })) => s.launch.warnings.set("audio_game_host", OPENED_EARLY_OR_VOICE),
@@ -153,7 +153,7 @@ impl Routes {
                 let program = butterpollo_win_io::process::image_path(pid)
                     .and_then(|path| path.rsplit('\\').next().map(str::to_string))
                     .unwrap_or_else(|| format!("process {pid}"));
-                s.launch.warnings.set("audio_game_host", format!("Game sound also plays on the PC: the game plays it through {program}, a Windows program Rubylight doesn't move, as that would move every program of it."));
+                s.launch.warnings.set("audio_game_host", format!("Game sound also plays on the PC: the game plays it through {program}, a Windows program MintRemote doesn't move, as that would move every program of it."));
             }
             (None, None) if check => s.launch.warnings.clear("audio_game_host"),
             (None, None) => {}

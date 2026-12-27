@@ -535,10 +535,10 @@ mod tests {
     #[test]
     fn arguments_are_quoted_as_windows_splits_them() {
         let line = command_line(
-            Path::new(r"C:\Program Files\Rubylight\butterpollo.exe"),
+            Path::new(r"C:\Program Files\MintRemote\butterpollo.exe"),
             &[
                 "--config-dir".into(),
-                r"C:\ProgramData\Butterpollo\config".into(),
+                r"C:\ProgramData\MintRemote\config".into(),
                 r#"say "hi""#.into(),
                 r"ends in \".into(),
             ],
@@ -546,7 +546,7 @@ mod tests {
         .unwrap();
         assert_eq!(
             line,
-            r#""C:\Program Files\Rubylight\butterpollo.exe" "--config-dir" "C:\ProgramData\Butterpollo\config" "say \"hi\"" "ends in \\""#
+            r#""C:\Program Files\MintRemote\butterpollo.exe" "--config-dir" "C:\ProgramData\MintRemote\config" "say \"hi\"" "ends in \\""#
         );
         assert!(quote(std::ffi::OsStr::new("a\0b")).is_err());
     }

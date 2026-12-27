@@ -364,7 +364,7 @@ test('the guest page asks for a name with a link, and says when the link is cut 
   assert.doesNotMatch(body, /Your name/);
 });
 
-// Rubylight 7.0: the join card on its dark stage and the stream's bar.
+// MintRemote 7.0: the join card on its dark stage and the stream's bar.
 
 test('the join card says what the host said, and keeps a browser’s own error under Details', () => {
   const card = (props) => render(JoinCard, { props: { name: 'Sam', onjoin() {}, onleave() {}, ...props } }).body;

@@ -177,7 +177,7 @@ fn the_profile_is_clicked_again_while_nucleus_still_lists_it() {
 }
 
 /// #59: a profile that plays by itself starts the game twice when Nucleus
-/// paints during the start. Rubylight's doesn't: Play is pressed, as soon as
+/// paints during the start. MintRemote's doesn't: Play is pressed, as soon as
 /// Nucleus shows it and exactly once, even if Nucleus takes its time.
 #[test]
 fn play_is_pressed_once_after_the_profile_is_loaded() {
@@ -421,7 +421,7 @@ fn a_box_nucleus_shows_after_the_click_is_closed_and_the_profile_clicked_again()
     assert_eq!(
         runner.step(at),
         Some(End::Failed(format!(
-            "The co-op helper did not start Game: after the last click on the profile Rubylight it showed its own untitled message box, whose text can't be read (in the co-op helper 2.4.2 it says the profile can't be loaded, or that the game's folder is missing) over its window ({closed} closed since the launch)"
+            "The co-op helper did not start Game: after the last click on the profile MintRemote it showed its own untitled message box, whose text can't be read (in the co-op helper 2.4.2 it says the profile can't be loaded, or that the game's folder is missing) over its window ({closed} closed since the launch)"
         )))
     );
 
@@ -442,7 +442,7 @@ fn a_box_nucleus_shows_after_the_click_is_closed_and_the_profile_clicked_again()
     assert_eq!(
         runner.step(t0 + RECLICK + START_TIMEOUT),
         Some(End::Failed(
-            "The co-op helper did not start Game: it still shows its setup screen with the profile Rubylight, which starts the game once every player has a controller there".into()
+            "The co-op helper did not start Game: it still shows its setup screen with the profile MintRemote, which starts the game once every player has a controller there".into()
         ))
     );
 }
@@ -471,7 +471,7 @@ fn a_profile_nucleus_does_not_play_says_where_it_stopped() {
     assert_eq!(
         runner.step(t0 + START_TIMEOUT),
         Some(End::Failed(
-            "The co-op helper did not start Game: it still shows its setup screen with the profile Rubylight, which starts the game once every player has a controller there".into()
+            "The co-op helper did not start Game: it still shows its setup screen with the profile MintRemote, which starts the game once every player has a controller there".into()
         ))
     );
     assert!(screen.0.lock().unwrap().clicks.len() > 1);
@@ -485,7 +485,7 @@ fn a_profile_nucleus_does_not_play_says_where_it_stopped() {
     assert_eq!(
         runner.step(t0 + START_TIMEOUT),
         Some(End::Failed(
-            "The co-op helper did not start Game after loading the profile Rubylight".into()
+            "The co-op helper did not start Game after loading the profile MintRemote".into()
         ))
     );
 }

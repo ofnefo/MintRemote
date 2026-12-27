@@ -30,12 +30,12 @@ const WM_DISMISS_POPUP: u32 = WM_APP + 21;
 const BG_BACKDROP: u32 = 0x0012_0D0B; // #0b0d12
 const BG_CARD: u32 = 0x0021_1814; // #141821
 const BG_BUTTON: u32 = 0x002E_241F; // #1f242e
-const BG_BUTTON_FOCUS: u32 = 0x0042_12C4; // #c41242 (Rubylight brand accent)
+const BG_BUTTON_FOCUS: u32 = 0x0070_7F08; // #087f70 (MintRemote brand accent)
 const BG_APPROVE: u32 = 0x0052_8C28; // #288c52
 const BG_APPROVE_DISABLED: u32 = 0x0026_211D; // muted
 const BG_DENY: u32 = 0x0033_2438; // subtle danger
 const BORDER_SUBTLE: u32 = 0x0044_3932;
-const BORDER_FOCUS: u32 = 0x0082_5DF4; // #f45d82
+const BORDER_FOCUS: u32 = 0x00D0_E474; // #74e4d0 (MintRemote focus mint)
 const TEXT_PRIMARY: u32 = 0x00F6_F1EE; // #eef1f6
 const TEXT_MUTED: u32 = 0x00B8_AAB0;
 
@@ -618,7 +618,7 @@ fn run_popup_window(
         return;
     }
 
-    let class_name = w!("RubylightPairingPinPopup");
+    let class_name = w!("MintRemotePairingPinPopup");
     // SAFETY: All Win32 handles, class registration, and boxed `WindowState` live on this
     // dedicated thread until `DestroyWindow` and `WM_NCDESTROY` complete.
     unsafe {
@@ -658,7 +658,7 @@ fn run_popup_window(
         let Ok(hwnd) = CreateWindowExW(
             WS_EX_TOPMOST | WS_EX_TOOLWINDOW,
             class_name,
-            w!("Rubylight Pairing PIN"),
+            w!("MintRemote Pairing PIN"),
             WS_POPUP,
             0,
             0,

@@ -25,7 +25,7 @@ try {
         $env:TEMP
     }
     [void][IO.Directory]::CreateDirectory($logDir)
-    $logFile = Join-Path $logDir ("Rubylight-usbip-install-$PID-$([guid]::NewGuid().ToString('N')).log")
+    $logFile = Join-Path $logDir ("MintRemote-usbip-install-$PID-$([guid]::NewGuid().ToString('N')).log")
     $code = Install-UsbIpTransport $installer $logFile -Repair:$Repair
     exit $code
 } catch {

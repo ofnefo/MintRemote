@@ -59,7 +59,7 @@ export function gameStep(access: GameAccess | null, apps: App[] | null): GameSte
     case 'unknown':
       return {
         heading: 'Can’t check game access',
-        copy: 'Rubylight couldn’t read the paired devices. Try again or check them in Devices.',
+        copy: 'MintRemote couldn’t read the paired devices. Try again or check them in Devices.',
         action: 'Open Devices', href: '/devices?view=paired',
       };
   }
@@ -72,7 +72,7 @@ export function gameStep(access: GameAccess | null, apps: App[] | null): GameSte
   }
   return access === 'browser' ? {
     heading: 'Play from your browser',
-    copy: 'Open Rubylight in the paired browser to choose a game. Pair Nightjar or Moonlight to use another device.',
+    copy: 'Open MintRemote in the paired browser to choose a game. Pair Nightjar or Moonlight to use another device.',
     action: 'Pair a device', href: '/devices?pair=qr',
   } : null;
 }

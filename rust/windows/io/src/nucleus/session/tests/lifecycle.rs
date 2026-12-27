@@ -236,7 +236,7 @@ fn a_session_from_the_users_own_copy_writes_and_runs_there() {
     assert!(
         journal
             .iter()
-            .any(|name| name.starts_with("Rubylight-layers-")),
+            .any(|name| name.starts_with("MintRemote-layers-")),
         "{journal:?}"
     );
     // The copy's settings are the session's, written as the user with
@@ -246,7 +246,7 @@ fn a_session_from_the_users_own_copy_writes_and_runs_there() {
     // runs from, not the host's.
     assert_eq!(running.crashlog, copy.path().join("crashlog.txt"));
     let journals =
-        || [host.path(), copy.path()].map(|folder| folder.join("Rubylight-settings.json").exists());
+        || [host.path(), copy.path()].map(|folder| folder.join("MintRemote-settings.json").exists());
     assert_eq!(journals(), [false, false]);
     running.stop();
     assert_eq!(favourites(), b"False");

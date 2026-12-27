@@ -121,8 +121,8 @@ pub unsafe fn init_adapter(device: WDFDEVICE) -> NTSTATUS {
         Size: core::mem::size_of::<iddcx::IDDCX_ENDPOINT_DIAGNOSTIC_INFO>() as u32,
         GammaSupport: iddcx::IDDCX_FEATURE_IMPLEMENTATION::IDDCX_FEATURE_IMPLEMENTATION_NONE,
         TransmissionType: iddcx::IDDCX_TRANSMISSION_TYPE::IDDCX_TRANSMISSION_TYPE_WIRED_OTHER,
-        pEndPointFriendlyName: w!("Rubylight Virtual Display Adapter").as_ptr(),
-        pEndPointManufacturerName: w!("Rubylight").as_ptr(),
+        pEndPointFriendlyName: w!("MintRemote Virtual Display Adapter").as_ptr(),
+        pEndPointManufacturerName: w!("MintRemote").as_ptr(),
         pEndPointModelName: w!("Virtual Display").as_ptr(),
         // `version` outlives this call, and IddCxAdapterInitAsync reads it synchronously.
         pFirmwareVersion: (&raw mut version).cast(),

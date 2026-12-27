@@ -45,7 +45,7 @@ impl Listing {
                 let attributes = metadata.file_attributes();
                 if attributes & REPARSE_POINT != 0 {
                     bail!(
-                        "{} is a link, which Rubylight does not copy into a user's own co-op helper: remove it",
+                        "{} is a link, which MintRemote does not copy into a user's own co-op helper: remove it",
                         entry.path().display()
                     );
                 }
@@ -245,13 +245,13 @@ fn copy_file(
         .with_context(|| format!("reading {}", from.display()))?;
     ensure!(
         metadata.file_attributes() & (REPARSE_POINT | DIRECTORY) == 0,
-        "{} is a link or a folder, not a file, so Rubylight does not copy it",
+        "{} is a link or a folder, not a file, so MintRemote does not copy it",
         from.display()
     );
     if let Some(stamp) = stamp {
         ensure!(
             (metadata.file_size(), metadata.last_write_time()) == stamp,
-            "{} changed while Rubylight copied it: start the stream again",
+            "{} changed while MintRemote copied it: start the stream again",
             from.display()
         );
     }
@@ -300,7 +300,7 @@ pub(super) fn remove_others(folder: &Path, key: &str, token: Option<&OwnedHandle
         .file_attributes();
     ensure!(
         attributes & REPARSE_POINT == 0 && attributes & DIRECTORY != 0,
-        "{} is a link to elsewhere, so Rubylight removes nothing in it: an administrator of this PC can delete it, then start the stream again",
+        "{} is a link to elsewhere, so MintRemote removes nothing in it: an administrator of this PC can delete it, then start the stream again",
         folder.display()
     );
     let entries = as_user(token, || -> Result<Vec<(PathBuf, bool)>> {

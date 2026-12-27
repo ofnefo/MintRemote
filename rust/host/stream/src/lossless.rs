@@ -454,7 +454,7 @@ pub enum State {
 pub enum Cause {
     /// It has no settings yet.
     NeverOpened,
-    /// It has no hotkey Rubylight could press.
+    /// It has no hotkey MintRemote could press.
     NoHotkey,
     /// Somebody closed it, or it closed itself.
     Closed,
@@ -475,7 +475,7 @@ impl std::fmt::Display for Cause {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         f.write_str(match self {
             Self::NeverOpened => "Lossless Scaling was never opened on this PC",
-            Self::NoHotkey => "Lossless Scaling has no hotkey set that Rubylight can press",
+            Self::NoHotkey => "Lossless Scaling has no hotkey set that MintRemote can press",
             Self::Closed => "Lossless Scaling closed or was closed on the PC",
             Self::NotInFront => "the game was not in front for Lossless Scaling",
             Self::NotStarted => "Lossless Scaling did not start for the game",
@@ -657,7 +657,7 @@ impl Session {
     pub fn follow_later(&self, options: Options, slower: Slower) {
         locked(&self.shared.wanted).follow(options, slower, Some(Instant::now()));
     }
-    /// Whether it scales the game without generated frames and cannot take them up: Rubylight
+    /// Whether it scales the game without generated frames and cannot take them up: MintRemote
     /// cannot press its hotkey.
     pub fn only_scales(&self) -> bool {
         let wanted = locked(&self.shared.wanted);
@@ -685,7 +685,7 @@ impl Session {
             worker: None,
         }
     }
-    /// [`Self::standing`], without a hotkey Rubylight could press.
+    /// [`Self::standing`], without a hotkey MintRemote could press.
     #[cfg(test)]
     pub(crate) fn left_to_the_person(self) -> Self {
         locked(&self.shared.wanted).leave_to_the_person();
@@ -1432,7 +1432,7 @@ type Hotkey = (Vec<u16>, u16);
 enum Pressed {
     /// Pressed, or not needed.
     Yes,
-    /// It has none that Rubylight could press; the person does.
+    /// It has none that MintRemote could press; the person does.
     ByHand,
     /// Another window is in front of the game.
     WhenInFront(Hotkey),

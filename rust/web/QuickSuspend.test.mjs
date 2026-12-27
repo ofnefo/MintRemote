@@ -51,7 +51,7 @@ test('the banner names the game, how long it has been paused and the device that
 });
 
 test('a refusal is a toast with the host’s reason, a pause or resume names the game', () => {
-  const refused = quick({ state: 'refused', reason: 'anti_cheat_detected', message: 'Easy Anti-Cheat runs with this game, so Rubylight will not pause it.' });
+  const refused = quick({ state: 'refused', reason: 'anti_cheat_detected', message: 'Easy Anti-Cheat runs with this game, so MintRemote will not pause it.' });
   assert.deepEqual(view.outcome(refused, 'suspend'), { text: refused.message, ok: false });
   assert.deepEqual(view.outcome(suspended, 'suspend'), { text: 'Paused Hollow Knight.', ok: true });
   assert.deepEqual(view.outcome(quick(), 'resume'), { text: 'Resumed Hollow Knight.', ok: true });

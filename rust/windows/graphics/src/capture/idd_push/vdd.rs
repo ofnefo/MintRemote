@@ -1,4 +1,4 @@
-//! Decoupled Rubylight virtual display driver bridge and WUDFHost handle duplicator.
+//! Decoupled MintRemote virtual display driver bridge and WUDFHost handle duplicator.
 use anyhow::{Context, Result};
 use butterpollo_media_policy::display_swap_chain::Event;
 use rubylight_vdisplay_proto::control::{
@@ -12,7 +12,7 @@ use windows::Win32::System::Threading::{
     GetCurrentProcess, OpenProcess, PROCESS_DUP_HANDLE, PROCESS_SYNCHRONIZE, WaitForSingleObject,
 };
 
-/// A monitor owned by the Rubylight virtual display driver, decoupled from `butterpollo-win-display`.
+/// A monitor owned by the MintRemote virtual display driver, decoupled from `butterpollo-win-display`.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct VddOwned {
     pub session_id: u64,
@@ -24,7 +24,7 @@ pub struct VddOwned {
     pub d3d12: bool,
 }
 
-/// Control handle operations on the Rubylight virtual display driver.
+/// Control handle operations on the MintRemote virtual display driver.
 pub trait VddControl: Send + Sync {
     fn caps(&self) -> u32;
     fn query(&self, session_id: u64) -> Result<MonitorStatus>;

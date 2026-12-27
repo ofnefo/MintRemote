@@ -1,6 +1,6 @@
 //! Ownership token around a live `WDFREQUEST`, ensuring each IOCTL completes once.
 //!
-//! Derived from Rubylight `rubylight-vdisplay` / `pf-umdf-util` `wdf.rs`.
+//! Derived from MintRemote `rubylight-vdisplay` / `pf-umdf-util` `wdf.rs`.
 
 use wdk_sys::{NTSTATUS, WDFMEMORY, WDFREQUEST, call_unsafe_wdf_function_binding};
 

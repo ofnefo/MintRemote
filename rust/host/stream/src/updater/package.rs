@@ -27,11 +27,11 @@ use std::{
 };
 
 const FOLDER: &str = "/usr/lib/rubylight";
-/// Installs Rubylight, or the newest release over an older one.
+/// Installs MintRemote, or the newest release over an older one.
 const INSTALL_COMMAND: &str = "curl -fsSL https://rubylight.de/install.sh | sh";
 /// Why this copy has no in-app updates.
 pub(super) const UNSUPPORTED: &str =
-    "Install Rubylight from a release package and start its service to use in-app updates";
+    "Install MintRemote from a release package and start its service to use in-app updates";
 
 /// The installed package. Release packages name their format and version in a file beside the
 /// program; one built on this PC doesn't, and stays with whoever built it.

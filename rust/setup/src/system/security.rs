@@ -1,4 +1,4 @@
-//! Folder trust verification, ownership checks and ACL helpers for Rubylight setup.
+//! Folder trust verification, ownership checks and ACL helpers for MintRemote setup.
 use super::{line, links::Link, run, system32};
 use anyhow::{Context, Result, ensure};
 use std::{
@@ -10,7 +10,7 @@ use windows::{
     core::{HSTRING, PCWSTR, PWSTR},
 };
 
-/// Why a folder is not Rubylight's alone. Errors reading the folder are not one.
+/// Why a folder is not MintRemote's alone. Errors reading the folder are not one.
 #[derive(Debug)]
 pub enum Untrusted {
     /// A link: what setup writes or deletes there would be somewhere else.
@@ -41,7 +41,7 @@ pub fn go_on(first: &mut Option<anyhow::Error>, step: Result<()>) -> Result<()> 
     }
     Ok(())
 }
-/// What came of locking down `folder`, one of Rubylight's own. What Windows did not allow is only
+/// What came of locking down `folder`, one of MintRemote's own. What Windows did not allow is only
 /// logged: who may change a folder stops nobody (#331). A link does, setup would write through it.
 pub fn unless_linked(folder: &Path, locked: Result<()>) -> Result<()> {
     match locked {
@@ -683,7 +683,7 @@ pub fn restrict_except(folder: &Path, users_read: bool, opaque: &[PathBuf]) -> R
 }
 /// Gives `folder` itself the owner and permissions [`restrict`] does. A folder or file found inside
 /// another folder, `within`, must still be there once it is open: only that one is known to be
-/// Rubylight's, and until now others may have been able to put a link on the way. Nor may a file
+/// MintRemote's, and until now others may have been able to put a link on the way. Nor may a file
 /// have a second name, which could be anywhere.
 fn replace_permissions(folder: &Path, users_read: bool, within: Option<&Path>) -> Result<()> {
     use windows::Win32::{
@@ -1012,7 +1012,7 @@ pub fn inherit_contents_except(
     keeps: impl Fn(&Path) -> bool,
 ) -> Result<()> {
     // An administrator's links keep theirs too. A folder that only somebody
-    // else may open is Rubylight's from here on, so icacls gets into it.
+    // else may open is MintRemote's from here on, so icacls gets into it.
     let mut opaque = opaque.to_vec();
     opaque.extend(administrators_links(folder, &opaque, true)?);
     let entries = inheriting(folder, &opaque, keeps)?;

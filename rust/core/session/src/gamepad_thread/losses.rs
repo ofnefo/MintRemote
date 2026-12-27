@@ -92,10 +92,10 @@ pub(super) fn lost_warning<D: Driver>(
     let slow = slow.as_secs();
     let next = match left {
         0 => format!(
-            "Rubylight now opens it again only when a controller is used, at most once every {slow} seconds, until a controller reconnects or the next stream or game launch starts; controllers may not work meanwhile, while keyboard and mouse remain available"
+            "MintRemote now opens it again only when a controller is used, at most once every {slow} seconds, until a controller reconnects or the next stream or game launch starts; controllers may not work meanwhile, while keyboard and mouse remain available"
         ),
         left => format!(
-            "Rubylight opens it again up to {left} more time{}, at least {} seconds apart, then only when a controller is used, at most once every {slow} seconds, until a controller reconnects or the next stream or game launch starts; meanwhile controllers may not respond, while keyboard and mouse remain available",
+            "MintRemote opens it again up to {left} more time{}, at least {} seconds apart, then only when a controller is used, at most once every {slow} seconds, until a controller reconnects or the next stream or game launch starts; meanwhile controllers may not respond, while keyboard and mouse remain available",
             if left == 1 { "" } else { "s" },
             retry.as_secs()
         ),
@@ -142,7 +142,7 @@ pub(super) fn forget_lost<D: Driver, P: Pads<D::Source>>(
     }
     let present = pads.as_ref().is_some_and(P::driver_present);
     losses.memory = pads.as_ref().map(P::memory);
-    // Drop every handle to `Rubylight Virtual Gamepad` (gamepad plus sibling VHF
+    // Drop every handle to `MintRemote Virtual Gamepad` (gamepad plus sibling VHF
     // keyboard/mouse/touchpad endpoints) before PnP recovery so no stale handle
     // wedges the devnode teardown/restart (#138, #310).
     *pads = None;

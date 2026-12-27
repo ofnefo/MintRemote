@@ -4,7 +4,7 @@ import { join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { test } from 'node:test';
 
-// Rubylight 7.0: raw colours, shadows, radii, layers and durations live in src/styles/tokens.css
+// MintRemote 7.0: raw colours, shadows, radii, layers and durations live in src/styles/tokens.css
 // and nowhere else (DESIGN.md, "Tokens"). This reads every stylesheet and every component's
 // <style> block and inline style, and names each declaration that carries a raw value.
 const root = fileURLToPath(new URL('./src/', import.meta.url));

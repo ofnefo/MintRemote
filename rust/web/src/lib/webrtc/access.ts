@@ -9,12 +9,12 @@ export const UNKNOWN_ACCESS: Access = { launch: true, keyboard: true, mouse: tru
 export const MAY_NOT_START = 'This device may not start streams';
 
 /** What the player can do about it. The names are the console's own (components/devices/access.ts). */
-export const HOW_TO_PLAY = 'This device may not start games. In the Rubylight console on the PC, open Devices, choose this device and select Play games.';
+export const HOW_TO_PLAY = 'This device may not start games. In the MintRemote console on the PC, open Devices, choose this device and select Play games.';
 
 /** Says which controls the host drops from this device; empty when it takes them all. */
 export function droppedControls({ keyboard, mouse, controllers }: Access): string {
   if (keyboard && mouse && controllers) return '';
-  const change = 'You can change that in the Rubylight console under Devices.';
+  const change = 'You can change that in the MintRemote console under Devices.';
   if (!keyboard && !mouse && !controllers) return `The PC takes no input from this device. ${change}`;
   const says = [];
   if (!keyboard) says.push('The PC takes no keyboard input from this device.');

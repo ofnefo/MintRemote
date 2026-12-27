@@ -48,7 +48,7 @@ const KEYBOARD_PROCESS: &str = "TabTip.exe";
 pub(super) struct Display {
     /// GDI name, `\\.\DISPLAY5`.
     pub(super) name: String,
-    /// Whether it is a Rubylight virtual display.
+    /// Whether it is a MintRemote virtual display.
     pub(super) virtual_display: bool,
     pub(super) primary: bool,
     /// Effective DPI, when Windows gave it.
@@ -65,7 +65,7 @@ pub(super) enum Scale {
 }
 
 /// Whether a keyboard started now takes a stream display's scale: the primary display's DPI
-/// against the Rubylight virtual displays'.
+/// against the MintRemote virtual displays'.
 pub(super) fn scale(displays: &[Display]) -> Scale {
     let Some(primary) = displays.iter().find(|d| d.primary).and_then(|d| d.dpi) else {
         return Scale::Right;
@@ -368,7 +368,7 @@ pub(super) fn report_fresh_keyboard(replaced: Keyboard) {
 }
 
 /// Whether a monitor device path, `\\?\DISPLAY#RBY0001#1&28a6823a&0&UID258#{guid}`, names a
-/// Rubylight virtual display (maker RBY).
+/// MintRemote virtual display (maker RBY).
 pub(super) fn is_rubylight_monitor(path: &str) -> bool {
     path.split('#')
         .nth(1)

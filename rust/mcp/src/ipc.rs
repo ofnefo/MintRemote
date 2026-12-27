@@ -1,4 +1,4 @@
-//! Localhost IPC client for Nightjar Desktop and Rubylight Host MCP bridges.
+//! Localhost IPC client for Nightjar Desktop and MintRemote Host MCP bridges.
 //!
 //! Uses bounded newline-delimited JSON frames ([`MAX_IPC_REQUEST_BYTES`] /
 //! [`MAX_IPC_RESPONSE_BYTES`]) with explicit per-request timeouts (5 s for
@@ -46,12 +46,12 @@ const ASSIST_REQUEST_TIMEOUT: Duration = Duration::from_secs(20);
 /// Target bridge selection mode for `--target`.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Default)]
 pub enum IpcTargetMode {
-    /// Try Nightjar Desktop first, then Rubylight Host.
+    /// Try Nightjar Desktop first, then MintRemote Host.
     #[default]
     Auto,
     /// Connect only to Nightjar Desktop.
     Nightjar,
-    /// Connect only to Rubylight Host.
+    /// Connect only to MintRemote Host.
     Host,
 }
 
@@ -418,7 +418,7 @@ pub fn windows_socket_candidates_with_computer(
             push_unique(list, windows_pipe_name("host", Some(cs)));
         }
         push_unique(list, windows_pipe_name("host", None));
-        push_unique(list, r"\\.\pipe\Rubylight.Mcp.default".to_owned());
+        push_unique(list, r"\\.\pipe\MintRemote.Mcp.default".to_owned());
     };
 
     match target {
@@ -534,7 +534,7 @@ fn default_nightjar_socket() -> Option<PathBuf> {
     )
 }
 
-// Linux default Rubylight Host Unix socket path (matches session/src/mcp_bridge.rs).
+// Linux default MintRemote Host Unix socket path (matches session/src/mcp_bridge.rs).
 #[cfg(target_os = "linux")]
 fn default_host_socket() -> Option<PathBuf> {
     if let Some(runtime) = std::env::var_os("XDG_RUNTIME_DIR")
@@ -559,7 +559,7 @@ fn default_nightjar_socket() -> Option<PathBuf> {
     )
 }
 
-// macOS default Rubylight Host Unix socket path (matches session/src/mcp_bridge.rs).
+// macOS default MintRemote Host Unix socket path (matches session/src/mcp_bridge.rs).
 #[cfg(target_os = "macos")]
 fn default_host_socket() -> Option<PathBuf> {
     Some(
@@ -1217,7 +1217,7 @@ mod tests {
             PathBuf::from(r"\\.\pipe\rubylight-mcp-host-S-1-5-21-1")
         );
         assert_eq!(host[1], PathBuf::from(r"\\.\pipe\rubylight-mcp-host"));
-        assert!(host.contains(&PathBuf::from(r"\\.\pipe\Rubylight.Mcp.default")));
+        assert!(host.contains(&PathBuf::from(r"\\.\pipe\MintRemote.Mcp.default")));
 
         let host_with_computer = windows_socket_candidates_with_computer(
             IpcTargetMode::Host,

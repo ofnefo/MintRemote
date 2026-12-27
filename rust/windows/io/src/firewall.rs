@@ -287,7 +287,7 @@ mod tests {
     fn firewall_rule_matcher_handles_env_vars_block_all_and_port_restrictions() {
         let prog = r"c:\program files\butterpollo\butterpollo.exe";
         assert!(rule_applies(
-            Some(r"%ProgramFiles%\Butterpollo\butterpollo.exe"),
+            Some(r"%ProgramFiles%\MintRemote\butterpollo.exe"),
             Some("*"),
             Some("*"),
             NET_FW_ACTION_ALLOW,
@@ -319,7 +319,7 @@ mod tests {
         .unwrap();
         // Either the firewall is off on this network, or nothing allows the probe.
         assert!(problems.len() <= 1);
-        let installed = std::path::Path::new(r"C:\Program Files\Butterpollo\butterpollo.exe");
+        let installed = std::path::Path::new(r"C:\Program Files\MintRemote\butterpollo.exe");
         if installed.exists() {
             // The installer's rule allows the installed host.
             assert_eq!(
@@ -338,7 +338,7 @@ mod tests {
     fn tracker_ignores_disabled_profiles_and_requires_both_tcp_and_udp_across_blocking_profiles() {
         let prog = r"c:\program files\butterpollo\butterpollo.exe";
         let allow_rule = |profiles, protocol| RuleSummary {
-            name: "Rubylight",
+            name: "MintRemote",
             direction: NET_FW_RULE_DIR_IN,
             enabled: true,
             profiles,

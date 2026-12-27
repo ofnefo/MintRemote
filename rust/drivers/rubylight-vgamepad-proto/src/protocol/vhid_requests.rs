@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: MIT
 
 //! Fixed-size `METHOD_BUFFERED` IOCTL request and response wire structs for
-//! Rubylight's first-party VHF virtual keyboard, mouse, and Precision Touchpad
+//! MintRemote's first-party VHF virtual keyboard, mouse, and Precision Touchpad
 //! endpoints (`0x820..=0x829`).
 
 use super::RequestHeader;

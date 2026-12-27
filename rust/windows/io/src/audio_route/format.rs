@@ -622,7 +622,7 @@ pub(super) fn apply_virtual_format_with_version(
             // before this call (not merely mutated by a rejected higher-channel candidate
             // in an earlier loop iteration), or once after a host version upgrade.
             // Never mutate speakers without a verified pre-mutation snapshot (#299),
-            // only populate `speakers_before` when Rubylight actually attempts a speaker
+            // only populate `speakers_before` when MintRemote actually attempts a speaker
             // mutation (preserving any inherited `prev_speakers`), and always journal
             // `speakers_before` BEFORE calling `set_speakers` even when `before == applied`.
             let mask = channel_mask(&current);

@@ -129,7 +129,7 @@ test('Troubleshoot panels recover failed loads without reloading the console', a
   await retry.click();
   await retry.waitFor({ state: 'detached' });
   await page.goto(base + '/troubleshoot');
-  await page.getByText('A layout is saved. Rubylight couldn’t compare it with the displays as they are now.', { exact: true }).waitFor();
+  await page.getByText('A layout is saved. MintRemote couldn’t compare it with the displays as they are now.', { exact: true }).waitFor();
   assert.equal(await page.getByText('A layout is saved and matches the displays as they are now.', { exact: true }).count(), 0);
   await onPhone(page);
   assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
@@ -298,12 +298,12 @@ test('the global close-on-disconnect default saves and survives a reload', async
   assert.equal(await toggle.isChecked(), false);
   await toggle.check();
   await page.getByRole('button', { name: 'Save changes', exact: true }).click();
-  await page.getByText('Saved. Some changes apply after Rubylight restarts.', { exact: true }).waitFor();
+  await page.getByText('Saved. Some changes apply after MintRemote restarts.', { exact: true }).waitFor();
   assert.equal(writes.at(-1).body.terminate_on_pause, true);
   await page.reload();
   await toggle.waitFor();
   assert.equal(await toggle.isChecked(), true);
-  assert.equal(await page.title(), 'Settings · Rubylight');
+  assert.equal(await page.title(), 'Settings · MintRemote');
   assert.equal(page.url(), base + '/settings/games');
   if (process.env.BUTTERPOLLO_TEST_ARTIFACTS) {
     await page.screenshot({ path: path.join(process.env.BUTTERPOLLO_TEST_ARTIFACTS, 'disconnect-global-desktop.png') });
@@ -562,9 +562,9 @@ test('Troubleshoot is grouped into sections and every destructive action looks a
   await page.goto(base + '/troubleshoot');
   await page.getByRole('button', { name: 'Restore saved layout', exact: true }).waitFor();
   assert.deepEqual(await page.locator('main').getByRole('heading', { level: 2 }).allInnerTexts(),
-    ['Rubylight', 'Displays', 'Windows and drivers', 'Reports and backup']);
+    ['MintRemote', 'Displays', 'Windows and drivers', 'Reports and backup']);
   for (const [name, title, confirmName] of [
-    ['Quit', 'Quit Rubylight?', 'Quit'],
+    ['Quit', 'Quit MintRemote?', 'Quit'],
     ['Delete saved layout', 'Delete the saved layout?', 'Delete'],
     ['Disconnect', 'Disconnect virtual displays?', 'Disconnect'],
     ['Reset', 'Reset display settings memory?', 'Reset'],
@@ -685,8 +685,8 @@ test('an update action spins only its own button, beside the update settings', a
 });
 
 test('an update that setup refused shows setup\'s reason once', async t => {
-  const reason = 'Rubylight cannot be updated in D:\\Games\\Rubylight: D:\\Games must be owned by Administrators, SYSTEM or TrustedInstaller. '
-    + 'Run the Rubylight installer from the release page: it moves Rubylight to C:\\Program Files\\Rubylight and keeps its settings and paired devices.';
+  const reason = 'MintRemote cannot be updated in D:\\Games\\MintRemote: D:\\Games must be owned by Administrators, SYSTEM or TrustedInstaller. '
+    + 'Run the MintRemote installer from the release page: it moves MintRemote to C:\\Program Files\\MintRemote and keeps its settings and paired devices.';
   let state = { releases: [], checked_at: 1, update_check_interval: 0, install_supported: true, update_available: false,
     phase: 'failed', error: reason, last_install: { version: '2.2.22', phase: 'failed', error: reason } };
   const { page } = await fixture(t, async (route, url, request) => {
@@ -805,7 +805,7 @@ test('API tokens can select every offered permission beyond 64 paths, clear and 
   await create.click();
   await page.locator('code[aria-label="New token"]').waitFor();
   assert.deepEqual(writes, [{ path: '/api/token', body: { scopes: routes } }]);
-  assert.equal(await page.title(), 'API tokens · Rubylight');
+  assert.equal(await page.title(), 'API tokens · MintRemote');
   assert.equal(await page.locator('vite-error-overlay').count(), 0);
   assert.deepEqual(consoleErrors, []);
 });
@@ -999,19 +999,19 @@ test('Return to console is offered only when Windows allows it, and the reason s
   const { page } = await fixture(t, async (route, url) => {
     if (url.pathname !== '/api/session/console') return false;
     await route.fulfill({ json: { status: true, recovery: { session_id: 1, console_session_id: 1, can_reattach: false,
-      reason: 'Rubylight already runs on the physical console.' } } });
+      reason: 'MintRemote already runs on the physical console.' } } });
     return true;
   });
   await page.goto(base + '/troubleshoot');
-  await page.locator('#windows-session').getByText(/^Rubylight already runs on the physical console\./).waitFor();
+  await page.locator('#windows-session').getByText(/^MintRemote already runs on the physical console\./).waitFor();
   assert.equal(await page.getByRole('button', { name: 'Return to console', exact: true }).count(), 0);
   await page.getByRole('button', { name: /^Check again ?: Windows session$/ }).waitFor();
 });
 
-test('Stream with the WebRTC server off turns it on in one click and restarts Rubylight', async t => {
+test('Stream with the WebRTC server off turns it on in one click and restarts MintRemote', async t => {
   let config = { sunshine_name: 'Fixture host' }, restarted = false, away = false;
   const { page, writes } = await fixture(t, async (route, url, request) => {
-    // Rubylight is away for one answer after the restart, then back.
+    // MintRemote is away for one answer after the restart, then back.
     if (url.pathname === '/api/metadata' && restarted && !away) {
       away = true;
       await route.fulfill({ status: 503, body: 'Restarting' });

@@ -63,7 +63,7 @@
       <p role="status">{progressText(check)}</p>
       <div class="row"><Button busy={busy === 'stop'} onclick={() => void send('stop')}>Stop</Button></div>
     {:else if check?.report}
-      <p>This is the whole report. Names, addresses and serial numbers are left out as far as Rubylight recognizes them, so read it before you share it.</p>
+      <p>This is the whole report. Names, addresses and serial numbers are left out as far as MintRemote recognizes them, so read it before you share it.</p>
       <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
       <pre tabindex="0" aria-label="Report of the graphics card check">{check.report}</pre>
       <div class="row">

@@ -43,11 +43,11 @@ if (Test-Path -LiteralPath $binary -PathType Leaf) {
         $report.host_version = ((& $binary --version 2>$null) -join '').Trim()
         if ($LASTEXITCODE -ne 0) { throw 'Version command failed' }
     } catch { $report.errors += 'Host version: ' + $_.Exception.Message }
-} else { $report.errors += 'Rubylight executable not found in the selected installation directory' }
+} else { $report.errors += 'MintRemote executable not found in the selected installation directory' }
 try {
     # The service setup recorded for a side-by-side installation (rust/core/src/host_service.rs).
-    $serviceName = (Get-ItemProperty 'HKLM:\SOFTWARE\Rubylight' -Name ServiceName -ErrorAction SilentlyContinue).ServiceName
-    if ($serviceName -ne 'RubylightService') { $serviceName = 'ApolloService' }
+    $serviceName = (Get-ItemProperty 'HKLM:\SOFTWARE\MintRemote' -Name ServiceName -ErrorAction SilentlyContinue).ServiceName
+    if ($serviceName -ne 'MintRemoteService') { $serviceName = 'ApolloService' }
     $service = Get-Service -Name $serviceName -ErrorAction Stop
     $report.service_state = [string]$service.Status
 } catch { $report.errors += 'Host service is not installed or cannot be queried' }

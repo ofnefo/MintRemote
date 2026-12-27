@@ -21,7 +21,7 @@ try {
                  'Normalize-GameId','Send-StatusMessage','OnGameStarted','OnGameStopped','Sync-LauncherConnectionActiveGame'
     foreach ($node in $ast.EndBlock.Statements) {
         if (($node -is [System.Management.Automation.Language.FunctionDefinitionAst] -and $node.Name -in $functions) -or
-            $node.Extent.Text.StartsWith('if (-not (Get-Variable -Name RubylightPlayActions')) {
+            $node.Extent.Text.StartsWith('if (-not (Get-Variable -Name MintRemotePlayActions')) {
             . ([scriptblock]::Create($node.Extent.Text))
         }
     }
@@ -76,7 +76,7 @@ Assert-Started $a 'D:\My Game\Play.exe' '' 0
 Assert-Started $b 'D:\Portable\B\Bin\Play.exe' 'D:\Portable\B' 1
 
 OnGameStopped @{Game=$a}
-if ($global:RubylightPlayActions.ContainsKey($a.Id.ToString())) { throw 'Stopped game still cached' }
+if ($global:MintRemotePlayActions.ContainsKey($a.Id.ToString())) { throw 'Stopped game still cached' }
 # A shared library folder cannot identify an ambiguous or unresolved File action.
 $a.InstallDirectory = '{PlayniteDir}\Games'
 $running = @($a)

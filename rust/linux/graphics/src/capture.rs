@@ -1,4 +1,4 @@
-//! Screen capture on Linux: the Rubylight display driver's own frames, a Wayland compositor's
+//! Screen capture on Linux: the MintRemote display driver's own frames, a Wayland compositor's
 //! copies of an output, and the pictures, displays and GPUs both are described with.
 //!
 //! The `capture` setting keeps its values. `idd-push` is the driver's frame push, as on Windows;
@@ -237,8 +237,8 @@ impl Capture {
                 }
                 Ok(None) => {}
                 Err(error) => {
-                    tracing::warn!(error = %format!("{error:#}"), "the Rubylight display's own frames are unavailable; capturing through the compositor");
-                    warnings.set("capture_idd_push", &format!("Capturing through the compositor: the Rubylight display driver's frame push is unavailable ({error:#})."));
+                    tracing::warn!(error = %format!("{error:#}"), "the MintRemote display's own frames are unavailable; capturing through the compositor");
+                    warnings.set("capture_idd_push", &format!("Capturing through the compositor: the MintRemote display driver's frame push is unavailable ({error:#})."));
                 }
             }
         }
@@ -304,7 +304,7 @@ impl Capture {
             }
             "idd-push" => driver::Session::open(name, hdr, config)?
                 .map(|session| Self::Driver(Box::new(session)))
-                .with_context(|| format!("{name:?} is not a display of the Rubylight driver")),
+                .with_context(|| format!("{name:?} is not a display of the MintRemote driver")),
             _ => Self::through_compositor(name, hdr, config),
         }
     }

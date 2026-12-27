@@ -45,7 +45,7 @@ fn a_running_session_keeps_its_values_from_the_service_and_a_check_waits() {
         .unwrap()
         .to_string();
     assert!(
-        error.contains("Rubylight-layers-S-1-5-21-7.json"),
+        error.contains("MintRemote-layers-S-1-5-21-7.json"),
         "{error}"
     );
 }
@@ -76,7 +76,7 @@ fn the_lock_is_a_file_only_administrators_write_and_a_closed_holder_lets_go() {
         names.sort();
         names
     };
-    assert_eq!(names(folder.path()), ["Rubylight-layers-S-1-5-21-7.json"]);
+    assert_eq!(names(folder.path()), ["MintRemote-layers-S-1-5-21-7.json"]);
     // A second taker, on another thread as in another process, waits.
     let other = journal.clone();
     let busy = std::thread::spawn(move || Lock::try_take(&other).unwrap().is_none());
@@ -177,7 +177,7 @@ fn the_lock_is_a_file_only_administrators_write_and_a_closed_holder_lets_go() {
 #[test]
 fn the_lock_folder_is_made_with_its_permissions_never_given_them_after() {
     let temporary = tempfile::tempdir().unwrap();
-    let journal = temporary.path().join("Rubylight-layers-S-1-5-21-7.json");
+    let journal = temporary.path().join("MintRemote-layers-S-1-5-21-7.json");
     // The installed lock makes its folder for SYSTEM and Administrators
     // alone in one step, which only an elevated process can: a plain
     // create, whose folder would inherit the read access of the folder
@@ -334,7 +334,7 @@ fn only_the_games_exe_counts() {
 #[ignore = "writes to the signed-in user's registry"]
 fn the_users_hive_reads_sets_and_removes() -> Result<()> {
     let mut hive = UserHive::signed_in()?;
-    let name = r"C:\Rubylight\layers-test\Game.exe";
+    let name = r"C:\MintRemote\layers-test\Game.exe";
     let before = hive.values()?;
     hive.set(name, &text("~ HIGHDPIAWARE"))?;
     assert_eq!(hive.values()?[name], text("~ HIGHDPIAWARE"));

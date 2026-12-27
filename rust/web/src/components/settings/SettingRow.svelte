@@ -154,9 +154,9 @@
       {#if description}<p class="description" id="{uid}-description">{description}</p>{/if}
       {#if also}<p class="also">Also: {also}</p>{/if}
       {#if setting.restart && (marked || resetting)}
-        <p class="restart" data-restart>Save it, then restart Rubylight: until then the old value stays in use.</p>
+        <p class="restart" data-restart>Save it, then restart MintRemote: until then the old value stays in use.</p>
       {:else if awaitsRestart}
-        <p class="restart" data-restart>Saved, but not in use yet: restart Rubylight.</p>
+        <p class="restart" data-restart>Saved, but not in use yet: restart MintRemote.</p>
       {/if}
       {#if inactive}
         <p class="dependency">{reason ?? setting.inactiveHint ?? 'This has no effect with the current settings on this PC.'}</p>

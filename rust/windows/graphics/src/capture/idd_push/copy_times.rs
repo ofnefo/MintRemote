@@ -159,7 +159,7 @@ impl Sampler {
                 card_worked_ms = typical.as_secs_f64() * 1000.,
                 limit_ms = limit.as_millis() as u64,
                 picture = %shape,
-                "this graphics card copies the virtual display's pictures far too slowly with D3D12; Rubylight makes the display again and asks the driver for D3D11"
+                "this graphics card copies the virtual display's pictures far too slowly with D3D12; MintRemote makes the display again and asks the driver for D3D11"
             );
         }
         // SAFETY: reads a counter of a live fence.

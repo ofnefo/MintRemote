@@ -5,7 +5,7 @@ edition.workspace = true
 rust-version.workspace = true
 license.workspace = true
 repository.workspace = true
-description = "Standalone dual-mode MCP server for Rubylight and Nightjar Desktop."
+description = "Standalone dual-mode MCP server for MintRemote and Nightjar Desktop."
 
 [lints]
 workspace = true

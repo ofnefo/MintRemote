@@ -1,6 +1,6 @@
 include!("../assets/version_info.rs");
 
-// Embeds the Rubylight icon (rust/assets/butterpollo.ico) as icon resource 1
+// Embeds the MintRemote icon (rust/assets/butterpollo.ico) as icon resource 1
 // of every binary in this crate: Explorer, Start, the taskbar and shortcuts
 // show it, and the tray loads it from the executable. Each binary also
 // carries version information with its own description.
@@ -43,12 +43,12 @@ fn main() {
     let icon = format!("1 ICON \"{path}\"\n");
     // The service is a crate of its own, rust/service.
     for (bin, file, description) in [
-        ("butterpollo", "butterpollo.exe", "Rubylight host"),
+        ("butterpollo", "butterpollo.exe", "MintRemote host"),
         // rust/build.ps1 packages it under this name.
         (
             "butterpollo-start",
-            "Start Rubylight.exe",
-            "Start Rubylight",
+            "Start MintRemote.exe",
+            "Start MintRemote",
         ),
     ] {
         let mut resources = icon.clone();

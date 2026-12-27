@@ -1,6 +1,6 @@
 //! KDE: KWin's own protocol, for its displays and for virtual ones it makes. KWin offers it
 //! only to programs whose installed desktop entry asks for `zkde_screencast_unstable_v1`, which
-//! Rubylight's does, and asks nobody then.
+//! MintRemote's does, and asks nobody then.
 use crate::{Cast, Error, Options, stream::wait};
 use std::time::{Duration, Instant};
 use wayland_client::{

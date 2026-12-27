@@ -245,7 +245,7 @@ impl ControllerIdRequest {
 
 /// 28-byte controller input snapshot (`IOCTL_SUBMIT_INPUT_STATE`).
 ///
-/// Axes use Rubylight/Moonlight normalized conventions: sticks are signed `i16`
+/// Axes use MintRemote/Moonlight normalized conventions: sticks are signed `i16`
 /// with **positive = up and right**, and triggers are `0..=255`.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Default)]
 pub struct InputStateRequest {

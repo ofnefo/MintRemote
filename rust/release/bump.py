@@ -72,7 +72,7 @@ for name in ('README.md', 'docs/README.md', 'docs/getting-started.md', 'rust/REA
     doc = path.read_text(encoding='utf-8')
     doc = re.sub(r'(\[(?:Download [^]]+|release)\]\(https://github.com/RamazanKara/Rubylight/releases/tag/)[^)]+\)',
                  lambda m: f'{m[1]}v{new})', doc)
-    # Releases since rc.30 are named Rubylight; earlier ones Butterpollo.
+    # Releases since rc.30 are named MintRemote; earlier ones Butterpollo.
     for setup in ('butterpollo-setup', 'rubylight-setup'):
         doc = re.sub(rf'{setup}-{VERSION}\.exe', f'rubylight-setup-{new}.exe', doc)
     for package in ('butterpollo-rust', 'rubylight'):

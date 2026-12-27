@@ -24,10 +24,10 @@ test('browsing starts at the program of a command, or at the drives', () => {
 });
 
 test('only covers saved in the covers folder have a key for Playnite', () => {
-  assert.equal(coverKey('C:\\ProgramData\\Butterpollo\\covers\\upload_1730000000000.png'), 'upload_1730000000000');
+  assert.equal(coverKey('C:\\ProgramData\\MintRemote\\covers\\upload_1730000000000.png'), 'upload_1730000000000');
   assert.equal(coverKey('C:/ProgramData/Butterpollo/covers/igdb_1942.png'), 'igdb_1942');
   assert.equal(coverKey('C:\\Users\\me\\Pictures\\cover.png'), '');
-  assert.equal(coverKey('C:\\ProgramData\\Butterpollo\\covers\\a b.png'), '');
+  assert.equal(coverKey('C:\\ProgramData\\MintRemote\\covers\\a b.png'), '');
   assert.equal(coverKey(''), '');
 });
 

@@ -508,7 +508,7 @@ test('1-click Copy diagnostics formats metrics cleanly with ZERO IDs, tokens, or
   });
   assert.equal(
     full,
-    'Rubylight stream diagnostics | Stream: HEVC 1920 × 1080 @ 60 fps | fps: 60 | Bitrate: 18.4 Mbps | RTT: 4 ms | Loss: 0.2% | Decode: 3.1 ms | Dropped: 0',
+    'MintRemote stream diagnostics | Stream: HEVC 1920 × 1080 @ 60 fps | fps: 60 | Bitrate: 18.4 Mbps | RTT: 4 ms | Loss: 0.2% | Decode: 3.1 ms | Dropped: 0',
   );
   assert.doesNotMatch(full, /token|secret|clientId|sessionId|192\.168|http/i);
 
@@ -521,7 +521,7 @@ test('1-click Copy diagnostics formats metrics cleanly with ZERO IDs, tokens, or
   });
   assert.equal(
     sparse,
-    'Rubylight stream diagnostics | Stream: H.264 1280 × 720 @ 30 fps | fps: – | Bitrate: – Mbps | RTT: – ms',
+    'MintRemote stream diagnostics | Stream: H.264 1280 × 720 @ 30 fps | fps: – | Bitrate: – Mbps | RTT: – ms',
   );
 
   const capsuleHtml = render(PlayStatsCapsule, {

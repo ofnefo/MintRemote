@@ -46,7 +46,7 @@ fn removes_only_legacy_gamepad_device_and_packages_leaving_rubylight() {
             ),
             (
                 r"ROOT\RUBYLIGHTVIRTUALGAMEPAD\0000".into(),
-                vec![r"Root\RubylightVirtualGamepad".into()],
+                vec![r"Root\MintRemoteVirtualGamepad".into()],
             ),
         ],
         infs: vec![

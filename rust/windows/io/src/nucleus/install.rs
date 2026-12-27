@@ -1,6 +1,6 @@
 //! Nucleus Co-op on this PC: the folder the user unpacked the pinned release
 //! into and chose in the console (`nucleus_path`), else the copy an earlier
-//! Rubylight installed below the host's data folder. Rubylight downloads and
+//! MintRemote installed below the host's data folder. MintRemote downloads and
 //! unpacks nothing: the console links to the release's page.
 //!
 //! Nucleus runs elevated and loads its DLLs, its .config and its handlers
@@ -58,7 +58,7 @@ pub fn installed(data: &Path, configured: &str) -> Result<Option<PathBuf>> {
 pub struct Found {
     pub folder: PathBuf,
     /// Why the folder chosen is not used: it holds another release, and
-    /// the copy an earlier Rubylight installed runs instead.
+    /// the copy an earlier MintRemote installed runs instead.
     pub instead: Option<Unusable>,
 }
 impl Found {
@@ -67,7 +67,7 @@ impl Found {
     pub fn notice(&self) -> Option<String> {
         self.instead.as_ref().map(|why| {
             format!(
-                "{why}. Until then Rubylight runs the co-op helper {} an earlier Rubylight installed, in {}",
+                "{why}. Until then MintRemote runs the co-op helper {} an earlier MintRemote installed, in {}",
                 pinned::VERSION,
                 self.folder.display()
             )
@@ -149,7 +149,7 @@ impl Checks<'_> {
 
 fn found_checked(data: &Path, configured: &str, checks: &Checks) -> Result<Option<Found>> {
     let earlier = pinned::folder(data);
-    // Checked like a chosen one: an earlier Rubylight unpacked it there.
+    // Checked like a chosen one: an earlier MintRemote unpacked it there.
     let earlier_found = || -> Result<Option<Found>> {
         if std::fs::symlink_metadata(earlier.join(pinned::EXECUTABLE)).is_err() {
             return Ok(None);
@@ -172,7 +172,7 @@ fn found_checked(data: &Path, configured: &str, checks: &Checks) -> Result<Optio
         }
         Err(error) => error,
     };
-    // Another release chosen while an earlier Rubylight's copy of this one
+    // Another release chosen while an earlier MintRemote's copy of this one
     // is there: that one runs until the right one is chosen.
     let Some(why) = error
         .downcast_ref::<Unusable>()
@@ -187,7 +187,7 @@ fn found_checked(data: &Path, configured: &str, checks: &Checks) -> Result<Optio
         })),
         Ok(None) => Err(error),
         Err(left) => {
-            tracing::warn!(folder = %earlier.display(), error = format!("{left:#}"), "Co-op helper: the copy an earlier Rubylight installed does not stand in for the folder chosen");
+            tracing::warn!(folder = %earlier.display(), error = format!("{left:#}"), "Co-op helper: the copy an earlier MintRemote installed does not stand in for the folder chosen");
             Err(error)
         }
     }
@@ -239,7 +239,7 @@ struct Checked {
     program: std::fs::File,
 }
 
-/// The folder at `folder`, when Rubylight runs Nucleus Co-op from it: a
+/// The folder at `folder`, when MintRemote runs Nucleus Co-op from it: a
 /// folder on a fixed drive of this PC named by its own full path, holding
 /// the pinned release whole and unblocked, owned and changed only by those
 /// `checks` trusts, as is every file and folder in it, with no link in it or
@@ -399,7 +399,7 @@ fn trusted(path: &Path, owner: &str, writers: &[String], checks: &Checks) -> Res
         refuse(
             Problem::Untrusted,
             format!(
-                "Rubylight doesn't run the co-op helper from there: it runs elevated, so only administrators may change its files ({why:#}). {PROGRAM_FILES}, rather than moving it there"
+                "MintRemote doesn't run the co-op helper from there: it runs elevated, so only administrators may change its files ({why:#}). {PROGRAM_FILES}, rather than moving it there"
             ),
         )
     })

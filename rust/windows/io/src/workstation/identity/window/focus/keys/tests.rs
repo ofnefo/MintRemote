@@ -92,7 +92,7 @@ impl Program {
                 let layout = LoadKeyboardLayoutW(PCWSTR(layout as *const u16), none).unwrap();
                 ActivateKeyboardLayout(layout, none).unwrap();
                 let instance = GetModuleHandleW(None).unwrap().into();
-                let name = w!("RubylightKeyTest");
+                let name = w!("MintRemoteKeyTest");
                 RegisterClassW(&WNDCLASSW {
                     lpfnWndProc: Some(answer),
                     hInstance: instance,

@@ -1,5 +1,5 @@
 #Requires -Version 7
-# Signs a Rubylight release on the maintainer's PC with the maintainer's code
+# Signs a MintRemote release on the maintainer's PC with the maintainer's code
 # signing certificate (Certum "Open Source Developer Ramazan Kara", whose key
 # stays in Certum's cloud and is reached through SimplySign Desktop), then
 # replaces the draft release's Windows files and publishes it.
@@ -10,7 +10,7 @@
 # release as a draft; this script finishes it. Run it after the whole release run
 # has finished. It signs in the order the
 # SignPath steps of rust-windows.yml use, through the same sign-artifacts.ps1
-# phases: Rubylight's own binaries, then the display driver's catalog made from
+# phases: MintRemote's own binaries, then the display driver's catalog made from
 # the signed driver DLL, then the installer that package.ps1 builds again from
 # the signed package. The NVIDIA component is never signed.
 #
@@ -52,7 +52,7 @@ function Get-SigningCertificate {
 }
 function Invoke-Sign([string[]]$Files) {
     if (!$Files) { throw 'Nothing to sign' }
-    & $script:signtool sign /sha1 $script:certificate.Thumbprint /fd sha256 /tr $TimestampUrl /td sha256 /d Rubylight /du "https://github.com/$Repository" @Files | Out-Host
+    & $script:signtool sign /sha1 $script:certificate.Thumbprint /fd sha256 /tr $TimestampUrl /td sha256 /d MintRemote /du "https://github.com/$Repository" @Files | Out-Host
     if ($LASTEXITCODE -ne 0) { throw "signtool failed with exit code $LASTEXITCODE" }
     foreach ($file in $Files) {
         & $script:signtool verify /pa $file | Out-Null
@@ -87,7 +87,7 @@ function Get-Payload([string]$Path) {
             return [pscustomobject]@{ Bytes = $bytes; StubLength = [int]$start; ZipLength = [int]$length }
         }
     }
-    throw "$Path carries no Rubylight package"
+    throw "$Path carries no MintRemote package"
 }
 function Get-Sha256([byte[]]$Bytes) {
     [Convert]::ToHexString([Security.Cryptography.SHA256]::HashData($Bytes)).ToLowerInvariant()

@@ -552,7 +552,7 @@ fn a_faster_source_repays_a_startup_deficit_instead_of_lagging_every_claim() {
 fn only_wgc_captures_wait_for_the_learned_source_phase() {
     let config = |text: &str| Config::parse(text).unwrap();
     assert!(source_phase(&config(""), "wgc"));
-    // Rubylight's display driver pushes every composition: waiting for the
+    // MintRemote's display driver pushes every composition: waiting for the
     // next one under GPU load held claims up to 1.25 periods.
     assert!(!source_phase(&config(""), "idd-push"));
     assert!(!source_phase(&config(""), "ddx"));
@@ -584,7 +584,7 @@ fn only_wgc_captures_wait_for_the_learned_source_phase() {
     );
 }
 
-/// Claims (ms, detected ms) for Rubylight's display driver on a 240 Hz
+/// Claims (ms, detected ms) for MintRemote's display driver on a 240 Hz
 /// virtual display whose compositor alternates at random between one and two
 /// refreshes per picture, as measured on October 16: about 160 frames a
 /// second with a median interval of either 4.2 or 8.3 ms.

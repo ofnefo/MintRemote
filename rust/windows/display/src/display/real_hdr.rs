@@ -4,7 +4,7 @@ use super::topology::{is_physical_monitor, monitor_edid};
 use super::*;
 use butterpollo_media_policy::{edid::declares_hdr10, hdr_picture::Screen};
 
-/// Whether a target is a display on a graphics card's own connector: not one of Rubylight's
+/// Whether a target is a display on a graphics card's own connector: not one of MintRemote's
 /// virtual displays, another program's (Windows calls both indirect) or a wireless one.
 fn on_a_card(technology: DISPLAYCONFIG_VIDEO_OUTPUT_TECHNOLOGY, path: &str) -> bool {
     is_physical_monitor(path)

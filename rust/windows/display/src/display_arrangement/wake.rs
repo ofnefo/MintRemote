@@ -292,7 +292,7 @@ pub(super) fn displays_to_wake(
         .collect()
 }
 /// What Windows could switch on if the stream's display went while a woken display is
-/// away: `others`, what is connected besides Rubylight's displays, that isn't in the
+/// away: `others`, what is connected besides MintRemote's displays, that isn't in the
 /// user's layout. A display whose path can't be read counts: being wrong costs a watch.
 pub(super) fn displays_it_could_switch_on(before: &[Node], others: &[String]) -> Vec<String> {
     others
@@ -728,7 +728,7 @@ pub(super) fn start_wake_watch(
         }
     }
 }
-/// Whether any non-Rubylight display outside `before`'s active layout is
+/// Whether any non-MintRemote display outside `before`'s active layout is
 /// currently connected (a candidate for Windows to switch on after a virtual
 /// display unplugs).
 fn has_other_physical_displays(before: &Snapshot) -> bool {

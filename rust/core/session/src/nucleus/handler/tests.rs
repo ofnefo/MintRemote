@@ -198,18 +198,18 @@ fn ours_is_superseded_once_the_user_adds_the_game_with_a_hub_handler() {
     let mut c = catalog();
     let mut own = c.handlers[0].clone();
     own.own = true;
-    own.guid = "Rubylight-racer".into();
-    own.file = "Rubylight-racer.js".into();
+    own.guid = "MintRemote-racer".into();
+    own.file = "MintRemote-racer.js".into();
     c.handlers.push(own);
     c.games.push(Game {
-        guid: "Rubylight-racer".into(),
+        guid: "MintRemote-racer".into(),
         exe_path: "d:/games/racer/racer.exe".into(),
     });
     let superseded = c.superseded(None);
     assert_eq!(superseded.len(), 1);
-    assert_eq!(superseded[0].file, "Rubylight-racer.js");
+    assert_eq!(superseded[0].file, "MintRemote-racer.js");
     // A session about to start with it keeps it.
-    assert!(c.superseded(Some("Rubylight-racer")).is_empty());
+    assert!(c.superseded(Some("MintRemote-racer")).is_empty());
 }
 
 #[test]
@@ -218,28 +218,28 @@ fn ours_is_superseded_as_soon_as_a_hub_handler_for_its_exe_is_installed() {
     // would keep the user from adding the game with the hub's handler.
     let mut c = catalog();
     let mut own = parse(
-        "Rubylight-shooter.js",
-        "// Rubylight one-player handler v1\nGame.GUID='Rubylight-shooter'\nGame.ExecutableName='SHOOTER.exe'",
+        "MintRemote-shooter.js",
+        "// MintRemote one-player handler v1\nGame.GUID='MintRemote-shooter'\nGame.ExecutableName='SHOOTER.exe'",
     )
     .unwrap();
     assert!(own.own);
     c.handlers.push(own.clone());
     c.games.push(Game {
-        guid: "Rubylight-shooter".into(),
+        guid: "MintRemote-shooter".into(),
         exe_path: "E:\\Shooter\\Shooter.exe".into(),
     });
     let names = |handlers: Vec<&Handler>| -> Vec<String> {
         handlers.into_iter().map(|h| h.guid.clone()).collect()
     };
-    assert_eq!(names(c.superseded(None)), ["Rubylight-shooter"]);
+    assert_eq!(names(c.superseded(None)), ["MintRemote-shooter"]);
     // Except the one a session starts with now (Portal's hl2.exe beside
     // Half-Life 2's handler): it goes at another game's session and is
     // written again at its own, never removed under it.
-    assert!(c.superseded(Some("Rubylight-shooter")).is_empty());
-    assert!(c.stale(Some("Rubylight-shooter")).is_empty());
+    assert!(c.superseded(Some("MintRemote-shooter")).is_empty());
+    assert!(c.stale(Some("MintRemote-shooter")).is_empty());
     // Another of ours for the same .exe is no hub handler.
     c.handlers.retain(|h| h.guid != "Shooter");
-    own.guid = "Rubylight-shooter-2".into();
+    own.guid = "MintRemote-shooter-2".into();
     c.handlers.push(own);
     assert!(c.superseded(None).is_empty());
 }
@@ -251,23 +251,23 @@ fn ours_without_a_game_in_the_list_is_unused() {
         parse(
             &format!("{guid}.js"),
             &format!(
-                "// Rubylight one-player handler v1\n// Written for {USER}\nGame.GUID='{guid}'\nGame.ExecutableName='Puzzle.exe'"
+                "// MintRemote one-player handler v1\n// Written for {USER}\nGame.GUID='{guid}'\nGame.ExecutableName='Puzzle.exe'"
             ),
         )
         .unwrap()
     };
-    c.handlers.push(own("Rubylight-left"));
-    c.handlers.push(own("Rubylight-listed"));
-    c.handlers.push(own("Rubylight-now"));
+    c.handlers.push(own("MintRemote-left"));
+    c.handlers.push(own("MintRemote-listed"));
+    c.handlers.push(own("MintRemote-now"));
     c.games.push(Game {
-        guid: "Rubylight-listed".into(),
+        guid: "MintRemote-listed".into(),
         exe_path: "C:\\Puzzle\\Puzzle.exe".into(),
     });
     let guids = |handlers: Vec<&Handler>| -> Vec<String> {
         handlers.into_iter().map(|h| h.guid.clone()).collect()
     };
-    assert_eq!(guids(c.unused(Some("Rubylight-now"))), ["Rubylight-left"]);
-    assert_eq!(guids(c.stale(Some("Rubylight-now"))), ["Rubylight-left"]);
+    assert_eq!(guids(c.unused(Some("MintRemote-now"))), ["MintRemote-left"]);
+    assert_eq!(guids(c.stale(Some("MintRemote-now"))), ["MintRemote-left"]);
     // A hub handler for its .exe: listed or not, each goes once.
     c.handlers.push(
         parse(
@@ -277,8 +277,8 @@ fn ours_without_a_game_in_the_list_is_unused() {
         .unwrap(),
     );
     assert_eq!(
-        guids(c.stale(Some("Rubylight-now"))),
-        ["Rubylight-left", "Rubylight-listed"]
+        guids(c.stale(Some("MintRemote-now"))),
+        ["MintRemote-left", "MintRemote-listed"]
     );
     // A hub or user handler is never ours to remove.
     assert!(c.stale(None).iter().all(|h| h.own));
@@ -291,19 +291,19 @@ fn only_ours_written_for_this_account_can_be_unused() {
     // reads for another account.
     let mut c = catalog();
     for (guid, owner) in [
-        ("Rubylight-mine", format!("\n// Written for {USER}")),
+        ("MintRemote-mine", format!("\n// Written for {USER}")),
         (
-            "Rubylight-theirs",
+            "MintRemote-theirs",
             "\n// Written for S-1-5-21-9-9-9-1002".into(),
         ),
-        ("Rubylight-earlier", String::new()),
-        ("Rubylight-forged", "\n// Written for ..\\x".into()),
+        ("MintRemote-earlier", String::new()),
+        ("MintRemote-forged", "\n// Written for ..\\x".into()),
     ] {
         c.handlers.push(
             parse(
                 &format!("{guid}.js"),
                 &format!(
-                    "// Rubylight one-player handler v1{owner}\nGame.GUID='{guid}'\nGame.ExecutableName='{guid}.exe'"
+                    "// MintRemote one-player handler v1{owner}\nGame.GUID='{guid}'\nGame.ExecutableName='{guid}.exe'"
                 ),
             )
             .unwrap(),
@@ -315,7 +315,7 @@ fn only_ours_written_for_this_account_can_be_unused() {
         [Some(USER), Some("S-1-5-21-9-9-9-1002"), None, None]
     );
     let unused: Vec<&str> = c.unused(None).iter().map(|h| h.guid.as_str()).collect();
-    assert_eq!(unused, ["Rubylight-mine"]);
+    assert_eq!(unused, ["MintRemote-mine"]);
     // Nobody signed in: none.
     c.user = None;
     assert!(c.unused(None).is_empty());
@@ -377,7 +377,7 @@ fn a_game_nucleus_cannot_start_says_why() {
     };
     assert_eq!(
         anti_cheat.to_string(),
-        "Shooter.exe uses BattlEye, and Rubylight never hooks a game with anti-cheat"
+        "Shooter.exe uses BattlEye, and MintRemote never hooks a game with anti-cheat"
     );
 }
 

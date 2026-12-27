@@ -99,8 +99,8 @@ export function readiness(power: PowerStatus): Readiness {
 export function systemNotes(power: PowerStatus): string[] {
   const system = power.wake.system;
   const notes: string[] = [];
-  if (system.modern_standby) notes.push('This PC uses Modern Standby, so Rubylight cannot put it to sleep.');
-  else if (system.sleep === 'none') notes.push('This PC has no sleep state (S3), so Rubylight cannot put it to sleep.');
+  if (system.modern_standby) notes.push('This PC uses Modern Standby, so MintRemote cannot put it to sleep.');
+  else if (system.sleep === 'none') notes.push('This PC has no sleep state (S3), so MintRemote cannot put it to sleep.');
   if (system.fast_startup === 'active') notes.push('Fast Startup is on: Shut down hibernates the PC, and an adapter may not wake it from that.');
   if (system.shutdown_wake === 'firmware_unknown') notes.push(linuxHost
     ? 'Waking after shutdown also depends on BIOS or UEFI settings.'
@@ -157,7 +157,7 @@ export function idleSleep(power: PowerStatus): { title: string; tone: Tone; text
     case 'unsupported':
       return { title: 'Unavailable on this PC', tone: 'warn', text: `${sentence(idle.reason ?? 'this PC cannot sleep')}.` };
     default:
-      return { title: 'Unknown', tone: 'warn', text: 'The host reported a state this console does not know. Update Rubylight.' };
+      return { title: 'Unknown', tone: 'warn', text: 'The host reported a state this console does not know. Update MintRemote.' };
   }
 }
 

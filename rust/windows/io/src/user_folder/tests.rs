@@ -778,11 +778,11 @@ fn impersonation_ends_after_success_failure_and_panic() {
 }
 
 #[test]
-#[ignore = "creates Downloads\\Rubylight in this user's real profile"]
+#[ignore = "creates Downloads\\MintRemote in this user's real profile"]
 fn the_default_folder_is_downloads_rubylight() {
     let folder = UserFolder::open(None).unwrap();
     assert!(
-        folder.path().ends_with("Downloads\\Rubylight"),
+        folder.path().ends_with("Downloads\\MintRemote"),
         "{:?}",
         folder.path()
     );

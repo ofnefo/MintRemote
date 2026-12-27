@@ -9,7 +9,7 @@ fn only_a_shown_enabled_button_is_pressable() {
         CreateWindowExW(
             WINDOW_EX_STYLE(0),
             windows::core::w!("STATIC"),
-            windows::core::w!("Rubylight button test"),
+            windows::core::w!("MintRemote button test"),
             WS_POPUP,
             0,
             0,
@@ -121,7 +121,7 @@ fn a_covered_window_is_raised_for_the_click_and_put_back() {
             CreateWindowExW(
                 WS_EX_TOOLWINDOW | WS_EX_NOACTIVATE | ex,
                 &windows::core::HSTRING::from("Static"),
-                &windows::core::HSTRING::from("Rubylight raise test"),
+                &windows::core::HSTRING::from("MintRemote raise test"),
                 WS_POPUP | WS_VISIBLE,
                 -32000,
                 -32000,
@@ -189,7 +189,7 @@ fn a_windows_frame_is_listed_and_taken_away() {
         CreateWindowExW(
             WS_EX_TOOLWINDOW | WS_EX_NOACTIVATE,
             &windows::core::HSTRING::from("Static"),
-            &windows::core::HSTRING::from("Rubylight frame test"),
+            &windows::core::HSTRING::from("MintRemote frame test"),
             WS_OVERLAPPEDWINDOW,
             -32000,
             -32000,
@@ -263,7 +263,7 @@ fn the_desktop_lists_this_pc_s_windows_and_monitors() {
     // No process of this test has a window labelled like the profile.
     assert_eq!(
         desktop
-            .label(&BTreeSet::from([std::process::id()]), "Rubylight")
+            .label(&BTreeSet::from([std::process::id()]), "MintRemote")
             .unwrap(),
         None
     );
@@ -318,7 +318,7 @@ fn the_desktop_lists_this_pc_s_windows_and_monitors() {
     let mut made = Made(Vec::new());
     let dialog = make(
         DIALOG_CLASS,
-        "Rubylight test box",
+        "MintRemote test box",
         hidden,
         WS_POPUP | WS_VISIBLE,
         None,
@@ -345,7 +345,7 @@ fn the_desktop_lists_this_pc_s_windows_and_monitors() {
         new(&mut desktop),
         [MessageBox {
             window: dialog.0 as usize as u64,
-            caption: "Rubylight test box".into(),
+            caption: "MintRemote test box".into(),
             text: said.clone(),
         }]
     );

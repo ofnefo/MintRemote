@@ -1,5 +1,5 @@
 //! Fence-ring delivery, reshape handling, and periodic health checks
-//! for Rubylight virtual display driver frame push sessions.
+//! for MintRemote virtual display driver frame push sessions.
 
 use super::*;
 
@@ -59,7 +59,7 @@ impl Session {
                     handoff.import_shared(&slot.texture, HANDLE(slot.shared.as_raw_handle()))
                 });
                 if let Err(error) = imported {
-                    self.pool.warnings.set("capture_compute", &format!("The Rubylight frame ring cannot use compute copies ({error:#}); copying on the graphics queue."));
+                    self.pool.warnings.set("capture_compute", &format!("The MintRemote frame ring cannot use compute copies ({error:#}); copying on the graphics queue."));
                     self.pool.compute = None;
                     self.wants_handoff = false;
                 }
@@ -101,7 +101,7 @@ impl Session {
             .map_err(|e| anyhow::anyhow!("frame ring request: {e}"))?;
         self.control
             .set_fence_ring(&request)
-            .context("the Rubylight display driver refused the frame ring")?;
+            .context("the MintRemote display driver refused the frame ring")?;
         delivery.adopted = true;
         Ok(())
     }
@@ -111,7 +111,7 @@ impl Session {
         self.reshapes += 1;
         anyhow::ensure!(
             self.reshapes <= RESHAPES_BEFORE_FIRST_FRAME,
-            "the Rubylight display surface keeps changing shape"
+            "the MintRemote display surface keeps changing shape"
         );
         let mut layout = self.ring.layout;
         layout.width = width;
@@ -122,7 +122,7 @@ impl Session {
             width,
             height,
             format,
-            "rebuilding the Rubylight frame ring for the composed surface"
+            "rebuilding the MintRemote frame ring for the composed surface"
         );
         // Windows may have assigned another swap chain since the capture opened.
         let status = self.control.query(self.monitor.session_id);
@@ -219,18 +219,18 @@ impl Session {
                 pushed = counters.pushed.saturating_sub(last.pushed),
                 dropped = counters.dropped.saturating_sub(last.dropped),
                 overwritten = counters.overwritten.saturating_sub(last.overwritten),
-                "Rubylight frame ring counters"
+                "MintRemote frame ring counters"
             );
         }
         if self.started {
             anyhow::ensure!(
                 !stalled(header.heartbeat(), qpc_now(), qpc_frequency(), DRAIN_STALL),
-                "the Rubylight display driver stopped delivering frames"
+                "the MintRemote display driver stopped delivering frames"
             );
         } else {
             anyhow::ensure!(
                 self.startup.elapsed() < FIRST_FRAME_TIMEOUT,
-                "the Rubylight display driver delivered no frame"
+                "the MintRemote display driver delivered no frame"
             );
         }
         Ok(())

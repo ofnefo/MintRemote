@@ -167,10 +167,10 @@ fn steam_controller_settings_haptics_and_attributes_priority() {
 
 #[test]
 fn cm_instance_list_fails_closed_on_malformed_and_matches_case_insensitively() {
-    assert!(matches_cm_child_instance_list(&[], "RubylightGamepad0"));
+    assert!(matches_cm_child_instance_list(&[], "MintRemoteGamepad0"));
     assert!(matches_cm_child_instance_list(
         &[b'a' as u16],
-        "RubylightGamepad0"
+        "MintRemoteGamepad0"
     ));
     let mut list = [0u16; 48];
     for (dst, src) in list
@@ -179,9 +179,9 @@ fn cm_instance_list_fails_closed_on_malformed_and_matches_case_insensitively() {
     {
         *dst = src;
     }
-    assert!(matches_cm_child_instance_list(&list, "RubylightGamepad3"));
-    assert!(!matches_cm_child_instance_list(&list, "RubylightGamepad0"));
-    assert!(!matches_cm_child_instance_list(&list, "RubylightGamepad30"));
+    assert!(matches_cm_child_instance_list(&list, "MintRemoteGamepad3"));
+    assert!(!matches_cm_child_instance_list(&list, "MintRemoteGamepad0"));
+    assert!(!matches_cm_child_instance_list(&list, "MintRemoteGamepad30"));
 }
 
 #[test]

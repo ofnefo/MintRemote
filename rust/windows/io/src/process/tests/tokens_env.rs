@@ -300,7 +300,7 @@ fn the_program_starts_only_as_the_signed_in_users_own_account() {
     let refused = format!("{:#}", own_linked_account(user, other).unwrap_err());
     assert_eq!(
         refused,
-        "Starting it elevated needs administrator rights, and Windows' Administrator protection keeps them from Rubylight"
+        "Starting it elevated needs administrator rights, and Windows' Administrator protection keeps them from MintRemote"
     );
     // A start for the account whose copy a launch checked runs as it,
     // or not at all.

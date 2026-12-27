@@ -326,11 +326,11 @@ fn with_mnemonic(label: &str, action: Action) -> String {
 /// a portable copy has only its own program.
 fn quit_question(installed: bool) -> String {
     let start = if installed {
-        "open Rubylight from the Start menu"
+        "open MintRemote from the Start menu"
     } else {
-        "open Start Rubylight.exe"
+        "open Start MintRemote.exe"
     };
-    format!("Quit Rubylight? Running streams will end.\n\nTo start it again, {start}.")
+    format!("Quit MintRemote? Running streams will end.\n\nTo start it again, {start}.")
 }
 
 /// Ask before a destructive tray action runs. The default button is No
@@ -349,7 +349,7 @@ fn confirm_destructive_owned(owner: Option<HWND>, action: Action) -> bool {
             };
             text
         }
-        Action::Restart => "Restart Rubylight? Running streams will end.".to_owned(),
+        Action::Restart => "Restart MintRemote? Running streams will end.".to_owned(),
         Action::Quit => quit_question(crate::process::is_system()),
         _ => return true,
     };
@@ -359,7 +359,7 @@ fn confirm_destructive_owned(owner: Option<HWND>, action: Action) -> bool {
         MessageBoxW(
             owner,
             PCWSTR(text.as_ptr()),
-            w!("Rubylight"),
+            w!("MintRemote"),
             MB_YESNO | MB_ICONQUESTION | MB_DEFBUTTON2 | MB_SETFOREGROUND,
         )
     };
@@ -851,7 +851,7 @@ mod work_tests {
     fn shown_state_tracks_work_repaints_only_on_change_and_keeps_gaming_independent() {
         let mut state = ShownState::default();
         assert_eq!(state.badge_status(), Status::Idle);
-        assert_eq!(state.tooltip(), "Rubylight — Ready");
+        assert_eq!(state.tooltip(), "MintRemote — Ready");
         assert!(!state.set_work(None));
 
         let active = WorkStatus {
@@ -866,7 +866,7 @@ mod work_tests {
         assert_eq!(state.badge_status(), Status::Streaming);
         assert_eq!(
             state.tooltip(),
-            "Rubylight — Work: 1 device in control, 1 viewer"
+            "MintRemote — Work: 1 device in control, 1 viewer"
         );
 
         // Work alone must not make gaming controls or live bitrate available.
@@ -906,7 +906,7 @@ mod work_tests {
         assert_eq!(state.badge_status(), Status::Streaming);
         assert_eq!(
             state.tooltip(),
-            "Rubylight — Portal 2 on Handheld · Work: 1 device in control, 1 viewer"
+            "MintRemote — Portal 2 on Handheld · Work: 1 device in control, 1 viewer"
         );
         let both_menu = state.menu(false);
         assert!(
@@ -936,7 +936,7 @@ mod work_tests {
         assert_eq!(state.badge_status(), Status::Attention);
         assert_eq!(
             state.tooltip(),
-            "Rubylight — Needs attention: Portal 2 is paused · Work: 1 device in control, 1 viewer"
+            "MintRemote — Needs attention: Portal 2 is paused · Work: 1 device in control, 1 viewer"
         );
 
         assert!(
@@ -948,7 +948,7 @@ mod work_tests {
         assert_eq!(state.badge_status(), Status::Error);
         assert_eq!(
             state.tooltip(),
-            "Rubylight — Needs attention: Portal 2 closed right after it started · Work: 1 device in control, 1 viewer"
+            "MintRemote — Needs attention: Portal 2 closed right after it started · Work: 1 device in control, 1 viewer"
         );
 
         // Ending the gaming app leaves Work intact and hides gaming controls again.
@@ -956,7 +956,7 @@ mod work_tests {
         assert_eq!(state.badge_status(), Status::Streaming);
         assert_eq!(
             state.tooltip(),
-            "Rubylight — Work: 1 device in control, 1 viewer"
+            "MintRemote — Work: 1 device in control, 1 viewer"
         );
 
         // Disconnect in progress disables Disconnect Work while keeping status truthful.
@@ -971,7 +971,7 @@ mod work_tests {
         assert_eq!(state.badge_status(), Status::Streaming);
         assert_eq!(
             state.tooltip(),
-            "Rubylight — Work: 1 device in control, 1 viewer, disconnecting, further approval at PC"
+            "MintRemote — Work: 1 device in control, 1 viewer, disconnecting, further approval at PC"
         );
         let stopping_menu = state.menu(false);
         assert_eq!(
@@ -988,7 +988,7 @@ mod work_tests {
         assert!(state.set_work(None));
         assert!(!state.set_work(None));
         assert_eq!(state.badge_status(), Status::Idle);
-        assert_eq!(state.tooltip(), "Rubylight — Ready");
+        assert_eq!(state.tooltip(), "MintRemote — Ready");
         assert_eq!(state.menu(false), status::menu(Status::Idle, None, false));
     }
 
@@ -1005,7 +1005,7 @@ mod work_tests {
                 None,
                 Some(pending),
             ),
-            "Rubylight — Monitor or input session · Work: request pending"
+            "MintRemote — Monitor or input session · Work: request pending"
         );
         assert!(
             !tooltip_text_with_work(None, Status::Idle, None, Some(pending)).contains("approval")
@@ -1020,7 +1020,7 @@ mod work_tests {
                     ..pending
                 }),
             ),
-            "Rubylight — Work: request pending, further approval at PC"
+            "MintRemote — Work: request pending, further approval at PC"
         );
         assert_eq!(
             with_mnemonic("Disconnect Work", Action::DisconnectWork),

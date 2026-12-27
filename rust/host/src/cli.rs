@@ -1,4 +1,4 @@
-//! Command-line parsing and subcommand dispatch for the Rubylight host binary.
+//! Command-line parsing and subcommand dispatch for the MintRemote host binary.
 use crate::service_tasks;
 use anyhow::{Context, Result};
 use butterpollo_stream::{nvidia_enhance, playnite, state, wake, win_bridge};
@@ -10,7 +10,7 @@ use std::{
 };
 
 #[derive(Parser)]
-#[command(version, about = "Rubylight's Rust Moonlight streaming host")]
+#[command(version, about = "MintRemote's Rust Moonlight streaming host")]
 pub struct Args {
     #[arg(long)]
     pub config_dir: Option<PathBuf>,
@@ -259,7 +259,7 @@ pub fn run() -> Result<()> {
         return smoke(&args);
     }
     if let Some(creds) = &args.creds {
-        // The profile this copy of Rubylight uses, unless another one is named.
+        // The profile this copy of MintRemote uses, unless another one is named.
         let directory = match args.config_dir.clone() {
             Some(directory) => directory,
             None => {
@@ -270,7 +270,7 @@ pub fn run() -> Result<()> {
         };
         let saved_dir = reset_credentials(directory, creds[0].clone(), &creds[1])?;
         println!(
-            "Saved the web console sign-in in {}. Sign in with it now; a running Rubylight takes it up without a restart.",
+            "Saved the web console sign-in in {}. Sign in with it now; a running MintRemote takes it up without a restart.",
             saved_dir.display()
         );
         return Ok(());

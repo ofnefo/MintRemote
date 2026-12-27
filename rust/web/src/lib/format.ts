@@ -50,7 +50,7 @@ let polling = 0;
 
 /**
  * Whether a request starting now comes from a `poll` task. Such requests carry
- * `X-Rubylight-Poll: 1`, so a page left open doesn't keep the PC awake (sleep
+ * `X-MintRemote-Poll: 1`, so a page left open doesn't keep the PC awake (sleep
  * after idle). Only requests a task starts before its first `await` count.
  */
 export function polled(): boolean {

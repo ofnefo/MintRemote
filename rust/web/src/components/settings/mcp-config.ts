@@ -1,5 +1,5 @@
 /**
- * Pure MCP client configuration builder for Rubylight MCP Computer Use.
+ * Pure MCP client configuration builder for MintRemote MCP Computer Use.
  * Never includes `--dev` flags, credentials, tokens, or host IP addresses.
  */
 export interface McpClientConfig {

@@ -117,7 +117,7 @@
     if (dangerCount > 0) {
       const ok = await confirm({
         title: 'Create a full-control token?',
-        message: `This token includes ${dangerCount} ${dangerCount === 1 ? 'permission' : 'permissions'} that can quit or restart Rubylight, change settings, or remove devices and games. Anyone holding the token can do those things without your password. Create it anyway?`,
+        message: `This token includes ${dangerCount} ${dangerCount === 1 ? 'permission' : 'permissions'} that can quit or restart MintRemote, change settings, or remove devices and games. Anyone holding the token can do those things without your password. Create it anyway?`,
         confirm: 'Create token anyway',
         danger: true,
       });
@@ -166,7 +166,7 @@
     </div>
   {:else if routes && routes.length === 0}
     <EmptyState icon="key" title="No API paths to grant">
-      <p>This host offers no API paths for tokens. Update Rubylight, then come back to create one.</p>
+      <p>This host offers no API paths for tokens. Update MintRemote, then come back to create one.</p>
     </EmptyState>
   {:else if routes}
     <div class="toolbar">

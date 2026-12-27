@@ -343,7 +343,7 @@ impl Input {
         let open = Open {
             kind,
             target: Some(target),
-            name: "Rubylight capture",
+            name: "MintRemote capture",
             rate: 48_000,
             positions,
             latency_frames: LATENCY_FRAMES,

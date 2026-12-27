@@ -145,7 +145,7 @@
       {draft}
       key="dd-configuration-option"
       label="Physical monitor action"
-      hint="How Rubylight adjusts the physical monitor when not using a virtual display."
+      hint="How MintRemote adjusts the physical monitor when not using a virtual display."
       options={ACTIVATION}
     />
     <ChoiceField

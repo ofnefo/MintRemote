@@ -553,7 +553,7 @@ mod tests {
         },
     };
 
-    const PARENT_EXE: &str = r"\Device\HarddiskVolume3\Program Files\Rubylight\rubylight.exe";
+    const PARENT_EXE: &str = r"\Device\HarddiskVolume3\Program Files\MintRemote\rubylight.exe";
     const USER_SID: &str = "S-1-5-21-1000-2000-3000-1001";
     const OTHER_SID: &str = "S-1-5-21-1000-2000-3000-1002";
 
@@ -732,7 +732,7 @@ mod tests {
         // A path differing only in case might be a different executable.
         let mut mixed_case = valid.clone();
         mixed_case.worker.executable =
-            r"\device\harddiskvolume3\Program Files\Rubylight\RUBYLIGHT.EXE".into();
+            r"\device\harddiskvolume3\Program Files\MintRemote\RUBYLIGHT.EXE".into();
         assert!(validate_peer_evidence(&mixed_case, mixed_case.worker.process.created).is_err());
 
         let mut entra = valid.clone();
@@ -770,15 +770,15 @@ mod tests {
         // Executable path mismatches and malformed paths.
         for bad_exe in [
             "",
-            r"C:\Program Files\Rubylight\rubylight.exe",
+            r"C:\Program Files\MintRemote\rubylight.exe",
             r"\Device\HarddiskVolume3",
             r"\Device\HarddiskVolume3\",
             r"\Device\HarddiskVolume3\\rubylight.exe",
             r"\Device\HarddiskVolume3\..\rubylight.exe",
             r"\Device\HarddiskVolume3\.\rubylight.exe",
             "\x5cDevice\x5cHarddiskVolume3\x5crubylight.exe\0",
-            r"\Device\HarddiskVolume3\Program Files\Rubylight\other.exe",
-            r"\Device\HarddiskVolume4\Program Files\Rubylight\rubylight.exe",
+            r"\Device\HarddiskVolume3\Program Files\MintRemote\other.exe",
+            r"\Device\HarddiskVolume4\Program Files\MintRemote\rubylight.exe",
         ] {
             let mut mismatch = valid.clone();
             mismatch.worker.executable = bad_exe.into();
@@ -845,7 +845,7 @@ mod tests {
                 fresh.parent_side.token.authentication_id += 1,
                 fresh.parent_side.token.elevated = true,
                 fresh.parent_side.executable =
-                    r"\Device\HarddiskVolume3\Program Files\Rubylight\RUBYLIGHT.EXE".into(),
+                    r"\Device\HarddiskVolume3\Program Files\MintRemote\RUBYLIGHT.EXE".into(),
                 fresh.worker.process.pid += 1,
                 fresh.worker.process.created += 1,
                 fresh.worker.token.account_sid = OTHER_SID.into(),
@@ -853,7 +853,7 @@ mod tests {
                 fresh.worker.token.elevated = true,
                 fresh.worker.token.primary = false,
                 fresh.worker.executable =
-                    r"\Device\HarddiskVolume3\Program Files\Rubylight\other.exe".into(),
+                    r"\Device\HarddiskVolume3\Program Files\MintRemote\other.exe".into(),
                 fresh.parent_logon.time += 1,
                 fresh.child_logon.time += 1,
             ]

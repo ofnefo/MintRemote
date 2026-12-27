@@ -1,7 +1,7 @@
 //! First-party UMDF2 VHF virtual keyboard, relative/absolute mouse, and Windows
 //! Precision Touchpad host client (`rubylight-vgamepad-proto` IOCTLs `0x820..=0x829`).
 //!
-//! When the Rubylight VHF driver is installed and advertises `VIRTUAL_KEYBOARD`,
+//! When the MintRemote VHF driver is installed and advertises `VIRTUAL_KEYBOARD`,
 //! `VIRTUAL_MOUSE`, and `VIRTUAL_TOUCHPAD` in `IOCTL_QUERY_INFO`, input flows
 //! directly through hardware-origin VHF HID children without requiring `usbip-win2`.
 //! When the driver is absent, disabled, or an older build without these bits, every
@@ -233,7 +233,7 @@ fn is_handle_lost(err: &windows::core::Error) -> bool {
         || err.code() == ERROR_NOT_READY.to_hresult()
 }
 
-/// Parent `Root\RubylightVirtualGamepad` pre-flight verdict before opening a VHF HID child.
+/// Parent `Root\MintRemoteVirtualGamepad` pre-flight verdict before opening a VHF HID child.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 enum ParentCheck {
     Proceed,
@@ -668,9 +668,9 @@ fn driver_lost() {
 }
 
 /// Closes any open keyboard, mouse, and Precision Touchpad handles to
-/// `Rubylight Virtual Gamepad` without issuing IOCTLs (#310). Called when the
+/// `MintRemote Virtual Gamepad` without issuing IOCTLs (#310). Called when the
 /// gamepad driver's UMDF host crashes or refuses its handle so no stale
-/// sibling handles hold `Root\RubylightVirtualGamepad` open while Windows PnP
+/// sibling handles hold `Root\MintRemoteVirtualGamepad` open while Windows PnP
 /// restarts the devnode. XInput's handles on the lost controllers go too.
 pub(crate) fn drop_dead_handles() {
     let mut dropped = 0u8;
@@ -846,7 +846,7 @@ impl VhfKeyboardSlot {
             ParentCheck::Proceed => {}
             ParentCheck::RestartRequired => {
                 tracing::warn!(
-                    "VHF virtual keyboard skipped because Root\\RubylightVirtualGamepad requires a Windows restart; using SendInput"
+                    "VHF virtual keyboard skipped because Root\\MintRemoteVirtualGamepad requires a Windows restart; using SendInput"
                 );
                 inner.failed_at = Some(Instant::now());
                 self.ready.store(false, Ordering::Release);
@@ -855,7 +855,7 @@ impl VhfKeyboardSlot {
             ParentCheck::RecoverableFailure(code) => {
                 tracing::warn!(
                     code,
-                    "VHF virtual keyboard skipped while Root\\RubylightVirtualGamepad recovers; using SendInput"
+                    "VHF virtual keyboard skipped while Root\\MintRemoteVirtualGamepad recovers; using SendInput"
                 );
                 inner.failed_at = Some(Instant::now());
                 self.ready.store(false, Ordering::Release);
@@ -1247,7 +1247,7 @@ impl VhfMouseSlot {
         match classify_parent_devnode(recovery::inspect()) {
             ParentCheck::Proceed => {}
             ParentCheck::RestartRequired => {
-                let msg = "VHF virtual mouse skipped because Root\\RubylightVirtualGamepad requires a Windows restart";
+                let msg = "VHF virtual mouse skipped because Root\\MintRemoteVirtualGamepad requires a Windows restart";
                 tracing::warn!("{msg}");
                 inner.failed_at = Some(Instant::now());
                 self.ready.store(false, Ordering::Release);
@@ -1255,7 +1255,7 @@ impl VhfMouseSlot {
             }
             ParentCheck::RecoverableFailure(code) => {
                 let msg = format!(
-                    "VHF virtual mouse skipped while Root\\RubylightVirtualGamepad recovers (Code {code})"
+                    "VHF virtual mouse skipped while Root\\MintRemoteVirtualGamepad recovers (Code {code})"
                 );
                 tracing::warn!("{msg}");
                 inner.failed_at = Some(Instant::now());
@@ -1756,7 +1756,7 @@ impl VhfTouchpadSlot {
             ParentCheck::Proceed => {}
             ParentCheck::RestartRequired => {
                 tracing::warn!(
-                    "VHF Precision Touchpad skipped because Root\\RubylightVirtualGamepad requires a Windows restart"
+                    "VHF Precision Touchpad skipped because Root\\MintRemoteVirtualGamepad requires a Windows restart"
                 );
                 inner.failed_at = Some(now);
                 self.ready.store(false, Ordering::Release);
@@ -1765,7 +1765,7 @@ impl VhfTouchpadSlot {
             ParentCheck::RecoverableFailure(code) => {
                 tracing::warn!(
                     code,
-                    "VHF Precision Touchpad skipped while Root\\RubylightVirtualGamepad recovers"
+                    "VHF Precision Touchpad skipped while Root\\MintRemoteVirtualGamepad recovers"
                 );
                 inner.failed_at = Some(now);
                 self.ready.store(false, Ordering::Release);

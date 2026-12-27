@@ -156,7 +156,7 @@ impl QuarantinedAdapters {
     pub(super) fn check(&self, adapter: [u8; 8]) -> Result<()> {
         anyhow::ensure!(
             !self.0.lock().unwrap().contains(&adapter),
-            "PyroWave is unavailable on this adapter after an unconfirmed GPU submission. Restart Rubylight to release the retained GPU resources, or use HEVC/AV1."
+            "PyroWave is unavailable on this adapter after an unconfirmed GPU submission. Restart MintRemote to release the retained GPU resources, or use HEVC/AV1."
         );
         Ok(())
     }

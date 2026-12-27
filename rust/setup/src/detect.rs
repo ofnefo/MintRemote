@@ -1,5 +1,5 @@
-//! What is installed: Rubylight itself, Vibepollo-family MSI packages
-//! (Vibepollo, Rubylight C++, Apollo, Sunshine) and legacy NSIS installs.
+//! What is installed: MintRemote itself, Vibepollo-family MSI packages
+//! (Vibepollo, MintRemote C++, Apollo, Sunshine) and legacy NSIS installs.
 use crate::{
     host_service,
     installed_by::{self, PackageManager},
@@ -21,7 +21,7 @@ pub const OLD_SERVICES: [&str; 5] = [
     "ApolloSvc",
 ];
 pub use host_service::our_service;
-/// The service this PC's Rubylight runs as.
+/// The service this PC's MintRemote runs as.
 pub fn service() -> &'static str {
     host_service::service_named(
         system::registry_string(HKEY_LOCAL_MACHINE, host_service::KEY, host_service::VALUE)
@@ -29,7 +29,7 @@ pub fn service() -> &'static str {
         service_program,
     )
 }
-/// Whether this PC's Rubylight keeps other hosts: it never stops or removes
+/// Whether this PC's MintRemote keeps other hosts: it never stops or removes
 /// them, nor the drivers they use.
 pub fn side_by_side() -> bool {
     let service = service();
@@ -41,7 +41,7 @@ pub fn side_by_side() -> bool {
 }
 /// What says an installation keeps other hosts: the record or its service
 /// ([`service`]), else, with both lost, the mark in the profile side by side
-/// made. A Rubylight running as the default service is a normal one, whatever
+/// made. A MintRemote running as the default service is a normal one, whatever
 /// profile an earlier uninstall left it.
 fn keeps_other_hosts(service: &str, service_is_ours: bool, marked: bool) -> bool {
     service == host_service::SIDE_BY_SIDE || (marked && !service_is_ours)
@@ -88,7 +88,7 @@ pub fn forget_installed_by() {
         KEY_WOW64_64KEY,
     );
 }
-/// The record goes; `HKLM\SOFTWARE\Rubylight` may hold the display driver's.
+/// The record goes; `HKLM\SOFTWARE\MintRemote` may hold the display driver's.
 pub fn forget_service() {
     system::delete_value(
         HKEY_LOCAL_MACHINE,
@@ -97,7 +97,7 @@ pub fn forget_service() {
         KEY_WOW64_64KEY,
     );
 }
-/// The previous hosts' services that exist and are not Rubylight's.
+/// The previous hosts' services that exist and are not MintRemote's.
 fn other_services(program: impl Fn(&str) -> Option<PathBuf>) -> Vec<&'static str> {
     OLD_SERVICES
         .iter()
@@ -105,7 +105,7 @@ fn other_services(program: impl Fn(&str) -> Option<PathBuf>) -> Vec<&'static str
         .filter(|name| program(name).is_some_and(|p| !our_service(&p)))
         .collect()
 }
-/// Where the previous hosts' services that are not Rubylight's run from.
+/// Where the previous hosts' services that are not MintRemote's run from.
 fn other_service_folders(
     program: impl Fn(&str) -> Option<PathBuf>,
 ) -> Vec<(&'static str, PathBuf)> {
@@ -134,7 +134,7 @@ impl Product {
 }
 #[derive(Default, Debug)]
 pub struct Found {
-    /// Rubylight's own entry.
+    /// MintRemote's own entry.
     pub butterpollo: Option<Product>,
     /// Installed with Windows Installer: removed with msiexec.
     pub packages: Vec<Product>,
@@ -144,12 +144,12 @@ pub struct Found {
     pub vibepollo_entries: Vec<Product>,
     /// The folder of a Rust host the service already runs, if any.
     pub service_install: Option<PathBuf>,
-    /// The link that keeps setup from updating the installed Rubylight in its
+    /// The link that keeps setup from updating the installed MintRemote in its
     /// folder, so that it moves (install::unrepairable).
     pub relocate: Option<String>,
-    /// The service Rubylight runs or would run as ([`service`]).
+    /// The service MintRemote runs or would run as ([`service`]).
     pub service: &'static str,
-    /// Previous hosts' services that are not Rubylight's.
+    /// Previous hosts' services that are not MintRemote's.
     pub other_services: Vec<&'static str>,
     /// Those services' folders, for a host known only by its service.
     pub other_service_folders: Vec<(&'static str, PathBuf)>,
@@ -162,7 +162,7 @@ pub struct Found {
     pub other_user_hosts: Vec<String>,
 }
 impl Found {
-    /// Whether a Rubylight is installed here that keeps other hosts.
+    /// Whether a MintRemote is installed here that keeps other hosts.
     pub fn installed_side_by_side(&self) -> bool {
         self.current().is_some()
             && keeps_other_hosts(
@@ -182,7 +182,7 @@ impl Found {
         }
         if requested && self.current().is_some() {
             anyhow::bail!(
-                "Rubylight is already installed on this PC as the {} service, so it cannot also install side by side. Uninstall Rubylight first, then run setup with --side-by-side. Side by side starts with new settings; the current ones are moved aside, not deleted. Nothing has been changed.",
+                "MintRemote is already installed on this PC as the {} service, so it cannot also install side by side. Uninstall MintRemote first, then run setup with --side-by-side. Side by side starts with new settings; the current ones are moved aside, not deleted. Nothing has been changed.",
                 host_service::DEFAULT
             );
         }
@@ -211,13 +211,13 @@ impl Found {
         }
         names
     }
-    /// The installed Rubylight's folder: its service's, else its Apps entry's.
+    /// The installed MintRemote's folder: its service's, else its Apps entry's.
     pub fn current(&self) -> Option<&Path> {
         self.service_install
             .as_deref()
             .or_else(|| self.butterpollo.as_ref()?.location.as_deref())
     }
-    /// Whether a Rubylight is installed, by its service or its Apps entry, which only an
+    /// Whether a MintRemote is installed, by its service or its Apps entry, which only an
     /// administrator can make: the settings folder is its own then, whoever may change it.
     pub fn installed(&self) -> bool {
         self.service_install.is_some() || self.butterpollo.is_some()
@@ -269,13 +269,13 @@ fn check_version(installed: &str, incoming: &str) -> anyhow::Result<()> {
     if release.split('.').count() < 3 || release.split('.').any(|part| part.parse::<u64>().is_err())
     {
         crate::log::line(format!(
-            "the installed Rubylight version {installed:?} is unreadable; not checking for a downgrade"
+            "the installed MintRemote version {installed:?} is unreadable; not checking for a downgrade"
         ));
         return Ok(());
     }
     if crate::version::newer(installed, incoming) {
         anyhow::bail!(
-            "Rubylight {installed} is newer than this installer ({incoming}), so nothing has been changed. To go back to {incoming}, first remove Rubylight in Windows Settings under Apps, without the factory reset: settings and paired devices stay. Then run this installer again."
+            "MintRemote {installed} is newer than this installer ({incoming}), so nothing has been changed. To go back to {incoming}, first remove MintRemote in Windows Settings under Apps, without the factory reset: settings and paired devices stay. Then run this installer again."
         );
     }
     Ok(())
@@ -440,7 +440,7 @@ fn found_elsewhere(found: &Found, key: &str, name: &str) -> bool {
             .any(same)
 }
 /// The name under which to note `product` as another user's host, if it is
-/// one setup would otherwise care about: Rubylight's own entry or a
+/// one setup would otherwise care about: MintRemote's own entry or a
 /// Vibepollo-family host, not already found for this user.
 fn other_user_host(found: &Found, product: &Product) -> Option<String> {
     let name = product.name.to_ascii_lowercase();
@@ -536,9 +536,9 @@ pub fn scan() -> Found {
 }
 /// Where a new installation goes.
 pub fn default_folder() -> PathBuf {
-    crate::system::program_files().join("Rubylight")
+    crate::system::program_files().join("MintRemote")
 }
-/// Where Rubylight is or will be installed.
+/// Where MintRemote is or will be installed.
 pub fn install_dir(found: &Found, requested: Option<PathBuf>) -> PathBuf {
     // The running service's folder first: setup updates it in place, unless
     // it has to move.
@@ -559,7 +559,7 @@ pub fn install_dir(found: &Found, requested: Option<PathBuf>) -> PathBuf {
         .unwrap_or_else(default_folder)
 }
 /// Whether setup may install somewhere else. As with Vibepollo, only a new
-/// installation can choose; an installed Rubylight is updated where it is,
+/// installation can choose; an installed MintRemote is updated where it is,
 /// so a failed update can be put back. One that cannot stay there moves.
 pub fn folder_choosable(found: &Found) -> bool {
     (found.service_install.is_none() && found.butterpollo.is_none()) || found.relocate.is_some()
@@ -569,15 +569,15 @@ fn same_folder(a: &Path, b: &Path) -> bool {
         .ok()
         .is_some_and(|a| b.canonicalize().ok() == Some(a))
 }
-/// Whether `folder` is Rubylight's by its name, today's or the one before rc.30.
+/// Whether `folder` is MintRemote's by its name, today's or the one before rc.30.
 pub(crate) fn named_for_rubylight(folder: &Path) -> bool {
     folder.file_name().is_some_and(|name| {
-        name.eq_ignore_ascii_case("Rubylight") || name.eq_ignore_ascii_case("Butterpollo")
+        name.eq_ignore_ascii_case("MintRemote") || name.eq_ignore_ascii_case("Butterpollo")
     })
 }
 /// The folder to install into when the user picked `picked`, in the window or
-/// with --install-dir: the folder itself when it is empty, holds Rubylight or
-/// is named for it, else a Rubylight folder in it, so that picking D:\ or
+/// with --install-dir: the folder itself when it is empty, holds MintRemote or
+/// is named for it, else a MintRemote folder in it, so that picking D:\ or
 /// D:\Games never fills or locks down that folder.
 pub fn chosen_folder(picked: &std::path::Path) -> PathBuf {
     let usable = named_for_rubylight(picked)
@@ -591,7 +591,7 @@ pub fn chosen_folder(picked: &std::path::Path) -> PathBuf {
     if usable {
         picked.to_path_buf()
     } else {
-        picked.join("Rubylight")
+        picked.join("MintRemote")
     }
 }
 /// Names for a sentence: "A", "A and B", "A, B and C".
@@ -620,21 +620,21 @@ pub fn host_choice(found: &Found) -> Option<HostChoice> {
     Some(HostChoice {
         heading: format!("Replace {hosts}?"),
         text: format!(
-            "Replace: setup uninstalls {hosts} and imports its settings, paired devices and apps into Rubylight, so your devices stay paired.\n\nKeep: Rubylight installs alongside it, with its own service, its own ports and new settings. {hosts} is not changed and keeps its drivers, and you pair your devices with Rubylight separately."
+            "Replace: setup uninstalls {hosts} and imports its settings, paired devices and apps into MintRemote, so your devices stay paired.\n\nKeep: MintRemote installs alongside it, with its own service, its own ports and new settings. {hosts} is not changed and keeps its drivers, and you pair your devices with MintRemote separately."
         ),
         replace: format!("Replace {hosts} (uninstalls it)"),
         keep: format!("Keep {hosts} and install alongside"),
     })
 }
-/// How an installed side-by-side Rubylight comes to replace `hosts`: setup does not convert it in
+/// How an installed side-by-side MintRemote comes to replace `hosts`: setup does not convert it in
 /// place, because importing another host's settings needs an empty profile.
 fn replace_instead(hosts: &str) -> String {
     format!(
-        "To replace {hosts} instead, cancel, uninstall Rubylight and delete its settings when asked, then run setup again and choose Replace."
+        "To replace {hosts} instead, cancel, uninstall MintRemote and delete its settings when asked, then run setup again and choose Replace."
     )
 }
 /// A short description for the confirmation dialog. `side_by_side`: this run
-/// keeps other hosts; `in_place`: it updates an installed Rubylight, which
+/// keeps other hosts; `in_place`: it updates an installed MintRemote, which
 /// never removes another host.
 pub fn summary(
     found: &Found,
@@ -644,19 +644,19 @@ pub fn summary(
 ) -> String {
     let mut lines = Vec::new();
     if let Some(ours) = &found.butterpollo {
-        lines.push(format!("Rubylight {} will be updated.", ours.version));
+        lines.push(format!("MintRemote {} will be updated.", ours.version));
     } else if found.service_install.is_some() {
-        lines.push("The Rubylight host already running as a service will be updated.".to_owned());
+        lines.push("The MintRemote host already running as a service will be updated.".to_owned());
     }
     if let (Some(current), Some(why)) = (found.current(), &found.relocate) {
         lines.push(if same_folder(current, install) {
             format!(
-                "Rubylight cannot stay in {}: {why}. Choose another folder.",
+                "MintRemote cannot stay in {}: {why}. Choose another folder.",
                 current.display()
             )
         } else {
             format!(
-                "Rubylight moves out of {}: {why}. Settings and paired devices are kept. Nothing uses {} afterwards, and you can delete it.",
+                "MintRemote moves out of {}: {why}. Settings and paired devices are kept. Nothing uses {} afterwards, and you can delete it.",
                 current.display(),
                 current.display()
             )
@@ -671,7 +671,7 @@ pub fn summary(
     let hosts = in_words(&found.other_hosts());
     if side_by_side {
         lines.push(format!(
-            "Rubylight runs side by side, with its own service ({}), its own ports and its own settings; nothing is imported.",
+            "MintRemote runs side by side, with its own service ({}), its own ports and its own settings; nothing is imported.",
             host_service::SIDE_BY_SIDE
         ));
         lines.push(if hosts.is_empty() {
@@ -717,8 +717,8 @@ pub fn summary(
     lines.push(system_changes(system::windows_build()));
     lines.join("\n")
 }
-/// What setup changes beyond the install folder, and what Rubylight sends.
-pub const SYSTEM_CHANGES: &str = "Setup installs the Rubylight service, a firewall rule for streaming, and virtual display and virtual gamepad drivers. It adds certificates to Windows so those drivers and the local web console are trusted; uninstalling removes them. Rubylight checks GitHub for updates once an hour; you can turn that off in Settings. Privacy: ramazankara.github.io/Rubylight/docs/privacy.html";
+/// What setup changes beyond the install folder, and what MintRemote sends.
+pub const SYSTEM_CHANGES: &str = "Setup installs the MintRemote service, a firewall rule for streaming, and virtual display and virtual gamepad drivers. It adds certificates to Windows so those drivers and the local web console are trusted; uninstalling removes them. MintRemote checks GitHub for updates once an hour; you can turn that off in Settings. Privacy: ramazankara.github.io/MintRemote/docs/privacy.html";
 /// [`SYSTEM_CHANGES`] for this Windows build. The virtual display driver is promised only
 /// where IddCx 1.10 ships (Windows 11 23H2, build 22631) — the same gate the driver install
 /// uses (`system::virtual_display_supported`, which records any skip as the host console's
@@ -729,7 +729,7 @@ pub fn system_changes(build: Option<u32>) -> String {
         return SYSTEM_CHANGES.to_owned();
     }
     format!(
-        "Setup installs the Rubylight service, a firewall rule for streaming, and the virtual gamepad driver. It adds certificates to Windows so those drivers and the local web console are trusted; uninstalling removes them. The virtual display driver needs Windows 11 23H2 or later (IddCx 1.10, build {}), and this PC is on build {}, so streams will use a physical display. Rubylight checks GitHub for updates once an hour; you can turn that off in Settings. Privacy: ramazankara.github.io/Rubylight/docs/privacy.html",
+        "Setup installs the MintRemote service, a firewall rule for streaming, and the virtual gamepad driver. It adds certificates to Windows so those drivers and the local web console are trusted; uninstalling removes them. The virtual display driver needs Windows 11 23H2 or later (IddCx 1.10, build {}), and this PC is on build {}, so streams will use a physical display. MintRemote checks GitHub for updates once an hour; you can turn that off in Settings. Privacy: ramazankara.github.io/MintRemote/docs/privacy.html",
         system::IDDCX_1_10_BUILD,
         build.unwrap_or_default()
     )

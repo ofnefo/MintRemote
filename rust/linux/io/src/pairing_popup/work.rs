@@ -20,7 +20,7 @@ fn panel(question: &str, body: &str) -> Result<Canvas> {
     let title = Type::new(Bold, 40.);
     ensure!(font::uncovered(question).is_none() && title.width(question) <= WIDTH);
     canvas.text(
-        "Rubylight Work",
+        "MintRemote Work",
         Type::new(Semibold, 25.),
         [52., 63.],
         MUTED,
@@ -101,7 +101,7 @@ impl Press {
 
 pub(super) fn confirm(question: &str, body: &str) -> Result<bool> {
     let canvas = panel(question, body)?;
-    let mut screen = Screen::open(c"Rubylight Work", SIZE)?;
+    let mut screen = Screen::open(c"MintRemote Work", SIZE)?;
     screen.draw(&canvas.rgba)?;
     let physical = Arc::new(Mutex::new(Some(Press::default())));
     let mut subscription = None;

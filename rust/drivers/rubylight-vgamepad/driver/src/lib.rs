@@ -4,7 +4,7 @@
 // Ported from Nonary/libvirtualgamepad driver/src/driver.cpp.
 // Adapted for Rubylight by RamazanKara (https://github.com/RamazanKara/Rubylight).
 
-//! Rubylight UMDF 2 VHF virtual gamepad driver entry and modules.
+//! MintRemote UMDF 2 VHF virtual gamepad driver entry and modules.
 
 #![deny(unsafe_op_in_unsafe_fn)]
 #![deny(clippy::all)]

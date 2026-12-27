@@ -104,7 +104,7 @@ impl Injector {
                 if asked && administrator::administrator_needed() {
                     advice = Some(administrator::MOUSE);
                 }
-                "neither the Rubylight VHF input driver nor usbip-win2 is available".to_owned()
+                "neither the MintRemote VHF input driver nor usbip-win2 is available".to_owned()
             }
             Availability::Failed(error) => format!("it could not be plugged in: {error}"),
         };
@@ -366,7 +366,7 @@ impl Injector {
                 }
                 Availability::NoDriver => (
                     "touchpad_no_driver",
-                    "neither the Rubylight VHF input driver nor usbip-win2 is available".to_owned(),
+                    "neither the MintRemote VHF input driver nor usbip-win2 is available".to_owned(),
                 ),
                 Availability::Failed(error) => (
                     "touchpad_failed",

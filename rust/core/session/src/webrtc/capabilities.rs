@@ -313,7 +313,7 @@ pub struct CodecFrameRates {
     pub frame_rates: Vec<u32>,
 }
 
-/// Rubylight's additions to protocol v2. Stock clients ignore this object.
+/// MintRemote's additions to protocol v2. Stock clients ignore this object.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Extensions {

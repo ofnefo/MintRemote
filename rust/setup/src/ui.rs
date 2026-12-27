@@ -208,7 +208,7 @@ pub fn ask(
         ..Default::default()
     };
     // Setup runs elevated already and none of its questions warns of a risk:
-    // show the DPI-matched Rubylight mark, not the UAC shield.
+    // show the DPI-matched MintRemote mark, not the UAC shield.
     icon.apply(&mut config);
     let mut button = 0;
     let mut checked = BOOL(0);
@@ -229,7 +229,7 @@ fn brand_instance() -> windows::Win32::Foundation::HINSTANCE {
         .unwrap_or_default()
 }
 
-/// The Rubylight mark, or Windows' information icon if the executable has none.
+/// The MintRemote mark, or Windows' information icon if the executable has none.
 fn brand_icon() -> PCWSTR {
     if brand_instance().is_invalid() {
         TD_INFORMATION_ICON
@@ -508,7 +508,7 @@ pub fn finished(
         cbSize: size_of::<TASKDIALOGCONFIG>() as u32,
         dwFlags: TDF_ALLOW_DIALOG_CANCELLATION | TDF_POSITION_RELATIVE_TO_WINDOW,
         pszWindowTitle: PCWSTR(title.as_ptr()),
-        // A failure keeps Windows' error icon; success shows the DPI-matched Rubylight mark.
+        // A failure keeps Windows' error icon; success shows the DPI-matched MintRemote mark.
         Anonymous1: TASKDIALOGCONFIG_0 {
             pszMainIcon: TD_ERROR_ICON,
         },
@@ -558,8 +558,8 @@ mod tests {
     fn progress_display_text_reserves_two_line_height_for_single_line_steps() {
         assert_eq!(progress_display_text("Preparing…"), "Preparing…\n ");
         assert_eq!(
-            progress_display_text("Installing Rubylight's virtual gamepad driver…"),
-            "Installing Rubylight's virtual gamepad driver…\n "
+            progress_display_text("Installing MintRemote's virtual gamepad driver…"),
+            "Installing MintRemote's virtual gamepad driver…\n "
         );
         assert_eq!(progress_display_text("Line 1\nLine 2"), "Line 1\nLine 2");
     }

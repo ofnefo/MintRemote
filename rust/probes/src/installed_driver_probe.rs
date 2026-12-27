@@ -330,13 +330,13 @@ fn listen(ready: &mpsc::Sender<windows::core::Result<()>>) {
             let class = WNDCLASSW {
                 lpfnWndProc: Some(window_proc),
                 hInstance: instance.into(),
-                lpszClassName: w!("RubylightInstalledDriverProbe"),
+                lpszClassName: w!("MintRemoteInstalledDriverProbe"),
                 ..Default::default()
             };
             RegisterClassW(&class);
             let hwnd = CreateWindowExW(
                 WINDOW_EX_STYLE::default(),
-                w!("RubylightInstalledDriverProbe"),
+                w!("MintRemoteInstalledDriverProbe"),
                 PCWSTR::null(),
                 WINDOW_STYLE::default(),
                 0,

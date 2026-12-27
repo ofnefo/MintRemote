@@ -4,7 +4,7 @@ use super::super::*;
 #[test]
 fn a_damaged_installation_is_repaired_by_the_full_installer() -> Result<()> {
     let temp = tempfile::tempdir()?;
-    let installed = temp.path().join("Butterpollo");
+    let installed = temp.path().join("MintRemote");
     std::fs::create_dir(&installed)?;
     let service = |folder: &Path| detect::Found {
         service_install: Some(folder.to_owned()),
@@ -33,7 +33,7 @@ fn a_damaged_installation_is_repaired_by_the_full_installer() -> Result<()> {
 #[test]
 fn an_installation_that_cannot_stay_moves_to_another_folder() -> Result<()> {
     let temp = tempfile::tempdir()?;
-    let installed = temp.path().join("Games/Rubylight");
+    let installed = temp.path().join("Games/MintRemote");
     std::fs::create_dir_all(&installed)?;
     std::fs::write(installed.join("manifest.json"), "[]")?;
     let found = detect::Found {
@@ -41,7 +41,7 @@ fn an_installation_that_cannot_stay_moves_to_another_folder() -> Result<()> {
         relocate: Some("Games is a link".into()),
         ..Default::default()
     };
-    let program_files = temp.path().join("Program Files/Rubylight");
+    let program_files = temp.path().join("Program Files/MintRemote");
     assert_eq!(
         target(&found, &program_files)?,
         Target::Move(installed.clone())
@@ -137,8 +137,8 @@ fn updates_repair_the_install_folder_whoever_owns_it_or_the_ones_above() -> Resu
     }
     let temp = tempfile::tempdir_in(system::program_data())?;
     system::restrict(temp.path(), true)?;
-    // D:\Rubylight, created by the user and locked down by 2.2.1, then
-    // D:\Games\Rubylight and C:\ with an account deleted since (#331).
+    // D:\MintRemote, created by the user and locked down by 2.2.1, then
+    // D:\Games\MintRemote and C:\ with an account deleted since (#331).
     let deleted = "S-1-5-21-1111111111-2222222222-3333333333-1001";
     let games = temp.path().join("Games");
     std::fs::create_dir(&games)?;
@@ -147,7 +147,7 @@ fn updates_repair_the_install_folder_whoever_owns_it_or_the_ones_above() -> Resu
     std::fs::create_dir(&old)?;
     system::set_permissions(&old, &format!("O:{deleted}D:(A;OICI;FA;;;WD)"))?;
     for above in [temp.path(), &games, &old] {
-        let install = above.join("Rubylight");
+        let install = above.join("MintRemote");
         std::fs::create_dir_all(install.join("assets"))?;
         let host = install.join("butterpollo-service.exe");
         std::fs::write(&host, b"service")?;
@@ -159,12 +159,12 @@ fn updates_repair_the_install_folder_whoever_owns_it_or_the_ones_above() -> Resu
         assert_eq!(std::fs::read(&host)?, b"service");
         assert!(!open_to_all(&install)? && !open_to_all(&host)?);
         // A new installation makes its folder there as well.
-        let new = above.join("New").join("Rubylight");
+        let new = above.join("New").join("MintRemote");
         assert!(unrepairable(&new).is_none());
         assert!(create_install(&new)?);
         system::trusted_tree(&new, &[])?;
     }
-    // The folders above aren't Rubylight's.
+    // The folders above aren't MintRemote's.
     assert!(open_to_all(&games)? && open_to_all(&old)?);
     Ok(())
 }
@@ -176,17 +176,17 @@ fn an_installation_behind_a_link_is_updated_only_if_an_administrator_made_it() -
     let temp = tempfile::tempdir_in(system::program_data())?;
     system::restrict(temp.path(), true)?;
     let drive = temp.path().join("drive");
-    let install = drive.join("Rubylight");
+    let install = drive.join("MintRemote");
     std::fs::create_dir_all(&install)?;
     std::fs::write(install.join("butterpollo-service.exe"), b"service")?;
     let link = temp.path().join("Program Files");
     system::junction(&link, &drive, "S-1-5-32-544")?;
-    assert!(unrepairable(&link.join("Rubylight")).is_none());
+    assert!(unrepairable(&link.join("MintRemote")).is_none());
     // From then on setup works where the files are.
-    assert_eq!(install_path(&link.join("Rubylight"))?, install);
+    assert_eq!(install_path(&link.join("MintRemote"))?, install);
     std::fs::remove_dir(&link)?;
     system::junction(&link, &drive, "S-1-5-32-545")?;
-    let error = prepare_install(&link.join("Rubylight")).unwrap_err();
+    let error = prepare_install(&link.join("MintRemote")).unwrap_err();
     let error = error.to_string();
     assert!(
         error.contains("was left as it is and keeps running"),
@@ -218,7 +218,7 @@ fn what_is_closed_to_administrators_in_the_install_folder_is_taken_back() -> Res
     }
     let temp = tempfile::tempdir_in(system::program_data())?;
     system::restrict(temp.path(), true)?;
-    let install = temp.path().join("Rubylight");
+    let install = temp.path().join("MintRemote");
     let page = install.join("assets").join("web").join("index.html");
     std::fs::create_dir_all(page.parent().unwrap())?;
     std::fs::write(&page, b"page")?;
@@ -252,7 +252,7 @@ fn what_is_closed_to_administrators_in_the_install_folder_is_taken_back() -> Res
     system::set_permissions(&page, &closed_to_all)?;
     let program_files = install_path(&detect::default_folder())?;
     let error = refuse_closed(&install).unwrap_err().to_string();
-    assert!(error.contains("Run the Rubylight installer"), "{error}");
+    assert!(error.contains("Run the MintRemote installer"), "{error}");
     assert!(help_for_closed(&program_files)?.starts_with("Restart the PC"));
     assert_eq!(way_out(&install)?, Some(program_files));
     Ok(())
@@ -328,9 +328,9 @@ fn a_folder_with_other_files_keeps_its_permissions() -> Result<()> {
         );
     }
     assert!(open_to_all(&games)? && open_to_all(&games.join("A game"))?);
-    // Without the other files, and under Rubylight's name with them, the
+    // Without the other files, and under MintRemote's name with them, the
     // whole folder is its own.
-    let named = temp.path().join("Rubylight");
+    let named = temp.path().join("MintRemote");
     std::fs::remove_dir(games.join("A game").join("mods"))?;
     std::fs::rename(&games, &named)?;
     prepare_install(&named)?;
@@ -401,7 +401,7 @@ fn a_previous_host_is_removed_only_after_its_profile_can_be_imported() -> Result
     }
     std::fs::remove_file(old.join("config/sunshine.conf"))?;
     assert_eq!(migration_source(&found, &profile, &install)?, None);
-    // Even then Rubylight is not installed where a host is removed.
+    // Even then MintRemote is not installed where a host is removed.
     assert!(migration_source(&found, &profile, &old.join("nested")).is_err());
     std::fs::write(profile.join("sunshine_state.json"), "existing pairings")?;
     assert_eq!(migration_source(&found, &profile, &install)?, None);
@@ -611,13 +611,13 @@ fn legacy_migrations_keep_complete_profiles_and_own_configured_files_and_covers(
 #[test]
 fn the_import_error_and_its_causes_are_shown() {
     let output = "2026-10-07T10:00:00Z  WARN butterpollo_session::migration: profile file not imported file=C:\\old\\dump.bin reason=\"it is larger than 64 MiB\"\n\
-Error: the settings imported from C:\\old would keep Rubylight from starting\n\
+Error: the settings imported from C:\\old would keep MintRemote from starting\n\
 \n\
-Caused by:\n    0: invalid JSON in C:\\ProgramData\\Butterpollo\\.butterpollo-import-1\\vibeshine_state.json\n    1: expected value at line 1 column 1\n";
+Caused by:\n    0: invalid JSON in C:\\ProgramData\\MintRemote\\.butterpollo-import-1\\vibeshine_state.json\n    1: expected value at line 1 column 1\n";
     assert_eq!(
         import_error(output).unwrap(),
-        "the settings imported from C:\\old would keep Rubylight from starting\n\n\
-Caused by:\n    0: invalid JSON in C:\\ProgramData\\Butterpollo\\.butterpollo-import-1\\vibeshine_state.json\n    1: expected value at line 1 column 1"
+        "the settings imported from C:\\old would keep MintRemote from starting\n\n\
+Caused by:\n    0: invalid JSON in C:\\ProgramData\\MintRemote\\.butterpollo-import-1\\vibeshine_state.json\n    1: expected value at line 1 column 1"
     );
     assert_eq!(
         import_error("Error: no sunshine.conf\n").unwrap(),
@@ -672,7 +672,7 @@ fn only_previously_running_services_restart_on_failure() -> Result<()> {
     drop(restart);
     Ok(())
 }
-/// Setup staged the package in ProgramData\Butterpollo\setup and ran the
+/// Setup staged the package in ProgramData\MintRemote\setup and ran the
 /// staged host from there elevated; Defender's cloud model quarantined
 /// the staged service. It stages in the installation folder now, which
 /// it secures first, and leaves nothing behind.
@@ -683,7 +683,7 @@ fn the_package_is_staged_in_the_installation_folder() -> Result<()> {
     }
     let temp = tempfile::tempdir_in(system::program_data())?;
     system::restrict(temp.path(), true)?;
-    let install = temp.path().join("Rubylight");
+    let install = temp.path().join("MintRemote");
     let created = create_install(&install)?;
     assert!(created);
     let staging = prepare_staging(&install, created)?;
@@ -691,7 +691,7 @@ fn the_package_is_staged_in_the_installation_folder() -> Result<()> {
     assert!(
         !staging
             .path()
-            .starts_with(system::program_data().join("Butterpollo"))
+            .starts_with(system::program_data().join("MintRemote"))
     );
     system::trusted_tree(&staging_root(&install), &[])?;
     std::fs::write(staging.path().join("butterpollo.exe"), b"staged")?;
@@ -713,7 +713,7 @@ fn an_interrupted_setups_staging_is_replaced_and_update_backups_kept() -> Result
     }
     let temp = tempfile::tempdir_in(system::program_data())?;
     system::restrict(temp.path(), true)?;
-    let install = temp.path().join("Rubylight");
+    let install = temp.path().join("MintRemote");
     create_install(&install)?;
     let root = staging_root(&install);
     std::fs::create_dir_all(root.join("package"))?;
@@ -735,7 +735,7 @@ fn a_link_in_the_staging_folder_is_refused_not_followed() -> Result<()> {
     }
     let temp = tempfile::tempdir_in(system::program_data())?;
     system::restrict(temp.path(), true)?;
-    let install = temp.path().join("Rubylight");
+    let install = temp.path().join("MintRemote");
     create_install(&install)?;
     let outside = temp.path().join("outside");
     std::fs::create_dir_all(outside.join("package"))?;
@@ -764,8 +764,8 @@ fn a_link_in_the_staging_folder_is_refused_not_followed() -> Result<()> {
 #[test]
 fn the_earlier_staging_folder_in_program_data_is_removed() -> Result<()> {
     let temp = tempfile::tempdir()?;
-    let setup = temp.path().join("Butterpollo").join("setup");
-    let profile = temp.path().join("Butterpollo").join("config");
+    let setup = temp.path().join("MintRemote").join("setup");
+    let profile = temp.path().join("MintRemote").join("config");
     std::fs::create_dir_all(setup.join("drivers"))?;
     std::fs::create_dir_all(&profile)?;
     std::fs::write(setup.join("butterpollo-service.exe"), b"staged")?;
@@ -789,12 +789,12 @@ fn the_earlier_staging_folder_in_program_data_is_removed() -> Result<()> {
 }
 #[test]
 fn a_package_managers_uninstall_takes_the_drivers_but_never_the_settings() {
-    let by_hand = quiet_uninstall("C:\\Program Files\\Rubylight\\uninstall.exe", false);
+    let by_hand = quiet_uninstall("C:\\Program Files\\MintRemote\\uninstall.exe", false);
     assert_eq!(
         by_hand,
-        "\"C:\\Program Files\\Rubylight\\uninstall.exe\" --uninstall --quiet"
+        "\"C:\\Program Files\\MintRemote\\uninstall.exe\" --uninstall --quiet"
     );
-    let packaged = quiet_uninstall("C:\\Rubylight\\uninstall.exe", true);
+    let packaged = quiet_uninstall("C:\\MintRemote\\uninstall.exe", true);
     assert!(packaged.ends_with(" --uninstall --quiet --remove-drivers"));
     assert!(!packaged.contains("--factory-reset"));
 }

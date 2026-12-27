@@ -97,7 +97,7 @@ fn explicit_capture_choices_survive_virtual_display_and_framegen_policy() {
         // Retired Vibepollo spelling resolves to plain WGC.
         ("wgcc", "wgc"),
         (" WGCC ", "wgc"),
-        // Rubylight's own display driver pushes the frames.
+        // MintRemote's own display driver pushes the frames.
         ("idd-push", "idd-push"),
         (" IDD-Push ", "idd-push"),
     ] {
@@ -228,7 +228,7 @@ fn inherited_framegen_keeps_explicit_capture_and_sync_contract() {
         "capture=ddx\nrtss_frame_limit_type=back_edge_sync\nrtss_allow_virtual_display_override=1",
     )
     .unwrap();
-    // Explicit global `rtss_frame_limit_type` takes precedence over virtual-display auto-selection (Rubylight#144).
+    // Explicit global `rtss_frame_limit_type` takes precedence over virtual-display auto-selection (MintRemote#144).
     let p = Policy::resolve(&c, Rate(59940), true, "game-provided", false).unwrap();
     assert_eq!(p.display_rate, default_refresh(59_940));
     assert_eq!(p.sync_limiter, 2);
@@ -246,7 +246,7 @@ fn inherited_framegen_keeps_explicit_capture_and_sync_contract() {
 
 #[test]
 fn explicit_global_rtss_sync_mode_overrides_virtual_display_auto() {
-    // Explicit Front edge sync stays Front edge sync even on an NVIDIA virtual display (Rubylight#144).
+    // Explicit Front edge sync stays Front edge sync even on an NVIDIA virtual display (MintRemote#144).
     let fes = Config::parse("rtss_frame_limit_type=front edge sync").unwrap();
     let p = Policy::resolve(&fes, Rate(60_000), true, "none", false).unwrap();
     assert!(!p.automatic_sync);

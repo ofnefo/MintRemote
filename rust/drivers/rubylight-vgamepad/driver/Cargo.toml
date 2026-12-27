@@ -1,4 +1,4 @@
-# rubylight-vgamepad: UMDF 2 VHF virtual gamepad driver for Rubylight.
+# rubylight-vgamepad: UMDF 2 VHF virtual gamepad driver for MintRemote.
 #
 # Derived from Nonary/libvirtualgamepad by Chase Payne (MIT).
 [package]

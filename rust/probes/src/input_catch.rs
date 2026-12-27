@@ -228,7 +228,7 @@ fn beat() {
     unsafe { SendInput(&[key, mouse(1), mouse(-1)], size_of::<INPUT>() as i32) };
 }
 
-const TEXT: PCWSTR = w!("Rubylight test is running. Hold Esc for 2 seconds to stop.");
+const TEXT: PCWSTR = w!("MintRemote test is running. Hold Esc for 2 seconds to stop.");
 
 unsafe extern "system" fn window_proc(
     window: HWND,
@@ -303,7 +303,7 @@ fn monitor() -> Result<RECT> {
 
 fn open_window() -> Result<HWND> {
     let area = monitor()?;
-    let class = w!("RubylightInputCatch");
+    let class = w!("MintRemoteInputCatch");
     // SAFETY: registers and creates our own window; class name and text are static.
     unsafe {
         let module = HINSTANCE::from(GetModuleHandleW(None)?);

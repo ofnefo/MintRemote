@@ -99,7 +99,7 @@ fn show(
             Some(SERVICE),
             "Notify",
             &(
-                "Rubylight",
+                "MintRemote",
                 replaces,
                 "rubylight",
                 title,
@@ -198,11 +198,11 @@ pub(super) fn confirm_then(action: Action, sender: &mpsc::Sender<Action>) {
             (text, "Quit app")
         }
         Action::Restart => (
-            "Restart Rubylight? Running streams will end.".to_owned(),
+            "Restart MintRemote? Running streams will end.".to_owned(),
             "Restart",
         ),
         Action::Quit => (
-            "Quit Rubylight? Running streams will end.".to_owned(),
+            "Quit MintRemote? Running streams will end.".to_owned(),
             "Quit",
         ),
         _ => {
@@ -218,7 +218,7 @@ pub(super) fn confirm_then(action: Action, sender: &mpsc::Sender<Action>) {
             let shown = notification_bus().and_then(|bus| {
                 listen(&bus);
                 let actions = ["confirm", button, "cancel", "Cancel"];
-                show(&bus, 0, "Rubylight", &text, &actions, 2)
+                show(&bus, 0, "MintRemote", &text, &actions, 2)
             });
             match shown {
                 Ok(id) => QUESTIONS.lock().unwrap().push((id, action, sender)),

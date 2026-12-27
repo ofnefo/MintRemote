@@ -3,7 +3,7 @@
 //! RTX HDR (NVIDIA TrueHDR) turns an SDR game into HDR for a device that asks
 //! for HDR. RTX Video enhancement runs NVIDIA's video super resolution at the
 //! capture's own size, cleaning up and sharpening SDR and HDR pictures before
-//! encoding. Both need Rubylight's NVIDIA component, an NVIDIA GPU and a
+//! encoding. Both need MintRemote's NVIDIA component, an NVIDIA GPU and a
 //! driver whose runtime reports the feature; this module only decides.
 //!
 //! The per-app enhancement design (an app setting, the stream's own choice
@@ -397,7 +397,7 @@ pub fn unavailable(
             // The stream's own display follows RTX HDR, also during the stream (#208). One it may
             // not change stays in HDR: another stream shares it, or Windows display settings are
             // left alone.
-            reasons.push("RTX HDR is on, but the streamed display is in HDR, and RTX HDR converts only an SDR picture. Rubylight could not switch this display to SDR, for example because another stream shares it. To use RTX HDR, turn off HDR for that display in Windows. If this game has its own HDR, you can ignore this.".into());
+            reasons.push("RTX HDR is on, but the streamed display is in HDR, and RTX HDR converts only an SDR picture. MintRemote could not switch this display to SDR, for example because another stream shares it. To use RTX HDR, turn off HDR for that display in Windows. If this game has its own HDR, you can ignore this.".into());
         }
     }
     if rtx_video_enabled(config) {

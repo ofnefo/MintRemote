@@ -51,7 +51,7 @@ class ReleaseVersions(unittest.TestCase):
                 self.assertIn(f'/blob/{tag}/rust/../docs/api.md', body)
                 self.assertIn(f'/blob/{tag}/rust/RELEASE_NOTES.md', body)
                 # The SignPath Foundation asks for the policy on every download page.
-                self.assertIn('[Code signing policy](https://ramazankara.github.io/Rubylight/docs/code-signing-policy.html)', body)
+                self.assertIn('[Code signing policy](https://ramazankara.github.io/MintRemote/docs/code-signing-policy.html)', body)
 
     def test_a_stable_version_thanks_people_and_does_not_name_our_test_hardware(self):
         cargo, notes, out = self.root / 'Cargo.toml', self.root / 'rust/RELEASE_NOTES.md', self.root / 'body.md'
@@ -923,7 +923,7 @@ class Signing(unittest.TestCase):
         self.assertLess(login.index('\nif ($FillOnly) { Block-Network }\n'), login.index('msiexec.exe'))
         self.assertIn("throw '-FillOnly takes made-up values only: run it without the account'", login)
         nightjar = (ROOT / 'client/.github/workflows/release.yml').read_text(encoding='utf-8')
-        # The same from Nightjar's side: its own logins wait in line, none pushes another out, and Rubylight's stops them.
+        # The same from Nightjar's side: its own logins wait in line, none pushes another out, and MintRemote's stops them.
         signing = re.search(r'(?ms)^  sign-windows:\n(.*?)(?=^  \S)', nightjar)[1]
         self.assertIn('    concurrency:\n      group: simplysign-login\n      cancel-in-progress: false\n      queue: max\n', signing)
         self.assertRegex(signing, r"signing-check\.yml/runs(?s:.*)if \(\$LASTEXITCODE\) \{ throw(?s:.*)if \(\$busy\) \{ throw .*\n      - name: Log in to SimplySign\n")
@@ -992,7 +992,7 @@ class Signing(unittest.TestCase):
                 self.assertEqual(parameter.get('required'), 'true')
                 for element in root.iter():
                     if element.tag in (f'{NS}pe-file', f'{NS}pe-file-set'):
-                        self.assertEqual(element.get('product-name'), 'Rubylight')
+                        self.assertEqual(element.get('product-name'), 'MintRemote')
                         # The service alone carries its own version (rust/service).
                         includes = [include.get('path') for include in element.iter(f'{NS}include')]
                         service = includes == ['butterpollo-service.exe']
@@ -1217,15 +1217,15 @@ class Signing(unittest.TestCase):
         # be another host's there. The scripts read setup's record, whose
         # names live in one place; the service itself names nobody.
         names = (ROOT / 'rust/core/session/src/host_service.rs').read_text(encoding='utf-8')
-        self.assertIn(r'KEY: &str = "SOFTWARE\\Rubylight"', names)
+        self.assertIn(r'KEY: &str = "SOFTWARE\\MintRemote"', names)
         self.assertIn('VALUE: &str = "ServiceName"', names)
         self.assertIn('DEFAULT: &str = "ApolloService"', names)
-        self.assertIn('SIDE_BY_SIDE: &str = "RubylightService"', names)
+        self.assertIn('SIDE_BY_SIDE: &str = "MintRemoteService"', names)
         for script in ('rust/service.ps1', 'rust/release/elevated.ps1',
                        'rust/release/check-installed.ps1', 'rust/tests/collect_environment.ps1'):
             text = (ROOT / script).read_text(encoding='utf-8')
-            self.assertIn(r"'HKLM:\SOFTWARE\Rubylight' -Name ServiceName", text, script)
-            self.assertIn("-ne 'RubylightService')", text, script)
+            self.assertIn(r"'HKLM:\SOFTWARE\MintRemote' -Name ServiceName", text, script)
+            self.assertIn("-ne 'MintRemoteService')", text, script)
             # The default only as the fallback, assigned once.
             self.assertEqual(text.count('ApolloService'), 1, script)
         # The one that manages the service must not refuse over a lost record.
@@ -1246,7 +1246,7 @@ class Signing(unittest.TestCase):
         self.assertIn(r"$distribution 'drivers\rubylight-display'", build)
         self.assertIn("'install-local.ps1'", build)
         self.assertIn(r"'sunshine\nefconc.exe'", build)
-        # Rubylight's own driver replaced libvirtualdisplay, which is no
+        # MintRemote's own driver replaced libvirtualdisplay, which is no
         # longer packaged; setup removes it from earlier installations
         # itself, without a script.
         self.assertNotIn(r"'drivers\display'", build)
@@ -1475,7 +1475,7 @@ class DisplayDriverPolicy(unittest.TestCase):
     def test_smart_app_control_on_refuses_and_says_what_to_do(self):
         text = self.results['sac_on']
         self.assertTrue(text.startswith('Smart App Control is on'), text)
-        self.assertIn('signed Rubylight release', text)
+        self.assertIn('signed MintRemote release', text)
         self.assertIn('physical display', text)
 
     def test_smart_app_control_evaluating_does_not_refuse(self):
@@ -1505,7 +1505,7 @@ class GamepadDriverPolicy(unittest.TestCase):
     def test_smart_app_control_on_refuses_and_says_what_to_do(self):
         text = self.results['sac_on']
         self.assertTrue(text.startswith('Smart App Control is on'), text)
-        self.assertIn('signed Rubylight release', text)
+        self.assertIn('signed MintRemote release', text)
         self.assertIn('controller input', text)
 
     def test_smart_app_control_evaluating_does_not_refuse(self):
@@ -1529,7 +1529,7 @@ class OfflineDriver(unittest.TestCase):
             installer = (ROOT / 'rust/drivers' / driver / 'install-local.ps1').read_text(encoding='utf-8')
             [offline] = re.findall(r"if \(\$status -eq 'UnknownError'\) \{ throw '([^']+)' \}", installer)
             self.assertIn('connect it to the internet', offline)
-            self.assertIn('run the Rubylight installer again', offline)
+            self.assertIn('run the MintRemote installer again', offline)
             # Before the general refusal, which would hide it, and before anything changes.
             self.assertLess(installer.index(offline), installer.index('has a signature Windows rejects'))
             self.assertLess(installer.index(offline), installer.index('$refusal = if'))

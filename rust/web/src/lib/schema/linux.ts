@@ -91,7 +91,7 @@ function adapt(setting: Setting): Setting {
     case 'virtual_display_mode':
       return {
         ...setting, defaultText: 'One per device when available',
-        details: 'Virtual displays need a compatible compositor or the Rubylight display driver.',
+        details: 'Virtual displays need a compatible compositor or the MintRemote display driver.',
         control: options(setting, (items) => items.map((item) => item.value === '' ? { ...item, label: 'Automatic' } : item)),
       };
     case 'virtual_display_refresh':
@@ -99,7 +99,7 @@ function adapt(setting: Setting): Setting {
     case 'frame_limiter_enable':
       return {
         ...setting, description: 'Limit Vulkan games to the stream rate. Also works with Vulkan games running through Proton.',
-        details: 'Install the Rubylight Vulkan layer before starting the game.',
+        details: 'Install the MintRemote Vulkan layer before starting the game.',
         control: options(setting, (items) => items.map((item) => item.value === 'off' ? { ...item, label: 'Off' } : item)),
       };
     case 'hdr_picture':
@@ -122,7 +122,7 @@ function adapt(setting: Setting): Setting {
         description: 'Linux cannot isolate an MCP display. Keep this on to block control, or turn it off to allow requests on your signed-in desktop.',
       };
     case 'system_tray':
-      return { ...setting, description: 'Show Rubylight in the system tray.' };
+      return { ...setting, description: 'Show MintRemote in the system tray.' };
     case 'lock_on_last_disconnect':
       return { ...setting, description: 'Lock the PC ten seconds after the last device disconnects.', details: undefined };
     case 'privacy_curtain_mode':
@@ -133,7 +133,7 @@ function adapt(setting: Setting): Setting {
     case 'privacy_curtain_image':
       return { ...setting, control: { kind: 'text', mono: true, browse: 'file' } };
     case 'file_transfer_dir':
-      return { ...setting, description: 'Folder for uploads and downloads. Leave blank to use Downloads/Rubylight.', control: { kind: 'text', mono: true, browse: 'directory' } };
+      return { ...setting, description: 'Folder for uploads and downloads. Leave blank to use Downloads/MintRemote.', control: { kind: 'text', mono: true, browse: 'directory' } };
     case 'audio_sink':
       return { ...setting, description: 'Playback device to capture when PC audio stays on or virtual speakers are off.' };
     case 'virtual_sink':
@@ -145,7 +145,7 @@ function adapt(setting: Setting): Setting {
     case 'keep_sink_default':
       return { ...setting, description: 'Switch back to virtual speakers if another app changes the default playback device.' };
     case 'stream_mic':
-      return { ...setting, details: 'Select Rubylight’s virtual microphone in apps that use a fixed input.' };
+      return { ...setting, details: 'Select MintRemote’s virtual microphone in apps that use a fixed input.' };
     case 'usb_forwarding':
       return { ...setting, description: 'Let permitted devices attach USB peripherals during a stream. Requires access to the Linux USB/IP controller.', details: undefined };
     case 'gamepad':
@@ -165,7 +165,7 @@ function adapt(setting: Setting): Setting {
     case 'library_rom_profiles':
       return { ...setting, description: 'Scan ROM folders and add matching games to your library.' };
     case 'library_local_folders':
-      return { ...setting, description: 'Folders containing one game per subfolder. Rubylight also finds games in Lutris, Bottles and the desktop menu.', control: { kind: 'list' } };
+      return { ...setting, description: 'Folders containing one game per subfolder. MintRemote also finds games in Lutris, Bottles and the desktop menu.', control: { kind: 'list' } };
     case 'library_epic_enabled':
     case 'library_gog_enabled':
       return { ...setting, description: 'Sync games installed through Heroic Games Launcher.', details: undefined };

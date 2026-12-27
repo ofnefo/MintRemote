@@ -12,7 +12,7 @@
   import WindowsSessionPanel from '../components/maintenance/WindowsSessionPanel.svelte';
 </script>
 
-<!-- Troubleshoot (/troubleshoot, under Advanced): putting Rubylight and the PC right again. Each topic is
+<!-- Troubleshoot (/troubleshoot, under Advanced): putting MintRemote and the PC right again. Each topic is
      one line of a surface (Topic.svelte) that opens up when it has more to say. Help has the log analysis
      and the support bundle; updates, wake, sleep and sign-in are in Settings, with the Vulkan HDR layer
      and RTSS. -->

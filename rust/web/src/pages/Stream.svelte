@@ -44,9 +44,9 @@
   type Phase = 'checking' | 'off' | 'idle' | 'connecting' | 'ready' | 'starting' | 'streaming' | 'failed';
 
   let phase = $state<Phase>('checking');
-  /** Turning the WebRTC server on: saving it, then while Rubylight restarts to start it. */
+  /** Turning the WebRTC server on: saving it, then while MintRemote restarts to start it. */
   let turning = $state<'saving' | 'restarting' | null>(null);
-  /** Rubylight did not answer within 90 seconds of the restart. */
+  /** MintRemote did not answer within 90 seconds of the restart. */
   let late = $state(false);
   let error = $state('');
   let refused = $state(false);
@@ -515,11 +515,11 @@
       <EmptyState icon="play" title="Streaming in this tab is off">
         <p role="status">
           {#if turning === 'restarting'}
-            Rubylight is restarting to start it.
+            MintRemote is restarting to start it.
           {:else if late}
-            Rubylight has not come back after 90 seconds. Reload this page when the PC answers.
+            MintRemote has not come back after 90 seconds. Reload this page when the PC answers.
           {:else}
-            Turning it on restarts Rubylight.
+            Turning it on restarts MintRemote.
           {/if}
         </p>
         <Button variant="primary" icon="play" busy={turning !== null} onclick={turnOn}>Turn on</Button>
@@ -538,7 +538,7 @@
             <ul>
             <li>This tab is not signed in, or the console is open at an address missing from <a href="/settings/advanced?setting=csrf_allowed_origins" use:link>Trusted web origins</a>.</li>
             <li>This device is not on the local network or Tailscale.</li>
-            <li><a href="/settings/network?setting=webrtc_server" use:link>WebRTC server</a> is off in Settings, or was turned on without restarting Rubylight.</li>
+            <li><a href="/settings/network?setting=webrtc_server" use:link>WebRTC server</a> is off in Settings, or was turned on without restarting MintRemote.</li>
             <li>Your console device, “Console ({'<'}your user{'>'})”, is disabled on <a href="/devices" use:link>Devices</a>.</li>
             </ul>
           </details>

@@ -21,7 +21,7 @@ use anyhow::{Result, anyhow, bail};
 use std::ffi::c_void;
 
 /// The driver profile this host creates.
-pub const PROFILE_NAME: &str = "Rubylight";
+pub const PROFILE_NAME: &str = "MintRemote";
 /// The executable the profile applies to.
 pub const APPLICATION: &str = "butterpollo.exe";
 /// `PREFERRED_PSTATE_ID`, "Power management mode".
@@ -724,7 +724,7 @@ mod tests {
     #[test]
     fn names_are_terminated_and_truncated() {
         let name = unicode(PROFILE_NAME);
-        assert_eq!(String::from_utf16(&name[..9]).unwrap(), "Rubylight");
+        assert_eq!(String::from_utf16(&name[..9]).unwrap(), "MintRemote");
         assert_eq!(name[9], 0);
         let long = unicode(&"x".repeat(5000));
         assert_eq!(long[UNICODE_MAX - 1], 0);

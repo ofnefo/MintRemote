@@ -195,7 +195,7 @@ pub(super) fn stale_layer(value: &str, exists: impl Fn(&Path) -> bool) -> bool {
         .is_some_and(|name| name.eq_ignore_ascii_case(LAYER_MANIFEST))
         && !exists(&path)
 }
-/// The folder Rubylight installed into before its rename. Once nothing runs
+/// The folder MintRemote installed into before its rename. Once nothing runs
 /// from it, what can remain is empty folders (files deleted at a restart
 /// leave theirs behind); they go, anything else in it stays.
 pub(crate) fn remove_earlier_folder(install: &Path) {
@@ -300,7 +300,7 @@ pub(super) fn remove_package_with(
     }
     folders
 }
-/// Folders earlier versions shipped that are Rubylight's alone, with whatever
+/// Folders earlier versions shipped that are MintRemote's alone, with whatever
 /// an update left in them: the Intel VPL (libvpl) licenses of 2.6.x.
 pub(super) const LEGACY_FOLDERS: [&str; 1] = ["licenses\\libvpl"];
 /// What `remove_package` leaves of the install folder besides the user's own
@@ -386,7 +386,7 @@ pub(crate) fn remove_half_replaced(
 /// the previous version a transaction keeps for its rollback, and the
 /// updater's downloads. No manifest lists it.
 pub(super) const STAGING: &str = ".staging";
-/// Delete the staging folder with everything in it: it is Rubylight's alone.
+/// Delete the staging folder with everything in it: it is MintRemote's alone.
 /// A link there is removed itself, never followed; a file of that name stays.
 /// What can't go now (a file in use) is handed to `later`, as the package's
 /// files are, and every failure is logged.

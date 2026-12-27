@@ -42,7 +42,7 @@ test('every entry page explains itself without JavaScript, and the play page has
     assert.match(readRoot(page), /<noscript>/, page);
   }
   assert.match(readRoot('play/index.html'), /rel="icon"/);
-  assert.match(read('App.svelte'), /Loading Rubylight…/);
+  assert.match(read('App.svelte'), /Loading MintRemote…/);
 });
 
 test('the path browser drops stale entries on error, offers Retry, and is a labelled disclosure', () => {

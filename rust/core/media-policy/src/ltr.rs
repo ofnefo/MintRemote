@@ -3,7 +3,7 @@
 //! [`AckedRefs`] and the acknowledged-slot preference in [`References::invalidate`] adapt
 //! Punktfunk's loss-triggered acked-reference model (`PUNKTFUNK_ACKED_REFS`,
 //! <https://github.com/punktfunk/punktfunk>, Copyright (c) 2026 unom - Enrico Bühler, used under
-//! the MIT license); modified for Rubylight in 2026.
+//! the MIT license); modified for MintRemote in 2026.
 use std::collections::VecDeque;
 use std::time::{Duration, Instant};
 
@@ -170,7 +170,7 @@ const MAX_MARK_EVERY: u64 = 32;
 ///
 /// Some hardware decoders (e.g., LG webOS NDL DirectMedia) wrap or store
 /// `PicOrderCntVal` in signed 16 bits (`32,767`), freezing playback at `2^15`
-/// frames after the last IDR (`Rubylight#213`). Rolling over at `30,000` frames
+/// frames after the last IDR (`MintRemote#213`). Rolling over at `30,000` frames
 /// (~8.3 min at 60 fps, ~4.2 min at 120 fps) resets POC to 0 with ample margin
 /// and negligible bitrate overhead, whether or not long-term references are
 /// active.

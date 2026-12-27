@@ -1,4 +1,4 @@
-//! Windows service management helpers for Rubylight setup.
+//! Windows service management helpers for MintRemote setup.
 use super::{registry_string, wide};
 use crate::{host_service, log::line};
 use anyhow::{Context, Result, bail, ensure};

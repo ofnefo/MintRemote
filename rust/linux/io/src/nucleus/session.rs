@@ -49,9 +49,9 @@ pub struct Start<'a> {
     pub user_copy: Option<&'a Path>,
     pub handler: &'a Handler,
     /// The game's .exe as Nucleus starts it: the user's added game's, or the
-    /// one Rubylight's handler is for.
+    /// one MintRemote's handler is for.
     pub exe_path: &'a str,
-    /// The Steam app the game was found from, for Rubylight's own handler
+    /// The Steam app the game was found from, for MintRemote's own handler
     /// .
     pub steam_app: Option<u32>,
     /// The game as the stream names it.

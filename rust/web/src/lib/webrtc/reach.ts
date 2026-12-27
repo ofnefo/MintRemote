@@ -37,7 +37,7 @@ export function consoleFailure(why: Failure, offered: Offered | null): string {
       }
       return `This browser did not try to reach the PC at ${where}. A browser setting or extension that limits WebRTC, or a VPN, usually causes this: turn it off for this page and try again.`;
     case 'no-answer':
-      return `The PC did not answer at ${where}, which carries the picture and sound. Allow Rubylight or that port through the firewall on the PC, and check that no VPN on this device blocks it.`;
+      return `The PC did not answer at ${where}, which carries the picture and sound. Allow MintRemote or that port through the firewall on the PC, and check that no VPN on this device blocks it.`;
     case 'no-handshake':
       return 'This browser reached the PC, but the encrypted connection to it failed. Try again. If it keeps failing, antivirus or a firewall that inspects traffic may be in the way.';
     case 'lost':

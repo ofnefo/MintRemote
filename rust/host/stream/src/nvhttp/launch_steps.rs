@@ -32,7 +32,7 @@ pub fn validate_launch_request(
         return ControlFlow::Break(xml(
             503,
             &[],
-            Some("Rubylight is installing an update. Reconnect shortly.".into()),
+            Some("MintRemote is installing an update. Reconnect shortly.".into()),
         ));
     }
     match control {
@@ -220,7 +220,7 @@ pub fn resolve_launch_app(
             .boolean("enable_input_only_mode", false)
     {
         bail!(
-            "Remote Input is off on this PC. Turn on Remote Input app entry in the Rubylight console, under Settings."
+            "Remote Input is off on this PC. Turn on Remote Input app entry in the MintRemote console, under Settings."
         );
     }
     if mic_only {
@@ -535,7 +535,7 @@ pub(super) fn replace_launch_app(
     }
     Ok(())
 }
-/// Launch parameter of Rubylight clients: `1` when this request is the user's
+/// Launch parameter of MintRemote clients: `1` when this request is the user's
 /// answer to the host's prompt, `0` otherwise.
 const CONFIRM_REPLACE: &str = "rlConfirmReplace";
 /// Whether `launch` may close the running game. A client that sends

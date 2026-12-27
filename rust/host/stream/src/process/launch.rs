@@ -455,7 +455,7 @@ pub(super) fn launch_with_environment(
     // Without this the device was left on the desktop, and nothing said why.
     if !fullscreen && playnite_id.is_some() && !config.boolean("playnite_enabled", true) {
         anyhow::bail!(
-            "{}: Playnite integration is turned off on this PC, and only Playnite can start this game. Turn it on in the Rubylight console, under Settings, Games.",
+            "{}: Playnite integration is turned off on this PC, and only Playnite can start this game. Turn it on in the MintRemote console, under Settings, Games.",
             app.name
         );
     }

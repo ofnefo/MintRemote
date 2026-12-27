@@ -14,7 +14,7 @@ fn refused(text: &str) -> MessageBox {
 }
 
 /// #59: a game that refuses ProtoInput's hooks gets Nucleus' box, and
-/// Nucleus ends it once the box is answered. Rubylight's own handler's
+/// Nucleus ends it once the box is answered. MintRemote's own handler's
 /// session ends saying so, and the game's next handler injects them the
 /// next way: as Nucleus starts it (refused before its process runs),
 /// then from one of its threads, then none. A hub handler's game is
@@ -23,11 +23,11 @@ fn refused(text: &str) -> MessageBox {
 fn a_game_that_refuses_the_hooks_ends_the_session_and_gets_the_next_way() {
     let [runtime, startup] = generic::INJECT_FAILED;
     let exe = r"D:\Games\Black Flag\ACBlackFlag.exe";
-    let another = "start the stream again, and Rubylight has the co-op helper hook it another way";
-    let none = "start the stream again, and Rubylight starts it without them";
+    let another = "start the stream again, and MintRemote has the co-op helper hook it another way";
+    let none = "start the stream again, and MintRemote starts it without them";
     let host = tempfile::tempdir().unwrap();
     // The way it was started, the box Nucleus shows, whether the game's
-    // process runs by then, and what Rubylight does next.
+    // process runs by then, and what MintRemote does next.
     let ladder = [
         (Inject::Runtime, runtime, true, Inject::Startup, another),
         (Inject::Startup, startup, false, Inject::Stealth, another),
@@ -201,7 +201,7 @@ fn a_refused_hooks_box_from_before_the_start_is_not_this_games() {
 /// #59: Black Flag Resynced shows its own box, "Disable Mandatory ASLR",
 /// and waits there with its window up. When Windows forces Mandatory ASLR
 /// on it, any way of hooking it shows the box: the session ends saying how
-/// the player can exempt it, and Rubylight's own handler keeps its way, as
+/// the player can exempt it, and MintRemote's own handler keeps its way, as
 /// it does when the policy can't be read. A game Windows doesn't force it
 /// on refused the way, and gets the next, down to none. A hub handler's
 /// game ends with the reason too, and nothing is kept for it.
@@ -225,14 +225,14 @@ fn a_game_waiting_on_its_mandatory_aslr_box_ends_and_keeps_its_way_unless_it_ref
     );
     let unread = |program: &str| {
         format!(
-            "{waits}; Rubylight could not read whether Windows forces randomization for images (Mandatory ASLR) on it: access denied. If it does, you can {}",
+            "{waits}; MintRemote could not read whether Windows forces randomization for images (Mandatory ASLR) on it: access denied. If it does, you can {}",
             exempt(program)
         )
     };
-    let refused = "Game refused the co-op helper's input hooks (it showed \"Disable Mandatory ASLR\"), and it waits there for an answer: start the stream again, and Rubylight";
+    let refused = "Game refused the co-op helper's input hooks (it showed \"Disable Mandatory ASLR\"), and it waits there for an answer: start the stream again, and MintRemote";
     let host = tempfile::tempdir().unwrap();
     files::refuse_inject(host.path(), exe).unwrap();
-    // The way it was started, whether it is Rubylight's own handler's game,
+    // The way it was started, whether it is MintRemote's own handler's game,
     // whether Windows forces Mandatory ASLR on it (None: can't be read),
     // whether its process's path is known, why it ends and the way kept.
     let ladder = [
@@ -380,7 +380,7 @@ fn a_mandatory_aslr_box_windows_shows_reads_the_games_policy() {
 /// #59: the stream of a game started without the hooks it refused every
 /// way tells its player that the PC's keyboard, mouse and pads reach it
 /// too; one still hooked another way is not told. A hub handler's game,
-/// whose handler Rubylight doesn't write, is not told.
+/// whose handler MintRemote doesn't write, is not told.
 #[test]
 fn a_game_started_without_the_hooks_it_refused_is_told() {
     let host = tempfile::tempdir().unwrap();
@@ -413,7 +413,7 @@ fn a_game_started_without_the_hooks_it_refused_is_told() {
     assert_eq!(
         unhooked(&start(&own)).unwrap().as_deref(),
         Some(
-            "Black Flag refused every way the co-op helper injects its input hooks, so it runs without them: a keyboard, mouse or pad on the PC reaches it too, and it takes the controller only while its window is in front on the PC, where Rubylight puts it as it opens unless someone uses the PC. If the game pauses when it is not in front, the picture stops too"
+            "Black Flag refused every way the co-op helper injects its input hooks, so it runs without them: a keyboard, mouse or pad on the PC reaches it too, and it takes the controller only while its window is in front on the PC, where MintRemote puts it as it opens unless someone uses the PC. If the game pauses when it is not in front, the picture stops too"
         )
     );
     assert_eq!(unhooked(&start(&hub)).unwrap(), None);

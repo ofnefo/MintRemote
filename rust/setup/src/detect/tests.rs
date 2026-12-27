@@ -23,12 +23,12 @@ fn an_apollo_service_with_another_program_is_never_rubylights() {
         r"C:\Vibepollo\tools\sunshinesvc.exe"
     )));
     assert!(our_service(Path::new(
-        r"C:\Program Files\Rubylight\Butterpollo-Service.EXE"
+        r"C:\Program Files\MintRemote\Butterpollo-Service.EXE"
     )));
     assert_eq!(other_services(theirs), ["ApolloService"]);
     let ours = |name: &str| {
         (name == "ApolloService")
-            .then(|| PathBuf::from(r"C:\Program Files\Rubylight\butterpollo-service.exe"))
+            .then(|| PathBuf::from(r"C:\Program Files\MintRemote\butterpollo-service.exe"))
     };
     assert!(other_services(ours).is_empty());
     // Service names reach only what setup's scan and the uninstaller
@@ -48,8 +48,8 @@ fn an_apollo_service_with_another_program_is_never_rubylights() {
 #[test]
 fn the_profiles_mark_keeps_an_installation_side_by_side() {
     let entry = || {
-        let mut ours = product("Rubylight", "Butterpollo");
-        ours.location = Some(PathBuf::from(r"C:\Program Files\Rubylight"));
+        let mut ours = product("MintRemote", "Butterpollo");
+        ours.location = Some(PathBuf::from(r"C:\Program Files\MintRemote"));
         ours
     };
     let lost = Found {
@@ -68,11 +68,11 @@ fn the_profiles_mark_keeps_an_installation_side_by_side() {
     };
     assert!(!unmarked.side_by_side(false).unwrap());
     assert!(unmarked.side_by_side(true).is_err());
-    // Rubylight running as the default service stays what it is, over a
+    // MintRemote running as the default service stays what it is, over a
     // profile an earlier side-by-side installation left.
     let normal = Found {
         service: host_service::DEFAULT,
-        service_install: Some(PathBuf::from(r"C:\Program Files\Rubylight")),
+        service_install: Some(PathBuf::from(r"C:\Program Files\MintRemote")),
         butterpollo: Some(entry()),
         side_by_side_profile: true,
         ..Default::default()
@@ -100,7 +100,7 @@ fn the_steps_that_keep_shared_drivers_read_the_mark_too() {
 fn a_host_known_only_by_its_service_has_a_folder() {
     let services = |name: &str| match name {
         "ApolloService" => program(r"C:\Other\tools\sunshinesvc.exe"),
-        "SunshineService" => program(r"C:\Rubylight\butterpollo-service.exe"),
+        "SunshineService" => program(r"C:\MintRemote\butterpollo-service.exe"),
         _ => None,
     };
     assert_eq!(
@@ -112,7 +112,7 @@ fn a_host_known_only_by_its_service_has_a_folder() {
 /// what it is, whatever a later run asks.
 #[test]
 fn the_mode_follows_the_installation_then_the_request() {
-    let rubylight = Some(PathBuf::from(r"C:\Program Files\Rubylight"));
+    let rubylight = Some(PathBuf::from(r"C:\Program Files\MintRemote"));
     let none = Found::default();
     assert!(!none.side_by_side(false).unwrap());
     // Without another host too, the flag gives the same layout.
@@ -125,7 +125,7 @@ fn the_mode_follows_the_installation_then_the_request() {
     assert!(!normal.side_by_side(false).unwrap());
     let refused = format!("{:#}", normal.side_by_side(true).unwrap_err());
     assert!(refused.contains("Nothing has been changed"), "{refused}");
-    assert!(refused.contains("Uninstall Rubylight first"), "{refused}");
+    assert!(refused.contains("Uninstall MintRemote first"), "{refused}");
     let side = Found {
         service: host_service::SIDE_BY_SIDE,
         service_install: rubylight,
@@ -134,7 +134,7 @@ fn the_mode_follows_the_installation_then_the_request() {
     assert!(side.installed_side_by_side());
     assert!(side.side_by_side(false).unwrap());
     assert!(side.side_by_side(true).unwrap());
-    // A record left by a failed setup, with no Rubylight: nothing to keep.
+    // A record left by a failed setup, with no MintRemote: nothing to keep.
     let stale = Found {
         service: host_service::SIDE_BY_SIDE,
         ..Default::default()
@@ -188,13 +188,13 @@ fn side_by_side_promises_no_change_and_no_replacement() {
     let keeping = summary(&found, &folder, true, false);
     assert!(!keeping.contains("replaced"), "{keeping}");
     assert!(keeping.contains("Sunshine and its drivers are not changed"));
-    assert!(keeping.contains("RubylightService"), "{keeping}");
+    assert!(keeping.contains("MintRemoteService"), "{keeping}");
     assert!(keeping.contains("nothing is imported"), "{keeping}");
     // The tail is the system-changes text for this Windows build (the driver
     // sentence differs below build 22631, e.g. on CI runners).
     let tail = system_changes(system::windows_build());
     assert!(keeping.ends_with(&tail), "{keeping}");
-    // An update of an installed Rubylight removes no host, and says so.
+    // An update of an installed MintRemote removes no host, and says so.
     let updating = summary(&found, &folder, false, true);
     assert!(!updating.contains("replaced"), "{updating}");
     assert!(updating.contains("does not change Sunshine"), "{updating}");
@@ -220,7 +220,7 @@ fn a_side_by_side_update_says_on_its_one_page_how_to_replace_the_other_host() {
         updating.contains("To replace the host behind"),
         "{updating}"
     );
-    assert!(updating.contains("uninstall Rubylight"), "{updating}");
+    assert!(updating.contains("uninstall MintRemote"), "{updating}");
     // Alone on this PC there is nothing to replace.
     found.other_services.clear();
     let alone = summary(&found, &folder, true, true);
@@ -246,16 +246,16 @@ fn a_picked_folder_is_used_only_when_empty_or_already_rubylight() {
     let games = root.path().join("games");
     std::fs::create_dir(&games).unwrap();
     std::fs::write(games.join("game.exe"), b"").unwrap();
-    assert_eq!(chosen_folder(&games), games.join("Rubylight"));
+    assert_eq!(chosen_folder(&games), games.join("MintRemote"));
     let ours = root.path().join("ours");
     std::fs::create_dir(&ours).unwrap();
     std::fs::write(ours.join("manifest.json"), b"[]").unwrap();
     assert_eq!(chosen_folder(&ours), ours);
     let drive = std::path::Path::new("C:\\");
-    assert_eq!(chosen_folder(drive), drive.join("Rubylight"));
-    // By its name it is Rubylight's, whatever else is in it: asked twice, the
+    assert_eq!(chosen_folder(drive), drive.join("MintRemote"));
+    // By its name it is MintRemote's, whatever else is in it: asked twice, the
     // answer stays the same.
-    let named = games.join("Rubylight");
+    let named = games.join("MintRemote");
     std::fs::create_dir(&named).unwrap();
     std::fs::write(named.join("notes.txt"), b"").unwrap();
     assert_eq!(chosen_folder(&named), named);
@@ -279,10 +279,10 @@ fn an_apps_entry_alone_also_says_the_settings_are_rubylights() {
     // must not be set aside then.
     let mut found = Found::default();
     assert!(!found.installed());
-    found.butterpollo = Some(product("Rubylight", "Butterpollo"));
+    found.butterpollo = Some(product("MintRemote", "Butterpollo"));
     assert!(found.installed());
     let service_only = Found {
-        service_install: Some("C:\\Rubylight".into()),
+        service_install: Some("C:\\MintRemote".into()),
         ..Default::default()
     };
     assert!(service_only.installed());
@@ -290,7 +290,7 @@ fn an_apps_entry_alone_also_says_the_settings_are_rubylights() {
 #[test]
 fn an_installation_that_cannot_stay_offers_program_files_instead() {
     let root = tempfile::tempdir().unwrap();
-    let installed = root.path().join("Games").join("Rubylight");
+    let installed = root.path().join("Games").join("MintRemote");
     std::fs::create_dir_all(&installed).unwrap();
     let mut found = Found {
         service_install: Some(installed.clone()),
@@ -298,14 +298,14 @@ fn an_installation_that_cannot_stay_offers_program_files_instead() {
     };
     assert_eq!(install_dir(&found, None), installed);
     assert!(!folder_choosable(&found));
-    assert!(!summary(&found, &installed, false, false).contains("Rubylight moves out of"));
+    assert!(!summary(&found, &installed, false, false).contains("MintRemote moves out of"));
     found.relocate = Some("Games is a link".into());
     assert_eq!(install_dir(&found, None), default_folder());
     assert!(folder_choosable(&found));
     let text = summary(&found, &default_folder(), false, false);
     assert!(
         text.contains(&format!(
-            "Rubylight moves out of {}: Games is a link. Settings",
+            "MintRemote moves out of {}: Games is a link. Settings",
             installed.display()
         )),
         "{text}"
@@ -323,7 +323,7 @@ fn an_installation_that_cannot_stay_offers_program_files_instead() {
     let entry = Found {
         butterpollo: Some(Product {
             key: "Butterpollo".into(),
-            name: "Rubylight".into(),
+            name: "MintRemote".into(),
             version: "2.1.0".into(),
             location: Some(installed.clone()),
             uninstall: None,
@@ -357,7 +357,7 @@ fn upgrades_and_reinstalls_are_allowed_but_downgrades_are_not() {
     ] {
         // The way back is to remove the newer one first, and keeps the settings.
         let refusal = check_version(installed, incoming).unwrap_err().to_string();
-        assert!(refusal.contains(&format!("go back to {incoming}, first remove Rubylight")));
+        assert!(refusal.contains(&format!("go back to {incoming}, first remove MintRemote")));
         assert!(refusal.contains("settings and paired devices stay"));
     }
 }
@@ -370,7 +370,7 @@ fn every_earlier_version_updates_to_8_1_and_none_goes_over_it() {
         for old in earlier {
             assert!(check_version(old, new).is_ok(), "{old} to {new}");
             let refusal = check_version(new, old).unwrap_err().to_string();
-            assert!(refusal.contains(&format!("go back to {old}, first remove Rubylight")));
+            assert!(refusal.contains(&format!("go back to {old}, first remove MintRemote")));
         }
         assert!(check_version(new, new).is_ok());
     }

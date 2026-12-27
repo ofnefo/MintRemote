@@ -1,4 +1,4 @@
-//! The signed-in user's own copy of Nucleus Co-op, which Rubylight's own
+//! The signed-in user's own copy of Nucleus Co-op, which MintRemote's own
 //! one-player handler runs with the user's standard rights.
 //!
 //! It is never a folder an elevated Nucleus runs from, and never shares one
@@ -6,7 +6,7 @@
 //! `C:\Users` (Nucleus warns against running from there) and removed with
 //! the host's data. It is copied from the host's Nucleus folder (the pinned
 //! release's folder the user chose, which only SYSTEM and Administrators
-//! may change, or an earlier Rubylight's install), program files only, and
+//! may change, or an earlier MintRemote's install), program files only, and
 //! `<key>` changes with them.
 //! SYSTEM makes `nucleus-user` (only SYSTEM and Administrators may open
 //! it), `<SID>` (its user may list it, nothing more) and `<key>` (its user
@@ -57,7 +57,7 @@ const ROOT: &str = "O:BAD:P(A;OICI;FA;;;SY)(A;OICI;FA;;;BA)";
 /// The file a whole copy holds: the listing of the program it was copied
 /// from ([`Listing::text`]), written last. Its name is the host's, so it is
 /// no part of the listing itself.
-const MARKER: &str = "Rubylight-copy.txt";
+const MARKER: &str = "MintRemote-copy.txt";
 
 const REPARSE_POINT: u32 = 0x400;
 const DIRECTORY: u32 = 0x10;
@@ -86,7 +86,7 @@ pub fn user() -> Result<OwnedHandle> {
     match crate::user_folder::user_token() {
         Ok(Some(token)) => Ok(token),
         Ok(None) => bail!(
-            "The co-op helper's copy for the signed-in user needs the host to run as the Rubylight Windows service"
+            "The co-op helper's copy for the signed-in user needs the host to run as the MintRemote Windows service"
         ),
         Err(error) => Err(anyhow::anyhow!("{error}"))
             .context("finding the signed-in user, whose own co-op helper copy runs"),
@@ -121,7 +121,7 @@ impl Steps {
 /// The user `sid`'s own copy of the host's Nucleus folder `source` (read as
 /// the host: only SYSTEM and Administrators may change it), made again when
 /// it is missing or differs from `source`'s program files by name, size or
-/// time, or holds a file Rubylight changes that the user can't ([`stuck`]),
+/// time, or holds a file MintRemote changes that the user can't ([`stuck`]),
 /// with every other copy and leftover in their folder removed.
 /// `token` is theirs.
 pub fn ensure(data: &Path, source: &Path, sid: &str, token: &OwnedHandle) -> Result<PathBuf> {
@@ -199,17 +199,17 @@ fn ensure_with(
     Ok(copy)
 }
 
-/// Why the user can't change what in their copy at `copy` Rubylight
+/// Why the user can't change what in their copy at `copy` MintRemote
 /// changes or removes as them before Nucleus Co-op starts: the copy and its
 /// `handlers`, `game profiles` and `content` folders, which it lists and
 /// adds to, and the handlers, the profiles of its own handlers' games, the
 /// game list and the settings, each with the file it is written through.
 /// A read-only, hidden or system attribute on one of those files, which
-/// Rubylight's writes and removals refuse, is cleared: the user may. Done
+/// MintRemote's writes and removals refuse, is cleared: the user may. Done
 /// as the user, never through a link. None when they can change them all.
 fn stuck(copy: &Path) -> Option<String> {
     let list = files::list(copy);
-    // The folders Rubylight adds to, then the files it changes.
+    // The folders MintRemote adds to, then the files it changes.
     let mut folders = vec![
         copy.to_path_buf(),
         copy.join("handlers"),
@@ -413,11 +413,11 @@ fn seed_settings(copy: &Path) -> Result<()> {
     Ok(())
 }
 
-/// Write Rubylight's handler for `setup` into the host's Nucleus at
+/// Write MintRemote's handler for `setup` into the host's Nucleus at
 /// `folder` with its game in that one's list ([`files::write_own`]), then
 /// give the user's copy at `copy` the host's handlers and add the game to
 /// the copy's own list ([`files::list`], the one its Nucleus reads), as the
-/// user of `token`. A copy's list Rubylight could not add to refuses the
+/// user of `token`. A copy's list MintRemote could not add to refuses the
 /// launch before anything is written. The host's sweep removes the
 /// handler with its game ([`files::remove_own`], then [`remove_game`]),
 /// and the next mirror the copy's handler.
@@ -435,7 +435,7 @@ pub fn write_own(
     Ok(handler)
 }
 
-/// Remove the game `guid` of a handler of Rubylight's the host's sweep
+/// Remove the game `guid` of a handler of MintRemote's the host's sweep
 /// removed from the list of the user's copy at `copy`, as the user of
 /// `token`.
 pub fn remove_game(copy: &Path, guid: &str, token: Option<&OwnedHandle>) -> Result<()> {
@@ -443,13 +443,13 @@ pub fn remove_game(copy: &Path, guid: &str, token: Option<&OwnedHandle>) -> Resu
 }
 
 /// Make the handlers of the user's copy at `copy` the host's hub handlers
-/// at `folder` and Rubylight's own handler `own` for the game launched:
+/// at `folder` and MintRemote's own handler `own` for the game launched:
 /// Nucleus drops from its list every game whose handler it doesn't have,
 /// and a hub handler added in the host's Nucleus works in the copy too.
-/// Rubylight's handlers for other games (another account's among them, with
+/// MintRemote's handlers for other games (another account's among them, with
 /// their games' paths) stay out. The host's are read as the host from its
 /// own folder and written as the user of `token`; a handler only the copy
-/// had goes (Rubylight's own once the host's sweep removed it, or another
+/// had goes (MintRemote's own once the host's sweep removed it, or another
 /// game was launched), so the copy runs only handlers the host's has.
 /// Returns how many there are.
 fn mirror_handlers(
