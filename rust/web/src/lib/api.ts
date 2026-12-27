@@ -607,7 +607,7 @@ export const api = {
     /** Hands the keyboard and mouse to guest `id`, or back to the device playing with null. */
     keyboardMouse: (id: number | null) => post<SessionGuestsStatus>('/api/session-guests/keyboard-mouse', { id }),
     invites: () => get<GuestInvites>('/api/session-guests/invites'),
-    /** A link that pairs one friend's Nightjar over the internet, for `seconds` (300 to 604800). */
+    /** A link that pairs one friend's MintRemote over the internet, for `seconds` (300 to 604800). */
     invite: (permission: GuestPermission, seconds: number) =>
       post<InviteCreated>('/api/session-guests/invites', { permission, seconds }),
     /** Takes back a link nobody used yet. */

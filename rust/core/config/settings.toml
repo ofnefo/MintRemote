@@ -858,7 +858,7 @@ category = "general"
 group = "Stream tips"
 label = "Stream tips"
 description = "When a device keeps losing frames, Home lowers its bitrate on Auto and offers Undo. With a fixed bitrate, you choose whether to apply the tip."
-details = "Measurements stay on this PC. Turning tips off clears their history. Nightjar manages its own tips. A lower bitrate can reduce stutter and soften fine detail."
+details = "Measurements stay on this PC. Turning tips off clears their history. MintRemote manages its own tips. A lower bitrate can reduce stutter and soften fine detail."
 control = { kind = "toggle" }
 rust_accessor = { kind = "bool", method = "stream_tips", doc = "Stream tips on the console's start page (`stream_tips`, on unless turned off)." }
 
@@ -1120,10 +1120,10 @@ restart = true
 category = "network"
 group = "Discovery and internet"
 label = "Play over the internet"
-description = "Let paired Nightjar devices connect from outside your home network without manual port forwarding. MintRemote uses public servers to find the way to this PC."
-details = "After the restart, open Nightjar once at home on each device; it learns the way there. Only paired Nightjar devices can decrypt the published connection info after pairing on your home network. Connection order: LAN, IPv6, router port map, then direct hole punch. Symmetric NAT on both sides still requires port forwarding. The STUN and DHT servers it contacts are listed under Privacy in MintRemote's documentation."
+description = "Let paired MintRemote devices connect from outside your home network without manual port forwarding. MintRemote uses public servers to find the way to this PC."
+details = "After the restart, open MintRemote once at home on each device; it learns the way there. Only paired MintRemote devices can decrypt the published connection info after pairing on your home network. Connection order: LAN, IPv6, router port map, then direct hole punch. Symmetric NAT on both sides still requires port forwarding. The STUN and DHT servers it contacts are listed under Privacy in MintRemote's documentation."
 control = { kind = "toggle" }
-doc_summary = "Let paired Nightjar devices connect over the internet without port forwarding using STUN and a public DHT. Requires a restart. [Play over the internet](#play-over-the-internet)"
+doc_summary = "Let paired MintRemote devices connect over the internet without port forwarding using STUN and a public DHT. Requires a restart. [Play over the internet](#play-over-the-internet)"
 
 [[setting]]
 key = "internet_play_stun_servers"
@@ -1149,13 +1149,13 @@ default = false
 category = "network"
 group = "Discovery and internet"
 label = "Remote wake relay"
-description = "Allow an always-on Nightjar device on your home network to wake this PC remotely without port forwarding."
-details = "Uses a paired Nightjar device on your LAN with Host control permission to send Wake-on-LAN after verifying signed requests (rate-limited to once per 10 seconds). Unpaired devices lose access within 5 minutes."
+description = "Allow an always-on MintRemote device on your home network to wake this PC remotely without port forwarding."
+details = "Uses a paired MintRemote device on your LAN with Host control permission to send Wake-on-LAN after verifying signed requests (rate-limited to once per 10 seconds). Unpaired devices lose access within 5 minutes."
 inactive_hint = "Enable Play over the internet to use this setting."
 control = { kind = "toggle" }
 visible_when = { on = "internet_play", default = false }
 rust_accessor = { kind = "bool", method = "away_wake_relay", doc = "Away wake relay (`away_wake_relay`): an always-on paired device on this PC's network wakes it for a device that is away." }
-doc_summary = "Allow an always-on paired Nightjar device on your LAN to wake this PC over the internet. Requires Play over the internet. [Away wake relay](#away-wake-relay)"
+doc_summary = "Allow an always-on paired MintRemote device on your LAN to wake this PC over the internet. Requires Play over the internet. [Away wake relay](#away-wake-relay)"
 
 [[setting]]
 key = "webrtc_server"
@@ -2061,7 +2061,7 @@ category = "input"
 group = "Controllers"
 label = "Use DualSense for touchpads"
 description = "When Virtual controller type is Automatic, emulate a DualSense if the controller has a touchpad. Turn off for games that only support Xbox controllers."
-details = "Nintendo controllers stay Switch Pro, and Nightjar's on-screen Steam Controller layout keeps its own mapping. Motion sensors still select DualSense if Use DualSense for motion is on."
+details = "Nintendo controllers stay Switch Pro, and MintRemote's on-screen Steam Controller layout keeps its own mapping. Motion sensors still select DualSense if Use DualSense for motion is on."
 inactive_hint = "Enable Controller input to use this setting. Paired devices also need Controllers permission."
 control = { kind = "toggle" }
 visible_when = { ref = "controllerOn" }
@@ -2110,7 +2110,7 @@ category = "input"
 group = "Controllers"
 label = "Guide button trigger"
 description = "Controller button or chord held to press Guide/Home (default: back). Join multiple buttons with +, such as lb+rb+y."
-details = "Used when Hold Back for Guide is 0 ms or higher. Accepts any single button or chord: back/select, start, lb/l1, rb/r1, l3, r3, a, b, x, y, up/down/left/right, paddle1 to paddle4 (r4/l4/r5/l5), touchpad, or misc. Client-reserved shortcuts (such as Nightjar's default Start+Select+LB+RB quit combo or Start+Select Control Center combo) only reach the host if reassigned on the client first. Leave blank for Back/Select."
+details = "Used when Hold Back for Guide is 0 ms or higher. Accepts any single button or chord: back/select, start, lb/l1, rb/r1, l3, r3, a, b, x, y, up/down/left/right, paddle1 to paddle4 (r4/l4/r5/l5), touchpad, or misc. Client-reserved shortcuts (such as MintRemote's default Start+Select+LB+RB quit combo or Start+Select Control Center combo) only reach the host if reassigned on the client first. Leave blank for Back/Select."
 inactive_hint = "Enable Controller input and set Hold Back for Guide to 0 ms or higher to use this setting."
 control = { kind = "text", placeholder = "back (e.g. lb+rb+y or r4)", mono = true }
 visible_when = { all = [{ ref = "controllerOn" }, { gt = "back_button_timeout", default = -1, value = -1 }] }
@@ -2666,7 +2666,7 @@ category = "hdr"
 group = "HDR"
 label = "HDR dynamic metadata"
 description = "Embed per-scene HDR10+ brightness metadata so compatible HDR displays tone-map more accurately. Turn off if brightness flickers."
-details = "Unsupported displays ignore it. Sent in HEVC and AV1 streams; HEVC streams also carry HDR Vivid (CUVA 005.1) metadata. Moonlight drops them from HEVC before the decoder; Nightjar keeps them. Packed 4:4:4 streams carry HDR10+ for devices that ask for it."
+details = "Unsupported displays ignore it. Sent in HEVC and AV1 streams; HEVC streams also carry HDR Vivid (CUVA 005.1) metadata. Moonlight drops them from HEVC before the decoder; MintRemote keeps them. Packed 4:4:4 streams carry HDR10+ for devices that ask for it."
 control = { kind = "toggle" }
 rust_accessor = { kind = "bool", method = "hdr_dynamic_metadata", doc = "HDR10+ and HDR Vivid dynamic metadata in HDR streams (`hdr_dynamic_metadata`, on by default)." }
 
@@ -2786,7 +2786,7 @@ category = "video"
 group = "Bitrate and network"
 label = "Error correction (FEC)"
 description = "Extra recovery data sent to repair lost network packets. Higher values handle packet loss better but reduce video quality at the same bitrate."
-details = "Percentage of each frame's video packets sent as recovery data instead of picture. While nothing is chosen here, a device on the same wired network starts at 10%, and pictures that repair a loss keep 20%. Applies to every codec, PyroWave included. The host-wide limit is 80%: above it the encoder's share of the bitrate would leave too little picture, so saves above 80% are refused. Clients like Nightjar can request up to 50% for one stream. PyroWave's critical-layer share below is separate: it counts parity against the critical layer only, so it may exceed this wire share."
+details = "Percentage of each frame's video packets sent as recovery data instead of picture. While nothing is chosen here, a device on the same wired network starts at 10%, and pictures that repair a loss keep 20%. Applies to every codec, PyroWave included. The host-wide limit is 80%: above it the encoder's share of the bitrate would leave too little picture, so saves above 80% are refused. Clients like MintRemote can request up to 50% for one stream. PyroWave's critical-layer share below is separate: it counts parity against the critical layer only, so it may exceed this wire share."
 control = { kind = "number", min = 0, max = 80, step = 1, unit = "%" }
 validate = { kind = "int_range", min = 0, max = 80, error = "fec_percentage must be between 0 and 80" }
 
@@ -3685,7 +3685,7 @@ override_allowed = true
 category = "display"
 group = "Streamed display"
 label = "Virtual display scaling"
-description = "Windows text and app scaling for virtual displays. Client display scaling requests take priority (set Nightjar to \"PC's own\" to use this)."
+description = "Windows text and app scaling for virtual displays. Client display scaling requests take priority (set MintRemote to \"PC's own\" to use this)."
 details = "Keep uses Windows' remembered scale. Recommended picks a scale for the resolution (e.g., 125% at 1080p). Client display scaling requests take priority. Choosing a scale Windows does not support at that resolution prevents streams from starting. A physical monitor keeps its own scale unless you set one for a single device."
 validate = { kind = "select" }
 control = { kind = "select", options_ref = "scales" }
@@ -4290,7 +4290,7 @@ default = false
 category = "library"
 group = "App behavior"
 label = "Launch curtain"
-description = "Show the game's cover art on Nightjar while launching instead of the desktop and splash screens, and bring the game window to front."
+description = "Show the game's cover art on MintRemote while launching instead of the desktop and splash screens, and bring the game window to front."
 details = "Monitors windows for up to 45 seconds to focus the game over launchers. Sign-in prompts, updates, and UAC prompts are shown with a button to view the desktop."
 control = { kind = "toggle" }
 rust_accessor = { kind = "bool", method = "launch_curtain", doc = "Whether a device may ask for a launch curtain (`launch_curtain`, off by default)." }

@@ -67,15 +67,15 @@ test('log analysis escapes log text', () => {
 
 test('the device list names the client and warns only about listed builds', () => {
   const agent = (client) => visible(render(ClientAgent, { props: { client } }).body);
-  const plain = agent({ client_agent: 'Nightjar', client_warning: null });
-  assert.match(plain, /App: <span class="mono">Nightjar<\/span>/);
+  const plain = agent({ client_agent: 'MintRemote', client_warning: null });
+  assert.match(plain, /App: <span class="mono">MintRemote<\/span>/);
   assert.doesNotMatch(plain, /known problem/);
   assert.doesNotMatch(agent({}), /App:/);
   const warned = agent({
-    client_agent: 'Nightjar/3.1.2 <b>',
+    client_agent: 'MintRemote/3.1.2 <b>',
     client_warning: { problem: 'freezes after a keyframe request', link: 'https://github.com/OFNEFO/MintRemote/issues/1' },
   });
   assert.match(warned, /known problem: freezes after a keyframe request\. It can still connect\./);
   assert.match(warned, /href="https:\/\/github\.com\/OFNEFO\/MintRemote\/issues\/1"/);
-  assert.match(warned, /Nightjar\/3\.1\.2 &lt;b>/);
+  assert.match(warned, /MintRemote\/3\.1\.2 &lt;b>/);
 });

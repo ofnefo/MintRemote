@@ -128,7 +128,7 @@ export function reachAlternatives(reach: GuestReach, ports: string): string[] {
       reach.guestJoin === 'off'
         ? ' with When another device joins the running game set to Ask the player or Let in without asking'
         : '';
-    lines.push(`A friend with Nightjar paired to this PC can join your game through Play over the internet instead${setting}.`);
+    lines.push(`A friend with MintRemote paired to this PC can join your game through Play over the internet instead${setting}.`);
   }
   return lines;
 }

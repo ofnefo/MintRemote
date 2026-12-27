@@ -57,11 +57,11 @@ test('game guidance checks enabled launch rights independently of pairing and Wo
 
 test('a paired Home says where a game starts: the device, and this PC by name', () => {
   const plain = (text) => text.replace(/\u00a0/g, ' ');
-  assert.equal(plain(readyCopy('Gaming PC')), 'Open Nightjar or Moonlight on your device and choose Gaming PC to play.');
+  assert.equal(plain(readyCopy('Gaming PC')), 'Open MintRemote or Moonlight on your device and choose Gaming PC to play.');
   // The PC's name stays whole at a line break.
   assert.match(readyCopy('Gaming PC'), /Gaming\u00a0PC/);
-  assert.equal(plain(readyCopy('  ')), 'Open Nightjar or Moonlight on your device and choose this PC to play.');
-  assert.equal(plain(pairedCopy('Pixel 9', 'Gaming PC')), 'Open Nightjar or Moonlight on Pixel 9 and choose Gaming PC to play.');
+  assert.equal(plain(readyCopy('  ')), 'Open MintRemote or Moonlight on your device and choose this PC to play.');
+  assert.equal(plain(pairedCopy('Pixel 9', 'Gaming PC')), 'Open MintRemote or Moonlight on Pixel 9 and choose Gaming PC to play.');
   const overview = source('pages/Overview.svelte');
   // The idle hero and the just-paired one both name the way in, from one helper.
   assert.match(overview, /if \(paired\) return readyCopy\(metadata\?\.host_name\);/);

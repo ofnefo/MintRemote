@@ -1,6 +1,6 @@
 <script lang="ts">
   import FailureText from '../FailureText.svelte';
-  // Nightjar can scan this PC's code or show a PIN, as Moonlight does.
+  // MintRemote can scan this PC's code or show a PIN, as Moonlight does.
   // Submitting a PIN does not confirm pairing. Only the paired list does.
   import { onMount, tick, untrack, type Snippet } from 'svelte';
   import Button from '../Button.svelte';
@@ -360,7 +360,7 @@
     </div>
     {#if !welcome && !pairingOff && selected === 'qr'}
       <section class="way qr-way" id="qr-method" aria-labelledby="pair-qr">
-        <h3 id="pair-qr" bind:this={qrHeading} tabindex="-1">Scan with Nightjar</h3>
+        <h3 id="pair-qr" bind:this={qrHeading} tabindex="-1">Scan with MintRemote</h3>
         <QrPairing access={granted} first={firstDevice} lock={qrOff ? unlock : undefined} lockNote="Pairing with a QR code is off." />
       </section>
     {/if}
@@ -375,7 +375,7 @@
       {#if !welcome && !asking}
         <details class="alternatives">
           <summary>Other ways to pair</summary>
-          <p>Want to enter a code on your device instead? Create a one-time PIN for Nightjar or Artemis.</p>
+          <p>Want to enter a code on your device instead? Create a one-time PIN for MintRemote or Artemis.</p>
           <OtpPairing access={granted} first={firstDevice} />
         </details>
       {/if}

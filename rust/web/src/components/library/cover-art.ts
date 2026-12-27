@@ -37,7 +37,7 @@ export function broughtPicture(name: string): string {
   return icon === 'monitor' ? 'desktop.png' : icon === 'gamepad' ? 'steam.png' : '';
 }
 
-/** The app's own cover on the host; '' when it has none and gets a drawn one, as in Nightjar. */
+/** The app's own cover on the host; '' when it has none and gets a drawn one, as in MintRemote. */
 export function coverPath(app: Pick<App, 'image-path'>): string {
   const path = app['image-path'];
   return typeof path === 'string' && !BROUGHT.test(path) ? path : '';

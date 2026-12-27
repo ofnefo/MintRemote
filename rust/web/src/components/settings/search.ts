@@ -18,7 +18,7 @@ export function matchesWords(text: string, words: readonly string[]): boolean {
 }
 
 // How a settings search finds and orders settings, by the words people know as well as by ours. The
-// rule of Nightjar's settings_search.rs and SettingsSearch.java; all three answer the questions in
+// rule of MintRemote's settings_search.rs and SettingsSearch.java; all three answer the questions in
 // client/protocol/policy/search-questions.json.
 
 const filler = new Set(SEARCH_FILLER);

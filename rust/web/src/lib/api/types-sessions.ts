@@ -176,7 +176,7 @@ export interface StreamSession {
   performance: Performance;
   /** Where the stream's new pictures lost time so far, from the host's stage stamps. */
   stutter?: StutterReport;
-  /** The same over the last 30 seconds, the window Nightjar's Stream Doctor reads. */
+  /** The same over the last 30 seconds, the window MintRemote's Stream Doctor reads. */
   stutter_recent?: StutterReport;
   /** How long the graphics card still drew the desktop's pictures after the stream took them, over
    *  the last 5 seconds. It is inside the encoding time; null where the capture has no such times. */

@@ -739,7 +739,11 @@ fn a_browsers_page_is_asked_once_it_has_a_document() {
         // With a time it would be a page that hung.
         let answered = |page: &TestPage| (page.window, None::<Instant>);
         assert_eq!(asked(Some(Watch::Off), top), none, "the watch is off");
-        assert_eq!(asked(Some(on(0, false)), top), none, "a desktop's Nightjar");
+        assert_eq!(
+            asked(Some(on(0, false)), top),
+            none,
+            "a desktop's MintRemote"
+        );
         assert_eq!(asked(None, top), none, "nor at a tap");
         assert_eq!(asked(Some(on(0, true)), window.edit), none, "no page in it");
         let first = [answered(&page)];

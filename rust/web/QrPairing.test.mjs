@@ -4,9 +4,9 @@ import { test } from 'node:test';
 
 const source = (path) => readFileSync(new URL(`./src/${path}`, import.meta.url), 'utf8').replace(/\s+/g, ' ');
 
-test('Open in Nightjar is the same link as Copy pairing link, beside it', () => {
+test('Open in MintRemote is the same link as Copy pairing link, beside it', () => {
   const qr = source('components/devices/QrPairing.svelte');
-  assert.match(qr, /<CopyButton value=\{code\.uri\} label="Copy pairing link" what="the pairing link" showLabel \/> <Button size="sm" href=\{code\.uri\}>Open in Nightjar<\/Button>/);
+  assert.match(qr, /<CopyButton value=\{code\.uri\} label="Copy pairing link" what="the pairing link" showLabel \/> <Button size="sm" href=\{code\.uri\}>Open in MintRemote<\/Button>/);
 });
 
 test('the console router leaves a link to another origin to the browser', () => {
@@ -21,7 +21,7 @@ test('the QR way is named in words and the expiry line stays out of the quiet zo
   assert.match(panel, /!hasAddress \|\| asking \? 'pin'/);
   assert.match(panel, /\{#if selected === 'pin'\}\{@render pinWay\(\)\}/);
   assert.match(panel, /!pairingOff && selected === 'qr'\} <section/);
-  assert.match(panel, /<h3 id="pair-qr"[^>]*>Scan with Nightjar<\/h3>/);
+  assert.match(panel, /<h3 id="pair-qr"[^>]*>Scan with MintRemote<\/h3>/);
   assert.doesNotMatch(panel, /<Icon name="image"/);
 
   const qr = source('components/devices/QrPairing.svelte');

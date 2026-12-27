@@ -725,7 +725,7 @@ fn run_parent() {
     });
     let reassembled = frames
         .next()
-        .expect("expected one complete Nightjar picture")
+        .expect("expected one complete MintRemote picture")
         .data();
     assert!(frames.next().is_none());
     let mut expected = super::super::windows::picture(36);

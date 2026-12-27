@@ -1528,7 +1528,7 @@ export function buildWorkDiagnostics(
           grant.role === 'viewer'
             ? 'Unavailable in view-only mode. Browser /work/ sessions are playback-only.'
             : grant.permissions.microphone
-              ? 'Microphone forwarding is currently available on Nightjar Desktop and Android only. Browser /work/ sessions are playback-only.'
+              ? 'Microphone forwarding is currently available on MintRemote Desktop and Android only. Browser /work/ sessions are playback-only.'
               : 'Not granted by the PC owner for this Work authorization. Browser /work/ sessions are playback-only.',
       },
       featureReport(
@@ -1552,7 +1552,7 @@ export function buildWorkDiagnostics(
     id: 'taskbar',
     label: 'Native taskbar integration',
     state: 'info',
-    detail: 'Browser sessions display the private desktop surface without emulating a native taskbar. Use Nightjar desktop for native per-window taskbars.',
+    detail: 'Browser sessions display the private desktop surface without emulating a native taskbar. Use MintRemote desktop for native per-window taskbars.',
   });
 
   return items;

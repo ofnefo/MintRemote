@@ -138,8 +138,8 @@ mod tests {
             ("an off knob", INK_2, &[PANEL, ROW_FOCUS]),
             ("a locked knob", MUTED, &[PANEL, ROW_FOCUS, KEYCAP]),
             ("what is on", ACCENT, &[PANEL, QUIET]),
-            // On the focused row the white knob carries the state.
-            ("an on knob", ACCENT_INK, &[ACCENT, PANEL, ROW_FOCUS]),
+            // The dark knob sits on the mint track and carries the state.
+            ("an on knob", ACCENT_INK, &[ACCENT]),
             ("a confirmation's mark", WARN, &[WARN_SOFT]),
             ("a failure's mark", DANGER, &[DANGER_SOFT]),
         ] {

@@ -231,7 +231,7 @@ test('before the first answer the panel says it is loading, and a failure offers
 test('no clips yet: the empty state says how to save one', () => {
   const out = clipsPanel({ clips: [], quota: { used: 0, limit: 20 * GB }, dvr: status() });
   assert.match(out, /No clips yet/);
-  assert.match(out, /Press Save clip here or in Nightjar's Control Center/);
+  assert.match(out, /Press Save clip here or in MintRemote's Control Center/);
   assert.match(out, /0 KB of 20 GB used/);
   const off = clipsPanel({ clips: [], quota: { used: 0, limit: 20 * GB }, dvr: status({ enabled: false }) });
   assert.match(off, /Turn on Instant Replay/);

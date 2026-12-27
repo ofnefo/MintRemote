@@ -262,7 +262,7 @@ mod tests {
     #[test]
     fn has_hardware_id_matches_case_insensitively() {
         let ids = vec![r"Root\MintRemoteVirtualGamepad".to_owned()];
-        assert!(has_hardware_id(&ids, r"ROOT\RUBYLIGHTVIRTUALGAMEPAD"));
+        assert!(has_hardware_id(&ids, r"ROOT\MINTREMOTEVIRTUALGAMEPAD"));
         assert!(!has_hardware_id(&ids, r"PCI\VEN_1002"));
         assert!(!has_hardware_id(&[], r"Root\MintRemoteVirtualGamepad"));
     }

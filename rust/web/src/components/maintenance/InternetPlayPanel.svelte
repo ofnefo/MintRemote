@@ -93,7 +93,7 @@
         <dt>Play over the internet</dt>
         <dd>
           {#if !status.enabled}
-            <Badge tone="neutral">Off</Badge> <span class="muted">Turn on Play over the internet on this page and restart MintRemote. Then open Nightjar once at home on each device.</span>
+            <Badge tone="neutral">Off</Badge> <span class="muted">Turn on Play over the internet on this page and restart MintRemote. Then open MintRemote once at home on each device.</span>
           {:else if !status.rendezvous}
             <Badge tone="warn">Not running</Badge> <span class="muted">Restart MintRemote to start it.</span>
           {:else if status.rendezvous.stunError || status.rendezvous.dhtError}
@@ -112,7 +112,7 @@
             {#if status.rendezvous.devices === 0}
               <span class="muted">(a device learns the way while it is on your network)</span>
             {:else if status.rendezvous.published < status.rendezvous.devices}
-              <span class="muted">(open Nightjar once at home on the others)</span>
+              <span class="muted">(open MintRemote once at home on the others)</span>
             {/if}
           </dd>
           {#each status.rendezvous.paths as path (path.device)}

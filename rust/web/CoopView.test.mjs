@@ -271,7 +271,7 @@ test('ready: the players, how to start it, the library switch on by default, and
   const view = playTogether(fixtures.ready, 'portal');
   assert.equal(view.players, 'Up to 2 players.');
   assert.equal(view.entry, 'Portal 2 (Co-op)');
-  assert.match(view.start, /Start “Portal 2 \(Co-op\)” from Nightjar or Moonlight/);
+  assert.match(view.start, /Start “Portal 2 \(Co-op\)” from MintRemote or Moonlight/);
   assert.equal(playTogether(status({}, { players: 1 }), 'portal').players, 'Up to 1 player.');
   const out = html(fixtures.ready);
   assert.match(out, /Show “Portal 2 \(Co-op\)” in the library/);
@@ -422,7 +422,7 @@ test('on an account Windows doesn’t elevate, a hub handler’s game says so be
     'Portal 2’s handler needs administrator rights, and Windows’ Administrator protection keeps them from MintRemote, so the co-op helper can’t run this game on this PC; games MintRemote adds itself still stream if they need no administrator rights.',
   );
   assert.doesNotMatch(html(shielded), /sign in|turn it off|restart/i);
-  assert.doesNotMatch(out, /Start “Portal 2 \(Co-op\)” from Nightjar|A background stream runs it as administrator/);
+  assert.doesNotMatch(out, /Start “Portal 2 \(Co-op\)” from MintRemote|A background stream runs it as administrator/);
   // An account that elevates, one the host can't tell, or an older host: nothing new.
   for (const elevates of [true, null, undefined]) {
     const fixture = status({ elevates }, { reason: elevates === true ? null : words });
@@ -627,7 +627,7 @@ test('the invite list leaves out seated, turned-off and watch-only devices, and 
   // Watch only can't launch the co-op entry, so letting it join would change nothing.
   assert.doesNotMatch(out, /Laptop/);
   assert.doesNotMatch(out, /Let Retroid join|Let Fold7 join|Old phone/);
-  assert.match(out, /Open Nightjar or Moonlight on it and pick “Portal 2 \(Co-op\)”\./);
+  assert.match(out, /Open MintRemote or Moonlight on it and pick “Portal 2 \(Co-op\)”\./);
   assert.match(out, /href="\/devices"[^>]*>.*Pair a new device/s);
   // While the devices load, or fail to, the card says so.
   assert.match(card(running, null), /Loading paired devices/);

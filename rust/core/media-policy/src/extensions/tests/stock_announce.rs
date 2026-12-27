@@ -245,7 +245,7 @@ fn clients() -> Vec<(&'static str, Client)> {
             },
         ),
         (
-            "Nightjar packed 4:4:4 HEVC with the microphone",
+            "MintRemote packed 4:4:4 HEVC with the microphone",
             Client {
                 bitrate_kbps: 120_000,
                 codec: 1,
@@ -255,7 +255,7 @@ fn clients() -> Vec<(&'static str, Client)> {
             },
         ),
         (
-            "Nightjar layered packed 4:4:4 AV1, ten-bit",
+            "MintRemote layered packed 4:4:4 AV1, ten-bit",
             Client {
                 width: 1366,
                 height: 768,

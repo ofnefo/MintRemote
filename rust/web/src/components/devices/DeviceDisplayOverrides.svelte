@@ -177,7 +177,7 @@
   <Field
     label="Virtual display scaling"
     id="{uid}-scale"
-    hint={linuxHost ? 'Text and app scaling on the virtual display.' : "Windows text and app scaling for this device's display; an unsupported percentage prevents streams from starting. Scales physical monitors temporarily; a scale requested by Nightjar takes precedence on virtual displays."}
+    hint={linuxHost ? 'Text and app scaling on the virtual display.' : "Windows text and app scaling for this device's display; an unsupported percentage prevents streams from starting. Scales physical monitors temporarily; a scale requested by MintRemote takes precedence on virtual displays."}
     error={unknownDisplay('dd_virtual_display_scale') ? `${draft.display.dd_virtual_display_scale} is not a scale the host takes. Choose one.` : undefined}
   >
     <select id="{uid}-scale" class="select" bind:value={draft.display.dd_virtual_display_scale}>

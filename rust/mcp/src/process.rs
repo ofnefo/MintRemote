@@ -647,14 +647,14 @@ impl ProcessManager {
             ManagedProcess::Nightjar => {
                 if args.is_empty() {
                     return Err(format!(
-                        "refusing to launch or restart {} bare: manifest '{field_name}' is empty; explicit isolated launch_args with --enable-mcp-bridge and --mcp-socket matching the manifest are required (Nightjar isolates via NIGHTJAR_CONFIG_DIR set automatically by dev_process, or use tools/mcp_e2e.py)",
+                        "refusing to launch or restart {} bare: manifest '{field_name}' is empty; explicit isolated launch_args with --enable-mcp-bridge and --mcp-socket matching the manifest are required (MintRemote isolates via NIGHTJAR_CONFIG_DIR set automatically by dev_process, or use tools/mcp_e2e.py)",
                         target.executable()
                     ));
                 }
 
                 if has_cli_flag(args, &["--config-dir", "--profile-dir"]) {
                     return Err(format!(
-                        "refusing to launch or restart {}: manifest '{field_name}' must not pass --config-dir or --profile-dir; Nightjar isolates via NIGHTJAR_CONFIG_DIR, which dev_process sets automatically to '{}'",
+                        "refusing to launch or restart {}: manifest '{field_name}' must not pass --config-dir or --profile-dir; MintRemote isolates via NIGHTJAR_CONFIG_DIR, which dev_process sets automatically to '{}'",
                         target.executable(),
                         profile_dir.display()
                     ));
@@ -662,7 +662,7 @@ impl ProcessManager {
 
                 if has_cli_flag(args, &["--mcp-pipe"]) {
                     return Err(format!(
-                        "refusing to launch or restart {}: manifest '{field_name}' must not pass --mcp-pipe; Nightjar uses --mcp-socket matching '{}'",
+                        "refusing to launch or restart {}: manifest '{field_name}' must not pass --mcp-pipe; MintRemote uses --mcp-socket matching '{}'",
                         target.executable(),
                         pipe_path.display()
                     ));
@@ -1080,7 +1080,7 @@ fn path_matches_installed_profile_marker(normalized_forward: &str) -> bool {
         .replace('\\', "/")
         .trim_end_matches('/')
         .to_ascii_lowercase();
-    let marker = "programdata/butterpollo/config";
+    let marker = "programdata/mintremote/config";
     norm == marker
         || norm.ends_with(&format!("/{marker}"))
         || norm.contains(&format!("/{marker}/"))
@@ -2189,7 +2189,7 @@ mod tests {
         }));
         let err_nj_cfg = nightjar_with_config_dir
             .validate_isolated_launch(ManagedProcess::Nightjar)
-            .expect_err("Nightjar must reject --config-dir");
+            .expect_err("MintRemote must reject --config-dir");
         assert!(
             err_nj_cfg.contains("NIGHTJAR_CONFIG_DIR"),
             "error should explain NIGHTJAR_CONFIG_DIR: {err_nj_cfg}"
@@ -2235,7 +2235,7 @@ mod tests {
         }));
         let err_pipe_nj = nightjar_with_mcp_pipe
             .validate_isolated_launch(ManagedProcess::Nightjar)
-            .expect_err("Nightjar must reject --mcp-pipe");
+            .expect_err("MintRemote must reject --mcp-pipe");
         assert!(
             err_pipe_nj.contains("--mcp-pipe"),
             "error should explain --mcp-pipe rejection: {err_pipe_nj}"
@@ -2418,7 +2418,7 @@ mod tests {
         }));
         let err_nj_enable = nightjar_no_enable
             .validate_isolated_launch(ManagedProcess::Nightjar)
-            .expect_err("Nightjar must require --enable-mcp-bridge");
+            .expect_err("MintRemote must require --enable-mcp-bridge");
         assert!(err_nj_enable.contains("--enable-mcp-bridge"));
 
         // Nightjar using --mcp-pipe instead of --mcp-socket -> refused.
@@ -2673,7 +2673,7 @@ mod tests {
         let launched = mgr
             .execute(ManagedProcess::Nightjar, ProcessAction::Launch)
             .await
-            .expect("launch Nightjar with validated isolated args");
+            .expect("launch MintRemote with validated isolated args");
         assert!(launched.running);
         assert!(launched.owned);
         assert_eq!(launched.owned_pids.len(), 1);
@@ -2705,7 +2705,7 @@ mod tests {
         let restarted = mgr
             .execute(ManagedProcess::Nightjar, ProcessAction::Restart)
             .await
-            .expect("restart Nightjar with validated isolated args");
+            .expect("restart MintRemote with validated isolated args");
         assert!(restarted.running);
         assert!(restarted.owned);
         assert_eq!(restarted.owned_pids.len(), 1);

@@ -27,8 +27,8 @@ test('the step follows the host: a code, a PIN request that waits, a device that
 });
 
 test('one sentence says what to do now, and never shows an address', () => {
-  assert.equal(steps.pairingLead({ qr: true }), 'Scan the QR code with Nightjar.');
-  assert.match(steps.pairingLead({ qr: false }), /Nightjar, Moonlight or Artemis to get a PIN/);
+  assert.equal(steps.pairingLead({ qr: true }), 'Scan the QR code with MintRemote.');
+  assert.match(steps.pairingLead({ qr: false }), /MintRemote, Moonlight or Artemis to get a PIN/);
   assert.match(steps.pairingLead({ off: true, qr: true }), /^Pairing is off/);
   assert.match(steps.pairingLead({ pending: ['Steam Deck'] }), /PIN only if you recognize the device/);
   assert.match(steps.pairingLead({ sent: true }), /Check the result on your device/);

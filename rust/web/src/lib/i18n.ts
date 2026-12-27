@@ -59,7 +59,7 @@ export function supported(tag: string): string | null {
   const lower = tag.toLowerCase();
   const [primary, scriptOrRegion = ''] = lower.split('-');
   if (primary === 'zh') {
-    // An explicit script takes precedence over the region, as in Nightjar.
+    // An explicit script takes precedence over the region, as in MintRemote.
     return ['hant', 'tw', 'hk', 'mo'].includes(scriptOrRegion) ? 'zh-Hant' : 'zh-Hans';
   }
   if (primary === 'pt') return 'pt-BR';

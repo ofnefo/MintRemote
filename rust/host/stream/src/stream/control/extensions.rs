@@ -70,7 +70,7 @@ pub(super) fn handle_extension_packet(
         // Frame Warp (0x5543): while offered, the host learns the game's
         // camera response and tags every frame for a client that asked;
         // the pass below sends the model, mask, tags and metas. The host runs
-        // Frame Warp 2 only: an older Nightjar's version 1 request is ignored
+        // Frame Warp 2 only: an older MintRemote's version 1 request is ignored
         // and gets nothing back.
         butterpollo_media_policy::frame_warp::FRAME_WARP_REQUEST_MESSAGE_TYPE => {
             let Ok(config) = p.config(h, s) else {
@@ -100,7 +100,7 @@ pub(super) fn handle_extension_packet(
                     client = %s.launch.client.name,
                     len = payload.len(),
                     version = payload.first().copied(),
-                    "frame warp request ignored: not Frame Warp 2 (an older Nightjar?)"
+                    "frame warp request ignored: not Frame Warp 2 (an older MintRemote?)"
                 ),
                 None => tracing::debug!(len = payload.len(), "invalid frame warp request"),
             }

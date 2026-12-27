@@ -40,7 +40,7 @@ export interface GuestReach {
   /** The address and port the link carries; null when nothing on the internet reaches the guest ports. */
   address: string | null;
   notes: string[];
-  /** Play over the internet runs: paired Nightjar devices reach the PC without forwarded ports. */
+  /** Play over the internet runs: paired MintRemote devices reach the PC without forwarded ports. */
   internetPlay: boolean;
   /** The host listens on IPv6, so the router can open the guest ports to IPv6 guests. */
   ipv6Listening: boolean;

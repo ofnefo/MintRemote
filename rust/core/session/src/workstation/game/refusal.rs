@@ -101,7 +101,7 @@ impl Refusal {
                 "The PC’s graphics card has too little free memory for another game. Close a game or program there, then try again."
             }
             Self::Client => {
-                "Background games need a current version of Nightjar with an encrypted stream. To stream as usual, turn off Stream in the background for this device in MintRemote’s console."
+                "Background games need a current version of MintRemote with an encrypted stream. To stream as usual, turn off Stream in the background for this device in MintRemote’s console."
             }
             Self::Surround => {
                 "Background games have stereo sound. Set the sound of this device to stereo, then start the game again."

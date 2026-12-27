@@ -203,7 +203,7 @@ pub(super) async fn pake_start(
         Ok(bytes) if !bytes.is_empty() && bytes.len() <= 256 => bytes,
         _ => return json_error(StatusCode::BAD_REQUEST, "invalid client_msg_hex"),
     };
-    let name = req.name.unwrap_or_else(|| "Nightjar".into());
+    let name = req.name.unwrap_or_else(|| "MintRemote".into());
     if let Err(e) = butterpollo_crypto::pairing::validate_device_name(&name) {
         return json_error(StatusCode::BAD_REQUEST, e.to_string());
     }

@@ -758,7 +758,7 @@ fn verify_decoded(decoder: &std::path::Path, h264: Vec<u8>) {
         let phase = Phase::from_index((index % 2) as u8);
         assert_eq!(verify_markers(phase, &frame).unwrap().samples, 6);
     }
-    println!("Verified {VALIDATED_FRAMES} decoded Nightjar frames, six markers per frame");
+    println!("Verified {VALIDATED_FRAMES} decoded MintRemote frames, six markers per frame");
 }
 
 #[cfg(test)]

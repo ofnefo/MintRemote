@@ -1,6 +1,6 @@
 <script lang="ts">
   // Invites to play over the internet (docs/multiclient.md): a link that pairs one friend's
-  // Nightjar as a guest, the links waiting and the friends paired from one.
+  // MintRemote as a guest, the links waiting and the friends paired from one.
   import Button from '../Button.svelte';
   import Icon from '../Icon.svelte';
   import Select from '../Select.svelte';
@@ -104,7 +104,7 @@
     <Icon name="chevron" size={17} />
   </button>
   <div class="card" hidden={!open}>
-    <p class="muted">Share a link so one person can join your game in Nightjar, on your network or over the internet.</p>
+    <p class="muted">Share a link so one person can join your game in MintRemote, on your network or over the internet.</p>
     {#if open}
       <div class="form">
         <Select
@@ -122,7 +122,7 @@
         <Button size="sm" busy={running === 'create'} disabled={running !== null} onclick={create}>Create link</Button>
       </div>
       <p class="muted">
-        Your friend opens the link in Nightjar, or pastes it under Add PC. Their device pairs as a guest: start a game from
+        Your friend opens the link in MintRemote, or pastes it under Add PC. Their device pairs as a guest: start a game from
         your device or with Launch on PC in Games, and they can join it. You’ll be asked, unless
         Settings → Games → Play together lets them in without asking. When the time is up the device is removed. While an invite works, this PC
         also listens for your friend over the internet even when Play over the internet is off.

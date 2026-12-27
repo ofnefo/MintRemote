@@ -175,7 +175,7 @@ fn cm_instance_list_fails_closed_on_malformed_and_matches_case_insensitively() {
     let mut list = [0u16; 48];
     for (dst, src) in list
         .iter_mut()
-        .zip("HID\\VID_054C&PID_0CE6\\0&0000&RUBYLIGHTGAMEPAD3\0\0".encode_utf16())
+        .zip("HID\\VID_054C&PID_0CE6\\0&0000&MINTREMOTEGAMEPAD3\0\0".encode_utf16())
     {
         *dst = src;
     }

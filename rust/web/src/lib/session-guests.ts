@@ -56,6 +56,6 @@ export const inviteSeconds = (value: string): number =>
 
 /** What the owner sends with the link: how to open it, in words a friend without the console reads. */
 export function inviteMessage(link: string): string {
-  return `Join my game with Nightjar: open this link in Nightjar, or copy it and paste it under Add PC.
+  return `Join my game with MintRemote: open this link in MintRemote, or copy it and paste it under Add PC.
 ${link}`;
 }

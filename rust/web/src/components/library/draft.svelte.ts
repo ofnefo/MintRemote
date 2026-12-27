@@ -553,7 +553,7 @@ export class AppDraft {
   }
   setText(key: TextKey, value: string) {
     this.clearOverride(key);
-    // What Nightjar's menu would bring back (media-policy's lossless.rs): a choice made here is newer.
+    // What MintRemote's menu would bring back (media-policy's lossless.rs): a choice made here is newer.
     if (key === 'frame-generation-mode') delete this.app['frame-generation-mode-replaced'];
     if (value.trim()) this.app[key] = value;
     else delete this.app[key];

@@ -2,7 +2,7 @@
 //
 // AMD FidelityFX FSR 1 (EASU and RCAS), Copyright (c) 2021 Advanced Micro Devices, Inc. MIT license:
 // rust/web/public/licenses/FSR1-MIT.txt, https://github.com/GPUOpen-Effects/FidelityFX-FSR.
-// Ported 2026-12-25 for OFNEFO/MintRemote from Nightjar's GLSL port
+// Ported 2026-12-25 for OFNEFO/MintRemote from MintRemote's GLSL port
 // (client/app/src/main/assets/shaders/easu.frag and rcas.frag): WGSL, exact texel loads, flat
 // areas left early, and one conversion of the browser's video texture ahead of both passes: every
 // load from that texture converts its colours anew, and EASU makes twelve for each pixel it draws.

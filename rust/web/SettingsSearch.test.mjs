@@ -1,4 +1,4 @@
-// The settings search: the rule shared with Nightjar, and the questions every app answers.
+// The settings search: the rule shared with MintRemote, and the questions every app answers.
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { test } from 'node:test';

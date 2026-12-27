@@ -38,7 +38,7 @@ test('each launcher’s Options opens its own group in Settings › Games', () =
   assert.ok(keys.has('library_auto_sync'));
 });
 
-// Nightjar issue 7: Steam turned off here came back on after a reload while Steam library stayed
+// MintRemote issue 7: Steam turned off here came back on after a reload while Steam library stayed
 // off. Each switch saves the same setting its launcher's group in Settings › Games shows.
 test('each launcher’s switch saves the setting its options group shows', () => {
   const byKey = new Map(schema.settings.map((setting) => [setting.key, setting]));

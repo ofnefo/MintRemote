@@ -2729,7 +2729,10 @@ mod readiness_tests {
         for starting in [true, false] {
             let said = format!("\"{}\"", without_picture(&missing, starting).unwrap());
             for source in nightjar {
-                assert!(source.contains(&said), "Nightjar doesn't translate {said}");
+                assert!(
+                    source.contains(&said),
+                    "MintRemote doesn't translate {said}"
+                );
             }
         }
     }

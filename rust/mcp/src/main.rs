@@ -50,7 +50,7 @@ impl From<TargetArg> for IpcTargetMode {
 #[command(
     name = "rubylight-mcp",
     version,
-    about = "Standalone dual-mode MCP server for MintRemote Host and Nightjar Desktop"
+    about = "Standalone dual-mode MCP server for MintRemote Host and MintRemote Desktop"
 )]
 struct Cli {
     /// Enable Profile B diagnostic tools (`dev_*`). Disabled by default.

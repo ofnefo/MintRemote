@@ -199,7 +199,7 @@ export function playTogether(status: CoopStatus, app: string): PlayTogetherView 
         kind: 'ready',
         players: `Up to ${players} ${players === 1 ? 'player' : 'players'}.`,
         entry: game.entry,
-        start: `Start “${game.entry}” from Nightjar or Moonlight. Each device that starts it next joins as the next player.`,
+        start: `Start “${game.entry}” from MintRemote or Moonlight. Each device that starts it next joins as the next player.`,
         // The hub handler runs it, and a hub handler always runs elevated.
         runs: refusal || !helper ? null : RUNS_ELEVATED,
         refusal,
@@ -392,7 +392,7 @@ export function invitees(session: CoopSession, clients: Client[]): Invitee[] {
 
 /** What a device does to join once it may. */
 export function joinSteps(session: CoopSession): string {
-  return `Open Nightjar or Moonlight on it and pick “${entryName(session.title)}”.`;
+  return `Open MintRemote or Moonlight on it and pick “${entryName(session.title)}”.`;
 }
 
 export interface Confirmation {

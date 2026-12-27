@@ -92,7 +92,7 @@
           <p>These changes don’t apply to the previous PIN. It may still work until it expires. Create a new PIN to replace it.</p>
         {:else}
           <p aria-live="off">Expires in <span class="num">{countdown}</span>. Works once.</p>
-          <p>In Nightjar, open this PC’s options and choose <strong>Pair with one-time PIN</strong>. Enter the PIN above and your passphrase.</p>
+          <p>In MintRemote, open this PC’s options and choose <strong>Pair with one-time PIN</strong>. Enter the PIN above and your passphrase.</p>
           <p class="muted">In Artemis, choose “Pair with OTP”.</p>
         {/if}
         {#if !expired && !changed && (otp.host || otp.address)}

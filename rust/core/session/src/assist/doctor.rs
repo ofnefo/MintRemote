@@ -12,7 +12,7 @@ use std::collections::BTreeMap;
 
 /// A stream with fewer pictures than this shows nothing.
 const MIN_PICTURES: u64 = 60;
-/// Late pictures that a player notices, in percent (as Nightjar's doctor:
+/// Late pictures that a player notices, in percent (as MintRemote's doctor:
 /// `nightjar_policy::doctor_v2::HOST_LATE_PER_MILLE`).
 const LATE_PERCENT: f64 = 2.;
 /// Missing packets that matter, in percent (as `RECEIVE_LOSS_PERCENT` there).
@@ -311,7 +311,7 @@ fn network(case: &mut Case) {
         case.suggest(
             "bitrate_adaptation",
             "delay",
-            "The picture gets softer while the network is busy. Needs Nightjar on the device, and a new connection.",
+            "The picture gets softer while the network is busy. Needs MintRemote on the device, and a new connection.",
         )
     } else {
         case.lower_bitrate()
@@ -631,7 +631,7 @@ fn missing(stream: &Measured, enough: bool) -> Vec<&'static str> {
         list.push("packet loss (this device does not report it)");
     }
     if stream.running && stream.network_queue_p95_ms.is_none() {
-        list.push("waiting time in the network (only newer Nightjar versions report it)");
+        list.push("waiting time in the network (only newer MintRemote versions report it)");
     }
     list.push("decoding and showing the picture on the device");
     list
@@ -639,7 +639,7 @@ fn missing(stream: &Measured, enough: bool) -> Vec<&'static str> {
 
 fn device_checks(stream: &Measured, enough: bool) -> Vec<&'static str> {
     let mut list = vec![
-        "Open the statistics or Stream Doctor in Nightjar on the device: it measures decoding and display, which this PC cannot see.",
+        "Open the statistics or Stream Doctor in MintRemote on the device: it measures decoding and display, which this PC cannot see.",
         "On a TV: turn on game mode and turn off motion smoothing.",
     ];
     if stream.loss_percent.is_none() || !enough {

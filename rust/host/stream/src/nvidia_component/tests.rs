@@ -287,7 +287,7 @@ fn only_this_releases_own_assets_are_taken() {
             "name": name, "browser_download_url": url, "digest": digest, "size": size,
         }]})
     };
-    let good = format!("https://github.com/RamazanKara/Rubylight/releases/download/{tag}/{name}");
+    let good = format!("https://github.com/OFNEFO/MintRemote/releases/download/{tag}/{name}");
     let digest = format!("sha256:{}", "a".repeat(64));
     let taken = asset(
         &listed(good.clone(), &digest, 10),

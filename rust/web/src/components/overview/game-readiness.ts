@@ -41,7 +41,7 @@ export function gameStep(access: GameAccess | null, apps: App[] | null): GameSte
     case 'missing':
       return {
         heading: 'Pair a device',
-        copy: 'No paired devices were found. Pair Nightjar or Moonlight to start a game.',
+        copy: 'No paired devices were found. Pair MintRemote or Moonlight to start a game.',
         action: 'Pair a device', href: '/devices?pair=qr',
       };
     case 'disabled':
@@ -72,7 +72,7 @@ export function gameStep(access: GameAccess | null, apps: App[] | null): GameSte
   }
   return access === 'browser' ? {
     heading: 'Play from your browser',
-    copy: 'Open MintRemote in the paired browser to choose a game. Pair Nightjar or Moonlight to use another device.',
+    copy: 'Open MintRemote in the paired browser to choose a game. Pair MintRemote or Moonlight to use another device.',
     action: 'Pair a device', href: '/devices?pair=qr',
   } : null;
 }

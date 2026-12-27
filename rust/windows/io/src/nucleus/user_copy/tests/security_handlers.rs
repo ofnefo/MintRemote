@@ -435,9 +435,9 @@ fn the_copys_handlers_are_the_hosts() {
     assert_eq!(
         names,
         [
-            "Puzzle.js",
             "MintRemote-game.js",
             "MintRemote-hub.js",
+            "Puzzle.js",
             "readme.txt"
         ]
     );

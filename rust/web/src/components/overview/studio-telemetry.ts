@@ -276,7 +276,7 @@ export function streamHealth(stream: StreamSession): Health {
   if (stream.pyrowave_recommended_kbps != null && stream.encoder_bitrate_kbps < stream.pyrowave_recommended_kbps) {
     return health('attention', 'The bitrate is below the recommended level: text and textures may lose detail.');
   }
-  // The last 30 seconds, as Nightjar's Stream Doctor judges them: 2 % late pictures name a stage.
+  // The last 30 seconds, as MintRemote's Stream Doctor judges them: 2 % late pictures name a stage.
   const recent = stream.stutter_recent;
   if (recent && recent.pictures >= 100 && recent.late_pictures / recent.pictures >= 0.02) {
     const stage = recent.stages.find((item) => item.id === recent.dominant);

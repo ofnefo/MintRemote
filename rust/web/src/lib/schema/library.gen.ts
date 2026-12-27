@@ -52,7 +52,7 @@ export const settings: Setting[] = [
   {
     key: 'launch_curtain',
     label: 'Launch curtain',
-    description: "Show the game's cover art on Nightjar while launching instead of the desktop and splash screens, and bring the game window to front.",
+    description: "Show the game's cover art on MintRemote while launching instead of the desktop and splash screens, and bring the game window to front.",
     details: 'Monitors windows for up to 45 seconds to focus the game over launchers. Sign-in prompts, updates, and UAC prompts are shown with a button to view the desktop.',
     category: 'library',
     group: 'App behavior',

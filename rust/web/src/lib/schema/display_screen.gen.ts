@@ -39,7 +39,7 @@ export const settings: Setting[] = [
   {
     key: 'dd_virtual_display_scale',
     label: 'Virtual display scaling',
-    description: "Windows text and app scaling for virtual displays. Client display scaling requests take priority (set Nightjar to \"PC's own\" to use this).",
+    description: "Windows text and app scaling for virtual displays. Client display scaling requests take priority (set MintRemote to \"PC's own\" to use this).",
     details: "Keep uses Windows' remembered scale. Recommended picks a scale for the resolution (e.g., 125% at 1080p). Client display scaling requests take priority. Choosing a scale Windows does not support at that resolution prevents streams from starting. A physical monitor keeps its own scale unless you set one for a single device.",
     category: 'display',
     group: 'Streamed display',

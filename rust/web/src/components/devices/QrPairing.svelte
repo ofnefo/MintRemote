@@ -143,7 +143,7 @@
       </div>
       <div class="actions">
         <CopyButton value={code.uri} label="Copy pairing link" what="the pairing link" showLabel />
-        <Button size="sm" href={code.uri}>Open in Nightjar</Button>
+        <Button size="sm" href={code.uri}>Open in MintRemote</Button>
       </div>
     {/if}
     {#if codes.length > 1 && !lock}

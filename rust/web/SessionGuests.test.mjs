@@ -108,7 +108,7 @@ test('an invite works one hour, a day or a week, and its message says how to ope
     assert.ok(lifetime.seconds >= 300 && lifetime.seconds <= 604_800, lifetime.value);
   }
   const message = guests.inviteMessage('rubylight://invite#v=1&k=00');
-  assert.match(message, /Nightjar/);
+  assert.match(message, /MintRemote/);
   assert.match(message, /Add PC/);
   assert.ok(message.endsWith('rubylight://invite#v=1&k=00'));
 });

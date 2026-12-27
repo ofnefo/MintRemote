@@ -36,12 +36,12 @@ export function heroGame(apps: App[] | null, status: SessionStatus | null): Hero
  * the way in.
  */
 export function readyCopy(hostName: string | undefined): string {
-  return `Open Nightjar or Moonlight on your device and choose ${listedAs(hostName)} to play.`;
+  return `Open MintRemote or Moonlight on your device and choose ${listedAs(hostName)} to play.`;
 }
 
 /** The same for the device that paired just now, under the first-run hero. */
 export function pairedCopy(deviceName: string, hostName: string | undefined): string {
-  return `Open Nightjar or Moonlight on ${deviceName} and choose ${listedAs(hostName)} to play.`;
+  return `Open MintRemote or Moonlight on ${deviceName} and choose ${listedAs(hostName)} to play.`;
 }
 
 /** The PC's name as the client lists it: never broken between its own words. */

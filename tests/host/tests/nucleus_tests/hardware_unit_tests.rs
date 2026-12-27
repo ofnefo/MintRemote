@@ -262,7 +262,7 @@ fn a_hardware_case_tells_the_users_copy_from_the_hosts() {
         Run::User
     );
     assert_eq!(
-        run(r"\\?\c:\programdata\butterpollo\NUCLEUS-USER\s-1-5-21-7\2.4.2\nucleuscoop.EXE")
+        run(r"\\?\c:\programdata\mintremote\NUCLEUS-USER\s-1-5-21-7\2.4.2\nucleuscoop.EXE")
             .unwrap(),
         Run::User
     );

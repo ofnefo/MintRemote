@@ -735,7 +735,7 @@ tlIPpiA6PX26O01CikeHOUL+G7n6+xKlk01mdzBj6ymrsoeOuaioOhlo
         crypto::verify_pairing_certificate(NIGHTJAR_GENERATED_CLIENT_CERT_PEM).unwrap();
         let pairing = Pairing::new(
             "nightjar-client".into(),
-            "Nightjar test".into(),
+            "MintRemote test".into(),
             NIGHTJAR_GENERATED_CLIENT_CERT_PEM.into(),
             &[7; 16],
             "1234",

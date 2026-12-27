@@ -62,7 +62,7 @@ export class AutoBitrate {
     if (this.recent.length > 10) this.recent.shift();
     const capacities = this.recent.flatMap((s) => s.capacity === null ? [] : [s.capacity]).sort((a, b) => a - b);
     if (capacities.length >= 5) {
-      // The same 1.5× headroom as Nightjar's connection test. A clean delivery is a floor.
+      // The same 1.5× headroom as MintRemote's connection test. A clean delivery is a floor.
       const clean = this.recent.every((s) => s.loss === 0) ? Math.min(...this.recent.map((s) => s.received)) : 0;
       this.measured = { at: now, kbps: Math.max(clean, capacities[Math.floor(capacities.length / 2)]! * 2 / 3) };
       return;

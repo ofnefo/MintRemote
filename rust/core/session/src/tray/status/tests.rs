@@ -61,12 +61,12 @@ fn the_two_tone_ring_reads_on_light_and_dark_taskbars() {
     }
 }
 
-/// A square brand-like icon: opaque ruby with a transparent margin.
+/// A square brand-like icon: opaque mint with a transparent margin.
 fn icon(size: usize) -> Vec<u8> {
     let mut pixels = vec![0u8; size * size * 4];
     for y in 1..size - 1 {
         for x in 1..size - 1 {
-            pixels[(y * size + x) * 4..][..4].copy_from_slice(&[0x42, 0x12, 0xc4, 0xff]);
+            pixels[(y * size + x) * 4..][..4].copy_from_slice(&[0x70, 0x7f, 0x08, 0xff]);
         }
     }
     pixels

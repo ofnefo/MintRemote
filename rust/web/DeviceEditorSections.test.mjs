@@ -36,8 +36,8 @@ test('before the host answers, background games explain both ways and link to th
 });
 
 test('the display scale says a scale the device asks for comes first', () => {
-  // Nightjar's PC display scaling (rlDisplayScale) wins over this override on the virtual display.
-  assert.match(editor({}), /a scale requested by Nightjar takes precedence on virtual displays\./);
+  // MintRemote's PC display scaling (rlDisplayScale) wins over this override on the virtual display.
+  assert.match(editor({}), /a scale requested by MintRemote takes precedence on virtual displays\./);
 });
 
 test('a layout a stream learned is named on the device page, with a way to clear it', () => {

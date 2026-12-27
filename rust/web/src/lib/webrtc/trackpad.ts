@@ -1,5 +1,5 @@
 // The picture as a laptop's touchpad: a finger moves the pointer, a tap clicks. The gestures, their
-// limits and the acceleration are those of Nightjar's Touchpad mode
+// limits and the acceleration are those of MintRemote's Touchpad mode
 // (client/protocol/policy/src/touch_modes.rs), so a phone's browser feels like the app. Pure:
 // callers pass the time, so BrowserPlay.test.mjs tests it in Node.
 

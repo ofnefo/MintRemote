@@ -1121,7 +1121,10 @@ mod tests {
         let prepare =
             |keep_late| prepare_with_timeout(&f.host, &launch, "0:1:0:0", wait, keep_late, || ());
         assert!(prepare(true).unwrap().is_some());
-        assert!(prepare(false).is_err(), "Nightjar's never goes on without");
+        assert!(
+            prepare(false).is_err(),
+            "MintRemote's never goes on without"
+        );
         gate.open();
     }
 

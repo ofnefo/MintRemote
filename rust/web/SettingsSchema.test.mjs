@@ -91,7 +91,7 @@ test('HDR dynamic metadata defaults on and ships HDR Vivid as a normal feature',
   assert.deepEqual([setting.category, setting.group], ['hdr', 'HDR']);
   assert.match(setting.details, /HEVC streams also carry HDR Vivid/);
   // Stock Moonlight strips HEVC SEI, so the reach is stated, not implied.
-  assert.match(setting.details, /Moonlight drops them from HEVC before the decoder; Nightjar keeps them/);
+  assert.match(setting.details, /Moonlight drops them from HEVC before the decoder; MintRemote keeps them/);
   assert.doesNotMatch(`${setting.label} ${setting.description} ${setting.details}`, /experimental/i);
   assert.equal(differsFromDefault(setting, {}, {}), false);
   assert.equal(differsFromDefault(setting, {}, { hdr_dynamic_metadata: false }), true);
@@ -812,7 +812,7 @@ test('every launcher adds every installed game unless the shared setting is fals
 });
 
 test('the host virtual display scale says a device that asks for its own scale gets it', () => {
-  // rlDisplayScale (Nightjar's PC display scaling) wins over dd_virtual_display_scale.
+  // rlDisplayScale (MintRemote's PC display scaling) wins over dd_virtual_display_scale.
   assert.match(settings.get('dd_virtual_display_scale').details, /Client display scaling requests take priority\./);
 });
 

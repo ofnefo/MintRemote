@@ -1479,7 +1479,7 @@ test('SetupPanel renders all 4 guided steps, safety hints, impact badges and nev
 
   const steps = [...body.replace(/<!--[\s\S]*?-->/g, '').matchAll(/<h3 id="[^"]*-step-\d"[^>]*>([^<]*)<\/h3>/g)].map((match) => match[1]);
   assert.deepEqual(steps, ['PC checks', 'Approved applications', 'Shared folders', 'Picture and sound']);
-  assert.match(body, /Match device[^<]*Automatic matching requires Nightjar\./);
+  assert.match(body, /Match device[^<]*Automatic matching requires MintRemote\./);
   assert.match(body, /Drive roots like C:\\ are blocked for safety/);
   assert.match(body, /Enable child sessions/);
   assert.match(body, /Needs administrator confirmation and signing out of Windows\./);

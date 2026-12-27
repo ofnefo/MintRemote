@@ -138,7 +138,7 @@ test('stream health is one word and one sentence, from the host’s own findings
   const late = { windows: 20, pictures: 1000, late_pictures: 90, lost_ms: 120, dominant: 'encode', stages: [], not_measured: [] };
   assert.equal(state({ stutter: late }).cause, 'Some pictures leave this PC late, most of the time lost encoding it.');
   assert.equal(state({ stutter: { ...late, late_pictures: 10 } }).level, 'healthy');
-  // The last 30 seconds come first, as Nightjar's Stream Doctor reads them, with their numbers.
+  // The last 30 seconds come first, as MintRemote's Stream Doctor reads them, with their numbers.
   const recent = { ...late, windows: 6, pictures: 3600, late_pictures: 94, lost_ms: 690,
     stages: [{ id: 'encode', lost_ms: 642.5, percent: 93 }, { id: 'send', lost_ms: 22, percent: 3 }] };
   assert.deepEqual(state({ stutter: late, stutter_recent: recent }), { level: 'attention', label: 'Attention',

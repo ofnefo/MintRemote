@@ -809,7 +809,7 @@ fn nightjar_reassembles_encrypted_video_before_and_after_ordered_worker_input() 
                 VideoEvent::Frame(frame) => Some(frame),
                 _ => None,
             });
-            let frame = pictures.next().expect("missing Nightjar picture");
+            let frame = pictures.next().expect("missing MintRemote picture");
             assert!(pictures.next().is_none());
             assert_eq!(u64::from(frame.number), seq);
             let data = frame.data();

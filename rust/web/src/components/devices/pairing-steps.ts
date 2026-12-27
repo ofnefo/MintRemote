@@ -12,7 +12,7 @@ export interface PairingFacts {
   sent?: boolean;
   /** Pairing is turned off on this PC. */
   off?: boolean;
-  /** A QR code shows (Nightjar scans it). */
+  /** A QR code shows (MintRemote scans it). */
   qr?: boolean;
 }
 
@@ -36,6 +36,6 @@ export function pairingLead(facts: PairingFacts): string {
   }
   if (facts.off) return 'Pairing is off, so no new device can join. Devices already paired keep working.';
   return facts.qr
-    ? 'Scan the QR code with Nightjar.'
-    : 'Choose this PC in Nightjar, Moonlight or Artemis to get a PIN.';
+    ? 'Scan the QR code with MintRemote.'
+    : 'Choose this PC in MintRemote, Moonlight or Artemis to get a PIN.';
 }

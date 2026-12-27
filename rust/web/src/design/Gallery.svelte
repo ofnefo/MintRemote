@@ -135,7 +135,7 @@
 
   <Panel title="Forms">
     <div class="form-grid">
-      <Field label="Host name" id="g-name" hint="Shown in Moonlight and Nightjar.">
+      <Field label="Host name" id="g-name" hint="Shown in Moonlight and MintRemote.">
         <Input id="g-name" bind:value={name} />
       </Field>
       <Field label="Port" id="g-port" error="Use a number from 1024 to 65535.">

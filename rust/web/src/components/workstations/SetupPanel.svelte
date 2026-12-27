@@ -860,7 +860,7 @@
               <div class="option-copy">
                 <label for="{uid}-height">Resolution</label>
                 <p id="{uid}-height-hint">The size Work opens with, on your device and in a browser. A larger picture needs a faster network and more of this PC’s processor or graphics card.</p>
-                <p id="{uid}-height-match">Match device uses the size of the screen you connect from, up to 3840 × 2160, and follows when you change devices. Automatic matching requires Nightjar.</p>
+                <p id="{uid}-height-match">Match device uses the size of the screen you connect from, up to 3840 × 2160, and follows when you change devices. Automatic matching requires MintRemote.</p>
               </div>
               <div class="picture">
                 <Select
@@ -908,7 +908,7 @@
                 <label for="{uid}-microphone">Isolated microphone</label>
                 <p id="{uid}-microphone-hint">
                   {microphoneSupported
-                    ? 'Nightjar devices with Microphone permission can send their voice into the private desktop. Browser sessions only play sound.'
+                    ? 'MintRemote devices with Microphone permission can send their voice into the private desktop. Browser sessions only play sound.'
                     : draft.microphone
                       ? 'Saved on (unsupported): this host cannot forward an isolated microphone. Turn it off before saving.'
                       : 'Unavailable on this host.'}

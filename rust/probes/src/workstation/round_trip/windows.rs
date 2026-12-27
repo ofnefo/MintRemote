@@ -100,7 +100,7 @@ impl Stream {
                 VideoEvent::Frame(frame) => Some(frame),
                 _ => None,
             })
-            .expect("Nightjar did not reassemble the frame");
+            .expect("MintRemote did not reassemble the frame");
         assert_eq!(frame.number, number);
         assert_eq!(frame.frame_type == FrameType::Idr, idr);
         let data = frame.data().to_owned();

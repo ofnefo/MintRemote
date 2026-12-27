@@ -522,7 +522,7 @@ test('the dialog says whether the internet reaches the PC before the link is sen
     /allow TCP 47991 in to this PC in your router's IPv6 firewall/,
   );
   const nightjar = guests.reachAlternatives(reachFixture({ address: null, internetPlay: true }), '')[3];
-  assert.match(nightjar, /Nightjar .* Play over the internet/);
+  assert.match(nightjar, /MintRemote .* Play over the internet/);
   // Ask the player or Let in without asking already let a guest in: no setting to name.
   assert.doesNotMatch(nightjar, /When another device joins/);
   assert.match(

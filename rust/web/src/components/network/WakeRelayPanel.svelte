@@ -118,10 +118,10 @@
 
 {#snippet steps()}
   <ol class="steps">
-    <li>On an always-on computer on this network, install Nightjar's desktop client and pair it with this PC.</li>
+    <li>On an always-on computer on this network, install MintRemote's desktop client and pair it with this PC.</li>
     <li>Turn on Host control for it on the <a href="/devices" use:link>Devices</a> page.</li>
     <li>
-      <span>Turn on Remote wake relay in Nightjar’s settings, or run <code>{RELAY_COMMAND}</code> on it and leave it running.</span>
+      <span>Turn on Remote wake relay in MintRemote’s settings, or run <code>{RELAY_COMMAND}</code> on it and leave it running.</span>
       <CopyButton value={RELAY_COMMAND} label="Copy the command" what="the command" />
     </li>
   </ol>

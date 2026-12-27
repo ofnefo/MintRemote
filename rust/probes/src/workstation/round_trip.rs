@@ -226,7 +226,7 @@ impl Loopback {
         });
         let frame = frames
             .next()
-            .expect("Nightjar did not reassemble the frame");
+            .expect("MintRemote did not reassemble the frame");
         assert!(frames.next().is_none());
         assert_eq!(frame.number, number);
         assert_eq!(frame.frame_type == FrameType::Idr, idr);
