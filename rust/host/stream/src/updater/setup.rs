@@ -12,7 +12,8 @@ use std::{
 };
 
 /// Why this copy has no in-app updates.
-pub(super) const UNSUPPORTED: &str = "Install MintRemote as a Windows service to use in-app updates";
+pub(super) const UNSUPPORTED: &str =
+    "Install MintRemote as a Windows service to use in-app updates";
 
 pub(super) fn supported(h: &Shared) -> bool {
     static IS_SYSTEM: OnceLock<bool> = OnceLock::new();

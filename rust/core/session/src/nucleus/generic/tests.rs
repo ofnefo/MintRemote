@@ -563,7 +563,9 @@ fn a_template_change_keeps_the_guid_and_the_added_game() {
         Ok(None)
     );
     // A handler someone else wrote is never ours, even with our name.
-    assert!(!owns("// MintRemote's handler\nGame.GUID = 'MintRemote-x';"));
+    assert!(!owns(
+        "// MintRemote's handler\nGame.GUID = 'MintRemote-x';"
+    ));
 }
 
 #[test]

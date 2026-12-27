@@ -305,7 +305,11 @@ impl Device for HidMouse {
         }
     }
     fn control(&mut self, setup: &Setup, data: &[u8]) -> Option<Vec<u8>> {
-        let strings = ["MintRemote", "MintRemote Virtual Mouse", self.serial.as_str()];
+        let strings = [
+            "MintRemote",
+            "MintRemote Virtual Mouse",
+            self.serial.as_str(),
+        ];
         let reply = match standard(setup, MOUSE_PRODUCT, MOUSE_REPORT_DESCRIPTOR, 16, &strings) {
             Standard::Reply(reply) => reply,
             Standard::Stall => return None,

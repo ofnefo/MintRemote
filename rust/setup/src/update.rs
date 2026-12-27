@@ -250,8 +250,8 @@ fn prepare(
         install::reopen(current);
     }
     let install = std::fs::canonicalize(folder)?;
-    let service =
-        system::service_program(detect::service()).context("MintRemote service is not installed")?;
+    let service = system::service_program(detect::service())
+        .context("MintRemote service is not installed")?;
     check_service_folder(&service, &install)?;
     // Both are the installed service's: take back what others may change, and
     // refuse links, which would lead the update elsewhere.

@@ -366,7 +366,8 @@ impl Injector {
                 }
                 Availability::NoDriver => (
                     "touchpad_no_driver",
-                    "neither the MintRemote VHF input driver nor usbip-win2 is available".to_owned(),
+                    "neither the MintRemote VHF input driver nor usbip-win2 is available"
+                        .to_owned(),
                 ),
                 Availability::Failed(error) => (
                     "touchpad_failed",

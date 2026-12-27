@@ -245,8 +245,9 @@ fn a_session_from_the_users_own_copy_writes_and_runs_there() {
     // A start that times out quotes the crashlog of the copy Nucleus
     // runs from, not the host's.
     assert_eq!(running.crashlog, copy.path().join("crashlog.txt"));
-    let journals =
-        || [host.path(), copy.path()].map(|folder| folder.join("MintRemote-settings.json").exists());
+    let journals = || {
+        [host.path(), copy.path()].map(|folder| folder.join("MintRemote-settings.json").exists())
+    };
     assert_eq!(journals(), [false, false]);
     running.stop();
     assert_eq!(favourites(), b"False");

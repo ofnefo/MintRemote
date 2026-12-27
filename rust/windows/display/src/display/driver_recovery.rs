@@ -198,7 +198,10 @@ fn failed(set: HDEVINFO, device: &SP_DEVINFO_DATA) -> Result<bool> {
         .next()
         .unwrap_or_default();
     let (status, problem) = pnp::devnode_status(device.DevInst).map_err(|code| {
-        anyhow::anyhow!("cannot inspect MintRemote display driver state ({})", code.0)
+        anyhow::anyhow!(
+            "cannot inspect MintRemote display driver state ({})",
+            code.0
+        )
     })?;
     Ok(eligible(&ids, &service, status, problem))
 }

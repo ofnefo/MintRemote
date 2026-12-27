@@ -244,7 +244,9 @@ pub fn repair(h: &Shared) -> Result<(), String> {
         .ok()
         .and_then(|host| Some(host.parent()?.join("uninstall.exe")))
         .filter(|setup| setup.is_file())
-        .ok_or("MintRemote's setup is missing in its folder. Run the MintRemote installer again.")?;
+        .ok_or(
+            "MintRemote's setup is missing in its folder. Run the MintRemote installer again.",
+        )?;
     repair_with(
         h,
         move || run_setup(&setup),

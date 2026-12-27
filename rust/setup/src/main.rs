@@ -751,9 +751,12 @@ fn run_install(args: &Arguments) -> i32 {
         side_by_side,
         installed_by: args.installed_by,
     };
-    let result = ui::progress(TITLE, "Installing MintRemote", args.quiet, move |progress| {
-        install::install(&options, &progress)
-    });
+    let result = ui::progress(
+        TITLE,
+        "Installing MintRemote",
+        args.quiet,
+        move |progress| install::install(&options, &progress),
+    );
     if let Err(error) = &result {
         // Before its window, which may stay open: the host may run again, console and all.
         log::line(format!("error: {error:#}"));

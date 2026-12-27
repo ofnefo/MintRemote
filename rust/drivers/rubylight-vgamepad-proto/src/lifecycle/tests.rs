@@ -181,7 +181,10 @@ fn cm_instance_list_fails_closed_on_malformed_and_matches_case_insensitively() {
     }
     assert!(matches_cm_child_instance_list(&list, "MintRemoteGamepad3"));
     assert!(!matches_cm_child_instance_list(&list, "MintRemoteGamepad0"));
-    assert!(!matches_cm_child_instance_list(&list, "MintRemoteGamepad30"));
+    assert!(!matches_cm_child_instance_list(
+        &list,
+        "MintRemoteGamepad30"
+    ));
 }
 
 #[test]

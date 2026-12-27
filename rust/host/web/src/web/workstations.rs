@@ -265,7 +265,10 @@ impl Discovery {
             None => (Unknown, "The Windows build could not be read.".to_owned()),
         };
         let (console, sign_in) = match self.console {
-            Some(true) => (Pass, "MintRemote is running in the active physical session."),
+            Some(true) => (
+                Pass,
+                "MintRemote is running in the active physical session.",
+            ),
             Some(false) => (
                 Blocked,
                 "Sign in at the PC and open MintRemote in that session.",

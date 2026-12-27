@@ -711,7 +711,8 @@ fn a_pc_without_an_encoding_gpu_is_recorded_as_a_failed_update() -> Result<()> {
 fn a_complete_installation_replaces_the_record_of_a_failed_update() -> Result<()> {
     let root = tempfile::tempdir()?;
     let result = root.path().join("update-result.json");
-    let failed = json!({"version":"2.2.22","phase":"failed","error":"MintRemote cannot be updated"});
+    let failed =
+        json!({"version":"2.2.22","phase":"failed","error":"MintRemote cannot be updated"});
     write_record(&result, &failed)?;
     {
         let _other = open_lock(root.path())?;
