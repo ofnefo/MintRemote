@@ -1334,8 +1334,8 @@ Every setting in the console, with its key and the default an unset key uses, in
 | Privacy: Lock PC after streaming | `lock_on_last_disconnect` | `false` | Lock Windows 10 seconds after the last device disconnects so the PC is not left unlocked. |
 | Privacy: Physical monitor privacy curtain | `privacy_curtain_mode` | `off` (Off) | Cover physical monitors with a black screen or poster while streaming, hidden from stream capture. Press Ctrl+Alt+Esc or the restore hotkey to dismiss. |
 | Privacy: Privacy poster image | `privacy_curtain_image` | empty | Local PNG, JPEG, or BMP image shown on physical monitors in Privacy poster mode. Falls back to a built-in dark poster if empty or unreadable. |
-| Tray: System tray icon | `system_tray` | `true` | Show a Rubylight icon in the Windows system tray with a quick link to this console. |
-| Tray: Hide tray stop controls | `hide_tray_controls` | `false` | Hide Disconnect, Restart, and Quit from the tray menu so local users cannot stop Rubylight from the tray. |
+| Tray: System tray icon | `system_tray` | `true` | Show a MintRemote icon in the Windows system tray with a quick link to this console. |
+| Tray: Hide tray stop controls | `hide_tray_controls` | `false` | Hide Disconnect, Restart, and Quit from the tray menu so local users cannot stop MintRemote from the tray. |
 | Hardware metrics: Hardware metrics | `hardware_metrics` | `true` | Allow streaming clients to display this PC's CPU and GPU load, temperatures, and power in their overlay. |
 | Hardware metrics: Metrics update interval | `hardware_metrics_interval` | `1000` ms | Minimum interval between hardware metric updates, from 500 to 10000 ms. |
 | Hardware metrics: Metrics filter | `hardware_metrics_selection` | none | Limit which hardware sensors are sent. Leave empty to send all supported metrics. |
@@ -1351,7 +1351,7 @@ Every setting in the console, with its key and the default an unset key uses, in
 | **Streamed display: Virtual display** | `virtual_display_mode` | empty (Automatic (per device on Win 11 23H2+)) | Stream a virtual display in your device's resolution and refresh rate instead of one of this PC's monitors. |
 | **Streamed display: Monitor layout while streaming** | `virtual_display_layout` | `exclusive` (Exclusive (monitors off)) | Exclusive turns physical monitors off during the stream so games open on the virtual display. Extend keeps your monitors on. |
 | Streamed display: Virtual display scaling | `dd_virtual_display_scale` | `0` (Keep) | Windows text and app scaling for virtual displays. Client display scaling requests take priority (set Nightjar to "PC's own" to use this). |
-| Streamed display: Physical monitor action | `dd_configuration_option` | `verify_only` (Verify monitor is on) | Controls how Rubylight adjusts physical monitors when streaming one directly. Changes revert when the stream ends. |
+| Streamed display: Physical monitor action | `dd_configuration_option` | `verify_only` (Verify monitor is on) | Controls how MintRemote adjusts physical monitors when streaming one directly. Changes revert when the stream ends. |
 | Streamed display: Force virtual display | `dd_activate_virtual_display` | `false` | Always create a virtual display even if Virtual display is turned off globally, per device, or per app. |
 | Streamed display: Display rotation | `dd_rotation_option` | `disabled` (Keep current) | Match device rotates the streamed display to match portrait or landscape clients automatically. Restores physical monitors after streaming. |
 | Streamed display: Fixed rotation angle | `dd_manual_rotation` | `0` (0°) | Clockwise rotation angle applied to the streamed display when Display rotation is set to Choose below. |
@@ -1389,7 +1389,7 @@ Every setting in the console, with its key and the default an unset key uses, in
 | Stream DVR and clips: Replay buffer length | `dvr_ring_seconds` | `60` (60 seconds) | Seconds of recent gameplay kept in RAM for Instant replay (subject to Replay buffer memory limit). Use 30 seconds on PCs with 16 GB RAM or less. |
 | Stream DVR and clips: Replay buffer memory limit | `dvr_max_ram_mb` | `512` MiB | Maximum RAM reserved for the instant replay buffer (128 to 2048 MiB). Raise for longer replays at high 4K bitrates. |
 | Stream DVR and clips: Clips storage limit | `dvr_quota_gb` | `20` GiB | Maximum disk space for saved clips. When full, the oldest replay clips are deleted while manual recordings are kept. |
-| Stream DVR and clips: Clips folder | `dvr_directory` | empty | Folder where saved clips and recordings are stored. Leave empty for the default clips folder next to Rubylight's config. |
+| Stream DVR and clips: Clips folder | `dvr_directory` | empty | Folder where saved clips and recordings are stored. Leave empty for the default clips folder next to MintRemote's config. |
 | After a stream: On device disconnect | `dd_disconnect_behavior` | `restore` | Restore displays after the delay (`restore`) or keep the stream display active while paused (`keep_while_paused`). |
 | After a stream: Paused display timeout | `dd_paused_virtual_display_timeout_secs` | `7200` s | Seconds to keep a disconnected virtual display active while paused (0 keeps until app exits). |
 | After a stream: Keep monitors off while paused | `dd_hold_layout_while_paused` | `false` | With Exclusive layout, keep physical monitors off while a device is disconnected until reconnect or timeout. |
@@ -1452,7 +1452,7 @@ Every setting in the console, with its key and the default an unset key uses, in
 | NVIDIA NVENC: Spatial adaptive quantization | `nvenc_spatial_aq` | `true` | Give smooth areas more bits to reduce visible blocking. Turn this off if you need more detail in textured areas. |
 | NVIDIA NVENC: Temporal adaptive quantization | `nvenc_temporal_aq` | `false` | Allocates extra bits to parts of the picture that stay static across frames. Unsupported GPUs ignore it with a warning. |
 | NVIDIA NVENC: Split-frame encoding | `nvenc_split_encode` | `auto` (Automatic) | Splits HEVC and AV1 frames across multiple NVENC engines for higher speed. Turn off or use Driver decides if seams appear at low bitrates. |
-| NVIDIA NVENC: Maximum GPU clocks while streaming | `nvenc_latency_over_power` | `true` | Keep GPU clocks high for Rubylight when the GPU is lightly loaded. This can increase power use. |
+| NVIDIA NVENC: Maximum GPU clocks while streaming | `nvenc_latency_over_power` | `true` | Keep GPU clocks high for MintRemote when the GPU is lightly loaded. This can increase power use. |
 | NVIDIA NVENC: Force VSync on virtual display | `nvidia_virtual_display_vsync` | `false` | Temporarily enables NVIDIA global VSync during virtual display streams to fix skipped frames (such as with DLSS frame generation). Restart running games. |
 | NVIDIA NVENC: Frame size headroom (%) | `nvenc_vbv_increase` | `0` % | Allows single frames to exceed the average bitrate budget by this percentage. Improves busy scenes but can cause packet loss on weaker networks. |
 | NVIDIA NVENC: Weighted prediction | `nvenc_weighted_prediction` | `false` | Improve fades and lighting transitions on supported GPUs. Requires Direct3D 11 and can prevent split-frame encoding. |
@@ -1493,14 +1493,14 @@ Every setting in the console, with its key and the default an unset key uses, in
 | Mouse, pen and touch: Touch input mode | `touch_mode` | `client` (Native touch) | Send client touch input directly to Windows, or emulate a mouse or trackpad for games that lack touch support. Requires Native pen and touch. |
 | Mouse, pen and touch: High-resolution scrolling | `high_resolution_scrolling` | `true` | Forward smooth, fine-grained scroll wheel steps. Turn off if older apps scroll too fast. |
 | Mouse, pen and touch: Native pen and touch | `native_pen_touch` | `true` | Send stylus and touchscreen input directly to Windows as native pen and touch events. Turn off to fall back to mouse emulation. |
-| Mouse, pen and touch: Mouse driver mode | `mouse_mode` | `auto` (Automatic) | How mouse movement is sent to Windows: auto (Virtual mouse when the Rubylight input driver or usbip-win2 is installed), virtual_mouse, or injection. |
+| Mouse, pen and touch: Mouse driver mode | `mouse_mode` | `auto` (Automatic) | How mouse movement is sent to Windows: auto (Virtual mouse when the MintRemote input driver or usbip-win2 is installed), virtual_mouse, or injection. |
 | Mouse, pen and touch: Native touchpad gestures | `native_touchpad` | `true` | Forward client touchpad input as a Windows precision touchpad for native scrolling and gestures. |
 | Mouse, pen and touch: Stylus barrel roll | `pen_barrel_roll` | `true` | Forward stylus rotation angle for pens and devices that report barrel roll. Requires Native pen and touch. |
 | Mouse, pen and touch: Touch sensitivity | `touch_sensitivity` | `100` % | How fast two fingers scroll in Mouse and Trackpad mode, and how fast a swipe moves the pointer in Trackpad mode. |
 | Mouse, pen and touch: Touch gestures | `touch_gestures` | `true` | In Mouse or Trackpad touch mode, use two fingers to scroll and two-finger tap to right-click. |
-| Mouse, pen and touch: Client-rendered cursor | `client_cursor` | `true` | Let the client draw the mouse cursor locally for zero cursor lag. Works on Rubylight's virtual displays and with Desktop Duplication; otherwise the cursor stays in the video. |
+| Mouse, pen and touch: Client-rendered cursor | `client_cursor` | `true` | Let the client draw the mouse cursor locally for zero cursor lag. Works on MintRemote's virtual displays and with Desktop Duplication; otherwise the cursor stays in the video. |
 | Controllers: Virtual controller type | `gamepad` | `auto` (Automatic) | Virtual controller model shown to games. Automatic matches each device's controller; USB/IP and ViGEmBus types require their respective drivers. |
-| Controllers: Xbox compatibility in SDL games | `sdl_gamepad_compatibility` | `auto` (Automatic) | Disable SDL Raw Input for games Rubylight starts with 1–4 virtual Xbox One or Xbox Series controllers. On also covers later connections. Off keeps the game's defaults. |
+| Controllers: Xbox compatibility in SDL games | `sdl_gamepad_compatibility` | `auto` (Automatic) | Disable SDL Raw Input for games MintRemote starts with 1–4 virtual Xbox One or Xbox Series controllers. On also covers later connections. Off keeps the game's defaults. |
 | Controllers: Emulator motion server (DSU) | `enable_dsu_server` | `false` | Expose controller gyro, buttons, and touch to emulators via DSU/Cemuhook on this PC only. Turn off unless you use emulators. |
 | Controllers: Controller vibration | `forward_rumble` | `true` | Send game rumble and vibration effects back to the client controller. |
 | Controllers: Host audio-to-haptics | `audio_haptics` | `false` | Convert game bass and impacts into DualSense haptics when a game sends no rumble of its own; this host setting is separate from the client's audio-to-haptics. Applies immediately. |
@@ -1538,7 +1538,7 @@ Every setting in the console, with its key and the default an unset key uses, in
 | App behavior: Confirm before replacing running app | `remote_monitor_confirm_app_replacement` | `true` | Require a second confirmation before another device can close the active game to launch a different app. |
 | App behavior: Quit game when everyone leaves | `terminate_on_pause` | `false` | Closes the running game when the last device disconnects (unsaved progress may be lost). Keep off to resume later. |
 | App behavior: Allow instant quit from other devices | `remote_monitor_terminate_on_first_request` | `false` | Let another paired device quit the running game immediately without confirmation. When off, it must confirm within 60 seconds. |
-| App behavior: App shutdown timeout | `exit_timeout` | `10` s | Seconds an app gets to exit cleanly when you quit it before Rubylight forces it closed. Set to 0 to force-close immediately. |
+| App behavior: App shutdown timeout | `exit_timeout` | `10` s | Seconds an app gets to exit cleanly when you quit it before MintRemote forces it closed. Set to 0 to force-close immediately. |
 | App behavior: Game exit grace delay | `game_exit_grace_secs` | `5` s | Seconds to wait after a tracked game exits on its own before ending the stream. Set to 0 to end immediately. |
 | App behavior: Pause games | `quick_suspend` | `off` (Off) | Allow devices to pause a running game's process and resume it later, even from another device. Disabled automatically when anti-cheat is detected. |
 | App behavior: Launch curtain | `launch_curtain` | `false` | Show the game's cover art on Nightjar while launching instead of the desktop and splash screens, and bring the game window to front. |
@@ -1553,7 +1553,7 @@ Every setting in the console, with its key and the default an unset key uses, in
 | Library sync: Sync all installed games | `library_sync_all_installed` | `true` | Import every installed game from supported launchers. Turn off to sync only your most recently played games. |
 | Library sync: Recent games limit | `library_recent_games` | `10` | Maximum number of recently played games to import when Sync all installed games is off (0 disables). |
 | Library sync: Recent games max age | `library_recent_max_age_days` | `30` days | Only import games played within this many days. Set to 0 to include all games regardless of last played date. |
-| Playnite: Playnite integration | `playnite_enabled` | `true` | Sync and launch games through Playnite using the Rubylight Playnite plugin. Turning off stops Playnite-linked games from launching. |
+| Playnite: Playnite integration | `playnite_enabled` | `true` | Sync and launch games through Playnite using the MintRemote Playnite plugin. Turning off stops Playnite-linked games from launching. |
 | Playnite: Included categories | `playnite_sync_categories` | none | Additional Playnite categories to sync as a JSON list, e.g. ["Couch", "Racing"]. |
 | Playnite: Excluded games | `playnite_exclude_games` | none | JSON list of Playnite game IDs to exclude from sync. Deleting a game on the Games page also excludes it. |
 | Playnite: Remove unplayed after (days) | `playnite_autosync_delete_after_days` | `14` days | Automatically remove synced Playnite apps that are not played within this many days. Set to 0 to keep indefinitely. |
@@ -1576,7 +1576,7 @@ Every setting in the console, with its key and the default an unset key uses, in
 | Commands around every app: Global pause/resume commands | `global_state_cmd` | none | Commands run whenever any stream resumes (do) or pauses (undo), before the app's own state commands. |
 | Commands from devices: Quick PC commands | `server_cmd` | none | Custom commands devices with PC commands permission can run from their stream menu ([stream menu commands](#stream-menu-commands)). |
 
-Earlier releases kept these five options once for each launcher, under `<launcher>_auto_sync`, `<launcher>_autosync_remove_uninstalled`, `<launcher>_sync_all_installed`, `<launcher>_recent_games` and `<launcher>_recent_max_age_days` (`steam`, `epic`, `battlenet`, `microsoft`, `ea`, `ubisoft`, `gog`, `library_local` and `playnite`). Rubylight folds them into the shared settings when it loads a configuration: the shared value is the one every launcher agreed on, and a launcher whose value differed keeps its own key, which the sync still reads in place of the shared value. Saving a different value for a shared setting applies it to every launcher again.
+Earlier releases kept these five options once for each launcher, under `<launcher>_auto_sync`, `<launcher>_autosync_remove_uninstalled`, `<launcher>_sync_all_installed`, `<launcher>_recent_games` and `<launcher>_recent_max_age_days` (`steam`, `epic`, `battlenet`, `microsoft`, `ea`, `ubisoft`, `gog`, `library_local` and `playnite`). MintRemote folds them into the shared settings when it loads a configuration: the shared value is the one every launcher agreed on, and a launcher whose value differed keeps its own key, which the sync still reads in place of the shared value. Saving a different value for a shared setting applies it to every launcher again.
 
 #### Launcher options (on the Games page)
 
@@ -1620,13 +1620,13 @@ The Games tab lists these as one row, Game sources, with a link to the Games pag
 | WebRTC: WebRTC signaling port | `webrtc_port` | `8000` | TCP port used by WebRTC clients for connection setup. Discovery always uses UDP 8000. |
 | WebRTC: WebRTC media port | `webrtc_media_port` | `8001` | UDP port for WebRTC video, audio, and input. Change only if another program uses it. |
 | File transfer: File transfer | `file_transfer` | `false` | Allow paired devices to upload and download files on this PC. Requires per-device upload or download permission. |
-| File transfer: File transfer folder | `file_transfer_dir` | empty | Folder used for uploads and downloads. Leave empty to use Downloads\Rubylight. |
+| File transfer: File transfer folder | `file_transfer_dir` | empty | Folder used for uploads and downloads. Leave empty to use Downloads\MintRemote. |
 | File transfer: Max file size | `file_transfer_max_mb` | `4096` MiB | Maximum allowed size for uploaded files. Larger uploads are rejected before transfer starts. |
 | File transfer: Transfer speed limit while streaming | `file_transfer_stream_mbps` | `50` Mbit/s | Caps combined upload and download speed during active streams so file transfers do not cause stutter. Set to 0 for unlimited speed. |
 | Shared folders: Shared folders | `shared_folders` | none | PC folders that paired devices can browse and access. Grant access per device on the Devices page. |
 | Clipboard: Clipboard images | `clipboard_image` | `true` | Allow devices with clipboard permission to copy and paste images in addition to text. |
 | Clipboard: Max clipboard image size | `clipboard_image_max_mb` | `16` MiB | Maximum PNG size allowed for clipboard image sync in either direction. |
-| Ports and addresses: Base port | `port` | `47989` | Starting network port used by Moonlight and Rubylight services. Change only if another program conflicts; moves this console's port too. |
+| Ports and addresses: Base port | `port` | `47989` | Starting network port used by Moonlight and MintRemote services. Change only if another program conflicts; moves this console's port too. |
 | Ports and addresses: IP protocol | `address_family` | `ipv4` (IPv4 only) | Choose IPv4 only, IPv6 only, or IPv4 and IPv6. Ignored when a specific Listen address is set. |
 | Ports and addresses: Listen address | `bind_address` | empty | Restrict connections and discovery to one local IP address on this PC. Leave empty to listen on all network interfaces. |
 
@@ -1638,8 +1638,8 @@ The Games tab lists these as one row, Game sources, with a link to the Games pag
 | Console: Trusted web origins | `csrf_allowed_origins` | none | Extra web origins allowed to modify settings when accessing this console through a reverse proxy. |
 | Console: Sign-in token lifetime | `session_token_ttl_seconds` | `7200` s | How long a console sign-in token lasts before automatic browser renewal. |
 | Console: Remembered sign-in duration | `remember_me_refresh_token_ttl_seconds` | `604800` s | How long Keep me signed in stays active in a browser (up to 366 days). Lower on shared PCs. |
-| Logging: Log level | `min_log_level` | `info` (Information) | Detail level written to the Rubylight log. Applies immediately; use Debug when reporting issues. |
-| Logging: Log file path | `log_path` | `logs/butterpollo.log` | File path for the Rubylight log. Relative paths are stored inside the configuration folder. |
+| Logging: Log level | `min_log_level` | `info` (Information) | Detail level written to the MintRemote log. Applies immediately; use Debug when reporting issues. |
+| Logging: Log file path | `log_path` | `logs/butterpollo.log` | File path for the MintRemote log. Relative paths are stored inside the configuration folder. |
 | AI troubleshooting: Let an AI assistant find stream problems | `mcp_troubleshooting_enabled` | `false` | An assistant on this PC may ask to read stream measurements and suggest settings. You allow each request here for one hour and apply every change yourself. |
 | MCP computer use: Allow MCP Computer Use | `mcp_computer_use_enabled` | `false` | Let an AI assistant on this PC ask to see the screen and use the keyboard and mouse (MCP). Leave off unless you use one. |
 | MCP computer use: Require approval per MCP session | `mcp_require_session_approval` | `true` | Require explicit human approval before an MCP client can send input. Leave on unless running trusted unattended local automation. |
