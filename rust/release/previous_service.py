@@ -210,9 +210,10 @@ def main(argv=None):
             return 1
         warn(f'the previous release could not be read ({error}); shipping the fresh build of service {version}')
         return 0
-    if args.required and previous is None:
-        print('error: no earlier release with a windows-x64 service package was found', file=sys.stderr)
-        return 1
+    # A fork may have no earlier release yet. That is not an unreadable release
+    # list: the fresh service is the right package in both cases, so CI keeps it.
+    if previous is None:
+        print(f'no earlier release with a windows-x64 service package was found: shipping the fresh build of service {version}', file=sys.stderr)
     choice = choose(version, fresh, previous)
     print(choice.message)
     if choice.warning:

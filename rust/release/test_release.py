@@ -759,8 +759,10 @@ class PreviousService(unittest.TestCase):
         rc_only = [{'tag_name': 'v3.3.0-rc.1', 'draft': False, 'prerelease': True,
                     'assets': [{'name': 'rubylight-rc-3.3.0-rc.1-x64.zip'}]}]
         for empty in ([], rc_only):
+            # A fork without an earlier release ships its fresh service in CI too;
+            # only an unreadable release list is an error.
             code, shipped, err = self.run_tool(empty, '--required')
-            self.assertEqual((code, shipped), (1, fresh), err)
+            self.assertEqual((code, shipped), (0, fresh), err)
             self.assertIn('no earlier release', err)
         workflow = (ROOT / '.github/workflows/rust-windows.yml').read_text(encoding='utf-8')
         steps = dict(re.findall(r'(?ms)^      - name: ([^\n]+)\n(.*?)(?=^      - |\Z)', workflow))
