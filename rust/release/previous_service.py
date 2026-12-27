@@ -19,7 +19,7 @@ A zip that does not match its SHA256SUMS always fails.
 import argparse, collections, hashlib, io, json, os, pathlib, re, sys, urllib.request, zipfile
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-REPOSITORY = 'RamazanKara/Rubylight'
+REPOSITORY = 'OFNEFO/MintRemote'
 SERVICE = 'butterpollo-service.exe'
 ZIP = re.compile(r'-windows-x64\.zip$')
 

@@ -13,7 +13,7 @@
     <parameter name="version" required="true" />
   </parameters>
   <zip-file>
-    <pe-file path="butterpollo-setup-${version}.exe" product-name="Rubylight" product-version="${version}">
+    <pe-file path="butterpollo-setup-${version}.exe" product-name="MintRemote" product-version="${version}">
       <authenticode-sign />
     </pe-file>
   </zip-file>

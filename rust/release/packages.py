@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "client" / "scripts"))
 from gen_packages import Release, arguments, folder, scoop, winget, write  # noqa: E402
 
-REPOSITORY = "https://github.com/RamazanKara/Rubylight"
+REPOSITORY = "https://github.com/OFNEFO/MintRemote"
 DOCS = f"{REPOSITORY}/blob/main/docs/getting-started.md"
 # The first release whose setup knows --installed-by. An older one answers an unknown option with
 # a window, which an unattended install never closes, and would replace another host unasked.

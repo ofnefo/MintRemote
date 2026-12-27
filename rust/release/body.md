@@ -1,6 +1,6 @@
 **Game streaming from Windows and Linux, written in Rust. Built for Radeon and NVIDIA. Made for Moonlight.**
 
-**[Download Windows x64 installer](https://github.com/RamazanKara/Rubylight/releases/download/{tag}/rubylight-setup-{version}.exe)** · [Portable ZIP](https://github.com/RamazanKara/Rubylight/releases/download/{tag}/rubylight-{version}-windows-x64.zip) · [Linux](#linux)
+**[Download Windows x64 installer](https://github.com/OFNEFO/MintRemote/releases/download/{tag}/rubylight-setup-{version}.exe)** · [Portable ZIP](https://github.com/OFNEFO/MintRemote/releases/download/{tag}/rubylight-{version}-windows-x64.zip) · [Linux](#linux)
 
 ### New in {label}
 
@@ -16,6 +16,6 @@ Disconnect your stream and close host-launched games, then run the installer. Yo
 curl -fsSL https://rubylight.de/install.sh | sh
 ```
 
-This picks the package for your distribution, installs it and opens the console. Or download it yourself: [Debian and Ubuntu (.deb)](https://github.com/RamazanKara/Rubylight/releases/download/{tag}/rubylight-{version}-linux-x86_64.deb) · [Fedora and openSUSE (.rpm)](https://github.com/RamazanKara/Rubylight/releases/download/{tag}/rubylight-{version}-linux-x86_64.rpm) · [Arch Linux (.pkg.tar.zst)](https://github.com/RamazanKara/Rubylight/releases/download/{tag}/rubylight-{version}-linux-x86_64.pkg.tar.zst) · [Guide](https://github.com/RamazanKara/Rubylight/blob/{tag}/docs/linux-install.md)
+This picks the package for your distribution, installs it and opens the console. Or download it yourself: [Debian and Ubuntu (.deb)](https://github.com/OFNEFO/MintRemote/releases/download/{tag}/rubylight-{version}-linux-x86_64.deb) · [Fedora and openSUSE (.rpm)](https://github.com/OFNEFO/MintRemote/releases/download/{tag}/rubylight-{version}-linux-x86_64.rpm) · [Arch Linux (.pkg.tar.zst)](https://github.com/OFNEFO/MintRemote/releases/download/{tag}/rubylight-{version}-linux-x86_64.pkg.tar.zst) · [Guide](https://github.com/OFNEFO/MintRemote/blob/{tag}/docs/linux-install.md)
 
-[Full release notes](https://github.com/RamazanKara/Rubylight/blob/{tag}/rust/RELEASE_NOTES.md) · [Build and tests]({run}) · [Code signing policy](https://ramazankara.github.io/Rubylight/docs/code-signing-policy.html)
+[Full release notes](https://github.com/OFNEFO/MintRemote/blob/{tag}/rust/RELEASE_NOTES.md) · [Build and tests]({run}) · [Code signing policy](https://ofnefo.github.io/MintRemote/docs/code-signing-policy.html)

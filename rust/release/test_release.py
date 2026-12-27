@@ -51,7 +51,7 @@ class ReleaseVersions(unittest.TestCase):
                 self.assertIn(f'/blob/{tag}/rust/../docs/api.md', body)
                 self.assertIn(f'/blob/{tag}/rust/RELEASE_NOTES.md', body)
                 # The SignPath Foundation asks for the policy on every download page.
-                self.assertIn('[Code signing policy](https://ramazankara.github.io/MintRemote/docs/code-signing-policy.html)', body)
+                self.assertIn('[Code signing policy](https://ofnefo.github.io/MintRemote/docs/code-signing-policy.html)', body)
 
     def test_a_stable_version_thanks_people_and_does_not_name_our_test_hardware(self):
         cargo, notes, out = self.root / 'Cargo.toml', self.root / 'rust/RELEASE_NOTES.md', self.root / 'body.md'
@@ -527,7 +527,7 @@ class ServiceInputs(unittest.TestCase):
         build = (ROOT / 'rust/build.ps1').read_text(encoding='utf-8')
         pages = re.search(r"foreach \(\$page in ([^)]+)\)", build)[1].replace("'", '').split(', ')
         pattern, link = re.search(r"\$text -replace '([^']+)', '([^']+)'", build).groups()
-        base = '](https://github.com/RamazanKara/Rubylight/blob/main/'
+        base = '](https://github.com/OFNEFO/MintRemote/blob/main/'
         self.assertEqual(link, base + 'rust/')
         for page in pages:
             source = (ROOT / 'rust' / page).read_text(encoding='utf-8')

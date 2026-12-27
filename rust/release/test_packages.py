@@ -13,7 +13,7 @@ HERE = Path(__file__).resolve().parent
 SUMS = HERE / "fixtures" / "SHA256SUMS-8.0.1.txt"
 SETUP = HERE.parent / "setup" / "src"
 VERSION = ".".join(map(str, packages.FIRST))
-WINGET = f"winget/manifests/r/RamazanKara/Rubylight/{VERSION}/RamazanKara.MintRemote.installer.yaml"
+WINGET = f"winget/manifests/r/RamazanKara/MintRemote/{VERSION}/RamazanKara.MintRemote.installer.yaml"
 
 
 def published():
