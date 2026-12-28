@@ -12,7 +12,7 @@ if ($name -ne 'MintRemoteService') {
     $name = if ($own.PathName -like '*\butterpollo-service.exe*') { 'MintRemoteService' } else { 'ApolloService' }
 }
 $executable = Join-Path $PSScriptRoot 'butterpollo-service.exe'
-$config = Join-Path $env:PROGRAMDATA 'Butterpollo\config'
+$config = Join-Path $env:PROGRAMDATA 'MintRemote\config'
 $service = Get-CimInstance Win32_Service -Filter "Name='$name'"
 if ($Action -eq 'Status') {
     if ($service) { $service | Select-Object Name, State, PathName } else { Write-Output 'Rust service is not installed' }
@@ -37,7 +37,7 @@ switch ($Action) {
             if ($LASTEXITCODE -ne 0) { throw "Profile import failed ($LASTEXITCODE); the service has not been installed" }
         }
         if (!$service) {
-            New-Service -Name $name -BinaryPathName ('"' + $executable + '"') -DisplayName 'Butterpollo Rust' -StartupType Automatic -Description 'Rust Moonlight streaming host' | Out-Null
+            New-Service -Name $name -BinaryPathName ('"' + $executable + '"') -DisplayName 'MintRemote' -StartupType Automatic -Description 'Rust Moonlight streaming host' | Out-Null
         }
         Write-Output "Installed Rust service. Configuration: $config. Run service.ps1 -Action Start to start it."
     }

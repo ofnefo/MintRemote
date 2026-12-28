@@ -20,7 +20,7 @@ try {
         throw 'Administrator privileges are required to install USB audio and haptics.'
     }
     $logDir = if ($env:ProgramData) {
-        Join-Path $env:ProgramData 'Butterpollo\config\logs'
+        Join-Path $env:ProgramData 'MintRemote\config\logs'
     } else {
         $env:TEMP
     }

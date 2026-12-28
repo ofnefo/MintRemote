@@ -222,6 +222,7 @@ class Pc:
         self.install, self.profile, self.portable = root / 'MintRemote', root / 'config', root / 'portable'
         self.version, self.running, self.host, self.drivers = None, False, None, {}
         self.updates, self.logs, self.killed, self.before = 0, 0, threading.Event(), {}
+        self.pending_ports = []
         self.clients, self.apps = {}, [{'name': 'Desktop', 'cmd': ''}]
         if 'mint' in self.faults:
             self.NEW = mb.VERSION
@@ -357,6 +358,8 @@ class Pc:
                 self.log('warning: a driver was left as it is' if back and 'warns' in self.faults else 'installed')
                 if 'mint' in self.faults:
                     assert rest == ['--quiet', '--side-by-side']
+                    if back and self.pending_ports:
+                        raise RuntimeError("MintRemote's kept settings use base port 48589, and a port of its range is in use now")
                     if not back:
                         (self.profile / 'sunshine.conf').write_text('port = 48589\n')
                         (self.profile / 'side-by-side').touch()
@@ -365,6 +368,8 @@ class Pc:
             self.log('removed')
             shutil.rmtree(self.install)
             self.version, self.running, self.host = None, False, None
+            if 'draining' in self.faults:
+                self.pending_ports = [[{'port': 48590, 'state': 'TimeWait'}], []]
             if '--remove-drivers' in rest:
                 self.drivers = {}
         elif rest in (['--quiet'], ['--repair', '--quiet']):
@@ -383,6 +388,10 @@ class Pc:
         self.host = None
 
     def powershell(self, script, **options):
+        if 'Get-NetTCPConnection' in script:
+            assert 'mint' in self.faults and self.updates and not self.version
+            assert '48584' in script and '48624' in script and 'Get-NetUDPEndpoint' in script
+            return json.dumps(self.pending_ports.pop(0) if self.pending_ports else [])
         if 'QuietUninstallString' in script:
             return 'the entry in Apps\n'
         if 'Get-Acl' in script:
@@ -515,6 +524,29 @@ class DryRun(unittest.TestCase):
         self.assertIn('Back: the original MintRemote files are restored', self.rows)
         self.assertIn('both candidate drivers are newer than the pinned build',
                       self.failed('update', old=mb.VERSION, mint=True, same_hour=True))
+
+    def test_mint_rollback_waits_for_the_previous_hosts_closing_connections(self):
+        self.assertEqual(self.failed('update', old=mb.VERSION, mint=True, draining=True), {})
+        self.assertIn('Back: the original MintRemote files are restored', self.rows)
+        self.assertIn('Back: the settings are kept', self.rows)
+
+    def test_mint_rollback_never_waits_out_other_owners_or_missing_port_evidence(self):
+        closing = {'port': 49090, 'state': 'TimeWait'}
+        for state in ('Listen', 'UDP', 'Established', 'Unknown'):
+            rows = json.dumps([closing, {'port': 49124, 'state': state}])
+            with self.subTest(state=state), patch.object(du, 'powershell', return_value=rows) as probe:
+                with self.assertRaisesRegex(RuntimeError, state):
+                    du.wait_for_mint_ports(49089)
+                probe.assert_called_once()
+                self.assertIn('49084..49124', probe.call_args.args[0])
+        for invalid in ('', 'null', '{}'):
+            with patch.object(du, 'powershell', return_value=invalid), self.assertRaises(ValueError):
+                du.wait_for_mint_ports(49089)
+        with patch.object(du, 'powershell', return_value=json.dumps([closing])), patch.object(du, 'time') as clock:
+            clock.monotonic.side_effect = [0, 301]
+            with self.assertRaisesRegex(TimeoutError, '49084-49124'):
+                du.wait_for_mint_ports(49089)
+            clock.sleep.assert_not_called()
 
     def test_a_fresh_installation_and_the_portable_package_go_through(self):
         self.assertEqual(self.failed('fresh'), {})

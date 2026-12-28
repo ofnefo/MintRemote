@@ -1241,6 +1241,12 @@ class Signing(unittest.TestCase):
         self.assertIn('StartServiceCtrlDispatcherW(table.as_ptr())', supervisor)
         self.assertIn('RegisterServiceCtrlHandlerExW(PCWSTR(service_name.as_ptr()),', supervisor)
 
+    def test_mint_service_and_usb_scripts_do_not_seed_a_legacy_profile(self):
+        for file in ('service.ps1', 'drivers/usbip/install.ps1'):
+            script = (ROOT / 'rust' / file).read_text(encoding='utf-8')
+            self.assertIn(r'MintRemote\config', script)
+            self.assertNotIn(r'Butterpollo\config', script)
+
     def test_the_display_driver_is_packaged_where_setup_and_signing_look(self):
         # rust/build.ps1 lays the package out; setup and the signing steps
         # each name the same folder.

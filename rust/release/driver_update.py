@@ -1001,6 +1001,38 @@ def select_mint_service():
     HTTP, HTTPS, WEB, SERVICE = int(base), int(base) - 5, int(base) + 1, 'MintRemoteService'
 
 
+def wait_for_mint_ports(base):
+    """The pinned setup checks every local TCP state, including TIME_WAIT, on reinstall."""
+    # Match 8.1.6 install/side_by_side.rs::ports_of across IPv4 and IPv6. Don't wait out
+    # an active listener or change the saved profile to get a different set of ports.
+    script = f'''
+        $ports = {base - 5}..{base + 35}
+        $rows = @(
+            Get-NetTCPConnection | Where-Object {{ $_.LocalPort -in $ports }} | ForEach-Object {{
+                @{{ port = $_.LocalPort; state = [string]$_.State }}
+            }}
+            Get-NetUDPEndpoint | Where-Object {{ $_.LocalPort -in $ports }} | ForEach-Object {{
+                @{{ port = $_.LocalPort; state = 'UDP' }}
+            }}
+        )
+        ConvertTo-Json -Compress -InputObject $rows'''
+    closing = {'TimeWait', 'FinWait1', 'FinWait2', 'CloseWait', 'Closing', 'LastAck', 'DeleteTCB', 'Closed'}
+
+    def clear():
+        rows = json.loads(powershell(script, timeout=30))
+        if rows == []:
+            return True
+        if not isinstance(rows, list):
+            raise ValueError('Missing port inventory')
+        held = sorted({(row['port'], row['state']) for row in rows})
+        if any(state not in closing for _, state in held):
+            raise RuntimeError(f'MintRemote ports still in use after uninstall: {held}')
+        print(f'Waiting for closing TCP connections before reinstall: {held}', flush=True)
+        return False
+
+    wait_until(f'MintRemote ports {base - 5}-{base + 35} to clear', clear, 300, 5)
+
+
 def update(test, old_setup):
     check, step = test.check, test.step
     mint = old_setup.suffix == '.zip'
@@ -1137,6 +1169,8 @@ def update(test, old_setup):
         check('the settings stay', all(re.search(rf'(?m)^{k}\s*=\s*{v}\s*$', text) for k, v in saved.settings.items()))
         check('the drivers stay', devices().keys() == DEVICES.keys(), list(devices()))
     with step(f'Back to {old}'):
+        if mint:
+            wait_for_mint_ports(HTTP)
         with card_for(old):
             text = test.run_setup(f'Back to {old}', lambda: run([str(old_setup), *install_args], 420, ok=None).returncode,
                                   clean=False, ok=(0, 3010))
