@@ -375,7 +375,7 @@ fn what_helps_to_find_the_problem_stays() {
     assert!(logs.contains("32.0.21013.1000"), "{logs}");
     let overview = ask(&service, 2, AssistCall::Overview).unwrap();
     assert_eq!(overview["devices"][0]["kind"], "tv");
-    assert_eq!(overview["devices"][0]["app"], "MintRemote 8.0.2");
+    assert_eq!(overview["devices"][0]["app"], "Nightjar 8.0.2");
     assert_eq!(overview["devices"][0]["last_stream"], "stream-1");
     assert_eq!(overview["devices"][1]["kind"], "phone");
     assert_eq!(overview["graphics_cards"][0]["name"], "Radeon RX 9070 XT");

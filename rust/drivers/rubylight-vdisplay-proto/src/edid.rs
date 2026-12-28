@@ -264,7 +264,7 @@ mod tests {
         let e = generate(3, ClientLuminance::default(), None);
         assert_eq!(&manufacturer(&e), b"RBY");
         assert_eq!(e[0x5D], 0xFC, "name descriptor");
-        assert_eq!(&e[0x5F..0x69], b"MintRemote\n");
+        assert_eq!(&e[0x5F..0x6A], b"MintRemote\n");
         assert_eq!(e[0x7E], 1, "one extension");
     }
 
