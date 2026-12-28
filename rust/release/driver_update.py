@@ -73,7 +73,7 @@ OLD = {
 }
 # The workflow's jobs. All of them have to pass.
 PARTS = {'fresh', *(f'update from {old}' for old in OLD)}
-PROFILE = pathlib.Path(os.environ.get('ProgramData', r'C:\ProgramData')) / 'Butterpollo' / 'config'
+PROFILE = pathlib.Path(os.environ.get('ProgramData', r'C:\ProgramData')) / 'MintRemote' / 'config'
 INSTALL = pathlib.Path(os.environ.get('ProgramFiles', r'C:\Program Files')) / 'MintRemote'
 PORTABLE = pathlib.Path(r'C:\MintRemotePortable')
 SYSTEM32 = pathlib.Path(os.environ.get('SystemRoot', r'C:\Windows')) / 'System32'

@@ -4,18 +4,18 @@
 //! status-first menu. Each platform handles its own icon and window events.
 use super::{Action, Icon, QuitGame};
 
-/// `--brand`, the ruby of the MintRemote mark.
-pub const BRAND: [u8; 3] = [0x08, 0x7f, 0x70];
+/// `--brand`, the mint of the MintRemote mark.
+pub const BRAND: [u8; 3] = [0x07, 0x67, 0x53];
 /// `--media-ok`.
-pub const MEDIA_OK: [u8; 3] = [0x52, 0xdb, 0x9c];
+pub const MEDIA_OK: [u8; 3] = [0x4f, 0xd1, 0x8b];
 /// `--media-warn`.
-pub const MEDIA_WARN: [u8; 3] = [0xf1, 0xbf, 0x4e];
+pub const MEDIA_WARN: [u8; 3] = [0xf2, 0xb8, 0x4b];
 /// `--media-danger`.
-pub const MEDIA_DANGER: [u8; 3] = [0xfb, 0x87, 0x63];
+pub const MEDIA_DANGER: [u8; 3] = [0xff, 0x8b, 0x80];
 /// The badge's outer hairline: reads on dark taskbars.
 pub const RING_LIGHT: [u8; 3] = [0xff, 0xff, 0xff];
 /// `--media-bg`, the badge's inner ring: reads on light taskbars and gives the fill a crisp edge.
-pub const RING_DARK: [u8; 3] = [0x0b, 0x0a, 0x0e];
+pub const RING_DARK: [u8; 3] = [0x0c, 0x10, 0x14];
 
 /// What the host is doing, as the tray shows it.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]

@@ -24,7 +24,7 @@ fn the_status_colours_are_the_console_tokens() {
     assert_eq!(Status::Streaming.color(), token(&css, "--media-ok"));
     assert_eq!(Status::Attention.color(), token(&css, "--media-warn"));
     assert_eq!(Status::Error.color(), token(&css, "--media-danger"));
-    assert_eq!(BRAND, [0x08, 0x7f, 0x70]);
+    assert_eq!(BRAND, [0x07, 0x67, 0x53]);
     assert_eq!(RING_DARK, token(&css, "--media-bg"));
 }
 
@@ -66,7 +66,7 @@ fn icon(size: usize) -> Vec<u8> {
     let mut pixels = vec![0u8; size * size * 4];
     for y in 1..size - 1 {
         for x in 1..size - 1 {
-            pixels[(y * size + x) * 4..][..4].copy_from_slice(&[0x70, 0x7f, 0x08, 0xff]);
+            pixels[(y * size + x) * 4..][..4].copy_from_slice(&[0x53, 0x67, 0x07, 0xff]);
         }
     }
     pixels

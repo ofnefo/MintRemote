@@ -72,7 +72,7 @@ export function gameStep(access: GameAccess | null, apps: App[] | null): GameSte
   }
   return access === 'browser' ? {
     heading: 'Play from your browser',
-    copy: 'Open MintRemote in the paired browser or Control Pipeline to connect. Pair MintRemote on another device to add it.',
+    copy: 'Open MintRemote in the paired browser or Pipeline Control to connect. Pair MintRemote on another device to add it.',
     action: 'Pair a device', href: '/devices?pair=qr',
   } : null;
 }

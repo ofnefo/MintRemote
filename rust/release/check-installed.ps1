@@ -158,12 +158,17 @@ $usbEntry = 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\{199505b0
 $usbClient = Join-Path $env:ProgramFiles 'USBip\usbip.exe'
 
 $install = Join-Path $env:ProgramFiles 'MintRemote'
-$settings = Join-Path $env:ProgramData 'Butterpollo\config\sunshine.conf'
-$portFile = Join-Path $env:ProgramData 'Butterpollo\config\port.conf'
 $setting = 'sunshine_name = check-installed'
 # The paired devices and the key, under names of their own, one of them in a folder.
 $own = @{ file_state = 'check-devices.json'; pkey = 'check/own.pem' }
-$ownFiles = @($own.Values | ForEach-Object { Join-Path (Split-Path $settings) $_ })
+function Set-CheckProfile([string] $product) {
+    $folder = Join-Path $env:ProgramData $product
+    $script:settings = Join-Path $folder 'config\sunshine.conf'
+    $script:portFile = Join-Path $folder 'config\port.conf'
+    $script:ownFiles = @($own.Values | ForEach-Object { Join-Path (Split-Path $script:settings) $_ })
+}
+# Seed the earlier host's real settings. After the upgrade, check the candidate's active profile.
+Set-CheckProfile $(if ($From) { 'Butterpollo' } else { 'MintRemote' })
 
 function Invoke-Setup([string] $exe, [string[]] $arguments, [int[]] $ok) {
     "== $(Split-Path -Leaf $exe) $($arguments -join ' ')"
@@ -323,6 +328,7 @@ foreach ($file in @($settings) + $ownFiles) {
 }
 "the USB driver's shutdown task as it was installed: $(Get-ShutdownTaskResult)"
 Install-Package $Setup
+Set-CheckProfile 'MintRemote'
 Assert-HostAnswers
 Assert-Access $(if ($From) { 'after an update' } else { 'after an installation' })
 

@@ -42,7 +42,7 @@ export interface CoverPalette {
 
 const PALETTES: readonly CoverPalette[] = [
   { name: 'mint', light: '#68e5c4', base: '#076753', deep: '#0c1014' },
-  { name: 'ruby', light: '#5edfc0', base: '#087f67', deep: '#0b1416' },
+  { name: 'ruby', light: '#ff6f92', base: '#b3123c', deep: '#2b0512' },
   { name: 'amber', light: '#ffc766', base: '#9a5508', deep: '#241103' },
   { name: 'emerald', light: '#63efb6', base: '#0a714d', deep: '#021c13' },
   { name: 'ocean', light: '#74e0ff', base: '#096c90', deep: '#021a26' },

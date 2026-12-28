@@ -350,7 +350,11 @@ fn a_game_that_draws_less_often_than_its_stream_loses_no_picture() {
             asked += 1;
             heard += u32::from(window.poll_audio(&mut host, |_| true).unwrap());
         }
-        if window.next_due().unwrap() <= now {
+        // Match the host's carry loop: asking for sound and checking for a picture can both
+        // block on the worker. Compare the deadline to the time after those calls.
+        let due = window.next_due().unwrap();
+        let now = Instant::now();
+        if due <= now {
             let send = |packets: &[Vec<u8>]| {
                 let first = taken.is_empty();
                 let picture = receive(&mut wire, packets, taken.len() as u32 + 1, first);
@@ -360,7 +364,13 @@ fn a_game_that_draws_less_often_than_its_stream_loses_no_picture() {
             };
             window.poll(&mut host, now, send).unwrap();
         } else {
-            std::thread::sleep(Duration::from_millis(1));
+            let nap = due
+                .saturating_duration_since(Instant::now())
+                .min(Duration::from_millis(1));
+            #[cfg(windows)]
+            butterpollo_win_graphics::timing::wait(nap);
+            #[cfg(not(windows))]
+            std::thread::sleep(nap);
         }
     }
     let drawn = taken[taken.len() - 1] - taken[0] + 1;

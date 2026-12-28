@@ -55,7 +55,7 @@
 <AuthLayout art>
   <header>
     <h1>Sign in</h1>
-    <p>Use the account you made for MintOS Server, or open this host through Control Pipeline.</p>
+    <p>Use your MintOS Server account or open MintRemote through Pipeline Control.</p>
   </header>
   <form onsubmit={submit}>
     <Field label="Username" id="username">
@@ -66,8 +66,8 @@
     {#if error}<div class="notice danger" role="alert"><FailureText title={rejected ? 'Check the username and password.' : 'This PC could not sign you in.'} detail={error} /></div>{/if}
     <Button type="submit" variant="primary" {busy}>Sign in</Button>
     <div class="pipeline-hint">
-      <span>Authenticated in Control Pipeline?</span>
-      <a href="https://panel.egorfomin.ru/?tab=screen" target="_blank" rel="noreferrer">Open Screen via Telegram (@osmint_bot) ↗</a>
+      <span>Authenticated in Pipeline Control?</span>
+      <a href="https://panel.egorfomin.ru/?tab=screen" target="_blank" rel="noreferrer">Open Screen in the panel ↗</a>
     </div>
     <div class="forgot">
       <Disclosure variant="inline" title="Forgot password?">
@@ -102,6 +102,10 @@
     color: var(--ink-2);
   }
   .pipeline-hint a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    text-wrap: balance;
     color: var(--accent-text);
     font-weight: var(--weight-semibold);
     text-decoration: none;

@@ -250,17 +250,17 @@ samp {
 /* A part that is dark in the morning too, like the tunnel: the dark theme's own values, for this part only. */
 .in-the-dark {
   color-scheme: dark;
-  --bg: #0b0a0e;
-  --panel: #131217;
-  --control: #25232a;
-  --control-hover: #302e36;
-  --ink: #f6f5f8;
-  --ink-2: #cac7cf;
-  --muted: #a4a1ab;
-  --line: #25232a;
-  --line-strong: #76727d;
-  --accent: #24c8ae;
-  --focus: #f6f5f8;
+  --bg: #0c1014;
+  --panel: #151a20;
+  --control: #232d37;
+  --control-hover: #2a3540;
+  --ink: #f1f4f6;
+  --ink-2: #c8d2dc;
+  --muted: #aebac6;
+  --line: #303b44;
+  --line-strong: #6e7f8e;
+  --accent: #68e5c4;
+  --focus: #68e5c4;
   --edge: inset 0 0 0 1px rgb(255 255 255 / 4%);
   color: var(--ink-2);
 }
@@ -268,18 +268,18 @@ samp {
 /* And one that is in daylight by night as well, like the end of the home page: the light theme's own values. */
 .in-the-light {
   color-scheme: light;
-  --bg: #f5f4f7;
+  --bg: #f4f7f7;
   --panel: #ffffff;
-  --control: #e8e6ec;
-  --control-hover: #dfdde4;
-  --ink: #18161d;
-  --ink-2: #45424b;
-  --muted: #64616c;
-  --line: #e3e2e7;
-  --line-strong: #84818c;
-  --accent: #087f70;
-  --accent-strong: #066b5f;
-  --focus: #18161d;
+  --control: #e5ecec;
+  --control-hover: #d8e2e2;
+  --ink: #0f1a1f;
+  --ink-2: #314149;
+  --muted: #506068;
+  --line: #d8e2e2;
+  --line-strong: #697982;
+  --accent: #076753;
+  --accent-strong: #055242;
+  --focus: #076753;
   --edge: 0 0 0 1px rgb(24 22 29 / 5%);
   color: var(--ink-2);
 }

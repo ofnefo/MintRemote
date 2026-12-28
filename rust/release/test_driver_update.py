@@ -22,6 +22,15 @@ class Names(unittest.TestCase):
 
 
 class Reading(unittest.TestCase):
+    def test_installed_profile_follows_the_service_and_checks_upgrade_from_the_old_one(self):
+        service = (ROOT / 'rust/service/src/main.rs').read_text(encoding='utf-8')
+        self.assertIn('.join("MintRemote")', service)
+        self.assertEqual(du.PROFILE, pathlib.Path(os.environ.get('ProgramData', r'C:\ProgramData')) / 'MintRemote' / 'config')
+        script = (ROOT / 'rust/release/check-installed.ps1').read_text(encoding='utf-8')
+        before, after = script.split('\nInstall-Package $Setup\n')
+        self.assertIn("if ($From) { 'Butterpollo' } else { 'MintRemote' }", before)
+        self.assertLess(after.index("Set-CheckProfile 'MintRemote'"), after.index('Assert-Access'))
+
     def test_driver_versions_compare_as_numbers(self):
         self.assertGreater(du.version('8.0.1.8500'), du.version('8.0.1.999'))
         self.assertGreater(du.version('8.0.2.1'), du.version('8.0.1.8500'))
@@ -647,6 +656,17 @@ class Needed(unittest.TestCase):
 
 
 class Workflows(unittest.TestCase):
+    def test_old_installers_are_required_only_for_upgrades_and_pinned_before_use(self):
+        steps = workflow(WORKFLOW)['jobs']['test']['steps']
+        download, = [step for step in steps if 'gh release download v' in step.get('run', '')]
+        self.assertEqual(download['if'], 'matrix.old')
+        self.assertIn('if ($LASTEXITCODE) { throw', download['run'])
+        installed = workflow('.github/workflows/rust-windows.yml')['jobs']['installed']['steps']
+        runs = '\n'.join(step.get('run', '') for step in installed)
+        self.assertIn("-p 'rubylight-setup-8.0.1.exe'", runs)
+        self.assertLess(runs.index('Get-FileHash'), runs.index('check-installed.ps1'))
+        self.assertIn(du.OLD['8.0.1'], runs)
+
     def test_it_can_only_read_and_holds_no_secret(self):
         flow = workflow(WORKFLOW)
         read = {'contents': 'read', 'actions': 'read'}

@@ -179,6 +179,8 @@ test('a named hue colours a cover in place of the title’s own', () => {
   const draw = (hue) => covers.generateCoverSvg({ name: 'Portal 2', style: 'geometric', hue });
   assert.notEqual(draw('ruby'), draw('ocean'));
   assert.match(draw('ruby'), /#b3123c/);
+  assert.match(draw('mint'), /#076753/);
+  assert.equal(covers.brandStone(), covers.generateCoverDataUrl({ name: 'MintRemote', style: 'geometric', hue: 'mint' }));
   assert.equal(draw('no-such-hue'), draw(undefined), 'an unknown name keeps the title’s own');
 });
 

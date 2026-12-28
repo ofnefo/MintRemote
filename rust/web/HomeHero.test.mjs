@@ -57,10 +57,10 @@ test('game guidance checks enabled launch rights independently of pairing and Wo
 
 test('a paired Home says where a game starts: the device, and this PC by name', () => {
   const plain = (text) => text.replace(/\u00a0/g, ' ');
-  assert.equal(plain(readyCopy('Gaming PC')), 'Open MintRemote on your device or in Control Pipeline and choose Gaming PC.');
+  assert.equal(plain(readyCopy('Gaming PC')), 'Open MintRemote on your device or in Pipeline Control and choose Gaming PC.');
   // The PC's name stays whole at a line break.
   assert.match(readyCopy('Gaming PC'), /Gaming\u00a0PC/);
-  assert.equal(plain(readyCopy('  ')), 'Open MintRemote on your device or in Control Pipeline and choose this PC.');
+  assert.equal(plain(readyCopy('  ')), 'Open MintRemote on your device or in Pipeline Control and choose this PC.');
   assert.equal(plain(pairedCopy('Pixel 9', 'Gaming PC')), 'Open MintRemote on Pixel 9 and choose Gaming PC.');
   const overview = source('pages/Overview.svelte');
   // The idle hero and the just-paired one both name the way in, from one helper.

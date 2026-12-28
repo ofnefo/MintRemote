@@ -35,6 +35,7 @@ mod install;
 #[allow(dead_code, reason = "shared module via #[path]; setup uses a subset")]
 #[path = "../../core/session/src/installed_by.rs"]
 mod installed_by;
+mod legacy_profile;
 mod libvirtualdisplay;
 mod libvirtualgamepad;
 mod log;
@@ -295,6 +296,21 @@ fn main() {
     // rights to decide, so a PC that cannot run MintRemote (or a package-less
     // setup) is refused without ever asking to elevate.
     let installs = !args.uninstall && !args.repair_drivers && !args.repair;
+    // Earlier hosts use the same Apps key. Refuse before elevation, then recheck after
+    // waiting for another installer. Detection, extraction, removal and driver-only work
+    // do not replace the host or switch which profile it runs with.
+    let check_profile = || {
+        if (installs || args.repair)
+            && let Err(error) = legacy_profile::check(&system::program_data())
+        {
+            std::process::exit(refused(
+                &args,
+                "Check the existing Rubylight profile",
+                &error,
+            ));
+        }
+    };
+    check_profile();
     let refusal = installs.then(gpu::refusal).flatten();
     let payload_problem = installs
         .then(|| match payload::Payload::open() {
@@ -413,6 +429,7 @@ fn main() {
             ));
         }
     };
+    check_profile();
     // Tasks and ephemeral folders of setups that died mid-run, now that no
     // other setup is live to own one (see system::sweep_stale_setup_tasks).
     system::sweep_stale_setup_tasks();
@@ -1308,7 +1325,7 @@ mod tests {
             .nth(1)
             .and_then(|rest| rest.split("let code = if args.repair_drivers {").next())
             .unwrap();
-        assert_eq!(before_work.matches("exit(refused(").count(), 3);
+        assert_eq!(before_work.matches("exit(refused(").count(), 4);
         assert!(!before_work.contains("exit(failed("));
         let refused = main.split("fn refused(").nth(1).unwrap();
         let record = refused.find("update::record_refusal(").unwrap();

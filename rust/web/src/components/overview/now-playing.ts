@@ -36,7 +36,7 @@ export function heroGame(apps: App[] | null, status: SessionStatus | null): Hero
  * the way in.
  */
 export function readyCopy(hostName: string | undefined): string {
-  return `Open MintRemote on your device or in Control Pipeline and choose ${listedAs(hostName)}.`;
+  return `Open MintRemote on your device or in Pipeline Control and choose ${listedAs(hostName)}.`;
 }
 
 /** The same for the device that paired just now, under the first-run hero. */
