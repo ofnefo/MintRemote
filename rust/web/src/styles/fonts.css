@@ -1,9 +1,16 @@
-/* Figtree (SIL Open Font License 1.1, ../../public/licenses/Figtree-OFL.txt): one variable file with
-   every Latin language. Other scripts fall through to the system font named after it in --font. */
+/* Onest & JetBrains Mono (SIL Open Font License 1.1, ../../public/licenses/OFL-*.txt):
+   the MintOS / Pipeline Control visual family, kept consistent across web console and Hub2. */
 @font-face {
-  font-family: 'Figtree';
-  src: url('../assets/fonts/Figtree.woff2') format('woff2');
-  font-weight: 300 900;
+  font-family: 'Onest';
+  src: url('../assets/fonts/onest-var.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  src: url('../assets/fonts/jbmono-var.woff2') format('woff2');
+  font-weight: 100 900;
   font-style: normal;
   font-display: swap;
 }

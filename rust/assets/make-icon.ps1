@@ -1,5 +1,5 @@
 # Renders butterpollo.ico and the console mark: a white routed "M" on a rounded
-# mint square (#087f70), at the sizes Windows asks for in Explorer, Start, the
+# mint square (#076753), at the sizes Windows asks for in Explorer, Start, the
 # taskbar and the notification area. The file keeps its historical name so
 # upstream build scripts and upgrades still find it.
 #   pwsh -File rust/assets/make-icon.ps1
@@ -20,7 +20,7 @@ $frames = foreach ($size in $sizes) {
     $shape.AddArc($size - 2 * $radius, $size - 2 * $radius, 2 * $radius, 2 * $radius, 0, 90)
     $shape.AddArc(0, $size - 2 * $radius, 2 * $radius, 2 * $radius, 90, 90)
     $shape.CloseFigure()
-    $g.FillPath([Drawing.SolidBrush]::new([Drawing.Color]::FromArgb(0x08, 0x7f, 0x70)), $shape)
+    $g.FillPath([Drawing.SolidBrush]::new([Drawing.Color]::FromArgb(0x07, 0x67, 0x53)), $shape)
     $font = [Drawing.Font]::new('Segoe UI', [float](21 * $scale), [Drawing.FontStyle]::Bold, [Drawing.GraphicsUnit]::Pixel)
     $format = [Drawing.StringFormat]::new()
     $format.Alignment = 'Center'

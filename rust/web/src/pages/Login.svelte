@@ -55,7 +55,7 @@
 <AuthLayout art>
   <header>
     <h1>Sign in</h1>
-    <p>Use the account you made for this PC.</p>
+    <p>Use the account you made for MintOS Server, or open this host through Control Pipeline.</p>
   </header>
   <form onsubmit={submit}>
     <Field label="Username" id="username">
@@ -65,6 +65,10 @@
     <label class="remember" inert={busy}><input type="checkbox" bind:checked={remember} /> Keep me signed in on this browser</label>
     {#if error}<div class="notice danger" role="alert"><FailureText title={rejected ? 'Check the username and password.' : 'This PC could not sign you in.'} detail={error} /></div>{/if}
     <Button type="submit" variant="primary" {busy}>Sign in</Button>
+    <div class="pipeline-hint">
+      <span>Authenticated in Control Pipeline?</span>
+      <a href="https://panel.egorfomin.ru/?tab=screen" target="_blank" rel="noreferrer">Open Screen via Telegram (@osmint_bot) ↗</a>
+    </div>
     <div class="forgot">
       <Disclosure variant="inline" title="Forgot password?">
         {#if program}
@@ -72,7 +76,7 @@
             <p>On this PC, open the Windows Start menu and choose <strong>Reset MintRemote password</strong>. Approve the administrator prompt, then set a new password.</p>
             <p>Using the portable version? Hold Shift while opening <strong>Start MintRemote.exe</strong>.</p>
           {:else}
-            <p>On Linux, run <code>rubylight --help</code> as the user who runs MintRemote to see the local sign-in options.</p>
+            <p>On Linux, run <code>mintremote --help</code> as the user who runs MintRemote to see the local sign-in options.</p>
           {/if}
           <p>A profile imported from another host keeps the sign-in it had there.</p>
         {:else}
@@ -84,6 +88,27 @@
 </AuthLayout>
 
 <style>
+  .pipeline-hint {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+    padding: var(--space-2) var(--space-3);
+    border: 1px solid var(--accent-line);
+    border-radius: var(--radius);
+    background: var(--accent-soft);
+    font-size: var(--text-xs);
+    color: var(--ink-2);
+  }
+  .pipeline-hint a {
+    color: var(--accent-text);
+    font-weight: var(--weight-semibold);
+    text-decoration: none;
+  }
+  .pipeline-hint a:hover {
+    text-decoration: underline;
+  }
   .forgot {
     font-size: var(--text-sm);
     color: var(--ink-2);

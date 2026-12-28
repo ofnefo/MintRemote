@@ -1,14 +1,13 @@
 /* MintRemote design tokens: the only place raw values live. See DESIGN.md.
-   One ink-violet neutral ramp and one ruby, in a dark and a light theme. The media block is
-   dark in both. Tokens.test.mjs checks every text/background pair for 4.5:1 and keeps the two
-   dark blocks identical, so edit both together. RawCssValues.test.mjs rejects raw colours,
-   shadows, radii, layers and durations everywhere else. The host's other surfaces mirror
-   these values: the couch menu's theme.rs, the tray's status.rs and the website's tokens.css. */
+   MintOS / Pipeline 03 palette: graphite surfaces, mint actions, in a dark and a light theme.
+   The media block is dark in both. Tokens.test.mjs checks every text/background pair for 4.5:1
+   and keeps the two dark blocks identical, so edit both together. RawCssValues.test.mjs rejects
+   raw colours, shadows, radii, layers and durations everywhere else. */
 :root {
-  /* Type: Figtree (fonts.css), then the system's own face for the scripts it lacks. */
-  --font: 'Figtree', 'Segoe UI Variable Text', 'Segoe UI', system-ui, sans-serif;
-  --font-display: 'Figtree', 'Segoe UI Variable Display', 'Segoe UI', system-ui, sans-serif;
-  --mono: 'Cascadia Mono', 'Cascadia Code', Consolas, ui-monospace, monospace;
+  /* Type: Onest + JetBrains Mono (fonts.css), matching Pipeline Control Hub2. */
+  --font: 'Onest', 'Segoe UI Variable Text', 'Segoe UI', system-ui, sans-serif;
+  --font-display: 'Onest', 'Segoe UI Variable Display', 'Segoe UI', system-ui, sans-serif;
+  --mono: 'JetBrains Mono', 'Cascadia Mono', 'Cascadia Code', Consolas, ui-monospace, monospace;
 
   --text-xs: 13px; /* captions, badges, table meta */
   --text-sm: 15px; /* the console's body: labels, buttons, rows */
@@ -96,28 +95,28 @@
   --rule-grid: 1px 0 0 var(--line), 0 1px 0 var(--line);
 
   color-scheme: light;
-  --bg: #f5f4f7;
+  --bg: #f4f7f7;
   --panel: #ffffff;
   --panel-raised: #ffffff;
-  --sunken: #efeef2; /* quiet fills on a page or a surface: hovers, chips, code, meter tracks */
-  --control: #e8e6ec; /* secondary buttons, the selected tab, the current page */
-  --control-hover: #dfdde4;
+  --sunken: #eef3f3; /* quiet fills on a page or a surface: hovers, chips, code, meter tracks */
+  --control: #e5ecec; /* secondary buttons, the selected tab, the current page */
+  --control-hover: #d8e2e2;
   --field: #ffffff; /* text fields: paper in light, a recessed well in dark */
-  --ink: #18161d;
-  --ink-2: #45424b;
-  --muted: #64616c;
-  --line: #e3e2e7;
-  --line-strong: #84818c;
-  --accent: #087f70;
-  --accent-strong: #066b5f;
+  --ink: #0f1a1f;
+  --ink-2: #314149;
+  --muted: #506068;
+  --line: #d8e2e2;
+  --line-strong: #697982;
+  --accent: #076753;
+  --accent-strong: #055242;
   --accent-ink: #ffffff;
-  --accent-soft: #e5f5f2;
-  --accent-line: #b5ded7;
-  --accent-text: #087266;
+  --accent-soft: #dbf0eb;
+  --accent-line: #9cd6c8;
+  --accent-text: #065d4b;
   /* The app icon's fixed colours (rust/assets/make-icon.ps1): the same in both themes. */
-  --brand: #087f70;
+  --brand: #076753;
   --brand-ink: #ffffff;
-  --focus: #18161d;
+  --focus: #076753;
   --ok: #006940;
   --ok-soft: #e0f7e9;
   --warn: #885500;
@@ -149,32 +148,32 @@
   --scrim: rgb(24 22 29 / 46%);
 
   /* Media: text and controls over game art and video. Dark in both themes. */
-  --media-bg: #0b0a0e;
-  --media-panel: #131217;
-  --media-panel-raised: #1f1d23;
-  --media-ink: #f6f5f8;
-  --media-ink-2: #cac7cf;
-  --media-line: #2c2a32;
-  --media-line-strong: #4a4753;
-  --media-idle: #a4a1ab;
-  --media-ok: #52db9c;
-  --media-warn: #f1bf4e;
-  --media-danger: #fb8763;
-  --media-accent: #24c8ae;
-  --media-accent-strong: #19ad96;
-  --media-accent-ink: #05231e;
-  --media-accent-text: #74e4d0;
-  --media-focus: #ffffff;
+  --media-bg: #0c1014;
+  --media-panel: #151a20;
+  --media-panel-raised: #1e262e;
+  --media-ink: #f1f4f6;
+  --media-ink-2: #c8d2dc;
+  --media-line: #303b44;
+  --media-line-strong: #51616e;
+  --media-idle: #aebac6;
+  --media-ok: #4fd18b;
+  --media-warn: #f2b84b;
+  --media-danger: #ff8b80;
+  --media-accent: #68e5c4;
+  --media-accent-strong: #4ad3af;
+  --media-accent-ink: #0c2321;
+  --media-accent-text: #68e5c4;
+  --media-focus: #68e5c4;
   /* The four pipeline stages and the telemetry traces. */
   --media-viz-1: #6ab2ff;
   --media-viz-2: #b79bff;
   --media-viz-3: #fa809a;
-  --media-viz-4: #52db9c;
+  --media-viz-4: #4fd18b;
   --media-control: rgb(255 255 255 / 14%); /* a secondary button over art */
   --media-control-hover: rgb(255 255 255 / 22%);
-  --media-stage: linear-gradient(90deg, rgb(11 10 14 / 84%) 0%, rgb(11 10 14 / 68%) 50%, rgb(11 10 14 / 16%) 100%); /* the wash between lit art and the words on it */
-  --media-stage-tall: linear-gradient(rgb(11 10 14 / 40%) 0%, rgb(11 10 14 / 80%) 45%, rgb(11 10 14 / 88%) 100%); /* the same on a phone, where the words stand under the art */
-  --media-scrim: rgb(11 10 14 / 72%);
+  --media-stage: linear-gradient(90deg, rgb(12 16 20 / 88%) 0%, rgb(12 16 20 / 70%) 50%, rgb(12 16 20 / 18%) 100%); /* the wash between lit art and the words on it */
+  --media-stage-tall: linear-gradient(rgb(12 16 20 / 42%) 0%, rgb(12 16 20 / 82%) 45%, rgb(12 16 20 / 90%) 100%); /* the same on a phone, where the words stand under the art */
+  --media-scrim: rgb(12 16 20 / 74%);
   --media-edge: inset 0 1px 0 rgb(255 255 255 / 7%);
   --media-shadow: 0 16px 44px rgb(0 0 0 / 55%);
   --media-black: #000000; /* letterbox behind video */
@@ -187,103 +186,103 @@
 
 :root[data-theme='dark'] {
   color-scheme: dark;
-  --bg: #0b0a0e;
-  --panel: #131217;
-  --panel-raised: #1a191e;
-  --sunken: #1d1b21;
-  --control: #25232a;
-  --control-hover: #302e36;
-  --field: #0d0c10;
-  --ink: #f6f5f8;
-  --ink-2: #cac7cf;
-  --muted: #a4a1ab;
-  --line: #25232a;
-  --line-strong: #76727d;
-  --accent: #24c8ae;
-  --accent-strong: #19ad96;
-  --accent-ink: #05231e;
-  --accent-soft: #103a35;
-  --accent-line: #1f5e55;
-  --accent-text: #74e4d0;
-  --brand: #087f70;
+  --bg: #0c1014;
+  --panel: #151a20;
+  --panel-raised: #1e262e;
+  --sunken: #1e262e;
+  --control: #232d37;
+  --control-hover: #2a3540;
+  --field: #0f1419;
+  --ink: #f1f4f6;
+  --ink-2: #c8d2dc;
+  --muted: #aebac6;
+  --line: #303b44;
+  --line-strong: #6e7f8e;
+  --accent: #68e5c4;
+  --accent-strong: #4ad3af;
+  --accent-ink: #0c2321;
+  --accent-soft: #193832;
+  --accent-line: #296157;
+  --accent-text: #68e5c4;
+  --brand: #076753;
   --brand-ink: #ffffff;
-  --focus: #f6f5f8;
-  --ok: #52db9c;
-  --ok-soft: #102b1e;
-  --warn: #f1bf4e;
+  --focus: #68e5c4;
+  --ok: #4fd18b;
+  --ok-soft: #112b20;
+  --warn: #f2b84b;
   --warn-soft: #31250e;
   --warn-line: #5a4414;
-  --danger: #fb8763;
-  --danger-soft: #391b13;
-  --danger-line: #723221;
-  --live: #52db9c;
+  --danger: #ff8b80;
+  --danger-soft: #3a1a1a;
+  --danger-line: #733030;
+  --live: #4fd18b;
   --viz-1: #6ab2ff;
   --viz-2: #b79bff;
   --viz-3: #fa809a;
-  --viz-4: #52db9c;
-  --skeleton: #201e24;
+  --viz-4: #4fd18b;
+  --skeleton: #1e262e;
   --agent-active-fill: #042f2e;
-  --agent-active-rim: #2dd4bf;
+  --agent-active-rim: #68e5c4;
   --agent-active-ink: #f0fdfa;
   --agent-paused-fill: #2d1b06;
-  --agent-paused-rim: #fbbf24;
+  --agent-paused-rim: #f2b84b;
   --agent-paused-ink: #fef3c7;
   --edge: inset 0 0 0 1px rgb(255 255 255 / 4%);
   --shadow: 0 0 0 0 transparent;
   --shadow-raised: 0 8px 24px rgb(0 0 0 / 45%);
   --shadow-pop: 0 24px 64px rgb(0 0 0 / 64%);
-  --scrim: rgb(5 4 7 / 72%);
+  --scrim: rgb(8 11 14 / 76%);
 }
 
 @media (prefers-color-scheme: dark) {
   :root[data-theme='system'] {
     color-scheme: dark;
-    --bg: #0b0a0e;
-    --panel: #131217;
-    --panel-raised: #1a191e;
-    --sunken: #1d1b21;
-    --control: #25232a;
-    --control-hover: #302e36;
-    --field: #0d0c10;
-    --ink: #f6f5f8;
-    --ink-2: #cac7cf;
-    --muted: #a4a1ab;
-    --line: #25232a;
-    --line-strong: #76727d;
-    --accent: #24c8ae;
-    --accent-strong: #19ad96;
-    --accent-ink: #05231e;
-    --accent-soft: #103a35;
-    --accent-line: #1f5e55;
-    --accent-text: #74e4d0;
-    --brand: #087f70;
+    --bg: #0c1014;
+    --panel: #151a20;
+    --panel-raised: #1e262e;
+    --sunken: #1e262e;
+    --control: #232d37;
+    --control-hover: #2a3540;
+    --field: #0f1419;
+    --ink: #f1f4f6;
+    --ink-2: #c8d2dc;
+    --muted: #aebac6;
+    --line: #303b44;
+    --line-strong: #6e7f8e;
+    --accent: #68e5c4;
+    --accent-strong: #4ad3af;
+    --accent-ink: #0c2321;
+    --accent-soft: #193832;
+    --accent-line: #296157;
+    --accent-text: #68e5c4;
+    --brand: #076753;
     --brand-ink: #ffffff;
-    --focus: #f6f5f8;
-    --ok: #52db9c;
-    --ok-soft: #102b1e;
-    --warn: #f1bf4e;
+    --focus: #68e5c4;
+    --ok: #4fd18b;
+    --ok-soft: #112b20;
+    --warn: #f2b84b;
     --warn-soft: #31250e;
     --warn-line: #5a4414;
-    --danger: #fb8763;
-    --danger-soft: #391b13;
-    --danger-line: #723221;
-    --live: #52db9c;
+    --danger: #ff8b80;
+    --danger-soft: #3a1a1a;
+    --danger-line: #733030;
+    --live: #4fd18b;
     --viz-1: #6ab2ff;
     --viz-2: #b79bff;
     --viz-3: #fa809a;
-    --viz-4: #52db9c;
-    --skeleton: #201e24;
+    --viz-4: #4fd18b;
+    --skeleton: #1e262e;
     --agent-active-fill: #042f2e;
-    --agent-active-rim: #2dd4bf;
+    --agent-active-rim: #68e5c4;
     --agent-active-ink: #f0fdfa;
     --agent-paused-fill: #2d1b06;
-    --agent-paused-rim: #fbbf24;
+    --agent-paused-rim: #f2b84b;
     --agent-paused-ink: #fef3c7;
     --edge: inset 0 0 0 1px rgb(255 255 255 / 4%);
     --shadow: 0 0 0 0 transparent;
     --shadow-raised: 0 8px 24px rgb(0 0 0 / 45%);
     --shadow-pop: 0 24px 64px rgb(0 0 0 / 64%);
-    --scrim: rgb(5 4 7 / 72%);
+    --scrim: rgb(8 11 14 / 76%);
   }
 }
 

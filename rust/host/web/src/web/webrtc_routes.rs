@@ -375,7 +375,7 @@ pub const GUEST_POLICY: &str = "default-src 'self'; script-src 'self'; style-src
 pub(super) async fn favicon() -> impl IntoResponse {
     (
         [(header::CONTENT_TYPE, "image/svg+xml")],
-        "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\"><rect x=\"1\" y=\"1\" width=\"30\" height=\"30\" rx=\"8\" fill=\"#087f70\"/><path d=\"M8 22V10.5L16 17l8-6.5V22\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"23.5\" cy=\"8.5\" r=\"1.7\" fill=\"#ffffff\"/></svg>",
+        "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\"><rect x=\"1\" y=\"1\" width=\"30\" height=\"30\" rx=\"8\" fill=\"#076753\"/><path d=\"M8 22V10.5L16 17l8-6.5V22\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"23.5\" cy=\"8.5\" r=\"1.7\" fill=\"#ffffff\"/></svg>",
     )
 }
 

@@ -12,7 +12,7 @@
   <ol>
     <li>
       <span class="step num" aria-hidden="true">1</span>
-      <span>Open MintRemote, Moonlight or Artemis on your device{#if metadata}{' '}and select <strong>{metadata.host_name}</strong>{/if}.</span>
+      <span>Open MintRemote on your device or in Control Pipeline{#if metadata}{' '}and select <strong>{metadata.host_name}</strong>{/if}.</span>
     </li>
     <li>
       <span class="step num" aria-hidden="true">2</span>

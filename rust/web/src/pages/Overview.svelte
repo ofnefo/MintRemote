@@ -238,7 +238,7 @@
     if (nextStep) return nextStep.copy;
     if (heroProblem) return heroProblem.help || heroProblem.text;
     if (game && game.state !== 'last') return game.state === 'paused'
-      ? `Open MintRemote or Moonlight on a paired device to resume ${game.name}.`
+      ? `Open MintRemote on a paired device or in Control Pipeline to resume ${game.name}.`
       : `${game.name} is running on this PC.`;
     if (active?.length) return 'Check the connections below to see how this PC is in use.';
     if (appsError) return 'Check the Games library or retry below.';

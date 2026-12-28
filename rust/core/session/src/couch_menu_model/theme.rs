@@ -10,39 +10,39 @@ const fn hex(value: u32) -> Rgb {
 }
 
 /// The panel (`--panel`).
-pub const PANEL: Rgb = hex(0x131217);
+pub const PANEL: Rgb = hex(0x151a20);
 /// The panel's hairline edge against a dark game (`--line`).
-pub const EDGE: Rgb = hex(0x25232a);
+pub const EDGE: Rgb = hex(0x303b44);
 /// The focused row's fill (`--control-hover`).
-pub const ROW_FOCUS: Rgb = hex(0x302e36);
+pub const ROW_FOCUS: Rgb = hex(0x2a3540);
 /// The ring around the focused row (`--focus`).
-pub const FOCUS: Rgb = hex(0xf6f5f8);
+pub const FOCUS: Rgb = hex(0x68e5c4);
 /// A key cap in the footer, and a locked switch that is on (`--control`).
-pub const KEYCAP: Rgb = hex(0x25232a);
+pub const KEYCAP: Rgb = hex(0x232d37);
 /// The title and the focused row's text (`--ink`).
-pub const INK: Rgb = hex(0xf6f5f8);
+pub const INK: Rgb = hex(0xf1f4f6);
 /// Labels, and messages' words (`--ink-2`).
-pub const INK_2: Rgb = hex(0xcac7cf);
+pub const INK_2: Rgb = hex(0xc8d2dc);
 /// Values, notes, hints and locked rows (`--muted`).
-pub const MUTED: Rgb = hex(0xa4a1ab);
+pub const MUTED: Rgb = hex(0xaebac6);
 /// An off switch's outline, a slider's rail, the scroll bar and locked controls (`--line-strong`).
-pub const OUTLINE: Rgb = hex(0x76727d);
+pub const OUTLINE: Rgb = hex(0x6e7f8e);
 /// What is switched on, and a slider's filled part (`--accent`).
-pub const ACCENT: Rgb = hex(0x24c8ae);
+pub const ACCENT: Rgb = hex(0x68e5c4);
 /// The knob on `ACCENT` (`--accent-ink`).
-pub const ACCENT_INK: Rgb = hex(0x05231e);
+pub const ACCENT_INK: Rgb = hex(0x0c2321);
 /// Rows that end something, and a failure's mark (`--danger`).
-pub const DANGER: Rgb = hex(0xfb8763);
+pub const DANGER: Rgb = hex(0xff8b80);
 /// A failure's banner (`--danger-soft`).
-pub const DANGER_SOFT: Rgb = hex(0x391b13);
+pub const DANGER_SOFT: Rgb = hex(0x3a1a1a);
 /// A confirmation's mark (`--warn`).
-pub const WARN: Rgb = hex(0xf1bf4e);
+pub const WARN: Rgb = hex(0xf2b84b);
 /// A confirmation's banner (`--warn-soft`).
 pub const WARN_SOFT: Rgb = hex(0x31250e);
 /// A plain message's banner and the row under the mouse (`--sunken`).
-pub const QUIET: Rgb = hex(0x1d1b21);
+pub const QUIET: Rgb = hex(0x1e262e);
 /// The gem (`--brand`).
-pub const BRAND: Rgb = hex(0x087f70);
+pub const BRAND: Rgb = hex(0x076753);
 /// The gem's light facets (`--brand-ink`).
 pub const GLINT: Rgb = hex(0xffffff);
 /// The gem's dark facets (`--mask-solid`).
