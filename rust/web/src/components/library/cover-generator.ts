@@ -41,13 +41,13 @@ export interface CoverPalette {
 }
 
 const PALETTES: readonly CoverPalette[] = [
-  { name: 'ruby', light: '#ff6f92', base: '#b3123c', deep: '#2b0512' },
+  { name: 'mint', light: '#68e5c4', base: '#076753', deep: '#0c1014' },
+  { name: 'ruby', light: '#5edfc0', base: '#087f67', deep: '#0b1416' },
   { name: 'amber', light: '#ffc766', base: '#9a5508', deep: '#241103' },
   { name: 'emerald', light: '#63efb6', base: '#0a714d', deep: '#021c13' },
   { name: 'ocean', light: '#74e0ff', base: '#096c90', deep: '#021a26' },
   { name: 'cobalt', light: '#8fb0ff', base: '#2a4ec4', deep: '#081036' },
   { name: 'violet', light: '#c3a4ff', base: '#6236c4', deep: '#160a38' },
-  { name: 'plum', light: '#ff97dd', base: '#98247a', deep: '#280722' },
   { name: 'slate', light: '#bccbe0', base: '#465a77', deep: '#0f1620' },
 ];
 
@@ -224,4 +224,4 @@ export function generateCoverDataUrl(options: CoverOptions): string {
 }
 
 /** MintRemote's own stone: the picture on sign-in, on an invite and where a TV pairs. */
-export const brandStone = (): string => generateCoverDataUrl({ name: 'MintRemote', style: 'geometric', hue: 'ruby' });
+export const brandStone = (): string => generateCoverDataUrl({ name: 'MintRemote', style: 'geometric', hue: 'mint' });
