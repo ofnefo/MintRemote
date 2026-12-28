@@ -1,8 +1,8 @@
 // Standalone Browser Workstation client (docs/designs/32-workstation-mode.md, §§3–4).
 //
 // Strictly isolated from the admin console, /play/ and /guest/:
-// * Authorizes only via POST /work/auth with `credentials: 'omit'` (never reads or sends
-//   admin-console cookies, CSRF tokens, or /guest invite hashes).
+// * Authorizes only via POST /work/auth. Only the panel mount uses its same-origin
+//   session. The panel strips cookies and authorization before the guest listener.
 // * Holds an expiring grant token in memory only and refuses stale or expired grants.
 // * Signals over `/work/signal` using the dedicated `rubylight.work.v1` subprotocol.
 // * Exposes clipboard, file transfer, playback and microphone controls only when BOTH
@@ -314,8 +314,13 @@ export const EMPTY_WORK_PERMISSIONS: Readonly<WorkBrowserPermissions> = Object.f
   endWorkstation: false,
 });
 
-export function workSignalUrl(page: { protocol: string; host: string }): string {
-  return `${page.protocol === 'https:' ? 'wss' : 'ws'}://${page.host}/work/signal`;
+function workMount(page: { pathname?: string } = globalThis.location) {
+  const mounted = page?.pathname === '/mintremote/work/' || page?.pathname === '/mintremote/work';
+  return { mounted, root: mounted ? '/mintremote/work/' : '/work/' };
+}
+
+export function workSignalUrl(page: { protocol: string; host: string; pathname?: string }): string {
+  return `${page.protocol === 'https:' ? 'wss' : 'ws'}://${page.host}${workMount(page).root}signal`;
 }
 
 /**
@@ -1246,8 +1251,11 @@ export async function transcodeClipboardImageToPng(
 /** The standalone Work page cannot use the signed-in console's setup API. */
 export async function offersWorkControl(fetcher: typeof fetch = globalThis.fetch): Promise<boolean> {
   try {
-    const response = await fetcher('/work/', {
-      method: 'HEAD', credentials: 'omit', cache: 'no-store', redirect: 'error', signal: AbortSignal.timeout(3000),
+    // The panel authenticates its own mount and strips cookies at the guest boundary.
+    const { mounted, root } = workMount();
+    const response = await fetcher(root, {
+      method: 'HEAD', credentials: mounted ? 'same-origin' : 'omit', cache: 'no-store',
+      redirect: 'error', signal: AbortSignal.timeout(3000),
     });
     return response.ok && response.headers.get('x-rubylight-work-approval') === '1';
   } catch {
@@ -1257,12 +1265,12 @@ export async function offersWorkControl(fetcher: typeof fetch = globalThis.fetch
 
 /**
  * Authorize a browser workstation session via `/work/auth`.
- * Uses `credentials: 'omit'` so admin-console cookies are never sent or accepted as workstation authority.
+ * The host never uses an admin-console cookie as workstation authority.
  */
 export async function authorizeWorkSession(
   request: WorkAuthRequest,
   fetcher: typeof fetch = globalThis.fetch,
-  endpoint = WORK_AUTH_ENDPOINT,
+  endpoint?: string,
 ): Promise<WorkAuthGrant> {
   const code = request.code.trim();
   const deviceName = request.deviceName.trim();
@@ -1276,9 +1284,12 @@ export async function authorizeWorkSession(
 
   let response: Response;
   try {
-    response = await fetcher(endpoint, {
+    const { mounted, root } = workMount();
+    const panel = mounted && endpoint === undefined;
+    response = await fetcher(endpoint ?? (panel ? root + 'auth' : WORK_AUTH_ENDPOINT), {
       method: 'POST',
-      credentials: 'omit',
+      credentials: panel ? 'same-origin' : 'omit',
+      redirect: 'error',
       cache: 'no-store',
       headers: {
         'Content-Type': 'application/json',

@@ -17,13 +17,28 @@ export function canonical(to: string): string {
   return moved !== path ? moved + (end === -1 ? '' : to.slice(end)) : to;
 }
 
+// The panel mounts the console below /mintremote. Routes and guards use the same
+// app-relative names there as on the host's own port. Only history sees the mount.
+const panel = '/mintremote';
+const mounted = (path: string) => /^\/mintremote(?:[/?#]|$)/.test(path);
+const base = typeof location !== 'undefined' && mounted(location.pathname) ? panel : '';
+function local(path: string) {
+  if (!base || !mounted(path)) return path;
+  const rest = path.slice(base.length);
+  return rest.startsWith('/') ? rest : '/' + rest;
+}
+const current = () => local(location.pathname);
+// Absolute links to sibling applications must not be captured by this SPA.
+const sibling = (to: string) => base && to.startsWith(panel) && !mounted(to);
+const address = (to: string) => to.startsWith('/') && !sibling(to) ? base + to : to;
+
 let index = typeof history === 'undefined' ? 0 : (history.state?.rubylightIndex ?? 0);
 if (typeof history !== 'undefined' && typeof location !== 'undefined') {
-  history.replaceState({ ...history.state, rubylightIndex: index }, '', canonical(location.pathname + location.search + location.hash));
+  history.replaceState({ ...history.state, rubylightIndex: index }, '', address(canonical(current() + location.search + location.hash)));
 }
 
 export const route = $state({
-  path: typeof location === 'undefined' ? '/' : location.pathname,
+  path: typeof location === 'undefined' ? '/' : current(),
   search: typeof location === 'undefined' ? '' : location.search,
   hash: typeof location === 'undefined' ? '' : location.hash,
 });
@@ -78,9 +93,9 @@ export function guardNavigation(check: Guard): () => void {
 }
 
 function sync() {
-  const moved = canonical(location.pathname);
-  if (moved !== location.pathname) history.replaceState(history.state, '', moved + location.search + location.hash);
-  route.path = location.pathname;
+  const moved = canonical(current());
+  if (moved !== current()) history.replaceState(history.state, '', address(moved + location.search + location.hash));
+  route.path = current();
   route.search = location.search;
   route.hash = location.hash;
   applyTitle(route.path);
@@ -133,7 +148,7 @@ if (typeof window !== 'undefined') window.addEventListener('popstate', () => {
   }
   // The open question settles this move too.
   if (deciding) return;
-  void ask(location.pathname + location.search, true);
+  void ask(current() + location.search, true);
 });
 
 /** The name a game's cover carries while it morphs into the game's page or back (App.svelte styles it). */
@@ -193,9 +208,9 @@ function transition(from: string, to: string, update: () => void, cover?: string
 }
 
 function go(to: string, replace: boolean, cover?: string) {
-  const from = location.pathname;
-  if (replace) history.replaceState({ ...history.state, rubylightIndex: index }, '', to);
-  else history.pushState({ rubylightIndex: ++index }, '', to);
+  const from = current();
+  if (replace) history.replaceState({ ...history.state, rubylightIndex: index }, '', address(to));
+  else history.pushState({ rubylightIndex: ++index }, '', address(to));
   const show = () => {
     sync();
     window.scrollTo(0, 0);
@@ -203,7 +218,7 @@ function go(to: string, replace: boolean, cover?: string) {
   };
   // A replaced entry is the page settling (a redirect, a new app saved): it gets no motion.
   if (replace) show();
-  else transition(from, location.pathname, show, cover);
+  else transition(from, current(), show, cover);
 }
 
 /**
@@ -217,8 +232,8 @@ export async function mayLeave(to: string): Promise<boolean> {
 }
 
 export function navigate(to: string, options: { replace?: boolean; force?: boolean; cover?: string } = {}) {
-  to = canonical(to);
-  if (to === location.pathname + location.search + location.hash) return;
+  to = canonical(local(to));
+  if (to === current() + location.search + location.hash) return;
   if (!guard || options.force) {
     go(to, options.replace ?? false, options.cover);
     return;
@@ -259,7 +274,7 @@ export function link(node: HTMLAnchorElement) {
   const onclick = (event: MouseEvent) => {
     if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     const url = new URL(node.href, location.href);
-    if (url.origin !== location.origin || node.target || url.pathname.startsWith('/api/')) return;
+    if (url.origin !== location.origin || node.target || sibling(url.pathname) || local(url.pathname).startsWith('/api/')) return;
     event.preventDefault();
     navigate(url.pathname + url.search + url.hash);
   };

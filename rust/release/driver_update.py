@@ -1,6 +1,8 @@
 """Proves the update from published releases with their drivers, and the removal, on a GitHub runner.
 
 usage: driver_update.py update --candidate DIR --old rubylight-setup-<version>.exe [--signed] [--without-xinput]
+       driver_update.py update --candidate DIR --old mint.zip [--signed] [--without-xinput]  (OFNEFO/MintRemote)
+       driver_update.py matrix
        driver_update.py fresh --candidate DIR [--signed] [--without-xinput]
        driver_update.py input --candidate DIR
        driver_update.py needed
@@ -57,6 +59,8 @@ import argparse, contextlib, ctypes, hashlib, json, os, pathlib, queue, re, secr
 import threading, time, traceback, urllib.request, zipfile
 from datetime import datetime, timedelta, timezone
 
+import mint_baseline
+
 # The published installers it updates from: the last of the series before, and those of this one.
 # A release joins once it is published; driver-update.yml has one part for each.
 OLD = {
@@ -71,8 +75,23 @@ OLD = {
     '8.1.4': '3fa37698db07238be9370fe183d249a397105dbed9e2d37a1f59b9f8aeb41da2',
     '8.1.5': '219a32fe01aded75cdfb6c08535bdf70366b147b259c8ca1b07328d62d396e24',
 }
-# The workflow's jobs. All of them have to pass.
-PARTS = {'fresh', *(f'update from {old}' for old in OLD)}
+
+
+def mint_fork(repository=None):
+    if repository is None:
+        repository = os.environ.get('GITHUB_REPOSITORY', '')
+    return repository.lower() == mint_baseline.REPO.lower()
+
+
+def matrix(repository=None):
+    """The same list creates the jobs and checks their results. Other forks keep every upstream pin."""
+    rows = [{'part': 'fresh'}]
+    if mint_fork(repository):
+        return rows + [{'part': f'update from MintRemote {mint_baseline.VERSION}', 'mint': mint_baseline.VERSION}]
+    return rows + [{'part': f'update from {old}', 'old': old} for old in OLD]
+
+
+PARTS = {row['part'] for row in matrix()}
 PROFILE = pathlib.Path(os.environ.get('ProgramData', r'C:\ProgramData')) / 'MintRemote' / 'config'
 INSTALL = pathlib.Path(os.environ.get('ProgramFiles', r'C:\Program Files')) / 'MintRemote'
 PORTABLE = pathlib.Path(r'C:\MintRemotePortable')
@@ -112,7 +131,8 @@ WATCHED = (
     'rust/windows/io/src/net_adapter.rs', 'rust/windows/io/src/wmi.rs',
     'rust/build.ps1', 'rust/release/package.ps1',
     'rust/probes/src/installed_driver_probe.rs', 'rust/release/driver_update.py',
-    '.github/workflows/driver-update.yml',
+    'rust/release/mint_baseline.py', 'rust/release/check-installed.ps1',
+    '.github/workflows/rust-windows.yml', '.github/workflows/driver-update.yml',
 )
 
 
@@ -189,11 +209,11 @@ def watched(paths):
     return [path for path in paths if path.startswith(WATCHED)]
 
 
-def tested(jobs):
+def tested(jobs, repository=None):
     """Whether a run's jobs include this test, passed: every part of it."""
     ended = {job['name'].split('driver-update / ', 1)[1]: job['conclusion'] for job in jobs
              if 'driver-update / ' in job['name']}
-    return all(ended.get(part) == 'success' for part in PARTS)
+    return all(ended.get(row['part']) == 'success' for row in matrix(repository))
 
 
 def old_version(name):
@@ -407,8 +427,9 @@ def differences(before, after):
     return sorted(name for name in before.keys() | after.keys() if before.get(name) != after.get(name))
 
 
-def host_version(port=HTTP):
+def host_version(port=None):
     """The version of the host that answers, None if none does."""
+    port = HTTP if port is None else port
     opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
     try:
         with opener.open(f'http://127.0.0.1:{port}/serverinfo', timeout=5) as answer:
@@ -700,10 +721,14 @@ def host_answers(test, label):
     test.check(f'{label}: the host answers', found == test.version, f'{found}, expected {test.version}')
 
 
+def installed_build():
+    return {name: sha256(INSTALL / name) for name in
+            ['butterpollo.exe', 'butterpollo-service.exe', 'butterpollo-setup.exe', *INFS.values()]}
+
+
 def files_are_the_candidates(test, label):
     # The version alone would not tell: a candidate keeps the published one's until the release.
-    names = ['butterpollo.exe', 'butterpollo-service.exe', 'butterpollo-setup.exe', *INFS.values()]
-    other = [name for name in names if sha256(INSTALL / name) != sha256(test.package / name)]
+    other = [name for name, digest in installed_build().items() if digest != sha256(test.package / name)]
     test.check(f"{label}: the installed files are the candidate's", not other, other)
 
 
@@ -804,7 +829,10 @@ class Saved:
         # The first account, as a person creates it in the browser.
         console = Console(self.user, self.password, create=str(PROFILE).lower() not in said.lower())
         self.device = Device(test.report.folder.parent)
-        console.post('/api/config', SETTINGS)
+        self.settings = dict(SETTINGS)
+        if SERVICE == 'MintRemoteService':
+            self.settings.update(port=str(HTTP), webrtc_port=str(HTTP + 30), webrtc_media_port=str(HTTP + 31))
+        console.post('/api/config', self.settings)
         self.device.pair(console, 'Update test phone')
         [paired] = [c for c in console.devices().values() if c['name'] == 'Update test phone']
         console.post('/api/clients/update', {'uuid': paired['uuid'], 'perm': 0x071f1f00})
@@ -815,8 +843,8 @@ class Saved:
         self.check('the app of its own is listed', 'Update test app' in dict(self.apps), self.apps)
         self.identity = tree(PROFILE / 'credentials')
         config = console.get('/api/config')
-        self.check(f'{old} took the settings', all(str(config.get(k)) == v for k, v in SETTINGS.items()),
-                   {k: config.get(k) for k in SETTINGS})
+        self.check(f'{old} took the settings', all(str(config.get(k)) == v for k, v in self.settings.items()),
+                   {k: config.get(k) for k in self.settings})
 
     @staticmethod
     def listed(console):
@@ -826,8 +854,8 @@ class Saved:
         """Signs in with the same password and compares."""
         console = Console(self.user, self.password)
         config = console.get('/api/config')
-        self.check(f'{label}: the settings are kept', all(str(config.get(k)) == v for k, v in SETTINGS.items()),
-                   {k: config.get(k) for k in SETTINGS})
+        self.check(f'{label}: the settings are kept', all(str(config.get(k)) == v for k, v in self.settings.items()),
+                   {k: config.get(k) for k in self.settings})
         kept = console.devices().get(self.paired['uuid'], {})
         self.check(f'{label}: the pairing and its permissions are kept',
                    all(kept.get(k) == self.paired[k] for k in ('name', 'perm')), kept or 'gone')
@@ -963,20 +991,46 @@ def cut_off_at_the_drivers(test, old, drivers):
     test.input(label, older_driver='gamepad' not in changed and not newer(old, '8.0.2'))
 
 
+def select_mint_service():
+    """Only for this disposable upgrade process. Follow the side-by-side profile through rollback."""
+    global HTTP, HTTPS, WEB, SERVICE
+    text = (PROFILE / 'sunshine.conf').read_text(encoding='utf-8-sig')
+    [base] = re.findall(r'(?m)^port\s*=\s*(\d+)\s*$', text)
+    if int(base) not in range(48589, 49090, 100) or not (PROFILE / 'side-by-side').is_file():
+        raise ValueError('MintRemote did not set up its side-by-side profile')
+    HTTP, HTTPS, WEB, SERVICE = int(base), int(base) - 5, int(base) + 1, 'MintRemoteService'
+
+
 def update(test, old_setup):
     check, step = test.check, test.step
-    old = old_version(old_setup.name)
+    mint = old_setup.suffix == '.zip'
+    old = mint_baseline.VERSION if mint else old_version(old_setup.name)
+    install_args = ['--quiet', '--side-by-side'] if mint else ['--quiet']
+    with step('Verify the earlier package', needed=True):
+        if mint:
+            old_setup = mint_baseline.verified_setup(old_setup)
+            check(f'{old} setup differs from the candidate', sha256(old_setup) != sha256(test.setup))
+            check('both candidate drivers are newer than the pinned build',
+                  all(version(v) > version(mint_baseline.DRIVER) for v in test.driver_versions.values()), test.driver_versions)
+        else:
+            check(f'{old} setup is the published file', sha256(old_setup) == OLD[old], sha256(old_setup))
     with step('Setup and its graphics card check', needed=True):
-        check(f'{old} setup is the published file', sha256(old_setup) == OLD[old], sha256(old_setup))
         stand_in_graphics_card()
     with step(f'Install {old}', needed=True):
         # A restart it asks for on a fresh PC is no fault of the update.
         with card_for(old):
-            first_log = test.run_setup(f'Install {old}', lambda: run([str(old_setup), '--quiet'], 420, ok=None).returncode,
+            first_log = test.run_setup(f'Install {old}', lambda: run([str(old_setup), *install_args], 420, ok=None).returncode,
                                        clean=False, ok=(0, 3010))
+        if mint:
+            select_mint_service()
+            service_runs(test, 'MintRemote baseline')
+            original = installed_build()
         check(f'{old} answers', wait_until(old, host_version, 90) == old, host_version())
         before = wait_until('both drivers', lambda: (d := devices()).keys() == DEVICES.keys() and d, 60, 2)
         check(f'both {old} devices are started', all(d['status'] == 'OK' for d in before.values()), before.values())
+        if mint:
+            check('the pinned build installed both expected drivers',
+                  all(item['version'] == mint_baseline.DRIVER for item in before.values()), before)
         # build.ps1 numbers the drivers by the hour, so a build soon after a release may bear the release's number.
         same = [name for name, device in before.items() if device['version'] == test.driver_versions[name]]
         check(f"the candidate's drivers have another number than {old}'s", not same,
@@ -1061,7 +1115,7 @@ def update(test, old_setup):
             files = tree(INSTALL)
             logs = test.logs()
             with card_for(old):
-                code = run([str(old_setup), '--quiet'], 420, ok=None).returncode
+                code = run([str(old_setup), *install_args], 420, ok=None).returncode
             text = test.new_logs('Refused', logs)
             check('the older installer refuses', code not in (0, 3010) and 'is newer than this installer' in text,
                   f"exit code {code}; {' / '.join(text.splitlines()[-4:])}")
@@ -1080,11 +1134,11 @@ def update(test, old_setup):
         check('the service is gone', not service(), service())
         check('no host answers', host_version() is None)
         text = (PROFILE / 'sunshine.conf').read_text(encoding='utf-8')
-        check('the settings stay', all(re.search(rf'(?m)^{k}\s*=\s*{v}\s*$', text) for k, v in SETTINGS.items()))
+        check('the settings stay', all(re.search(rf'(?m)^{k}\s*=\s*{v}\s*$', text) for k, v in saved.settings.items()))
         check('the drivers stay', devices().keys() == DEVICES.keys(), list(devices()))
     with step(f'Back to {old}'):
         with card_for(old):
-            text = test.run_setup(f'Back to {old}', lambda: run([str(old_setup), '--quiet'], 420, ok=None).returncode,
+            text = test.run_setup(f'Back to {old}', lambda: run([str(old_setup), *install_args], 420, ok=None).returncode,
                                   clean=False, ok=(0, 3010))
         # What it said on the fresh PC too is the PC's or its own, not the way back's.
         known = {shape(line) for line in setup_problems(first_log)}
@@ -1096,6 +1150,10 @@ def update(test, old_setup):
         for name in DEVICES:
             check(f"Back: the {name} device runs with {old}'s driver", found[name]['status'] == 'OK'
                   and found[name]['version'] == before[name]['version'], f"{found[name]}, before {before[name]['version']}")
+        if mint:
+            service_runs(test, 'Back')
+            changed = differences(original, installed_build())
+            check('Back: the original MintRemote files are restored', not changed, changed)
         saved.kept('Back')
         test.input('Back', older_driver=not newer(old, '8.0.2'))
 
@@ -1256,7 +1314,7 @@ def passed(commit):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument('what', choices=['update', 'fresh', 'input', 'needed', 'passed'])
+    parser.add_argument('what', choices=['update', 'fresh', 'input', 'needed', 'passed', 'matrix'])
     parser.add_argument('commit', nargs='?')
     parser.add_argument('--candidate', type=pathlib.Path)
     parser.add_argument('--old', type=pathlib.Path)
@@ -1267,6 +1325,9 @@ def main():
     sys.stdout.reconfigure(encoding='utf-8', errors='replace')
     if (args.what == 'passed') != bool(args.commit):
         parser.error('passed needs a commit, and nothing else takes one')
+    if args.what == 'matrix':
+        print(json.dumps(matrix()))
+        return 0
     if args.what == 'passed':
         return passed(args.commit)
     if args.what == 'needed':
@@ -1279,6 +1340,8 @@ def main():
         parser.error('it installs drivers, certificates and an account: only a GitHub-hosted Windows runner may run it')
     if not args.candidate or (args.what == 'update') != bool(args.old):
         parser.error('it needs --candidate, and --old for the update')
+    if args.old and mint_fork() != (args.old.suffix == '.zip'):
+        parser.error('MintRemote requires the pinned build archive, upstream requires a published installer')
     if not ctypes.windll.shell32.IsUserAnAdmin():
         parser.error('it needs an administrator')
     # PowerShell 7's module path, which a step's shell passes on, hides Windows PowerShell's own modules from

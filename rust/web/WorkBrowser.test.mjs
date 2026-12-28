@@ -59,6 +59,31 @@ test('Work offers control only while this host reports local approval', async ()
   }
 });
 
+test('panel Work capability probe stays inside the authorized mount', async () => {
+  const saved = location;
+  try {
+    globalThis.location = new URL('https://panel.local/mintremote/work/?test=1');
+    let request;
+    const available = await work.offersWorkControl(async (url, init) => {
+      request = [url, init.method, init.credentials, init.redirect];
+      return new Response(null, { headers: { 'x-rubylight-work-approval': '1' } });
+    });
+    assert.deepEqual(request, ['/mintremote/work/', 'HEAD', 'same-origin', 'error']);
+    assert.equal(available, true);
+    await assert.rejects(() => work.authorizeWorkSession(
+      { code: VALID_64B_CODE, deviceName: 'Browser', requestedRole: 'controller' },
+      async (url, init) => {
+        request = [url, init.method, init.credentials, init.redirect];
+        return new Response(null, { status: 403 });
+      },
+    ));
+    assert.deepEqual(request, ['/mintremote/work/auth', 'POST', 'same-origin', 'error']);
+    assert.equal(work.workSignalUrl(location), 'wss://panel.local/mintremote/work/signal');
+  } finally {
+    globalThis.location = saved;
+  }
+});
+
 test('authorizeWorkSession posts to /work/auth with credentials: omit and rejects expired grants', async () => {
   const requests = [];
   const fakeFetch = async (url, init) => {

@@ -9,6 +9,11 @@ const host = process.env.BUTTERPOLLO_HOST ?? 'https://localhost:47990';
 
 export default defineConfig({
   define: targetDefines,
+  // Resolve lazy chunks from the importing bundle on both /assets/ and
+  // /mintremote/assets/. HTML keeps absolute URLs for nested console routes.
+  experimental: {
+    renderBuiltUrl: (_, { hostType }) => hostType === 'js' ? { relative: true } : undefined,
+  },
   plugins: [
     texts(),
     svelte(),

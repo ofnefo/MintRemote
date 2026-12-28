@@ -238,3 +238,41 @@ test('trailing slashes are stripped except on root', async () => {
   assert.equal(b.router.canonical('/devices/'), '/devices');
   assert.equal(b.router.canonical('/maintenance/?tab=1#top'), '/help?tab=1#top');
 });
+
+test('panel console routes stay inside their mount, even after Back and a redirect', async () => {
+  const b = await browser(['/mintremote/maintenance/?tab=1#top'], 0);
+  assert.equal(b.shown(), '/help');
+  assert.deepEqual(b.entries(), ['/mintremote/help?tab=1#top']);
+  b.router.navigate('/login', { replace: true });
+  b.router.navigate('/mintremote/settings/stream?open=1#codec');
+  assert.equal(b.shown(), '/settings/stream');
+  assert.equal(b.router.query('open'), '1');
+  assert.equal(b.router.route.hash, '#codec');
+  b.back();
+  await b.flush();
+  assert.equal(b.shown(), '/login');
+  b.router.navigate('/');
+  assert.deepEqual(b.entries(), ['/mintremote/login', '/mintremote/']);
+  assert.equal(b.shown(), '/');
+});
+
+test('similar names are direct paths, not panel mounts', async () => {
+  const b = await browser(['/mintremote-other/'], 0);
+  b.router.navigate('/devices');
+  assert.deepEqual(b.entries(), ['/mintremote-other', '/devices']);
+});
+
+test('panel console leaves other applications to the browser', async () => {
+  const b = await browser(['/mintremote/'], 0);
+  b.router.navigate('/mintremote?q=1#test');
+  assert.deepEqual(b.entries(), ['/mintremote/', '/mintremote/?q=1#test']);
+  const anchor = new EventTarget();
+  anchor.href = '/mintremote-other/';
+  const handle = b.router.link(anchor);
+  const click = Object.assign(new Event('click', { cancelable: true }), { button: 0 });
+  anchor.dispatchEvent(click);
+  assert.equal(click.defaultPrevented, false);
+  handle.destroy();
+  b.router.navigate('/mintremote-other/');
+  assert.equal(b.entries().at(-1), '/mintremote-other');
+});

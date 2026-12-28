@@ -1,4 +1,5 @@
-# The update from published releases with their drivers, going back to them, a fresh installation
+# MintRemote uses its pinned Windows build. Upstream updates from every published release.
+# Both include the drivers, going back to the original build, a fresh installation
 # and the portable package, on machines GitHub throws away afterwards. rust/release/driver_update.py
 # does it and says what a runner cannot show. rust-windows.yml calls this after its build of a
 # wip/** push, and it runs when setup, the service or a driver changed. Started by hand it takes any
@@ -41,12 +42,17 @@ jobs:
       sums: ${{ steps.find.outputs.sums }}
       probe: ${{ steps.find.outputs.probe }}
       needed: ${{ steps.find.outputs.needed }}
+      parts: ${{ steps.parts.outputs.parts }}
     steps:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
         with:
           fetch-depth: 0
           filter: blob:none
           persist-credentials: false
+      - id: parts
+        run: |
+          parts=$(python3 rust/release/driver_update.py matrix)
+          echo "parts=$parts" >> "$GITHUB_OUTPUT"
       - id: find
         env:
           GH_TOKEN: ${{ github.token }}
@@ -135,29 +141,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # PARTS in driver_update.py, and what each updates from.
-        include:
-          - part: fresh
-          - part: update from 7.9.7
-            old: 7.9.7
-          - part: update from 8.0.0
-            old: 8.0.0
-          - part: update from 8.0.1
-            old: 8.0.1
-          - part: update from 8.0.2
-            old: 8.0.2
-          - part: update from 8.1.0
-            old: 8.1.0
-          - part: update from 8.1.1
-            old: 8.1.1
-          - part: update from 8.1.2
-            old: 8.1.2
-          - part: update from 8.1.3
-            old: 8.1.3
-          - part: update from 8.1.4
-            old: 8.1.4
-          - part: update from 8.1.5
-            old: 8.1.5
+        include: ${{ fromJSON(needs.find.outputs.parts) }}
     # Build 26100, as Windows 11 24H2. The display driver needs 22631, which windows-2022 is not.
     runs-on: windows-2025
     timeout-minutes: 30
@@ -168,7 +152,7 @@ jobs:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
         with:
           persist-credentials: false
-      # Only these two steps hold the read-only token, never one that runs a downloaded program.
+      # Only the download steps hold the read-only token, never one that runs a downloaded program.
       - name: Get the candidate
         env:
           GH_TOKEN: ${{ github.token }}
@@ -196,6 +180,11 @@ jobs:
             gh run download $env:RUN -R $env:GITHUB_REPOSITORY -n butterpollo-rust-windows-x64 -D candidate
           }
           gh run download $env:PROBE -R $env:GITHUB_REPOSITORY -n butterpollo-driver-probe -D candidate
+      - name: Get the pinned MintRemote build
+        if: matrix.mint
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python rust/release/mint_baseline.py fetch old/mint.zip
       - name: Get the published release
         if: matrix.old
         env:
@@ -210,13 +199,16 @@ jobs:
       - name: Update and go back
         if: matrix.old
         run: python rust/release/driver_update.py update --candidate candidate --old old/rubylight-setup-${{ matrix.old }}.exe ${{ (needs.find.outputs.tag || needs.find.outputs.signed_run) && '--signed' || '' }} --without-xinput
+      - name: Update MintRemote side by side and go back
+        if: matrix.mint
+        run: python rust/release/driver_update.py update --candidate candidate --old old/mint.zip ${{ (needs.find.outputs.tag || needs.find.outputs.signed_run) && '--signed' || '' }} --without-xinput
       - name: Portable package and fresh installation
-        if: ${{ !matrix.old }}
+        if: ${{ !matrix.old && !matrix.mint }}
         run: python rust/release/driver_update.py fresh --candidate candidate ${{ (needs.find.outputs.tag || needs.find.outputs.signed_run) && '--signed' || '' }} --without-xinput
       - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
         if: always()
         with:
-          name: driver-update-${{ matrix.old || 'fresh' }}-logs
+          name: driver-update-${{ matrix.old || matrix.mint || 'fresh' }}-logs
           path: ${{ runner.temp }}/driver-update/evidence/
           retention-days: 14
   # A skipped or cancelled part is no failure to GitHub. Here it is, and a push that needs no test

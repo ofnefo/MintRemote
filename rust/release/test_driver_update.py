@@ -2,6 +2,7 @@ import contextlib, io, json, os, pathlib, re, shutil, subprocess, sys, tempfile,
 from unittest.mock import patch
 import yaml
 import driver_update as du
+import mint_baseline as mb
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 WORKFLOW = '.github/workflows/driver-update.yml'
@@ -28,7 +29,7 @@ class Reading(unittest.TestCase):
         self.assertEqual(du.PROFILE, pathlib.Path(os.environ.get('ProgramData', r'C:\ProgramData')) / 'MintRemote' / 'config')
         script = (ROOT / 'rust/release/check-installed.ps1').read_text(encoding='utf-8')
         before, after = script.split('\nInstall-Package $Setup\n')
-        self.assertIn("if ($From) { 'Butterpollo' } else { 'MintRemote' }", before)
+        self.assertIn("if ($From -and -not $MintBaseline) { 'Butterpollo' } else { 'MintRemote' }", before)
         self.assertLess(after.index("Set-CheckProfile 'MintRemote'"), after.index('Assert-Access'))
 
     def test_driver_versions_compare_as_numbers(self):
@@ -222,8 +223,16 @@ class Pc:
         self.version, self.running, self.host, self.drivers = None, False, None, {}
         self.updates, self.logs, self.killed, self.before = 0, 0, threading.Event(), {}
         self.clients, self.apps = {}, [{'name': 'Desktop', 'cmd': ''}]
+        if 'mint' in self.faults:
+            self.NEW = mb.VERSION
         self.old_setup = root / f'rubylight-setup-{self.OLD}.exe'
         self.old_setup.write_text('the published one')
+        self.source = self.old_setup
+        if 'mint' in self.faults:
+            self.source = root / 'mint.zip'
+            with zipfile.ZipFile(self.source, 'w') as archive:
+                archive.write(self.old_setup, mb.SETUP)
+            self.old_setup = root / mb.SETUP
         self.candidate = root / 'candidate'
         self.candidate.mkdir()
         (self.candidate / f'rubylight-setup-{self.NEW}.exe').write_text('the candidate')
@@ -236,11 +245,14 @@ class Pc:
             'import sys\nif "--restart" in sys.argv:\n    print("READY", flush=True)\n    assert input() == "GONE"\n'
             'print("PASSED")\n')
 
-    def package(self, version):
+    def package(self, version, *, earlier=False):
         # The first ones are the same in every version, as in the real packages.
         files = {f'assets/{number}.png': 'a picture' for number in range(4)}
         files |= {f'butterpollo{part}.exe': f'{part} {version}' for part in ('', '-service', '-setup')}
         number = f'{self.OLD if "same_hour" in self.faults else version}.7'
+        if 'mint' in self.faults:
+            number = mb.DRIVER if earlier or 'same_hour' in self.faults else '8.1.6.8667'
+            files['butterpollo.exe'] = f'host build {number}'
         infs = {inf: f'DriverVer = 12/22/2026,{number}\n' for inf in self.INFS.values()}
         return {**files, **infs, 'uninstall.exe': f'setup {version}', **{f'{n}.dll': f'{n} {version}' for n in range(5)}}
 
@@ -279,10 +291,11 @@ class Pc:
         for name in ('credentials/cacert.pem', 'credentials/cakey.pem', 'logs/butterpollo.log'):
             (self.profile / name).write_text(name)
 
-    def installs(self, version):
-        self.write(self.package(version))
+    def installs(self, version, *, earlier=False):
+        self.write(self.package(version, earlier=earlier))
         self.start(version)
-        self.drivers = dict.fromkeys(self.INSTANCES, f'{version}.7')
+        number = mb.DRIVER if earlier else '8.1.6.8667'
+        self.drivers = dict.fromkeys(self.INSTANCES, number if 'mint' in self.faults else f'{version}.7')
         return 0
 
     def update(self):
@@ -297,7 +310,7 @@ class Pc:
             return 1
         self.record('installing', backup='there', drivers_started=True)
         for name in ('display', 'gamepad'):
-            self.drivers[name] = f'{self.NEW}.7'
+            self.drivers[name] = '8.1.6.8667' if 'mint' in self.faults else f'{self.NEW}.7'
             if slow(3):
                 return 1
         for half in self.install.glob('*.butterpollo-new-*'):
@@ -342,7 +355,12 @@ class Pc:
             else:
                 back = self.updates > 0
                 self.log('warning: a driver was left as it is' if back and 'warns' in self.faults else 'installed')
-                self.installs(self.OLD)
+                if 'mint' in self.faults:
+                    assert rest == ['--quiet', '--side-by-side']
+                    if not back:
+                        (self.profile / 'sunshine.conf').write_text('port = 48589\n')
+                        (self.profile / 'side-by-side').touch()
+                self.installs(self.OLD, earlier=True)
         elif words == ['the entry in Apps'] or '--uninstall' in rest:
             self.log('removed')
             shutil.rmtree(self.install)
@@ -370,7 +388,8 @@ class Pc:
         if 'Get-Acl' in script:
             users = '(A;;0x1200a9;;;BU)' if 'port.conf' in script or 'open' in self.faults and 'sunshine.conf' in script else ''
             return f'O:SYD:P(A;;FA;;;SY)(A;;FA;;;BA){users}\n'
-        assert script == 'Start-Service ApolloService', script
+        expected = 'MintRemoteService' if 'mint' in self.faults else 'ApolloService'
+        assert script == 'Start-Service ' + expected, script
         self.write(self.before)
         said = json.loads((self.profile / 'update-result.json').read_text())
         if 'forgets' in self.faults:
@@ -437,7 +456,8 @@ class Pc:
         with patch('builtins.print'), patch('traceback.print_exc'), patch.object(tempfile, 'tempdir', str(self.root / 'temp')), \
                 patch.object(du.subprocess, 'Popen', self.popen), patch.multiple(
                     du, INSTALL=self.install, SYSTEM32=self.system32, PROFILE=self.profile, PORTABLE=self.portable, INFS=self.INFS,
-                    OLD={self.OLD: du.sha256(self.old_setup)}, as_system=self.as_system, run=self.run, powershell=self.powershell,
+                    SERVICE=du.SERVICE, HTTP=du.HTTP, HTTPS=du.HTTPS, WEB=du.WEB,
+                    OLD={self.OLD: du.sha256(self.source)}, as_system=self.as_system, run=self.run, powershell=self.powershell,
                     service=lambda: 'Running' if self.running else 'Stopped' if self.version else '',
                     host_version=lambda: self.host, devices=self.devices, driver_in_use=self.driver_in_use,
                     publishers=lambda: {'gamepad': {'us'}, 'display': {'us'}}, driver_signers=lambda folder, label: None,
@@ -446,10 +466,16 @@ class Pc:
                     Console=self.console, Device=self.device):
             test = du.Test(report, self.candidate, signed=True, without_xinput=True)
             try:
-                du.update(test, self.old_setup) if part == 'update' else du.fresh(test)
+                with patch.object(mb, 'SHA256', du.sha256(self.source)):
+                    du.update(test, self.source) if part == 'update' else du.fresh(test)
+                if 'mint' in self.faults:
+                    assert (du.HTTP, du.HTTPS, du.WEB) == (48589, 48584, 48590)
             except du.Stop as stopped:
                 report.check(f'stopped after {stopped}', False)
-        assert list(self.cards) == ['0099'] and not (self.system32 / 'amfrt64.dll').exists(), 'a stand-in stayed'
+        if 'mint' not in self.faults or 'same_hour' not in self.faults:
+            assert list(self.cards) == ['0099'] and not (self.system32 / 'amfrt64.dll').exists(), 'a stand-in stayed'
+        else:
+            assert not self.cards and not self.running
         return {name: (passed, detail) for name, passed, detail in report.rows}
 
 
@@ -480,6 +506,15 @@ class DryRun(unittest.TestCase):
                              'Cut off at the drivers: the settings are kept', 'the older installer refuses',
                              'Back: controller, keyboard, mouse and touchpad arrive', 'Back: the settings are kept'):
                     self.assertIn(name, self.rows)
+
+    def test_same_version_mint_update_checks_build_identity_and_driver_versions(self):
+        self.assertEqual(self.failed('update', old=mb.VERSION, mint=True), {})
+        self.assertGreater(len(self.rows), 100)
+        for label in ('Cut off', 'Cut off at the drivers', 'Update', 'Second run', 'Back'):
+            self.assertIn(f'{label}: the settings are kept', self.rows)
+        self.assertIn('Back: the original MintRemote files are restored', self.rows)
+        self.assertIn('both candidate drivers are newer than the pinned build',
+                      self.failed('update', old=mb.VERSION, mint=True, same_hour=True))
 
     def test_a_fresh_installation_and_the_portable_package_go_through(self):
         self.assertEqual(self.failed('fresh'), {})
@@ -589,7 +624,7 @@ class Needed(unittest.TestCase):
 
         with tempfile.TemporaryDirectory() as folder:
             output = pathlib.Path(folder) / 'output'
-            environment = {'GITHUB_REPOSITORY': 'o/r', 'GITHUB_REF_NAME': 'wip/x', 'GITHUB_OUTPUT': str(output)}
+            environment = {'GITHUB_REPOSITORY': os.environ.get('GITHUB_REPOSITORY', 'o/r'), 'GITHUB_REF_NAME': 'wip/x', 'GITHUB_OUTPUT': str(output)}
             with patch.dict(os.environ, environment), patch.object(du, 'run', run), patch('builtins.print'):
                 du.needed()
             return output.read_text(encoding='utf-8').strip()
@@ -655,7 +690,59 @@ class Needed(unittest.TestCase):
             self.assertTrue(covered, path)
 
 
+class MintBaseline(unittest.TestCase):
+    def test_only_the_pinned_successful_windows_job_is_trusted(self):
+        run = dict(repository_id=mb.REPO_ID, head_repository_id=mb.REPO_ID, id=mb.RUN, head_sha=mb.COMMIT)
+        meta = dict(id=mb.ARTIFACT, name='butterpollo-rust-windows-x64', expired=False,
+                    digest='sha256:' + mb.SHA256, workflow_run=run)
+        job = dict(id=mb.JOB, name='windows', run_id=mb.RUN, head_sha=mb.COMMIT, conclusion='success')
+        mb.validate(meta, job)
+        for override in (dict(id=123), dict(expired=True), dict(digest='sha256:0000'),
+                         dict(workflow_run={**run, 'head_repository_id': 123})):
+            with self.assertRaises(ValueError):
+                mb.validate({**meta, **override}, job)
+        for override in (dict(head_sha='other'), dict(conclusion='failure'), dict(run_id=123)):
+            with self.assertRaises(ValueError):
+                mb.validate(meta, {**job, **override})
+
+    def test_verify_before_extracting_only_the_expected_setup(self):
+        with tempfile.TemporaryDirectory() as root:
+            archive = pathlib.Path(root) / 'mint.zip'
+            setup = archive.with_name(mb.SETUP)
+            with zipfile.ZipFile(archive, 'w') as package:
+                package.writestr('other.exe', b'other')
+                package.writestr(mb.SETUP, b'synthetic')
+            with self.assertRaisesRegex(ValueError, 'SHA-256'):
+                mb.verified_setup(archive)
+            self.assertFalse(setup.exists())
+            with patch.object(mb, 'SHA256', du.sha256(archive)):
+                self.assertEqual(mb.verified_setup(archive), setup)
+            self.assertEqual(setup.read_bytes(), b'synthetic')
+            self.assertFalse(archive.with_name('other.exe').exists())
+
+
 class Workflows(unittest.TestCase):
+    def test_separate_setup_only_follows_a_successful_mint_build(self):
+        steps = workflow('.github/workflows/rust-windows.yml')['jobs']['windows']['steps']
+        [setup] = [s for s in steps if s.get('with', {}).get('name') == 'mintremote-host-setup']
+        [package] = [s for s in steps if s.get('with', {}).get('name') == 'butterpollo-rust-windows-x64']
+        self.assertEqual(setup['if'], "${{ success() && github.repository == 'OFNEFO/MintRemote' }}")
+        self.assertEqual(setup['uses'], package['uses'])
+        self.assertEqual(setup['with']['if-no-files-found'], 'error')
+        self.assertEqual(setup['with']['path'], '${{ runner.temp }}/butterpollo-rust-target/butterpollo-setup-*.exe')
+        self.assertIn(setup['with']['path'], package['with']['path'].splitlines())
+        self.assertIn('butterpollo-rust-release.zip', package['with']['path'])
+
+    def test_only_the_mintremote_fork_requires_its_own_complete_upgrade(self):
+        rows = du.matrix('OFNEFO/MintRemote')
+        self.assertEqual(rows, [{'part': 'fresh'}, {'part': 'update from MintRemote 8.1.6', 'mint': '8.1.6'}])
+        jobs = [{'name': 'driver-update / ' + row['part'], 'conclusion': 'success'} for row in rows]
+        self.assertTrue(du.tested(jobs, 'OFNEFO/MintRemote'))
+        self.assertFalse(du.tested(jobs, 'RamazanKara/Rubylight'))
+        self.assertFalse(du.tested(jobs[:1], 'OFNEFO/MintRemote'))
+        jobs[1]['conclusion'] = 'skipped'
+        self.assertFalse(du.tested(jobs, 'OFNEFO/MintRemote'))
+
     def test_old_installers_are_required_only_for_upgrades_and_pinned_before_use(self):
         steps = workflow(WORKFLOW)['jobs']['test']['steps']
         download, = [step for step in steps if 'gh release download v' in step.get('run', '')]
@@ -666,6 +753,20 @@ class Workflows(unittest.TestCase):
         self.assertIn("-p 'rubylight-setup-8.0.1.exe'", runs)
         self.assertLess(runs.index('Get-FileHash'), runs.index('check-installed.ps1'))
         self.assertIn(du.OLD['8.0.1'], runs)
+        self.assertIn(mb.SETUP, runs)
+        self.assertIn('-MintBaseline:$mint', runs)
+        self.assertLess(runs.index('mint_baseline.py verify'), runs.index('check-installed.ps1'))
+        self.assertIn(mb.REPO, runs)
+        for group in (installed, steps):
+            [download] = [step for step in group if 'mint_baseline.py fetch' in step.get('run', '')]
+            self.assertIn('GH_TOKEN', download['env'])
+            for step in group:
+                if 'GH_TOKEN' in step.get('env', {}):
+                    self.assertNotIn('check-installed.ps1', step['run'])
+        [update] = [step for step in steps if '--old old/mint.zip' in step.get('run', '')]
+        self.assertEqual(update['if'], 'matrix.mint')
+        [fresh] = [step for step in steps if 'driver_update.py fresh' in step.get('run', '')]
+        self.assertEqual(fresh['if'], '${{ !matrix.old && !matrix.mint }}')
 
     def test_it_can_only_read_and_holds_no_secret(self):
         flow = workflow(WORKFLOW)
@@ -686,9 +787,14 @@ class Workflows(unittest.TestCase):
         job = workflow(WORKFLOW)['jobs']['test']
         self.assertEqual(job['runs-on'], 'windows-2025')
         self.assertFalse(job['strategy']['fail-fast'])
-        parts = {part['part']: part.get('old') for part in job['strategy']['matrix']['include']}
+        self.assertEqual(job['strategy']['matrix']['include'], '${{ fromJSON(needs.find.outputs.parts) }}')
+        find = workflow(WORKFLOW)['jobs']['find']
+        self.assertEqual(find['outputs']['parts'], '${{ steps.parts.outputs.parts }}')
+        self.assertIn('driver_update.py matrix', next(step['run'] for step in find['steps'] if step.get('id') == 'parts'))
+        parts = {part['part']: part.get('old') for part in du.matrix('RamazanKara/Rubylight')}
         self.assertEqual(parts, {'fresh': None, **{f'update from {old}': old for old in du.OLD}})
-        self.assertEqual(parts.keys(), du.PARTS)
+        self.assertEqual(du.PARTS, {row['part'] for row in du.matrix()})
+        self.assertEqual(du.matrix('someone/other'), du.matrix('RamazanKara/Rubylight'))
         self.assertEqual(job['name'], '${{ matrix.part }}', 'tested() reads these names')
         runs = '\n'.join(step.get('run', '') for step in job['steps'])
         self.assertIn('gh release download v${{ matrix.old }} ', runs)
@@ -696,7 +802,7 @@ class Workflows(unittest.TestCase):
 
     def test_the_workflow_lists_xinput_as_not_tested_and_the_release_proves_it(self):
         steps = [step['run'] for step in workflow(WORKFLOW)['jobs']['test']['steps'] if 'driver_update.py' in step.get('run', '')]
-        self.assertEqual([step.split()[2] for step in steps], ['update', 'fresh'])
+        self.assertEqual([step.split()[2] for step in steps], ['update', 'update', 'fresh'])
         for step in steps:
             self.assertTrue(step.endswith(' --without-xinput'), step)
         skill = (ROOT / '.agents/skills/release-prep/SKILL.md').read_text(encoding='utf-8')

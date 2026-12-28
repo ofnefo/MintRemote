@@ -12,6 +12,8 @@ param(
     [string] $Setup,
     # A published setup to start from, so that $Setup takes its place.
     [string] $From,
+    # The verified MintRemote 8.1.6 baseline already uses the current profile.
+    [switch] $MintBaseline,
     # Set by the script itself, for the part that runs as SYSTEM: a JSON file with the devices to
     # open and the programs to run, and the file the results go to.
     [string] $AsSystem,
@@ -168,7 +170,12 @@ function Set-CheckProfile([string] $product) {
     $script:ownFiles = @($own.Values | ForEach-Object { Join-Path (Split-Path $script:settings) $_ })
 }
 # Seed the earlier host's real settings. After the upgrade, check the candidate's active profile.
-Set-CheckProfile $(if ($From) { 'Butterpollo' } else { 'MintRemote' })
+if ($MintBaseline -and (-not $From -or
+    (Get-Item -LiteralPath $From).VersionInfo.FileVersion -ne '8.1.6' -or
+    (Get-FileHash -LiteralPath $From).Hash -eq (Get-FileHash -LiteralPath $Setup).Hash)) {
+    throw 'Expected a separate MintRemote 8.1.6 build before setup.'
+}
+Set-CheckProfile $(if ($From -and -not $MintBaseline) { 'Butterpollo' } else { 'MintRemote' })
 
 function Invoke-Setup([string] $exe, [string[]] $arguments, [int[]] $ok) {
     "== $(Split-Path -Leaf $exe) $($arguments -join ' ')"
